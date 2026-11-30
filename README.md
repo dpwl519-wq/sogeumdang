@@ -54,6 +54,19 @@
 - 폰트: 새 문장 글자 모두 기존 Gowun Dodum 서브셋 안에 있어 재빌드 없음. 로컬·라이브 390×844 폴백 **0자**(Chromium·WebKit, 입력/카드/무료/유료 단계), `scrollWidth 390`, 콘솔 에러 0.
 - 스크린샷: `screenshots/sogeumdang-temp/live-top-390x844.png`(리포트 상단·지금의 온도), `live-cards-390x844.png`(3장 카드), `live-third-block-390.png`·`live-bottom-390x844.png`(③ 블록 하단·단일 CTA), `browser/tempstrip/*.png`
 
+## 검증 기록 (2026-11-30 v5 — 결제 시트 닫기: 스와이프 다운)
+
+- iOS Safari에서 결제 시트가 닫히지 않던 문제 수정. `.sheet`에 `max-height:86dvh`(미지원 브라우저용 `86vh` 폴백) · `overflow-y:auto` · `-webkit-overflow-scrolling:touch` · `overscroll-behavior:contain` — 390×844 라이브에서 시트 높이 **726px(86dvh)**, 내용 높이 805px로 스크롤되며 하단 `다음에 볼게요`가 스크롤 후 y=801px(화면 안)로 들어옵니다(열린 직후에는 y=880px로 화면 밖 → 스크롤 필요).
+- 상단 핸들(`.handle`)·머리(`.sh-top`)에서 손가락으로 아래로 쓸어 내리면 시트가 손가락을 따라 내려가고(`transform:translateY`), **84px 이상** 내리거나 **36px 이상 + 0.5px/ms 이상**으로 튕기면 `closeSheet()`로 부드럽게 닫힙니다. 그보다 적으면 제자리로 돌아옵니다. (`bindSheetDrag` — `touchstart`/`touchmove`/`touchend`/`touchcancel`, `touch-action:none`은 핸들에만)
+- 스크롤 충돌 방지: 시트가 스크롤된 상태(`scrollTop > 0`)에서는 핸들·머리에서 시작한 드래그만 닫기로 이어지고, 본문을 당기면 닫지 않고 스크롤에 맡깁니다. 맨 위(`scrollTop = 0`)에서는 본문에서 당겨도 닫힙니다. 위로 미는 제스처는 항상 스크롤.
+- 바깥 `#veil` 탭(`click` + `touchend`)과 `Escape` 키로도 닫힘. `#veil`에 `cursor:pointer`·`-webkit-tap-highlight-color:transparent` 추가.
+- 상단 `×` 닫기 버튼은 넣지 않았습니다(예지님 요청: "X말고 창을 내리면 내려가게 안돼?"). 마크업 텍스트 변경이 없어 Gowun Dodum 서브셋은 그대로입니다.
+- 검증 ① **WebKit(iOS Safari 엔진)** 로컬 동일 바이트 390×844(DPR1, 합성 터치): 열기 → 하단 버튼 탭 닫힘 / 배경 탭 닫힘 / `Escape` 닫힘 / 핸들 140px 스와이프 닫힘 / 36px·700ms 천천히 → 제자리(열린 채) / 50px·41ms 플릭 → 닫힘 / 45px·402ms → 제자리 / `scrollTop 60`에서 본문 드래그 → 열린 채 / 같은 상태에서 핸들 드래그 → 닫힘 / `scrollTop 0`에서 본문 드래그 → 닫힘 / 위로 스와이프 → 열린 채.
+- 검증 ② **Chromium 실제 터치 제스처(Input.dispatchTouchEvent), 라이브 390×844**: 핸들 150px 스와이프 → 닫힘(중간 프레임에서 시트가 손가락을 따라 내려감) / 40px 천천히 → 제자리 / 본문 위로 스와이프 → 네이티브 스크롤(`scrollTop 79`)되며 열린 채 / 스크롤된 상태에서 본문 아래로 드래그 → `scrollTop 0`으로 스크롤, 닫히지 않음 / 배경 탭·하단 버튼 탭 닫힘. 콘솔 에러 0, `scrollWidth 390`.
+- 남은 확인: 실제 아이폰 사파리 기기에서의 손맛(관성 스크롤과의 경합)은 아직 실기기로 보지 못했습니다.
+- 스크린샷: `browser/sheet-close/live-sheet-open-390x844.png`(시트 열림), `live-sheet-scrolled-390x844.png`(하단 버튼 노출), `live-sheet-dragging-390x844.png`(손가락 따라 내려간 상태), `webkit-live-sheet-open-390x844.png`
+- 라이브 반영: https://dpwl519-wq.github.io/sogeumdang/ (커밋 `b104351`, Pages `built`, 내려받은 HTML md5 = 로컬 동일)
+
 ## 검증 기록 (2026-11-30 v4 — 고운돋움(Gowun Dodum) 통일)
 
 - 예지님이 세 가지 시안(① 고운돋움 통일 ② Pretendard ③ NanumSquareRound) 중 1번을 선택 → `Gaegu` 를 완전히 걷어내고 제목·본문 전체를 **Gowun Dodum + Sogeumdang Hanja** 로 통일.
