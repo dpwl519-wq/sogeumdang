@@ -331,7 +331,7 @@
   .cardline span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
   .cardline .rn{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--taupe-d)}
 
-  .fcard + .fcard{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+  .fcard + .fcard, .fcard + .memo-line + .fcard{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
   .fcard .fslot{display:flex;align-items:center;gap:6px;margin-bottom:9px}
   .fcard .fslot .no{
     flex:none;width:18px;height:18px;border-radius:50%;background:var(--peach-l);border:1.2px solid var(--peach);
@@ -344,6 +344,11 @@
   .meter .bar{flex:1;height:6px;border-radius:99px;background:#F0EDE7;overflow:hidden}
   .meter .fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--taupe),var(--peach));width:0;transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
   .meter .val{font-family:var(--hand);font-size:15px;font-weight:700;color:var(--ink);flex:none}
+
+  /* 리포트 맨 위 — 지금의 온도 */
+  .temp-strip{margin-top:11px;padding:12px 14px 11px;background:var(--white);border:1.4px dashed #D8D3CA;border-radius:16px 14px 16px 15px}
+  .temp-strip .meter{margin-top:0}
+  .temp-strip .meter-note{font-size:10.5px;line-height:1.65;color:var(--muted);margin-top:7px;letter-spacing:.01em}
 
   /* locked */
   .sechead{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 11px}
@@ -2870,7 +2875,7 @@ function buildReport(){
   }
 
   const memoLine = state.memo
-    ? '<p style="font-size:11px;line-height:1.7;color:#8E8A83;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">메모에 남긴 “'+state.memo.replace(/</g,'&lt;')+'” — 이 카드는 그 장면을 그대로 비추고 있어요.</p>'
+    ? '<p class="memo-line" style="font-size:11px;line-height:1.7;color:#8E8A83;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">메모에 남긴 “'+state.memo.replace(/</g,'&lt;')+'” — 이 카드는 그 장면을 그대로 비추고 있어요.</p>'
     : '';
   loadMemoFont(state.memo);
 
@@ -2902,6 +2907,11 @@ function buildReport(){
       '<p class="r-meta">'+meta+'</p>'+
     '</div>'+
 
+    '<div class="temp-strip">'+
+      '<div class="meter"><span class="mt">지금의 온도</span><span class="bar"><span class="fill" id="tempFill" style="width:'+temp+'%"></span></span><span class="val">'+temp+'</span></div>'+
+      '<p class="meter-note">사주 일주와 오늘 첫 카드 기운을 합쳐 본 오늘의 흐름 온도예요.</p>'+
+    '</div>'+
+
     '<section class="paper">'+
       '<div class="tagrow"><span class="tag">무료 · 일주 맛보기</span><span class="tag ghost">사주</span></div>'+
       '<div class="label">사주로 본 김소금님의 일주</div>'+
@@ -2916,7 +2926,6 @@ function buildReport(){
       '<div class="label">세 장이 말하는 지금</div>'+
       fcardHTML('Ⅰ', slots[0], c1, c1.c1+' '+FLOW_ADD[cat])+
       memoLine+
-      '<div class="meter"><span class="mt">지금의 온도</span><span class="bar"><span class="fill" id="tempFill" style="width:'+temp+'%"></span></span><span class="val">'+temp+'</span></div>'+
       fcardHTML('Ⅱ', slots[1], c2, cardMind(c2))+
       fcardHTML('Ⅲ', slots[2], c3, c3.c3)+
     '</section>'+
