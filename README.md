@@ -46,6 +46,15 @@
 
 캐릭터는 예지님이 보내 주신 점프하는 말티즈 그림(`attachments/2026-11-30/C6F3328C-…jpg`)에서 종이 배경·갈색 광선·"정면" 글자를 모두 걷어낸 누끼(320px WebP, 23KB)를 원형 배지에 `background-size:contain`으로 넣었습니다. 배지 테두리는 먹색 대신 `rgba(28,28,28,.15)`의 옅은 선이고, 크기는 헤더 46 · 인사 72 · 팁 54 · 심화 배너 50 · 결과 요약 70 · 맺음말 58 · 결제 시트 48px입니다. 1.5~2px 손그림 보더와 살짝 어긋난 라운드·스티커 그림자로 종이 위에 그린 느낌을 냅니다.
 
+## 검증 기록 (2026-11-30 v4 — 고운돋움(Gowun Dodum) 통일)
+
+- 예지님이 세 가지 시안(① 고운돋움 통일 ② Pretendard ③ NanumSquareRound) 중 1번을 선택 → `Gaegu` 를 완전히 걷어내고 제목·본문 전체를 **Gowun Dodum + Sogeumdang Hanja** 로 통일.
+- `@font-face` 5개 → 3개(Gowun Dodum 400 · Sogeumdang Hanja 400/700). 제목 굵기(700)는 브라우저 합성 굵기로 처리. 파일 634,636 → **446,757바이트(-188KB, -30%)**, 내장 폰트 CSS 113KB.
+- 커버리지: 문서 글자 **859자 전부**(Gowun Dodum 825 · 한자 보충 34 — 素金堂·丁丑·辛未·節·陰陽 등). `document` 순회 검사 + CDN 차단 상태에서 **폴백 글자 0** (Chromium 라이브·WebKit 로컬, 입력/카드/무료/유료 전 단계).
+- 픽셀 해시로 요·금·素·堂 이 내장 글리프로 그려지는지 확인(기본 글꼴과 불일치). 콘솔 에러 0, `scrollWidth 390`.
+- 스크린샷: `screenshots/font-samples/live-gowun.png` (라이브 390×844), `browser/fontfix/live-chromium-*.png`, `browser/fontfix/gowun-webkit-*.png`
+- 라이브 반영: https://dpwl519-wq.github.io/sogeumdang/ (커밋 `4e66289`, Pages build `built`, 내려받은 HTML md5 = 로컬 동일)
+
 ## 검증 기록 (2026-11-30 v3 — 가격 3단 분리 · 1990년 기본 · 12시진)
 
 - Chromium 390×844 로컬·라이브: ① 990원 사주 단독 해금 → ①만 열림(②③ 잠김 유지, 요약 카드 숨김) ② 990원 타로 10장 단독 해금 → ②만 열림(열 장 스프레드·첫 장 자동 펼침) ③ 2,900원 전체 해금 → ①②③ + 요약 카드, 하단 CTA 숨김. 결제 시트 금액·상품명·버튼 문구 모두 상품별로 바뀜. 콘솔 에러 0, `scrollWidth 390`.
