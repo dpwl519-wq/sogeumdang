@@ -52,7 +52,7 @@
 - 메모 줄(`.memo-line`)이 카드 Ⅱ와 붙어 보이지 않도록 `.fcard + .memo-line + .fcard` 에도 카드 사이 구분선(점선 + 15px) 적용.
 - ③ 심화 블록(`#lockThird`) 안의 `전체 리포트 열기 · 2,900원` `.lock-cta` 제거(하단 고정 바 버튼과 중복) — 자리에 안내 문구 `아래 ‘전체 리포트 열기 · 2,900원’ / 버튼으로 ①·②까지 함께 열려요.`만 남기고, 2,900원 결제 시트는 `#dock3` 의 `#openPaywall` 한 곳에서만 열림. 해금하면 안내 문구와 `#dock3` 이 함께 사라짐.
 - 폰트: 새 문장 글자 모두 기존 Gowun Dodum 서브셋 안에 있어 재빌드 없음. 로컬·라이브 390×844 폴백 **0자**(Chromium·WebKit, 입력/카드/무료/유료 단계), `scrollWidth 390`, 콘솔 에러 0.
-- 스크린샷: `browser/tempstrip/*.png`, `screenshots/font-samples/live-gowun.png`
+- 스크린샷: `screenshots/sogeumdang-temp/live-top-390x844.png`(리포트 상단·지금의 온도), `live-cards-390x844.png`(3장 카드), `live-third-block-390.png`·`live-bottom-390x844.png`(③ 블록 하단·단일 CTA), `browser/tempstrip/*.png`
 
 ## 검증 기록 (2026-11-30 v4 — 고운돋움(Gowun Dodum) 통일)
 
