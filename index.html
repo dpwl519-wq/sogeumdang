@@ -503,7 +503,7 @@
     <section class="screen is-active" id="s1">
       <div class="intro">
         <span class="m mH"></span>
-        <div class="bubble">안녕하세요, <b>예지님</b> <svg class="paw-ic"><use href="#paw"/></svg><br>소금이가 오늘 고민을 같이 봐드릴게요.</div>
+        <div class="bubble">안녕하세요, <b>김소금님</b> <svg class="paw-ic"><use href="#paw"/></svg><br>소금이가 오늘 고민을 같이 봐드릴게요.</div>
       </div>
 
       <div class="eyebrow" id="todayLine"></div>
@@ -875,7 +875,7 @@ const WINDOW_ACT = {
 };
 
 const CLOSING = {
-  love:'마음은 서두르지 않아도 늦지 않아요. 오늘은 그 사람보다 예지님 하루를 먼저 챙겨 주세요.',
+  love:'마음은 서두르지 않아도 늦지 않아요. 오늘은 그 사람보다 김소금님 하루를 먼저 챙겨 주세요.',
   work:'잘하고 있는데 안 보이는 때가 있어요. 그럴 땐 한 번 말해두는 게 실력만큼 중요합니다.',
   money:'돈은 조금만 덜 새게 해도 금방 쌓여요. 오늘 한 가지만 정리해 봐요.',
   estate:'집은 인생에서 가장 큰 지출이에요. 서두르지 않아도 괜찮아요.'
@@ -1261,13 +1261,13 @@ function buildReport(){
   $('#report').innerHTML =
     '<div class="r-head">'+
       '<div class="r-eyebrow">소금당 리포트 · '+shortToday()+'</div>'+
-      '<h2 class="r-title">예지님의 '+CATMETA[cat].full+'</h2>'+
+      '<h2 class="r-title">김소금님의 '+CATMETA[cat].full+'</h2>'+
       '<p class="r-meta">'+meta+' · 만 '+ageOf(state.y,state.m,state.d)+'세</p>'+
     '</div>'+
 
     '<section class="paper">'+
       '<div class="tagrow"><span class="tag">무료 맛보기</span><span class="tag ghost">사주</span></div>'+
-      '<div class="label">사주로 본 예지님의 결</div>'+
+      '<div class="label">사주로 본 김소금님의 결</div>'+
       '<p class="quote">'+e.line+'<br><em>'+tline+'</em></p>'+
       '<div class="hr"></div>'+
       '<div class="chips"><span>일간 '+s.ch+' · '+e.el+'('+e.elK+')</span><span>'+(s.yin?'음(陰)':'양(陽)')+'</span><span>'+theme.t+'</span></div>'+
@@ -1322,7 +1322,7 @@ function buildReport(){
         '<div class="s-eyebrow">SOGEUMDANG · 鹽堂 · 990</div>'+
         '<h3>'+HEADLINE[theme.k].split('|').join('<br>')+'</h3>'+
         '<div class="kw">'+keywords.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
-        '<div class="sfoot">예지님 · '+CATMETA[cat].full+' · '+shortToday()+'</div>'+
+        '<div class="sfoot">김소금님 · '+CATMETA[cat].full+' · '+shortToday()+'</div>'+
       '</div>'+
     '</section>'+
     '<div class="sum-actions">'+
