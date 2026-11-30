@@ -443,18 +443,21 @@
   .disclaimer{font-size:9.5px;line-height:1.8;color:#B0ABA3;text-align:center;padding:16px 8px 6px}
 
   /* ---------- sheet ---------- */
-  .veil{position:fixed;inset:0;z-index:60;background:rgba(28,28,28,.42);opacity:0;pointer-events:none;transition:opacity .3s}
+  .veil{position:fixed;inset:0;z-index:60;background:rgba(28,28,28,.42);opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .veil.on{opacity:1;pointer-events:auto}
   .sheet{
     position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:430px;margin:0 auto;
     background:var(--white);border-radius:26px 26px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));
     transform:translateY(105%);transition:transform .42s cubic-bezier(.22,.9,.3,1);
     box-shadow:0 -14px 44px rgba(28,28,28,.16);
+    max-height:86vh;max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   }
   .sheet.on{transform:none}
   .sheet .handle{width:38px;height:4px;border-radius:99px;background:#E2DED6;margin:2px auto 16px}
   .sheet .sh-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
   .sheet .sh-top .m{width:48px;height:48px;flex:none}
+  .sheet.dragging{transition:none}
+  .sheet .handle{cursor:grab;touch-action:none}
   .sheet h3{font-family:var(--hand);font-size:22px;font-weight:700;letter-spacing:.005em}
   .sheet .sh-sub{font-size:11px;color:var(--muted);margin:3px 0 15px}
   .inc{display:grid;gap:8px;margin-bottom:13px}
@@ -578,7 +581,6 @@
   .paydone{padding:11px 12px;border:1.2px dashed var(--taupe);border-radius:12px;background:var(--white);margin-bottom:10px}
   .paydone b{display:block;font-size:11.5px;font-weight:400;color:var(--ink);margin-bottom:4px}
   .paydone p{font-size:10.5px;line-height:1.7;color:#6F675E}
-  .sheet{max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .sheet .btn.ghost{background:var(--white);color:var(--ink);border:1.4px solid var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.08)}
 
   .paw-ic{width:13px;height:13px;color:var(--taupe);display:inline-block;vertical-align:-2px;margin-left:2px}
@@ -3090,12 +3092,83 @@ function openSheet(sku){
   showPayStep(1);
   $('#payerName').value = '';
   $('#payWait').innerHTML = '';
+  $('#sheet').scrollTop = 0;
   $('#veil').classList.add('on');
   $('#sheet').classList.add('on');
 }
 function closeSheet(){
   $('#veil').classList.remove('on');
   $('#sheet').classList.remove('on');
+}
+/* 시트를 손가락으로 아래로 쓸어 내려 닫기 — 핸들·머리에서 시작하거나 스크롤이 맨 위일 때만 */
+function bindSheetDrag(){
+  const sheet = $('#sheet');
+  const CLOSE_PX = 84;      // 이만큼 내리면 닫힘
+  const FLICK_PX = 36;      // 짧게 내려도 빠르게 튕기면 닫힘
+  const FLICK_V = 0.5;      // px/ms
+  let startY = 0, startT = 0, dy = 0, active = false, fromTop = false;
+  let settleTimer = null, pendingClose = false;
+
+  function flushSettle(){
+    if(settleTimer){ window.clearTimeout(settleTimer); settleTimer = null; }
+    sheet.classList.remove('dragging');
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    if(pendingClose){ pendingClose = false; closeSheet(); }
+  }
+  function settle(close){
+    active = false;
+    dy = 0;
+    if(settleTimer){ window.clearTimeout(settleTimer); settleTimer = null; }
+    sheet.classList.remove('dragging');
+    sheet.style.transition = 'transform .32s cubic-bezier(.22,.9,.3,1)';
+    sheet.style.transform = close ? 'translateY(105%)' : 'translateY(0)';
+    pendingClose = !!close;
+    settleTimer = window.setTimeout(function(){
+      settleTimer = null;
+      sheet.style.transition = '';
+      sheet.style.transform = '';
+      if(pendingClose){ pendingClose = false; closeSheet(); }
+    }, 330);
+  }
+
+  sheet.addEventListener('touchstart', function(e){
+    flushSettle();
+    if(!sheet.classList.contains('on')){ active = false; return; }
+    if(e.touches.length !== 1){ active = false; return; }
+    fromTop = !!(e.target.closest && e.target.closest('.handle, .sh-top'));
+    if(!fromTop && sheet.scrollTop > 0){ active = false; return; }
+    startY = e.touches[0].clientY;
+    startT = Date.now();
+    dy = 0;
+    active = true;
+  }, {passive:true});
+
+  sheet.addEventListener('touchmove', function(e){
+    if(!active) return;
+    if(e.touches.length !== 1){ settle(false); return; }
+    const d = e.touches[0].clientY - startY;
+    if(d <= 0){
+      if(dy > 0) settle(false);
+      active = false;   // 위로 미는 제스처는 스크롤에 맡깁니다
+      return;
+    }
+    if(!fromTop && sheet.scrollTop > 0){ settle(false); return; }
+    dy = d;
+    sheet.classList.add('dragging');
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+    if(e.cancelable) e.preventDefault();
+  }, {passive:false});
+
+  function endDrag(){
+    if(!active) return;
+    const dt = Math.max(1, Date.now() - startT);
+    const v = dy / dt;
+    const close = dy >= CLOSE_PX || (dy >= FLICK_PX && v >= FLICK_V);
+    settle(close);
+  }
+  sheet.addEventListener('touchend', endDrag);
+  sheet.addEventListener('touchcancel', function(){ if(active) settle(false); });
 }
 function showPayStep(n){
   $('#payStep1').hidden = (n!==1);
@@ -3186,7 +3259,13 @@ function init(){
   });
   $('#openPaywall').addEventListener('click', ()=>openSheet('all'));
   $('#closeSheet').addEventListener('click', closeSheet);
-  $('#veil').addEventListener('click', closeSheet);
+  const veilEl = $('#veil');
+  veilEl.addEventListener('click', closeSheet);
+  veilEl.addEventListener('touchend', function(e){ e.preventDefault(); closeSheet(); }, {passive:false});
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.keyCode === 27){ if($('#sheet').classList.contains('on')) closeSheet(); }
+  });
+  bindSheetDrag();
   $('#demoUnlock').addEventListener('click', ()=>unlock(paySku));
   $('#payToss').addEventListener('click', ()=>payOpen('toss'));
   $('#payKakao').addEventListener('click', ()=>payOpen('kakao'));
