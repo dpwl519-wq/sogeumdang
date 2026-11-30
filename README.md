@@ -64,7 +64,7 @@
 - 검증 ① **WebKit(iOS Safari 엔진)** 로컬 동일 바이트 390×844(DPR1, 합성 터치): 열기 → 하단 버튼 탭 닫힘 / 배경 탭 닫힘 / `Escape` 닫힘 / 핸들 140px 스와이프 닫힘 / 36px·700ms 천천히 → 제자리(열린 채) / 50px·41ms 플릭 → 닫힘 / 45px·402ms → 제자리 / `scrollTop 60`에서 본문 드래그 → 열린 채 / 같은 상태에서 핸들 드래그 → 닫힘 / `scrollTop 0`에서 본문 드래그 → 닫힘 / 위로 스와이프 → 열린 채.
 - 검증 ② **Chromium 실제 터치 제스처(Input.dispatchTouchEvent), 라이브 390×844**: 핸들 150px 스와이프 → 닫힘(중간 프레임에서 시트가 손가락을 따라 내려감) / 40px 천천히 → 제자리 / 본문 위로 스와이프 → 네이티브 스크롤(`scrollTop 79`)되며 열린 채 / 스크롤된 상태에서 본문 아래로 드래그 → `scrollTop 0`으로 스크롤, 닫히지 않음 / 배경 탭·하단 버튼 탭 닫힘. 콘솔 에러 0, `scrollWidth 390`.
 - 남은 확인: 실제 아이폰 사파리 기기에서의 손맛(관성 스크롤과의 경합)은 아직 실기기로 보지 못했습니다.
-- 스크린샷: `browser/sheet-close/live-sheet-open-390x844.png`(시트 열림), `live-sheet-scrolled-390x844.png`(하단 버튼 노출), `live-sheet-dragging-390x844.png`(손가락 따라 내려간 상태), `webkit-live-sheet-open-390x844.png`
+- 스크린샷: `screenshots/sogeumdang-sheet/live-sheet-open-390x844.png`(시트 열림), `live-sheet-scrolled-390x844.png`(하단 버튼 노출), `live-sheet-dragging-390x844.png`(손가락 따라 내려간 상태), `webkit-live-sheet-open-390x844.png` (원본: `browser/sheet-close/`)
 - 라이브 반영: https://dpwl519-wq.github.io/sogeumdang/ (커밋 `b104351`, Pages `built`, 내려받은 HTML md5 = 로컬 동일)
 
 ## 검증 기록 (2026-11-30 v4 — 고운돋움(Gowun Dodum) 통일)
