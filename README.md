@@ -234,6 +234,16 @@
 - **콘솔 에러**: AI 엔드포인트(`sogeumdang-reading`)를 막고 전체 플로우를 돌리면 0건. 라이브 그대로 두면 이 리눅스 WebKit의 TLS 미지원으로 `TLS support is not available`과 supabase fetch 접근 오류 2건이 뜨는데, 환경 문제이며 페이지 JS 오류는 아닙니다(로컬 파일 검사에서도 동일).
 - **스크린샷**: `screenshots/sogeumdang-step0/live-font-2350.png`(STEP 0 이름 칸 `룻혜울`), `browser/fontfix/live-font-2350-step1.png`(말풍선·뒤로가기 이름), `browser/fontfix/live-font-2350-step3.png`(리포트 제목).
 
+## 검증 기록 (2026-12-01 — STEP 3 하단 `요약 복사` · `다시 뽑기` 좌우 배치)
+
+- **증상**(예지님 화면 캡처 `IMG_9951`): 요약 카드 아래 `요약 복사` · `다시 뽑기`가 왼쪽에 **위아래로 작게** 쌓여 있었고, 위 `카드 저장` · `친구에게 보내기`와 높이·모서리가 달랐습니다.
+- **원인은 CSS가 아니라 마크업 파싱**: 잠금 미리보기 `#aiMindPrev`를 `mindBody.split(' ').slice(0,13)`으로 잘라 넣어 **HTML이 중간에서 끊기며 `<b>`가 닫히지 않았고**(`Ⅱ`와 `황제</b>` 사이), 브라우저가 그 뒤의 모든 블록을 그 `<b>`로 감쌌습니다. 그 결과 `.sum-actions` 안의 두 버튼이 **`<b>` 한 덩어리**가 되어 grid/flex 컬럼이 먹히지 않고 왼쪽에 세로로 붙었습니다(리포트 맨 아래 면책 문구까지 `<b>`에 감싸여 있었음).
+- **수정**: ① 잠금 미리보기는 새 `plainCut()`(태그를 걷어낸 뒤 단어 수로 자름)을 쓰도록 `#aiMindPrev` · `#aiPatternPrev` 교체 ② `.sum-actions`를 `display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%`로, 두 버튼은 `height:46px · border-radius:14px · 가운데 정렬 · font-size:12px` ③ `다시 뽑기`는 먹색 채움(`.btn-dark`, 흰 글자·흰 아이콘), `요약 복사`는 화이트 아웃라인(`.btn-ghost`)으로 위 공유 버튼과 같은 결.
+- **라이브**: https://dpwl519-wq.github.io/sogeumdang/ — 커밋 `df80034`, Pages `built`, 내려받은 HTML md5 `dc6d421aa94f4822a69ccf4308b4acab` = 로컬 동일. `love-saju-tarot-proto/index.html`도 같은 md5로 동기화.
+- **측정**(WebKit 390×844, 라이브 바이트 · 데모 전체 해금 후): `.sum-actions` display `grid`, 컬럼 `170px 170px`, gap `10px`, 폭 `350px`(카드와 같은 폭) / 두 버튼 `x 20 · 200`, `y` 동일(한 줄), 폭 동일 `170px`, 높이 `46px`, radius `14px`, 배경 `rgb(255,255,255)` vs `rgb(28,28,28)`, 글자 `12px`. **stray `<b>` 0개**, `#report` 안 `<b>` 81 = `</b>` 81, `scrollWidth 390`(가로 넘침 없음), **콘솔 에러 0 · 페이지 예외 0**(AI 엔드포인트는 막고 규칙 기반 문장으로 확인).
+- **스크린샷**(WebKit 390×844): `screenshots/sogeumdang-share/live-bottom-buttons.png`(하단 버튼 좌우 배치), `live-bottom-buttons-card.png`(요약 카드 + 두 버튼).
+- **크기**: `index.html` 588,222 → **589,094바이트**(+872).
+
 ## 실행
 
 ```bash
