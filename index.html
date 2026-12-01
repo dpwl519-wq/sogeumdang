@@ -2667,33 +2667,25 @@ function fillSelect(el, from, to, unit, placeholder){
   el.innerHTML = html; el.classList.add('isEmpty');
 }
 
+/* 연도 칸(#by·#py) — '년'(빈 값, 기본 선택) 바로 다음에 올해부터 1955년까지 역순으로 깝니다.
+   아이폰 기본 피커는 지금 고른 값('년')에서 열리므로, 열자마자 2026년부터 바로 보입니다.
+   (월·일도 비워 두므로 다음 버튼은 계속 잠겨 있어요. '예시로 채우기'는 그대로 1991년을 채웁니다.) */
+function fillYearSelect(el, from, to){
+  let html = '<option value="" disabled selected>년</option>';
+  for(let y=to;y>=from;y--) html += '<option value="'+y+'">'+y+'년</option>';
+  el.innerHTML = html; el.classList.add('isEmpty');
+}
+
 function buildDates(){
   const thisYear = new Date().getFullYear();
-  fillSelect($('#by'), 1955, thisYear, '년', '년');
+  fillYearSelect($('#by'), 1955, thisYear);
   fillSelect($('#bm'), 1, 12, '월', '월');
   rebuildDays('bd','by','bm');
   fillJisin($('#thour'));
-  fillSelect($('#py'), 1955, thisYear, '년', '년');
+  fillYearSelect($('#py'), 1955, thisYear);
   fillSelect($('#pm'), 1, 12, '월', '월');
   rebuildDays('pd','py','pm');
   fillJisin($('#pthour'));
-
-  /* 연도 칸(#by·#py)은 '년'으로 비워 두었다가, 칸을 누르는 순간 1990년으로 맞춰 둡니다 —
-     화면에는 빈 칸으로 보이지만, 아이폰 드롭다운은 20세기 한가운데인 1990년 근처에서 바로 열립니다.
-     (월·일도 비워 두므로 다음 버튼은 계속 잠겨 있어요. '예시로 채우기'는 그대로 1991년을 채웁니다.) */
-  ['by','py'].forEach(id=>{
-    const el = $('#'+id);
-    if(!el) return;
-    const startAt1990 = ()=>{
-      if(el.value !== '') return;
-      if(!el.querySelector('option[value="1990"]')) return;
-      el.value = '1990';
-      el.classList.remove('isEmpty');
-    };
-    ['touchstart','pointerdown','mousedown','focus'].forEach(ev=>{
-      el.addEventListener(ev, startAt1990, {passive:ev!=='focus'});
-    });
-  });
 }
 /* 12시진 — 두 시간 단위. 값은 시진의 두 번째 시각(짝수)이고 자시만 00시(0)로 둡니다.
    시지 계산식 floor(((h+1)%24)/2) 과 그대로 맞물립니다. */
