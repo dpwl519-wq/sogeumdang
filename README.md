@@ -197,6 +197,17 @@
 - **환경 메모**: 이 리눅스 WebKit은 TLS가 없어 라이브 HTML을 내려받아 같은 URL로 라우팅해 촬영했습니다. Chromium은 `libnspr4`가 없어 실행 불가.
 - **서버 상태**: `sogeumdang-reading`을 직접 호출하면 지금 `503 gemini_unavailable`(모든 모델 429 · Gemini 할당량 초과). 이 상태에서는 로딩 후 기본 풀이로 열립니다. 모델 순서 변경은 Supabase 토큰이 401(무효)이라 적용하지 못했습니다.
 
+## 검증 기록 (2026-12-01 — 고운돋움 서브셋 KS X 1001 상용 한글 2,350자 확장)
+
+- **서브셋**: 문서 873자 + KS X 1001 상용 한글 2,350자(EUC-KR 0xB0A1~0xC8FE) = **2,496자** 내장(Gowun Dodum 2,461 · Sogeumdang Hanja 35 그대로). `work/fontfix/build_fonts.py`에 `ks1001_hangul()`을 넣어 재생성했습니다.
+- `룻`(U+B8FB) · `혜`(U+D61C) · `귀`(U+ADC0) 모두 KS X 1001 안에 들어 있어 따로 더할 글자는 없었고, 고운돋움 원본도 2,350자를 전부 갖고 있어 한자 보충으로 넘어간 글자는 기존 35자 그대로입니다.
+- **크기**: `index.html` 459,228 → 575,569바이트(+116,341바이트, +25.3%). 고운돋움 woff2 69,980 → 150,216바이트, 한자 400 5,844 → 5,824바이트(글자 집합 동일). `love-saju-tarot-proto/index.html`도 같은 바이트로 동기화.
+- **라이브**: https://dpwl519-wq.github.io/sogeumdang/ — 커밋 `3207959`, Pages `built`, 내려받은 HTML md5 `ba6e95d5b3260a02d0d54bd6ab1bf8bf` = 로컬 동일(두 파일 md5 동일).
+- **이름 글자 렌더(WebKit 390×844, 라이브 바이트)**: 이름 칸에 `룻혜울` 입력 → STEP 0 · STEP 1 · STEP 3 각각에서 `룻`·`혜`·`울`·`귀`를 고운돋움 스택과 없는 서체(`ZZNoSuchFontZZ`)로 그려 픽셀 비교 → 네 글자 모두 다름(내장 글리프로 렌더). 화면 글자 전수 폴백 0자(STEP 0 228자 · STEP 1 238자 · STEP 3 310자), `document.fonts.check('44px "Gowun Dodum"','룻혜울')` true, `scrollWidth 390`. STEP 1 `룻혜울님 · 1991.05.19`, STEP 3 `룻혜울님의 2027 신년운세`까지 확인.
+- **KS 2,350자 전수 픽셀 비교**: 폴백 0자 · 빈 글리프 0자.
+- **콘솔 에러**: AI 엔드포인트(`sogeumdang-reading`)를 막고 전체 플로우를 돌리면 0건. 라이브 그대로 두면 이 리눅스 WebKit의 TLS 미지원으로 `TLS support is not available`과 supabase fetch 접근 오류 2건이 뜨는데, 환경 문제이며 페이지 JS 오류는 아닙니다(로컬 파일 검사에서도 동일).
+- **스크린샷**: `screenshots/sogeumdang-step0/live-font-2350.png`(STEP 0 이름 칸 `룻혜울`), `browser/fontfix/live-font-2350-step1.png`(말풍선·뒤로가기 이름), `browser/fontfix/live-font-2350-step3.png`(리포트 제목).
+
 ## 실행
 
 ```bash
