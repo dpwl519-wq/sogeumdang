@@ -46,6 +46,17 @@
 
 캐릭터는 예지님이 보내 주신 점프하는 말티즈 그림(`attachments/2026-11-30/C6F3328C-…jpg`)에서 종이 배경·갈색 광선·"정면" 글자를 모두 걷어낸 누끼(320px WebP, 23KB)를 원형 배지에 `background-size:contain`으로 넣었습니다. 배지 테두리는 먹색 대신 `rgba(28,28,28,.15)`의 옅은 선이고, 크기는 헤더 46 · 인사 72 · 팁 54 · 심화 배너 50 · 결과 요약 70 · 맺음말 58 · 결제 시트 48px입니다. 1.5~2px 손그림 보더와 살짝 어긋난 라운드·스티커 그림자로 종이 위에 그린 느낌을 냅니다.
 
+## 검증 기록 (2026-12-01 — 하단 빈 공간(이중 여백) 수정)
+
+- 원인: `.screen` 의 하단 padding `calc(126px + env(safe-area-inset-bottom))` 과 `footer.disclaimer` 의 인라인 `padding-bottom:104px` 가 겹쳐, STEP 1 본문 마지막 줄("입력한 정보는 이 브라우저 안에서만 쓰여요…")과 면책 문구(사주와 타로는 오락 및…) 사이에 **142px = 126 + footer padding-top 16** 의 흰 여백이 생겼습니다.
+- 수정 ①: `.screen` 하단 padding `calc(126px + env(safe-area-inset-bottom))` → `calc(14px + env(safe-area-inset-bottom))`. 본문과 면책 문구가 30px 간격으로 자연스럽게 붙습니다.
+- 수정 ②: 면책 문구 여백은 고정값 대신 지금 떠 있는 하단 독 높이에 맞춰 계산하는 `syncDisclaimerPad()` 로 처리 — `.dock.is-on` 의 `offsetHeight` + 8px를 `footer.disclaimer` 의 padding-bottom 으로 넣고, 독이 없으면 기본값(16px + safe-area)으로 돌아갑니다. `go()`·`applyUnlock()`·`resize`·`orientationchange`·`document.fonts.ready` 에서 재계산하므로 독 높이(글꼴·safe-area·가격표 유무)가 달라져도 가려지지 않습니다.
+  - 실측 독 높이: `#dock1` 100px · `#dock2` 100px · `#dock3` 136px. 브리프의 고정 104~116px로는 **dock3에서 면책 문구가 32px 가려졌으므로**(수정 전 실측), 고정값 대신 측정값을 쓰는 쪽으로 했습니다. 전체 리포트 해금 시 `#dock3` 이 사라지면 여백도 16px로 줄어 아래에 빈 공간이 남지 않습니다.
+- 검증(WebKit 390×844): STEP 1·2·3 모두 본문→면책 문구 간격 **142px → 30px**, 면책 문구 하단과 독 상단 사이 **+8px**(가려짐 0). 리포트 전체 해금(독 없음) 상태도 여백 16px로 정상. 콘솔 에러 0.
+- 라이브: 커밋 `d15b959`, Pages `built`, 내려받은 HTML md5 `212992946d123f1a72aa9a0a1357ccd2` = 로컬 동일. 라이브 페이지 `getComputedStyle` 확인 — `.screen` padding-bottom `14px`, `footer.disclaimer` `108px`(dock1 기준), `syncDisclaimerPad` 존재.
+- 스크린샷: `screenshots/sogeumdang-gap/before-step1-bottom.png`(수정 전), `live-step1-bottom.png`(수정 후·라이브 동일 바이트), `live-step2-bottom.png`, `live-step3-bottom.png`(dock3), `live-step3open-bottom.png`(독 없음)
+- `love-saju-tarot-proto/index.html` 도 같은 바이트로 동기화(md5 동일).
+
 ## 검증 기록 (2026-11-30 v5 — 지금의 온도 상단 이동)
 
 - `지금의 온도` 게이지를 카드 Ⅰ·Ⅱ 사이에서 **리포트 맨 위**(`r-head` 아래, 일주 맛보기 박스 바로 위)로 올리고, 점선 테두리 요약 띠(`.temp-strip`) 안에 `지금의 온도` 라벨·게이지·값과 한 줄 설명(`사주 일주와 오늘 첫 카드 기운을 합쳐 본 오늘의 흐름 온도예요.`)을 함께 배치.
