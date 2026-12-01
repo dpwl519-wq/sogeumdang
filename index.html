@@ -60,7 +60,7 @@
     border-bottom:1px solid var(--line-2);
   }
   .brand{display:flex;align-items:center;gap:9px}
-  .brand .m{width:52px;height:52px;flex:none;background-size:contain;background-position:center center}
+  .brand .m{width:52px;height:52px;flex:none;background-size:130% auto;background-position:50% 0%}
   .brand .bt{display:flex;flex-direction:column;line-height:1.02}
   .brand b{font-family:var(--hand);font-size:19px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
   .brand span{font-family:var(--sans);font-size:8px;letter-spacing:.22em;color:var(--muted);margin-top:4px}
@@ -358,10 +358,14 @@
   .meter .fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--taupe),var(--peach));width:0;transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
   .meter .val{font-family:var(--hand);font-size:15px;font-weight:700;color:var(--ink);flex:none}
 
-  /* 리포트 맨 위 — 지금의 온도 */
-  .temp-strip{margin-top:11px;padding:12px 14px 11px;background:var(--white);border:1.4px dashed #D8D3CA;border-radius:16px 14px 16px 15px}
+  /* 리포트 맨 위 — 지금의 온도 + 소금이의 한마디 (한 상자) */
+  .temp-strip{margin-top:11px;padding:13px 14px 14px;background:var(--white);border:1.4px dashed #D8D3CA;border-radius:16px 14px 16px 15px}
   .temp-strip .meter{margin-top:0}
-  .temp-strip .meter-note{font-size:10.5px;line-height:1.65;color:var(--muted);margin-top:7px;letter-spacing:.01em}
+  .temp-strip .ts-close{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding-top:13px;border-top:1px dashed #E6E1D8}
+  .temp-strip .ts-close .m{width:54px;height:54px;flex:none;box-shadow:none;border-radius:0;background-color:transparent}
+  .temp-strip .ts-close .ct{font-family:var(--hand);font-size:13.5px;letter-spacing:.02em;color:var(--taupe-d);font-weight:700;margin-bottom:4px}
+  .temp-strip .ts-close p{font-size:11.5px;line-height:1.8;color:var(--ink-2)}
+  .meter-note{font-size:9.5px;line-height:1.7;color:#A9A49C;margin-top:8px;padding:0 2px;letter-spacing:.01em}
 
   /* locked */
   .sechead{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 11px}
@@ -449,13 +453,11 @@
   }
   .btn-ghost svg{width:13px;height:13px;color:var(--ink)}
 
-  .closing{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;padding:15px 14px;border-radius:17px 15px 17px 16px;background:var(--white);border:1.3px dashed var(--taupe)}
-  .closing .m{width:58px;height:58px;flex:none}
-  .closing .ct{font-family:var(--hand);font-size:14px;letter-spacing:.02em;color:var(--taupe-d);font-weight:700;margin-bottom:3px}
-  .closing p{font-size:12px;line-height:1.85;color:var(--ink-2)}
   .disclaimer{font-size:9.5px;line-height:1.8;color:#B0ABA3;text-align:center;padding:16px 8px 6px}
   /* 하단 여백은 지금 떠 있는 독 높이에 맞춰 JS(syncDisclaimerPad)가 계산해 넣습니다 */
   footer.disclaimer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  /* STEP 3은 리포트 끝에 같은 취지의 문구가 있어 하단 공통 문구는 숨깁니다(중복 제거) */
+  body.on-s3 footer.disclaimer{display:none}
 
   /* ---------- sheet ---------- */
   .veil{position:fixed;inset:0;z-index:60;background:rgba(28,28,28,.42);opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -602,14 +604,32 @@
   .paw-ic{width:13px;height:13px;color:var(--taupe);display:inline-block;vertical-align:-2px;margin-left:2px}
 
   /* AI 풀이 안내 */
-  .ai-strip{display:flex;align-items:flex-start;gap:8px;margin:0 0 13px;padding:11px 13px;border:1px dashed var(--line);border-radius:13px;background:#FFFDFB;font-size:11px;line-height:1.75;color:var(--muted)}
-  .ai-strip[hidden]{display:none}
-  .ai-strip .ad{width:7px;height:7px;margin-top:6px;border-radius:50%;background:var(--taupe);flex:0 0 auto;animation:aipulse 1.2s ease-in-out infinite}
-  .ai-strip.done .ad{animation:none;background:#C9B7A5}
-  .ai-strip b{font-weight:400;color:var(--ink-2)}
   .ai-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin:0 0 10px;padding-left:2px}
   .ai-note[hidden]{display:none}
-  @keyframes aipulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
+
+  /* ---------- AI 로딩 — 카드 해석 보기를 누르면 리포트 대신 먼저 이 화면 ---------- */
+  .loading{
+    position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+    background:#FFFFFF;opacity:0;pointer-events:none;transition:opacity .32s ease;
+  }
+  .loading.on{opacity:1;pointer-events:auto}
+  .loading[hidden]{display:none}
+  .ld-wrap{width:100%;max-width:296px;padding:0 26px;text-align:center}
+  .ld-m{width:88px;height:88px;margin:0 auto 15px;box-shadow:none;border-radius:0;background-color:transparent;animation:ldHop 2.6s ease-in-out infinite}
+  .ld-title{font-family:var(--hand);font-size:15px;line-height:1.62;letter-spacing:-.005em;color:var(--ink)}
+  .ld-sub{font-size:11px;line-height:1.75;color:var(--muted);margin-top:7px;min-height:3.3em}
+  .ld-bar{
+    position:relative;height:12px;margin:22px 0 0;border-radius:99px;background:var(--line-2);
+    box-shadow:inset 0 0 0 1px rgba(28,28,28,.05);
+  }
+  .ld-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#F6D9D2,#DCC5B0 62%,#B89C87)}
+  .ld-run{position:absolute;left:0;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px}
+  .ld-run .m{width:44px;height:44px;background-color:#FFFFFF;box-shadow:0 4px 12px rgba(138,110,91,.3);animation:ldBob .92s ease-in-out infinite}
+  .ld-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:9.5px;letter-spacing:.14em;color:#B0ABA3}
+  .ld-foot b{font-weight:400;color:var(--taupe-d);letter-spacing:.06em}
+  @keyframes ldBob{0%,100%{transform:translateY(-3px) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+  @keyframes ldHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @media (prefers-reduced-motion:reduce){.ld-m,.ld-run .m{animation:none}}
 </style>
 </head>
 <body>
@@ -856,6 +876,19 @@ window.SOGEUMDANG_AI = Object.assign({
   <button class="btn ghost" id="demoUnlock">미리보기(데모)로 먼저 열어보기</button>
   <button class="close" id="closeSheet">다음에 볼게요</button>
   <p class="paynote" id="sheetFootNote">2,900원 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요</p>
+</div>
+
+<div class="loading" id="loading" hidden aria-live="polite" aria-busy="true">
+  <div class="ld-wrap">
+    <span class="m ld-m"></span>
+    <p class="ld-title" id="loadTitle">소금이가 열심히 일하는 중이에요</p>
+    <p class="ld-sub" id="loadSub">사주 여덟 글자를 세우고 있어요</p>
+    <div class="ld-bar">
+      <span class="ld-fill" id="loadFill"></span>
+      <span class="ld-run" id="loadRunner"><span class="m"></span></span>
+    </div>
+    <div class="ld-foot"><b>리포트 쓰는 중</b><span id="loadPct">0%</span></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -3141,12 +3174,14 @@ function buildReport(){
       '<p class="r-meta">'+meta+'</p>'+
     '</div>'+
 
-    '<div class="ai-strip" id="aiStrip" hidden><span class="ad"></span><span id="aiStripText"></span></div>'+
-
     '<div class="temp-strip">'+
       '<div class="meter"><span class="mt">지금의 온도</span><span class="bar"><span class="fill" id="tempFill" style="width:'+temp+'%"></span></span><span class="val">'+temp+'</span></div>'+
-      '<p class="meter-note">사주 일주와 뽑은 세 장의 기운, 고른 주제를 함께 더해 본 오늘의 흐름 온도예요.</p>'+
+      '<div class="ts-close">'+
+        '<span class="m mA"></span>'+
+        '<div><div class="ct">소금이의 한마디</div><p id="aiClosing">'+closingFor(cat, c1, c2, c3, s, theme, temp)+'</p></div>'+
+      '</div>'+
     '</div>'+
+    '<p class="meter-note">사주 일주와 뽑은 세 장의 기운, 고른 주제를 함께 더해 본 오늘의 흐름 온도예요.</p>'+
 
     '<section class="paper">'+
       '<div class="tagrow"><span class="tag">무료 · 일주 맛보기</span><span class="tag ghost">사주</span></div>'+
@@ -3238,10 +3273,6 @@ function buildReport(){
     '</div>'+
     '</div>'+
 
-    '<div class="closing">'+
-      '<span class="m mA"></span>'+
-      '<div><div class="ct">소금이의 한마디</div><p id="aiClosing">'+closingFor(cat, c1, c2, c3, s, theme, temp)+'</p></div>'+
-    '</div>'+
     '<p class="disclaimer">이 리포트는 재미와 참고를 위한 사주·타로 해석이며, 의료·법률·투자 판단을 대신하지 않아요.<br>입력한 정보는 저장되지 않습니다.</p>';
 
   state.text = {theme, c1, c2, c3, s, e, M, meta, keywords, temp, headline:HEADLINE[theme.k]};
@@ -3252,7 +3283,6 @@ function buildReport(){
   });
 
   bindSpread();
-  aiStart();
 
   $('#copyBtn').addEventListener('click', ()=>{
     const txt = '소금당 素金堂 · '+CATMETA[cat].full+'\n'+HEADLINE[theme.k].replace('|',' ')+'\n#'+keywords.join(' #');
@@ -3319,14 +3349,91 @@ function aiPayload(stage){
   };
 }
 
-function aiShow(msg, done){
-  const strip = $('#aiStrip'); if(!strip) return;
-  const tx = $('#aiStripText');
-  strip.hidden = false;
-  strip.classList.toggle('done', !!done);
-  if(tx) tx.innerHTML = msg;
+/* =========================================================
+   로딩 화면 — 소금이가 바 위를 뽈뽈 거리며 게이지가 차오른다
+   ========================================================= */
+const LD = {
+  raf: 0, pct: 0, busy: false, abort: false,
+  subs: {
+    free: [
+      '사주 여덟 글자를 세우고 있어요',
+      '카드 세 장을 겹쳐 읽고 있어요',
+      '마지막 문장을 쓰고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ],
+    full: [
+      '카드 열 장을 자리마다 펼쳐 놓고 있어요',
+      '속마음과 좋은 날을 짚고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ]
+  }
+};
+
+function ldPaint(p){
+  LD.pct = p;
+  const f = $('#loadFill'), r = $('#loadRunner'), t = $('#loadPct');
+  if(f) f.style.width = p.toFixed(1) + '%';
+  if(r) r.style.left = p.toFixed(1) + '%';
+  if(t) t.textContent = Math.round(p) + '%';
+  const sub = $('#loadSub');
+  if(sub && LD.subs.now){
+    const n = LD.subs.now.length;
+    const idx = Math.min(n - 1, p < 28 ? 0 : p < 54 ? 1 : p < 78 ? 2 : 3);
+    const txt = LD.subs.now[Math.min(idx, n - 1)];
+    if(sub.textContent !== txt) sub.textContent = txt;
+  }
 }
-function aiHide(){ const s = $('#aiStrip'); if(s) s.hidden = true; }
+
+/* from → to 를 ms 동안 ease-out 으로 부드럽게 */
+function ldTo(to, ms){
+  return new Promise(done=>{
+    if(LD.raf) cancelAnimationFrame(LD.raf);
+    const from = LD.pct, t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const step = ()=>{ 
+      const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+      const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      ldPaint(from + (to - from) * e);
+      if(k < 1) LD.raf = requestAnimationFrame(step); else { LD.raf = 0; done(); }
+    };
+    LD.raf = requestAnimationFrame(step);
+  });
+}
+
+function ldOpen(stage){
+  const box = $('#loading'); if(!box) return;
+  LD.busy = true; LD.abort = false;
+  LD.subs.now = LD.subs[stage] || LD.subs.free;
+  const title = $('#loadTitle');
+  if(title) title.textContent = stage === 'full'
+    ? '소금이가 심화 리포트를 마저 쓰고 있어요'
+    : '소금이가 열심히 일하는 중이에요';
+  const sub = $('#loadSub');
+  if(sub) sub.textContent = LD.subs.now[0];
+  box.hidden = false;
+  ldPaint(0);
+  void box.offsetWidth;
+  box.classList.add('on');
+  ldTo(85, 11000);      /* 응답이 오면 100까지 마저 칠해지고, 오래 걸리면 85에서 기다립니다 */
+}
+
+async function ldClose(){
+  await ldTo(100, 420);
+  await new Promise(r=>setTimeout(r, 170));
+  const box = $('#loading');
+  if(box) box.classList.remove('on');
+  await new Promise(r=>setTimeout(r, 330));
+  if(box) box.hidden = true;
+  LD.busy = false;
+}
+
+/* 뒤로가기 등으로 읽기를 그만둘 때 — 화면만 조용히 닫습니다 */
+function ldStop(){
+  LD.abort = true;
+  if(LD.raf){ cancelAnimationFrame(LD.raf); LD.raf = 0; }
+  const box = $('#loading');
+  if(box){ box.classList.remove('on'); box.hidden = true; }
+  LD.busy = false;
+}
 
 function aiApply(reading){
   if(!reading) return;
@@ -3350,11 +3457,12 @@ function aiApply(reading){
   }
 }
 
-async function aiRequest(stage){
+async function aiRequest(stage, ms){
   const body = aiPayload(stage);
   if(!AI.enabled || !AI.endpoint || !body) return null;
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, AI.timeout) : null;
+  const limit = ms || AI.timeout;
+  const timer = ctrl ? setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, limit) : null;
   try{
     const res = await fetch(AI.endpoint, {
       method: 'POST',
@@ -3373,33 +3481,31 @@ async function aiRequest(stage){
   }
 }
 
-/* STEP 3 진입 — 무료 풀이를 실제 AI 풀이로 교체 */
-async function aiStart(){
-  if(!AI.enabled || !AI.endpoint) return;
-  const token = ++state.ai.token;
-  aiShow('<b>소금이</b>가 사주랑 카드를 꼼꼼히 읽고 있어요… 지금 보시는 건 먼저 적어 둔 풀이예요.');
-  const reading = await aiRequest('free');
-  if(token !== state.ai.token) return;
-  if(!reading){ aiHide(); return; }
-  state.ai.free = reading;
-  aiApply(reading);
-  aiShow('소금이가 여덟 글자와 세 장을 직접 읽어 <b>풀이를 새로 적었어요.</b>', true);
-  setTimeout(()=>{ if(token === state.ai.token) aiHide(); }, 4000);
+/* STEP 2 → STEP 3 — 소금이가 읽는 동안 로딩 화면을 먼저 보여 주고,
+   AI 문장이 모두 들어간 완성 리포트를 한 번에 연다. (기본 문장이 먼저 보였다가 바뀌지 않게)
+   AI가 503·오류·시간 초과면 조용히 기본 풀이 그대로 연다. */
+async function openReading(){
+  if(LD.busy) return;
+  buildReport();                      /* 리포트 뼈대를 미리 만들어 두고(화면에는 아직 안 보임) */
+  ldOpen('free');
+  const reading = await aiRequest('free', 22000);
+  if(LD.abort){ LD.abort = false; return; }   /* 읽는 동안 뒤로가기를 누르면 그대로 멈춥니다 */
+  if(reading){ state.ai.free = reading; aiApply(reading); }
+  await ldClose();
+  go('s3');
 }
 
 /* 심화 해금 — 속마음·조심할 패턴을 한 번 더 깊게 읽는다 */
 async function aiDeepen(){
   if(!AI.enabled || !AI.endpoint) return;
   if(state.ai.full){ aiApply(state.ai.full); return; }
+  if(LD.busy) return;
   const token = state.ai.token;
-  const note = $('#aiDeepNote');
-  if(note) note.hidden = false;
-  const reading = await aiRequest('full');
-  if(token !== state.ai.token) return;
-  if(note) note.hidden = true;
-  if(!reading) return;
-  state.ai.full = reading;
-  aiApply(reading);
+  ldOpen('full');
+  const reading = await aiRequest('full', 22000);
+  if(LD.abort){ LD.abort = false; return; }
+  if(reading && token === state.ai.token){ state.ai.full = reading; aiApply(reading); }
+  await ldClose();
 }
 
 /* =========================================================
@@ -3624,6 +3730,7 @@ function go(id, fromPop){
   if(id==='s1') $('#dock1').classList.add('is-on');
   if(id==='s2') $('#dock2').classList.add('is-on');
   if(id==='s3' && !allOpen()) $('#dock3').classList.add('is-on');
+  document.body.classList.toggle('on-s3', id === 's3');
   const step = id==='s0'?0:id==='s1'?1:id==='s2'?2:3;
   $$('#steps i').forEach((el,i)=>el.classList.toggle('on', i<=step));
   window.scrollTo({top:0, behavior:'auto'});
@@ -3666,7 +3773,7 @@ function init(){
   });
   $('#goReading').addEventListener('click', ()=>{
     if($('#goReading').disabled) return;
-    buildReport(); go('s3');
+    openReading();
   });
   $('#reshuffle').addEventListener('click', ()=>{
     buildDeck();
@@ -3680,6 +3787,7 @@ function init(){
   /* 브라우저 뒤로가기(iOS <·왼쪽 스와이프 포함) — 시트가 열려 있으면 먼저 닫고, 그다음 단계를 되돌립니다 */
   window.addEventListener('popstate', function(e){
     const st = e.state || {};
+    if(LD.busy){ ldStop(); }
     /* 앞으로가기로 시트 자리에 돌아온 경우엔 시트를 다시 띄웁니다 */
     if(st.sheet){ openSheet(st.sku || 'all', true); return; }
     if($('#sheet').classList.contains('on')) closeSheet(true);
