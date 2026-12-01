@@ -745,10 +745,10 @@ window.SOGEUMDANG_AI = Object.assign({
           </div>
           <div class="row">
             <span class="flabel">상대 태어난 시간</span>
-            <button class="check" id="pNoTime" aria-pressed="true"><span class="bx"><svg><use href="#check"/></svg></span>모름</button>
+            <button class="check" id="pNoTime" aria-pressed="false"><span class="bx"><svg><use href="#check"/></svg></span>모름</button>
           </div>
           <div class="fields">
-            <div class="sel w-t"><select id="pthour" aria-label="상대 태어난 시간" disabled></select></div>
+            <div class="sel w-t"><select id="pthour" aria-label="상대 태어난 시간"></select></div>
           </div>
         </div>
 
@@ -2478,7 +2478,7 @@ function elRel(a, b){
 const state = {
   name:'', cat:'newyear', theme:null, cal:'solar', solar:null,
   y:null, m:null, d:null, hour:null, noTime:false, leap:false,
-  partner:false, py:null, pm:null, pd:null, pNoTime:true, memo:'',
+  partner:false, py:null, pm:null, pd:null, pNoTime:false, memo:'',
   picked:[], deck:[], deep:[], unlocked:{saju:false, tarot:false, third:false}, info:null, text:null
 };
 
@@ -2585,33 +2585,27 @@ function buildDates(){
   fillSelect($('#bm'), 1, 12, '월', '월');
   rebuildDays('bd','by','bm');
   fillJisin($('#thour'));
-  fillSelect($('#py'), 1955, thisYear, '년', '출생년도');
+  fillSelect($('#py'), 1955, thisYear, '년', '년');
   fillSelect($('#pm'), 1, 12, '월', '월');
   rebuildDays('pd','py','pm');
   fillJisin($('#pthour'));
-  $('#pthour').disabled = true;
 
-  /* 내 태어난 연도(#by)는 '년'으로 비워 두었다가, 칸을 누르는 순간 1990년으로 맞춰 둡니다 —
+  /* 연도 칸(#by·#py)은 '년'으로 비워 두었다가, 칸을 누르는 순간 1990년으로 맞춰 둡니다 —
      화면에는 빈 칸으로 보이지만, 아이폰 드롭다운은 20세기 한가운데인 1990년 근처에서 바로 열립니다.
-     (월·일도 비워 두므로 다음 버튼은 계속 잠겨 있어요. '예시로 채우기'는 그대로 1991년을 채웁니다.)
-     함께 보는 사람의 연도(#py)는 선택 사항이라 지금처럼 1990년을 미리 잡아 둡니다. */
-  const pyEl = $('#py');
-  if(pyEl && pyEl.querySelector('option[value="1990"]')){
-    pyEl.value = '1990';
-    pyEl.classList.remove('isEmpty');
-  }
-  const byEl = $('#by');
-  if(byEl){
+     (월·일도 비워 두므로 다음 버튼은 계속 잠겨 있어요. '예시로 채우기'는 그대로 1991년을 채웁니다.) */
+  ['by','py'].forEach(id=>{
+    const el = $('#'+id);
+    if(!el) return;
     const startAt1990 = ()=>{
-      if(byEl.value !== '') return;
-      if(!byEl.querySelector('option[value="1990"]')) return;
-      byEl.value = '1990';
-      byEl.classList.remove('isEmpty');
+      if(el.value !== '') return;
+      if(!el.querySelector('option[value="1990"]')) return;
+      el.value = '1990';
+      el.classList.remove('isEmpty');
     };
     ['touchstart','pointerdown','mousedown','focus'].forEach(ev=>{
-      byEl.addEventListener(ev, startAt1990, {passive:true});
+      el.addEventListener(ev, startAt1990, {passive:ev!=='focus'});
     });
-  }
+  });
 }
 /* 12시진 — 두 시간 단위. 값은 시진의 두 번째 시각(짝수)이고 자시만 00시(0)로 둡니다.
    시지 계산식 floor(((h+1)%24)/2) 과 그대로 맞물립니다. */
