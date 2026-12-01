@@ -182,6 +182,21 @@
 - 스크린샷: `screenshots/sogeumdang-step0/live-step0-oneline.png`(WebKit 390×844), `live-step0-oneline-375x812.png`, `live-step0-oneline-360x780.png`, `live-step1-intro.png`(STEP 1 말풍선 옆), `live-step1-partner.png`(상대 정보 비어 있음), `live-step0-chromium-desktop.png`(Chrome 교차 확인).
 - 검증 환경 메모: 이 리눅스 WebKit 빌드는 TLS가 없어(`Page.goto https` → "TLS support is not available") Pages에서 내려받은 바이트를 같은 URL로 라우팅해 390×844로 렌더했고, Chrome(Windows, 라이브 직접 접속)에서도 같은 렌더(430px·31px·한 줄)를 확인했습니다.
 
+## 검증 기록 (2026-12-01 — 헤더 클로즈업 · AI 로딩 화면 · 온도/한마디 통합 박스 · 면책 정리)
+
+- **헤더 로고 상반신 클로즈업**: `.brand .m`을 `background-size:130% auto; background-position:50% 0%`로 바꿔 얼굴~앞발·가슴까지만 크게 보이게 했습니다(다리는 원 밖으로 잘림). 말풍선 옆 `.intro .m`(72px)은 전신 그대로.
+- **AI 로딩 화면**: STEP 2 `해석 보기` → `buildReport()`로 뼈대만 먼저 만들고 `#loading` 오버레이를 띄운 뒤 `sogeumdang-reading` 응답을 기다립니다. 응답이 오면 AI 문장을 모두 채운 완성 리포트를 한 번에 열고(기본 문장이 먼저 보였다가 바뀌는 `#aiStrip` 방식 제거), 503·오류·22초 타임아웃이면 조용히 기본 풀이로 엽니다.
+- **게이지**: `requestAnimationFrame`으로 0 → 85%까지 11초 ease-out, 응답이 오면 `ldTo(100,420)`으로 마저 채우고 0.32s 페이드아웃. 진행 지점(`left:%`)에 44px 소금이가 `ldBob`(0.92s)으로 살짝 통통 튀며 따라갑니다.
+- **심화 해금**: `aiDeepen()`도 같은 로딩(제목 `소금이가 심화 리포트를 마저 쓰고 있어요`)을 짧게 보여 준 뒤 완성본을 적용.
+- **읽는 중 뒤로가기**: `popstate`에서 `ldStop()`으로 오버레이만 닫고 늦게 온 응답은 버립니다(스텝이 저절로 넘어가지 않음).
+- **온도 + 한마디 통합 박스**: `.temp-strip` 안에 온도 미터와 `.ts-close`(점선 구분선 + 동그라미 없는 소금이 54px + `소금이의 한마디`)를 넣고, 설명 한 줄은 박스 밖 `.meter-note`(9.5px · #A9A49C)로 뺐습니다. 맨 아래 `.closing` 박스는 제거.
+- **면책 중복 정리**: `body.on-s3`에서 `footer.disclaimer`를 숨겨 STEP 3에는 리포트 끝 문구 하나만 남깁니다.
+- **폰트**: 새 문구 글자 전부 내장 서브셋에 포함(`마지막 문장을 다듬고` → `쓰고`로 바꿔 미포함 글자 `듬` 제거). 내장 글꼴 검사 결과 화면에 그려지는 글자 중 폴백 0자.
+- **라이브**: https://dpwl519-wq.github.io/sogeumdang/ — 커밋 `d3b75a8`, Pages `built`, 내려받은 HTML md5 `c8af37f3b8703ca5f7ced25ac67e86a2` = 로컬 동일.
+- **스크린샷**: `screenshots/sogeumdang-step0/live-step0-closeup.png`(헤더), `live-loading.png`(66%), `live-report-unified.png`(통합 박스) — 모두 WebKit 390×844.
+- **환경 메모**: 이 리눅스 WebKit은 TLS가 없어 라이브 HTML을 내려받아 같은 URL로 라우팅해 촬영했습니다. Chromium은 `libnspr4`가 없어 실행 불가.
+- **서버 상태**: `sogeumdang-reading`을 직접 호출하면 지금 `503 gemini_unavailable`(모든 모델 429 · Gemini 할당량 초과). 이 상태에서는 로딩 후 기본 풀이로 열립니다. 모델 순서 변경은 Supabase 토큰이 401(무효)이라 적용하지 못했습니다.
+
 ## 실행
 
 ```bash
