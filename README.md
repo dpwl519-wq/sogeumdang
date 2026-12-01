@@ -171,6 +171,17 @@
 - 폰트 커버리지: 문서 전체 글자 709자 중 Gaegu 662·Gowun Dodum 675·한자 보충 34자를 내장, `document` 순회 검사로 **폴백 글자 0** (Chromium·WebKit, CDN 차단 상태에서도 동일).
 - 스크린샷: `browser/love-saju/v2-*.png`, `browser/fontfix/*.png`
 
+## 검증 기록 (2026-12-01 — STEP 0 첫 화면 다듬기 · 예지님 요청 4건)
+
+- **제목 한 줄**: `#s0 h1`의 `<br>`을 빼고 `#s0 h1{font-size:clamp(21px,7.2vw,31px);letter-spacing:-.02em}` — WebKit 390×844에서 28.08px·높이 36px, 375에서 27px·35px, 360에서 25.92px·33px로 모두 `getClientRects().length === 1`. 가로 넘침 0(`scrollWidth`=뷰포트). 430px에서는 31px(원래 크기)까지 커집니다.
+- **헤더 로고 전신**: `.brand .m`이 쓰던 얼굴 전용 이미지(17KB)를 걷어내고 `.m` 기본 전신 말티즈를 그대로 쓰도록 했습니다. 크기 46→52px, `.top` 여백 14/12→11/9px로 헤더 높이는 77px 그대로. 파일 476,830 → 454,312바이트(-22.5KB).
+- **말풍선 옆 동그라미 제거**: `.intro .m`에 `border-radius:0; box-shadow:none; background-color:transparent` — `#s0`·`#s1` 모두 테두리·흰 원 없이 캐릭터만. 다른 곳(요약 카드·마무리·결제 시트)의 동그라미는 그대로입니다.
+- **태어난 연도 빈 칸**: `#by`는 처음에 `년`(값 `""`)으로 보이고, `touchstart`/`pointerdown`/`mousedown`/`focus` 때 값이 비어 있으면 `1990`으로 맞춰 iOS 피커가 1990년 근처에서 열립니다. `예시로 채우기`는 그대로 1991년을 채웁니다.
+- **상대 정보 기본값**: `#pNoTime` `aria-pressed="false"`·`state.pNoTime=false`로 처음엔 체크 안 됨, `#pthour`의 `disabled` 제거, `#py`도 `년`으로 비워 두고 누르면 1990년부터(=`#by`와 같은 처리). `#partnerSw`가 꺼져 있으면 여전히 선택 사항이라 '카드 뽑으러 가기'는 막지 않습니다.
+- 라이브: https://dpwl519-wq.github.io/sogeumdang/ — 커밋 `8dc9ac8`(제목·헤더·동그라미·연도) + `f429b63`(상대 정보 기본값), Pages `built`, 내려받은 HTML md5 `83742594e49ad444f6fd2eb8591fa862` = 로컬 동일. 콘솔 에러 0.
+- 스크린샷: `screenshots/sogeumdang-step0/live-step0-oneline.png`(WebKit 390×844), `live-step0-oneline-375x812.png`, `live-step0-oneline-360x780.png`, `live-step1-intro.png`(STEP 1 말풍선 옆), `live-step1-partner.png`(상대 정보 비어 있음), `live-step0-chromium-desktop.png`(Chrome 교차 확인).
+- 검증 환경 메모: 이 리눅스 WebKit 빌드는 TLS가 없어(`Page.goto https` → "TLS support is not available") Pages에서 내려받은 바이트를 같은 URL로 라우팅해 390×844로 렌더했고, Chrome(Windows, 라이브 직접 접속)에서도 같은 렌더(430px·31px·한 줄)를 확인했습니다.
+
 ## 실행
 
 ```bash
