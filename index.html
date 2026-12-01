@@ -586,6 +586,16 @@
   .sheet .btn.ghost{background:var(--white);color:var(--ink);border:1.4px solid var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.08)}
 
   .paw-ic{width:13px;height:13px;color:var(--taupe);display:inline-block;vertical-align:-2px;margin-left:2px}
+
+  /* AI 풀이 안내 */
+  .ai-strip{display:flex;align-items:flex-start;gap:8px;margin:0 0 13px;padding:11px 13px;border:1px dashed var(--line);border-radius:13px;background:#FFFDFB;font-size:11px;line-height:1.75;color:var(--muted)}
+  .ai-strip[hidden]{display:none}
+  .ai-strip .ad{width:7px;height:7px;margin-top:6px;border-radius:50%;background:var(--taupe);flex:0 0 auto;animation:aipulse 1.2s ease-in-out infinite}
+  .ai-strip.done .ad{animation:none;background:#C9B7A5}
+  .ai-strip b{font-weight:400;color:var(--ink-2)}
+  .ai-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin:0 0 10px;padding-left:2px}
+  .ai-note[hidden]{display:none}
+  @keyframes aipulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
 </style>
 </head>
 <body>
@@ -600,6 +610,11 @@
      ========================================================= -->
 <script>
 window.SOGEUMDANG_PAY = Object.assign({ toss:'', kakao:'', openchat:'' }, window.SOGEUMDANG_PAY || {});
+/* AI 풀이 중간 서버(Supabase Edge Function). 비우거나 enabled:false 로 두면 규칙 기반 풀이만 나옵니다. */
+window.SOGEUMDANG_AI = Object.assign({
+  endpoint: 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1/sogeumdang-reading',
+  enabled: true
+}, window.SOGEUMDANG_AI || {});
 </script>
 
 <!-- mascot + icons -->
@@ -706,7 +721,7 @@ window.SOGEUMDANG_PAY = Object.assign({ toss:'', kakao:'', openchat:'' }, window
 
       <div class="privacy">
         <svg><use href="#shield"/></svg>
-        <span>입력한 정보는 이 브라우저 안에서만 쓰여요. 서버로 보내지 않아요.</span>
+        <span>이름·연락처 없이 사주와 카드 내용만 풀이에 쓰여요. 입력한 값은 저장하지 않아요.</span>
       </div>
     </section>
 
@@ -2800,7 +2815,7 @@ function dcardsHTML(){
     '</div>';
   }).join('');
 }
-function fcardHTML(no, label, card, body){
+function fcardHTML(no, label, card, body, bid){
   return '<div class="fcard">'+
     '<div class="fslot"><span class="no">'+no+'</span><b>'+label+'</b></div>'+
     '<div class="cardline">'+
@@ -2808,7 +2823,7 @@ function fcardHTML(no, label, card, body){
       '<span class="cl"><b>'+card.name+'</b><span>'+card.kw+'</span></span>'+
       '<span class="rn">'+card.n+'</span>'+
     '</div>'+
-    '<p class="body">'+body+'</p>'+
+    '<p class="body"'+(bid?' id="'+bid+'"':'')+'>'+body+'</p>'+
   '</div>';
 }
 function cardMind(card){
@@ -2913,6 +2928,8 @@ function buildReport(){
       '<p class="r-meta">'+meta+'</p>'+
     '</div>'+
 
+    '<div class="ai-strip" id="aiStrip" hidden><span class="ad"></span><span id="aiStripText"></span></div>'+
+
     '<div class="temp-strip">'+
       '<div class="meter"><span class="mt">지금의 온도</span><span class="bar"><span class="fill" id="tempFill" style="width:'+temp+'%"></span></span><span class="val">'+temp+'</span></div>'+
       '<p class="meter-note">사주 일주와 오늘 첫 카드 기운을 합쳐 본 오늘의 흐름 온도예요.</p>'+
@@ -2922,6 +2939,7 @@ function buildReport(){
       '<div class="tagrow"><span class="tag">무료 · 일주 맛보기</span><span class="tag ghost">사주</span></div>'+
       '<div class="label">사주로 본 김소금님의 일주</div>'+
       '<p class="quote">'+e.line+'<br><em>'+tline+'</em></p>'+
+      '<p class="body" id="aiSaju" hidden style="margin-top:10px"></p>'+
       '<div class="hr"></div>'+
       '<div class="chips"><span>일주 '+GAN[M.day.s]+ZHI[M.day.b]+' · '+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+'</span>'+
         '<span>일간 '+e.ch+' · '+e.el+'('+e.elK+')</span><span>'+(s.yin?'음(陰)':'양(陽)')+'</span><span>'+theme.t+'</span></div>'+
@@ -2930,10 +2948,10 @@ function buildReport(){
     '<section class="paper">'+
       '<div class="tagrow"><span class="tag">무료 · 매일 3장</span><span class="tag ghost">카드 Ⅰ · Ⅱ · Ⅲ</span></div>'+
       '<div class="label">세 장이 말하는 지금</div>'+
-      fcardHTML('Ⅰ', slots[0], c1, c1.c1+' '+FLOW_ADD[cat])+
+      fcardHTML('Ⅰ', slots[0], c1, c1.c1+' '+FLOW_ADD[cat], 'aiCard1')+
       memoLine+
-      fcardHTML('Ⅱ', slots[1], c2, cardMind(c2))+
-      fcardHTML('Ⅲ', slots[2], c3, c3.c3)+
+      fcardHTML('Ⅱ', slots[1], c2, cardMind(c2), 'aiCard2')+
+      fcardHTML('Ⅲ', slots[2], c3, c3.c3, 'aiCard3')+
     '</section>'+
 
     '<div class="lock-wrap'+(allOpen()?' unlocked':'')+'" id="lockWrap">'+
@@ -2966,12 +2984,13 @@ function buildReport(){
 
       /* 3. 속마음 · 골든타임 · 조심할 패턴 — 2,900원 전체 */
       '<div class="lock-block'+(lkThird?'':' unlocked')+'" id="lockThird">'+
+        '<p class="ai-note" id="aiDeepNote" hidden>소금이가 이 부분을 한 번 더 읽고 있어요…</p>'+
         '<div class="lh"><span class="no">3</span><span class="lt">속마음 · 골든타임 · 조심할 패턴<span class="ls">'+(cat==='newyear'?'세 장을 겹친 마음 · 2027년의 달 · 반복되는 선택 습관':'세 장을 겹친 마음 · 2주 안의 좋은 날 · 반복되는 선택 습관')+'</span></span></div>'+
 
         '<div class="lsub">'+
           '<div class="lsub-h">가. '+heads[0][0]+'</div>'+
-          '<p class="lock-preview">'+mindBody.split(' ').slice(0,13).join(' ')+' …</p>'+
-          '<p class="lock-body">'+mindBody+'</p>'+
+          '<p class="lock-preview" id="aiMindPrev">'+mindBody.split(' ').slice(0,13).join(' ')+' …</p>'+
+          '<p class="lock-body" id="aiMind">'+mindBody+'</p>'+
         '</div>'+
 
         '<div class="lsub">'+
@@ -2982,8 +3001,8 @@ function buildReport(){
 
         '<div class="lsub">'+
           '<div class="lsub-h">다. '+heads[2][0]+'</div>'+
-          '<p class="lock-preview">'+patternBody.split(' ').slice(0,13).join(' ')+' …</p>'+
-          '<p class="lock-body">'+patternBody+'</p>'+
+          '<p class="lock-preview" id="aiPatternPrev">'+patternBody.split(' ').slice(0,13).join(' ')+' …</p>'+
+          '<p class="lock-body" id="aiPattern">'+patternBody+'</p>'+
         '</div>'+
 
         '<p class="lock-note">아래 ‘전체 리포트 열기 · 2,900원’<br>버튼으로 ①·②까지 함께 열려요.</p>'+
@@ -2995,8 +3014,8 @@ function buildReport(){
       '<div class="in">'+
         '<span class="m mH"></span>'+
         '<div class="s-eyebrow">SOGEUMDANG · 素金堂</div>'+
-        '<h3>'+HEADLINE[theme.k].split('|').join('<br>')+'</h3>'+
-        '<div class="kw">'+keywords.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
+        '<h3 id="aiHeadline">'+HEADLINE[theme.k].split('|').join('<br>')+'</h3>'+
+        '<div class="kw" id="aiKeywords">'+keywords.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
         '<div class="sfoot">김소금님 · '+CATMETA[cat].full+' · '+shortToday()+'</div>'+
       '</div>'+
     '</section>'+
@@ -3008,17 +3027,19 @@ function buildReport(){
 
     '<div class="closing">'+
       '<span class="m mA"></span>'+
-      '<div><div class="ct">소금이의 한마디</div><p>'+CLOSING[cat]+'</p></div>'+
+      '<div><div class="ct">소금이의 한마디</div><p id="aiClosing">'+CLOSING[cat]+'</p></div>'+
     '</div>'+
     '<p class="disclaimer">이 리포트는 재미와 참고를 위한 사주·타로 해석이며, 의료·법률·투자 판단을 대신하지 않아요.<br>입력한 정보는 저장되지 않습니다.</p>';
 
-  state.text = {theme, c1, c2, c3, s, e, M, meta, keywords, headline:HEADLINE[theme.k]};
+  state.text = {theme, c1, c2, c3, s, e, M, meta, keywords, temp, headline:HEADLINE[theme.k]};
+  state.ai.free = null; state.ai.full = null;
 
   requestAnimationFrame(()=>{
     const f = $('#tempFill'); if(f) f.style.width = temp+'%';
   });
 
   bindSpread();
+  aiStart();
 
   $('#copyBtn').addEventListener('click', ()=>{
     const txt = '소금당 素金堂 · '+CATMETA[cat].full+'\n'+HEADLINE[theme.k].replace('|',' ')+'\n#'+keywords.join(' #');
@@ -3032,6 +3053,140 @@ function buildReport(){
     state.unlocked = {saju:false, tarot:false, third:false};
     go('s2'); buildDeck(); window.scrollTo({top:0,behavior:'auto'});
   });
+}
+
+/* =========================================================
+   AI 풀이 — 소금당 Edge Function (sogeumdang-reading)
+   응답이 없거나 실패하면 위의 규칙 기반 풀이를 그대로 둔다.
+   ========================================================= */
+const AI = Object.assign({
+  endpoint: 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1/sogeumdang-reading',
+  enabled: true,
+  timeout: 90000
+}, window.SOGEUMDANG_AI || {});
+state.ai = { token: 0, free: null, full: null };
+
+function aiEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function aiHtml(t){ return aiEsc(t).replace(/\r/g,'').replace(/([.!?])(?=[가-힣])/g,'$1 ').split('\n').map(s=>s.trim()).filter(Boolean).join('<br>'); }
+function aiCut(t, n){ return String(t).replace(/\s+/g,' ').trim().split(' ').slice(0, n).join(' ') + ' …'; }
+
+/* 개인정보 없이 익명화된 정보만 보낸다 (카테고리·주제·메모·사주 여덟 글자·오행·세운·카드 이름/방향) */
+function aiPayload(stage){
+  const t = state.text;
+  if(!t || !t.M) return null;
+  const M = t.M;
+  const pj = p => p ? (GAN[p.s] + ZHI[p.b]) : null;
+  const pillars = [pj(M.year), pj(M.month), pj(M.day), pj(M.hour)].filter(Boolean);
+  const elements = {};
+  EL_ORDER.forEach(k=>{ elements[EL_KR[k]] = M.count[k]; });
+  const syYear = (state.cat === 'newyear') ? 2027 : 2026;
+  const syIdx = ((syYear - 4) % 60 + 60) % 60, syS = syIdx % 10, syB = syIdx % 12;
+  const cards = state.picked.map((c, i)=>({
+    slot: ['Ⅰ','Ⅱ','Ⅲ'][i],
+    name: c.name,
+    kw: c.kw,
+    orientation: '정방향',
+    meaning: (state.cat === 'newyear' ? ((CARD_EXTRA[c.id]||{}).ny || c.c1) : (c.c2[state.cat] || c.c1))
+  }));
+  return {
+    stage: stage,
+    category: CATMETA[state.cat] ? CATMETA[state.cat].full : '',
+    theme: t.theme ? t.theme.t : '',
+    memo: (state.memo || '').slice(0, 300),
+    temperature: t.temp || null,
+    saju: {
+      pillars: pillars,
+      dayMaster: t.e.ch,
+      dayElement: t.e.elK,
+      yinYang: t.s.yin ? '음(陰)' : '양(陽)',
+      elements: elements,
+      sewoon: syYear + ' ' + GAN[syS] + ZHI[syB] + '(' + GAN_KR[syS] + ZHI_KR[syB] + ') · ' + EL_KR[GAN_EL[syS]] + ' 기운'
+    },
+    cards: cards
+  };
+}
+
+function aiShow(msg, done){
+  const strip = $('#aiStrip'); if(!strip) return;
+  const tx = $('#aiStripText');
+  strip.hidden = false;
+  strip.classList.toggle('done', !!done);
+  if(tx) tx.innerHTML = msg;
+}
+function aiHide(){ const s = $('#aiStrip'); if(s) s.hidden = true; }
+
+function aiApply(reading){
+  if(!reading) return;
+  const set = (sel, txt)=>{ const el = $(sel); if(el && txt){ el.innerHTML = aiHtml(txt); el.hidden = false; } };
+  set('#aiSaju', reading.sajuLine);
+  const c = reading.cards || {};
+  set('#aiCard1', c.one); set('#aiCard2', c.two); set('#aiCard3', c.three);
+  if(reading.mind){
+    set('#aiMind', reading.mind);
+    const pv = $('#aiMindPrev'); if(pv) pv.innerHTML = aiCut(reading.mind, 13);
+  }
+  if(reading.pattern){
+    set('#aiPattern', reading.pattern);
+    const pv = $('#aiPatternPrev'); if(pv) pv.innerHTML = aiCut(reading.pattern, 13);
+  }
+  set('#aiClosing', reading.closing);
+  if(reading.headline){ const h = $('#aiHeadline'); if(h) h.innerHTML = aiHtml(reading.headline); }
+  if(reading.keywords && reading.keywords.length){
+    const k = $('#aiKeywords');
+    if(k) k.innerHTML = reading.keywords.slice(0,3).map(x=>'<span>'+aiEsc(x)+'</span>').join('');
+  }
+}
+
+async function aiRequest(stage){
+  const body = aiPayload(stage);
+  if(!AI.enabled || !AI.endpoint || !body) return null;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, AI.timeout) : null;
+  try{
+    const res = await fetch(AI.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if(!res.ok) return null;
+    const data = await res.json();
+    if(!data || !data.ok || !data.reading) return null;
+    return data.reading;
+  }catch(e){
+    return null;
+  }finally{
+    if(timer) clearTimeout(timer);
+  }
+}
+
+/* STEP 3 진입 — 무료 풀이를 실제 AI 풀이로 교체 */
+async function aiStart(){
+  if(!AI.enabled || !AI.endpoint) return;
+  const token = ++state.ai.token;
+  aiShow('<b>소금이</b>가 사주랑 카드를 꼼꼼히 읽고 있어요… 지금 보시는 건 먼저 적어 둔 풀이예요.');
+  const reading = await aiRequest('free');
+  if(token !== state.ai.token) return;
+  if(!reading){ aiHide(); return; }
+  state.ai.free = reading;
+  aiApply(reading);
+  aiShow('소금이가 여덟 글자와 세 장을 직접 읽어 <b>풀이를 새로 적었어요.</b>', true);
+  setTimeout(()=>{ if(token === state.ai.token) aiHide(); }, 4000);
+}
+
+/* 심화 해금 — 속마음·조심할 패턴을 한 번 더 깊게 읽는다 */
+async function aiDeepen(){
+  if(!AI.enabled || !AI.endpoint) return;
+  if(state.ai.full){ aiApply(state.ai.full); return; }
+  const token = state.ai.token;
+  const note = $('#aiDeepNote');
+  if(note) note.hidden = false;
+  const reading = await aiRequest('full');
+  if(token !== state.ai.token) return;
+  if(note) note.hidden = true;
+  if(!reading) return;
+  state.ai.full = reading;
+  aiApply(reading);
 }
 
 /* =========================================================
@@ -3226,6 +3381,7 @@ function unlock(sku){
     if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
   }, 260);
   toast(key==='all' ? '전체 리포트가 열렸어요' : key==='saju' ? '만세력 8글자를 열었어요' : '타로 10장 풀이를 열었어요');
+  if(key === 'all') aiDeepen();
 }
 
 /* =========================================================
