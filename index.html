@@ -466,13 +466,20 @@
   .summary .kw{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-bottom:14px}
   .summary .kw span{font-size:10px;color:var(--ink);background:var(--peach-l);border:1.2px solid var(--peach);border-radius:99px;padding:3px 10px}
   .summary .sfoot{font-size:8.5px;letter-spacing:.14em;color:#B0ABA3;padding-top:11px;border-top:1px dashed rgba(184,156,135,.45)}
-  .sum-actions{display:flex;gap:7px;margin-top:12px}
+  /* 요약 복사 · 다시 뽑기 — 좌우 반반, 위 공유 버튼과 같은 결의 둥근 사각형 */
+  .sum-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:12px}
   .btn-ghost{
-    flex:1;height:46px;border-radius:14px 12px 14px 13px;border:1.4px solid var(--ink);background:var(--white);
+    flex:1;height:46px;border-radius:14px;border:1.4px solid var(--ink);background:var(--white);
     font-size:12px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:5px;font-weight:400;
     box-shadow:2px 2px 0 rgba(28,28,28,.09);
   }
   .btn-ghost svg{width:13px;height:13px;color:var(--ink)}
+  .sum-actions > *{flex:none;width:100%;height:46px;border-radius:14px;font-size:12px;gap:6px;
+    display:flex;align-items:center;justify-content:center;font-weight:400;letter-spacing:.01em}
+  .sum-actions .btn-ghost{box-shadow:2px 2px 0 rgba(28,28,28,.09)}
+  .sum-actions .btn-dark{border:1.4px solid var(--ink);background:var(--ink);color:#FFFFFF;box-shadow:2px 2px 0 rgba(28,28,28,.12)}
+  .sum-actions .btn-dark svg{width:13px;height:13px;color:#FFFFFF}
+  .sum-actions > *:active{transform:translateY(1px)}
 
   .disclaimer{font-size:9.5px;line-height:1.8;color:#B0ABA3;text-align:center;padding:16px 8px 6px}
   /* 하단 여백은 지금 떠 있는 독 높이에 맞춰 JS(syncDisclaimerPad)가 계산해 넣습니다 */
@@ -3293,7 +3300,7 @@ function buildReport(){
 
         '<div class="lsub">'+
           '<div class="lsub-h">가. '+heads[0][0]+'</div>'+
-          '<p class="lock-preview" id="aiMindPrev">'+mindBody.split(' ').slice(0,13).join(' ')+' …</p>'+
+          '<p class="lock-preview" id="aiMindPrev">'+plainCut(mindBody,13)+'</p>'+
           '<p class="lock-body" id="aiMind">'+mindBody+'</p>'+
         '</div>'+
 
@@ -3305,7 +3312,7 @@ function buildReport(){
 
         '<div class="lsub">'+
           '<div class="lsub-h">다. '+heads[2][0]+'</div>'+
-          '<p class="lock-preview" id="aiPatternPrev">'+patternBody.split(' ').slice(0,13).join(' ')+' …</p>'+
+          '<p class="lock-preview" id="aiPatternPrev">'+plainCut(patternBody,13)+'</p>'+
           '<p class="lock-body" id="aiPattern">'+patternBody+'</p>'+
         '</div>'+
 
@@ -3325,7 +3332,7 @@ function buildReport(){
     '</section>'+
     '<div class="sum-actions">'+
       '<button class="btn-ghost" id="copyBtn"><svg><use href="#copy"/></svg>요약 복사</button>'+
-      '<button class="btn-ghost" id="againBtn"><svg><use href="#refresh"/></svg>다시 뽑기</button>'+
+      '<button class="btn-dark" id="againBtn"><svg><use href="#refresh"/></svg>다시 뽑기</button>'+
     '</div>'+
     '</div>'+
 
@@ -3674,6 +3681,8 @@ state.ai = { token: 0, free: null, full: null };
 function aiEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function aiHtml(t){ return aiEsc(t).replace(/\r/g,'').replace(/([.!?])(?=[가-힣])/g,'$1 ').split('\n').map(s=>s.trim()).filter(Boolean).join('<br>'); }
 function aiCut(t, n){ return String(t).replace(/\s+/g,' ').trim().split(' ').slice(0, n).join(' ') + ' …'; }
+/* 잠금 미리보기용 — HTML 본문을 태그 없이 잘라 씁니다(잘린 <b>가 뒤 레이아웃을 감싸는 일 방지) */
+function plainCut(t, n){ return String(t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().split(' ').slice(0, n).join(' ') + ' …'; }
 
 /* 개인정보 없이 익명화된 정보만 보낸다 (카테고리·주제·메모·사주 여덟 글자·오행·세운·카드 이름/방향) */
 function aiPayload(stage){
