@@ -60,6 +60,24 @@
 
 캐릭터는 예지님이 보내 주신 점프하는 말티즈 그림(`attachments/2026-11-30/C6F3328C-…jpg`)에서 종이 배경·갈색 광선·"정면" 글자를 모두 걷어낸 누끼(320px WebP, 23KB)를 원형 배지에 `background-size:contain`으로 넣었습니다. 배지 테두리는 먹색 대신 `rgba(28,28,28,.15)`의 옅은 선이고, 크기는 헤더 46 · 인사 72 · 팁 54 · 심화 배너 50 · 결과 요약 70 · 맺음말 58 · 결제 시트 48px입니다. 1.5~2px 손그림 보더와 살짝 어긋난 라운드·스티커 그림자로 종이 위에 그린 느낌을 냅니다.
 
+## 검증 기록 (2026-12-01 — Gemini AI 풀이 실제 연결)
+
+- Edge Function 배포: Supabase Management API로 `sogeumdang-reading` 생성·배포(`verify_jwt: false`, version 1). `OPTIONS` preflight **200**, 응답 헤더에 `Access-Control-Allow-Origin: *`.
+- 모델 실측(배포된 함수에 `curl` 직접 호출):
+  - `gemini-3.8-flash` → **503** UNAVAILABLE("high demand") — 매번 같은 결과라 폴백 1순위에만 두었습니다.
+  - `gemini-3.7-flash` → 20초 넘게 응답 없음(중단) — 체인에서 제외.
+  - **`gemini-3.6-flash` → 200 OK**, 정상 JSON 반환. 실제 사용자 풀이는 여기서 나옵니다.
+  - `gemini-2.5-flash` 404, `gemini-2.0-flash` 404(서비스 종료 안내: `use models/gemini-3.8-flash`) — 둘 다 실패.
+- 함수 호출 실측: free 요청 **200 · 16.8초**(3.8 503 → 3.6 성공), full 요청 **200**. 응답 키 `sajuLine / cards{one,two,three} / mind / pattern / closing / headline / keywords` 모두 3~4문장 분량으로 들어옴.
+- 아이폰 폭 390 × 844(WebKit) 실제 흐름 테스트(예시로 채우기 → 카드 3장 → 해석 보기):
+  - STEP 3 진입 시 `소금이가 사주랑 카드를 꼼꼼히 읽고 있어요…` 노출 → **약 10~20초 뒤** 사주 문단·카드 Ⅰ·Ⅱ·Ⅲ 본문·소금이의 한마디가 AI 문장으로 교체되고 `풀이를 새로 적었어요`로 바뀐 뒤 4초 후 사라짐.
+  - 심화 해금(미리보기 데모) 시 ③ 가·다 문단이 AI 문장으로 교체. 그동안 `소금이가 이 부분을 한 번 더 읽고 있어요…` 표시.
+  - 콘솔 에러 0(폰트 preconnect 경고 1건은 WebKit 테스트 환경의 TLS 제한 때문이며 실제 브라우저와 무관).
+- 라이브(`https://dpwl519-wq.github.io/sogeumdang/`) 실측: 커밋 `7a1d45b`, Pages **built**(2026-12-01T01:34:45Z). 실제 사이트에서 카드 3장 → 해석 보기 → AI 문장 수신까지 확인(사주·카드 3장·한마디 전부 교체). 개인정보 문구도 `이름·연락처 없이 사주와 카드 내용만 풀이에 쓰여요. 입력한 값은 저장하지 않아요.`로 반영됨.
+- 스크린샷: `screenshots/sogeumdang-api/live-ai-loading.png`(읽는 중 안내), `live-ai-reading.png`(AI 문장으로 교체된 리포트), `live-ai-deep.png`(심화 ③ AI 문장).
+- `love-saju-tarot-proto/index.html` 도 같은 바이트로 동기화(md5 `57bc41bfa56e0f0aafdf5f4a58c888d8`).
+- 참고: Supabase 액세스 토큰은 배포에만 쓰고 저장소·커밋·코드 어디에도 넣지 않았습니다(`git log --all | grep sbp_` 결과 0). 배포가 끝났으니 폐기해도 사이트 동작에 영향이 없습니다.
+
 ## 검증 기록 (2026-12-01 — 하단 빈 공간(이중 여백) 수정)
 
 - 원인: `.screen` 의 하단 padding `calc(126px + env(safe-area-inset-bottom))` 과 `footer.disclaimer` 의 인라인 `padding-bottom:104px` 가 겹쳐, STEP 1 본문 마지막 줄("입력한 정보는 이 브라우저 안에서만 쓰여요…")과 면책 문구(사주와 타로는 오락 및…) 사이에 **142px = 126 + footer padding-top 16** 의 흰 여백이 생겼습니다.
