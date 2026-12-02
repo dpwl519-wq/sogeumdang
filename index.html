@@ -3965,9 +3965,9 @@ function restoreDaily(saved){
   if(cards.length !== 3 || cards.some(c=>!c)) return false;
   state.picked = cards;
   PENDING_DEEP = saved;                 /* 열 장·남은 덱도 그날 그대로 */
+  state.unlocked = {saju:false, tarot:false, third:false, compat:false};
   RESTORED = true;
   buildReport();
-  state.unlocked = {saju:false, tarot:false, third:false, compat:false};
   if(saved.ai && typeof saved.ai === 'object'){ state.ai.free = saved.ai; aiApply(saved.ai); }
   go('s3');
   toast('오늘 뽑은 카드를 다시 불러왔어요');
