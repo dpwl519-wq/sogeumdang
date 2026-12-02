@@ -159,6 +159,14 @@
     border:1px dashed #DDD6CB;border-radius:13px;background:#FBF9F6;
     font-size:11px;line-height:1.62;color:#837C71;letter-spacing:-.005em}
   .daily-note svg{width:12px;height:12px;flex:none;margin-top:2.5px;color:var(--taupe-d)}
+  .daily-note .daily-redraw{position:relative;margin-left:auto;flex:none;white-space:nowrap;font-size:10px;line-height:1.4;letter-spacing:.005em;
+    color:var(--ink);padding:1px 0;border-bottom:1px solid #D5CEC3;background:none}
+  .daily-note .daily-redraw::after{content:'';position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
+  .daily-note .daily-redraw:active{opacity:.55}
+  .daily-cards{display:grid;gap:5px;margin:0 0 14px;padding:11px 13px;border:1px dashed #DDD6CB;border-radius:13px;background:#FBF9F6}
+  .daily-cards li{display:flex;align-items:baseline;gap:8px;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+  .daily-cards li b{flex:none;font-family:var(--hand);font-size:11px;color:var(--taupe-d)}
+  .daily-actions{display:grid;gap:8px}
 
   /* ---------- form ---------- */
   .form{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--radius);padding:16px 15px 6px;margin-top:10px;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.06)}
@@ -1031,6 +1039,25 @@ window.SOGEUMDANG_AI = Object.assign({
   <button class="btn ghost" id="demoUnlock">미리보기(데모)로 먼저 열어보기</button>
   <button class="close" id="closeSheet">다음에 볼게요</button>
   <p class="paynote" id="sheetFootNote">990원 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요</p>
+</div>
+
+<div class="veil" id="dailyVeil"></div>
+<div class="sheet" id="dailySheet" role="dialog" aria-modal="true" aria-labelledby="dailySheetTitle">
+  <div class="handle"></div>
+  <div class="sh-top">
+    <span class="m mA"></span>
+    <div>
+      <h3 id="dailySheetTitle">오늘은 이미 카드를 뽑았어요</h3>
+      <p class="sh-sub">오늘 이 주제로 뽑아둔 카드가 있어요. 아까 뽑은 결과를 다시 볼까요?</p>
+    </div>
+  </div>
+  <ul class="daily-cards" id="dailyPickedList"></ul>
+  <div class="daily-actions">
+    <button class="btn" id="dailySeeResult">오늘 뽑은 결과 보기</button>
+    <button class="btn ghost" id="dailyRedraw">새로 다시 뽑기</button>
+  </div>
+  <button class="close" id="dailyClose">다음에 볼게요</button>
+  <p class="paynote">같은 주제는 하루 한 번 · 새로 뽑으면 오늘 기록이 새 카드로 바뀌어요</p>
 </div>
 
 <div class="loading" id="loading" hidden aria-live="polite" aria-busy="true">
@@ -4037,11 +4064,17 @@ const Daily = {
     }catch(e){ return null; }
   },
   has(cat, theme){ return !!this.read(cat, theme); },
+  /* '새로 다시 뽑기' — 오늘 그 주제의 기록을 지워 STEP 2에서 새 카드를 고르게 합니다 */
+  clear(cat, theme){
+    if(!cat || !theme) return;
+    try{ localStorage.removeItem(this.key(cat, theme)); }catch(e){}
+  },
   /* 결과 화면(STEP 3)에 들어선 순간의 세 장 · 열 장 · 남은 덱을 남깁니다. */
   write(cat, theme){
     if(!cat || !theme || !state.picked || state.picked.length !== 3) return;
     const base = {
       v:1, day:this.day(), cat:cat, theme:theme,
+      birth: birthSig(),                    /* 생년월일이 바뀌면 저장해 둔 AI 문장은 쓰지 않습니다 */
       picked: state.picked.map(c=>c.id),
       deep: (state.deep||[]).map(d=>({ card: d.card ? d.card.id : null, open: !!d.open })),
       pile: (state.drawPile||[]).map(c=>c.id)
@@ -4073,6 +4106,12 @@ const Daily = {
   }
 };
 
+/* 지금 입력된 생년월일·시간 지문 — 오늘 기록을 되살릴 때 입력이 그대로인지 비교합니다 */
+function birthSig(){
+  const b = birthSolar();
+  return [state.cal, b?b.y:'', b?b.m:'', b?b.d:'', state.noTime ? 'x' : (state.hour===null ? 'n' : state.hour)].join('-');
+}
+
 let RESTORED = false;   /* 이번 리포트가 오늘 뽑아 둔 카드를 되살린 것인지 */
 /* STEP 1에서 오늘 이미 뽑은 주제를 다시 골랐을 때 — STEP 2를 건너뛰고 바로 결과로 */
 function restoreDaily(saved){
@@ -4083,8 +4122,10 @@ function restoreDaily(saved){
   state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
   RESTORED = true;
   buildReport();
-  /* 저장해 둔 소금이 문장 — 새 형식({free,full,saju,tarot10})과 예전 형식(풀이 하나) 모두 받습니다. */
-  if(saved.ai && typeof saved.ai === 'object'){
+  /* 저장해 둔 소금이 문장 — 새 형식({free,full,saju,tarot10})과 예전 형식(풀이 하나) 모두 받습니다.
+     단, 생년월일·시간을 바꿔서 들어왔으면 그때의 문장은 맞지 않으니 쓰지 않습니다. */
+  const sameBirth = !saved.birth || saved.birth === birthSig();
+  if(sameBirth && saved.ai && typeof saved.ai === 'object'){
     const A = saved.ai;
     if(A.sajuLine || A.cards){ state.ai.free = A; aiApply(A); }
     if(A.free){ state.ai.free = A.free; aiApply(A.free); }
@@ -4093,12 +4134,57 @@ function restoreDaily(saved){
     if(A.tarot10){ state.ai.tarot10 = A.tarot10; aiTarot10Apply(A.tarot10); }
   }
   go('s3');
-  toast('오늘 뽑은 카드를 다시 불러왔어요');
+  toast(sameBirth ? '오늘 뽑은 카드를 다시 불러왔어요' : '오늘 뽑은 카드는 그대로 · 생년월일로 다시 계산했어요');
   return true;
 }
 
+/* 오늘 이미 뽑은 주제를 다시 골랐을 때 — 말없이 결과로 넘기지 않고 무엇을 할지 먼저 물어봅니다 */
+let DAILY_PENDING = null;      /* 시트에서 '오늘 뽑은 결과 보기'를 누를 때 되살릴 기록 */
+function openDailySheet(saved){
+  DAILY_PENDING = saved;
+  const list = $('#dailyPickedList');
+  if(list){
+    const greek = ['Ⅰ','Ⅱ','Ⅲ'];
+    list.innerHTML = (saved && saved.picked ? saved.picked : []).map((id,i)=>{
+      const c = cardById(id);
+      return '<li><b>'+greek[i]+'</b><span>'+(c ? c.name : '')+'</span></li>';
+    }).join('');
+  }
+  $('#dailySheet').scrollTop = 0;
+  $('#dailyVeil').classList.add('on');
+  $('#dailySheet').classList.add('on');
+  if(!history.state || !history.state.daily) history.pushState({step:curStep(), daily:true}, '', '#picked');
+}
+function closeDailySheet(fromPop){
+  const wasOn = $('#dailySheet').classList.contains('on');
+  $('#dailyVeil').classList.remove('on');
+  $('#dailySheet').classList.remove('on');
+  if(fromPop === true || !wasOn) return;
+  if(history.state && history.state.daily) history.back();
+}
+
+/* 새로 다시 뽑기 — 오늘 그 주제의 기록을 지우고 STEP 2로.
+   결과 화면에서는 히스토리 칸을 STEP 2로 바꿔, 뒤로가기가 빈 결과 화면으로 돌아가지 않게 합니다. */
+function startRedraw(){
+  Daily.clear(state.cat, state.theme);
+  PENDING_DEEP = null;
+  state.deep = [];
+  state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
+  if(curStep() === 's3'){
+    history.replaceState({step:'s2'}, '', '#s2');
+    go('s2', true);
+  } else {
+    go('s2');
+  }
+  buildDeck();
+  toast('세 장을 새로 골라 주세요');
+}
+
 function buildReport(){
-  const dailyNote = RESTORED ? '<p class="daily-note"><svg><use href="#refresh"/></svg><span>같은 주제는 하루에 한 번만 볼 수 있어요 · 오늘 뽑은 카드를 다시 불러왔어요</span></p>' : '';
+  /* 결과 화면에는 언제나 '오늘 뽑은 결과' 표시와 새로 다시 뽑기 버튼을 함께 둡니다 */
+  const dailyNote = '<p class="daily-note"><svg><use href="#refresh"/></svg><span>'+
+    (RESTORED ? '오늘 뽑은 결과예요 · 아까 뽑은 카드를 그대로 불러왔어요' : '오늘 뽑은 결과예요')+
+    '</span><button type="button" class="daily-redraw" id="dailyRedrawTop">새로 다시 뽑기</button></p>';
   RESTORED = false;
   const cat = state.cat;
   const theme = THEMES[cat].find(t=>t.k===state.theme) || THEMES[cat][0];
@@ -4333,6 +4419,8 @@ function buildReport(){
   bindCompat();
   paintShopCards();
   bindShare();
+  const rdTop = $('#dailyRedrawTop');
+  if(rdTop) rdTop.addEventListener('click', ()=>startRedraw());
 
   /* 무료 끝 티저 — 누르면 990원 풀이 메뉴로 데려갑니다 */
   const teaser = $('#freeTeaser');
@@ -4353,7 +4441,7 @@ function buildReport(){
   $('#againBtn').addEventListener('click', ()=>{
     state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
     go('s1');
-    toast('다른 주제를 고르면 새로 뽑을 수 있어요');
+    toast('같은 주제로 새로 뽑거나, 다른 주제를 골라 보세요');
   });
 }
 
@@ -5078,8 +5166,9 @@ function closeSheet(fromPop){
   if(history.state && history.state.sheet) history.back();
 }
 /* 시트를 손가락으로 아래로 쓸어 내려 닫기 — 핸들·머리에서 시작하거나 스크롤이 맨 위일 때만 */
-function bindSheetDrag(){
-  const sheet = $('#sheet');
+function bindSheetDrag(sheet, onClose){
+  /* 결제 시트와 '오늘 이미 뽑은 카드' 안내 시트가 같은 손가락 동작으로 닫히게 함께 묶습니다 */
+  const dismiss = onClose || (()=>closeSheet());
   const CLOSE_PX = 84;      // 이만큼 내리면 닫힘
   const FLICK_PX = 36;      // 짧게 내려도 빠르게 튕기면 닫힘
   const FLICK_V = 0.5;      // px/ms
@@ -5091,7 +5180,7 @@ function bindSheetDrag(){
     sheet.classList.remove('dragging');
     sheet.style.transition = '';
     sheet.style.transform = '';
-    if(pendingClose){ pendingClose = false; closeSheet(); }
+    if(pendingClose){ pendingClose = false; dismiss(); }
   }
   function settle(close){
     active = false;
@@ -5105,7 +5194,7 @@ function bindSheetDrag(){
       settleTimer = null;
       sheet.style.transition = '';
       sheet.style.transform = '';
-      if(pendingClose){ pendingClose = false; closeSheet(); }
+      if(pendingClose){ pendingClose = false; dismiss(); }
     }, 330);
   }
 
@@ -5284,7 +5373,7 @@ function init(){
     if($('#goCards').disabled) return;
     read1();
     const saved = Daily.read(state.cat, state.theme);
-    if(saved && restoreDaily(saved)) return;      /* 오늘 이미 뽑은 주제면 바로 결과로 */
+    if(saved){ openDailySheet(saved); return; }   /* 오늘 이미 뽑은 주제 — 무엇을 볼지 먼저 물어봅니다 */
     go('s2'); buildDeck();
   });
   $('#goReading').addEventListener('click', ()=>{
@@ -5302,6 +5391,22 @@ function init(){
     else toast('아래 990원 풀이 메뉴에서 하나만 골라 보세요');
   });
   $('#closeSheet').addEventListener('click', ()=>closeSheet());
+  /* 오늘 이미 뽑은 주제 안내 시트 — 결과 보기 / 새로 다시 뽑기 / 닫기 */
+  $('#dailySeeResult').addEventListener('click', ()=>{
+    const saved = DAILY_PENDING;
+    closeDailySheet(true);
+    if(saved && restoreDaily(saved)) return;
+    toast('오늘 뽑은 카드를 찾지 못했어요 · 다시 골라 주세요');
+    go('s2'); buildDeck();
+  });
+  $('#dailyRedraw').addEventListener('click', ()=>{
+    closeDailySheet(true);
+    startRedraw();
+  });
+  $('#dailyClose').addEventListener('click', ()=>closeDailySheet());
+  const dailyVeilEl = $('#dailyVeil');
+  dailyVeilEl.addEventListener('click', ()=>closeDailySheet());
+  dailyVeilEl.addEventListener('touchend', function(e){ e.preventDefault(); closeDailySheet(); }, {passive:false});
   const veilEl = $('#veil');
   veilEl.addEventListener('click', ()=>closeSheet());
   veilEl.addEventListener('touchend', function(e){ e.preventDefault(); closeSheet(); }, {passive:false});
@@ -5309,15 +5414,22 @@ function init(){
   window.addEventListener('popstate', function(e){
     const st = e.state || {};
     if(LD.busy){ ldStop(); }
+    if($('#dailySheet').classList.contains('on')) closeDailySheet(true);
     /* 앞으로가기로 시트 자리에 돌아온 경우엔 시트를 다시 띄웁니다 */
     if(st.sheet){ openSheet(st.sku || 'saju', true); return; }
+    /* 오늘 이미 뽑은 주제 안내는 '지금 단계'로 돌아온 것과 같아, 다시 띄우지 않고 그 단계로 */
+    if(st.daily){ go(st.step || 's1', true); return; }
     if($('#sheet').classList.contains('on')) closeSheet(true);
     go(st.step || 's0', true);
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' || e.keyCode === 27){ if($('#sheet').classList.contains('on')) closeSheet(); }
+    if(e.key === 'Escape' || e.keyCode === 27){
+      if($('#dailySheet').classList.contains('on')) closeDailySheet();
+      else if($('#sheet').classList.contains('on')) closeSheet();
+    }
   });
-  bindSheetDrag();
+  bindSheetDrag($('#sheet'));
+  bindSheetDrag($('#dailySheet'), ()=>closeDailySheet());
   window.addEventListener('resize', syncDisclaimerPad);
   window.addEventListener('orientationchange', syncDisclaimerPad);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncDisclaimerPad);
