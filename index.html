@@ -2938,18 +2938,17 @@ function bindSels(){
 }
 
 function fillSample(){
-  /* 예시: 김소금 · 1991.05.19 · 태어난 시간 모름 — STEP 0의 두 칸만 먼저 채워 봅니다 */
+  /* 예시: 예디 · 1991.05.19 · 진시 — STEP 0의 두 칸만 먼저 채워 봅니다 */
   const nm = $('#userName');
-  if(nm){ nm.value = '김소금'; }
-  state.name = '김소금';
+  if(nm){ nm.value = '예디'; }
+  state.name = '예디';
   state.cal = 'solar';
   $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.cal==='solar'));
   const set = (id,v)=>{ const el=$('#'+id); if(v){el.value=String(v); el.classList.remove('isEmpty');} };
   set('by',1991); set('bm',5); set('bd',19); rebuildDays('bd','by','bm'); set('bd',19);
-  if(!state.noTime){
-    state.noTime = true; $('#noTime').setAttribute('aria-pressed', true);
-    $('#thour').disabled = true; $('#thour').value = ''; $('#thour').classList.add('isEmpty');
-  }
+  state.noTime = false; $('#noTime').setAttribute('aria-pressed', 'false');
+  $('#thour').disabled = false;
+  set('thour', 8);
   paintName(); read1(); validate0(); validate1();
   toast('예시 정보를 채웠어요');
 }
