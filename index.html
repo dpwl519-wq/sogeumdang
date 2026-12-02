@@ -752,6 +752,9 @@
   /* AI 풀이 안내 */
   .ai-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin:0 0 10px;padding-left:2px}
   .ai-note[hidden]{display:none}
+  /* AI가 덧붙인 문단 — 계산된 표·근거와 함께 읽히도록 본문과 같은 톤으로 */
+  .ai-in{margin-top:7px!important}
+  .ai-in[hidden]{display:none}
 
   /* ---------- AI 로딩 — 카드 해석 보기를 누르면 리포트 대신 먼저 이 화면 ---------- */
   .loading{
@@ -3515,8 +3518,9 @@ function topicSection(M, e){
   return msub('선택한 질문 — '+theme.t,
     '<div class="qa-card">'+
       '<div class="qa-lab">사주로 본 답</div>'+
-      '<p class="qa-verdict">'+fill(a.h)+'</p>'+
-      '<p class="body">'+fill(a.b)+'</p>'+
+      '<p class="qa-verdict" id="qaVerdict">'+fill(a.h)+'</p>'+
+      '<p class="body" id="qaBody">'+fill(a.b)+'</p>'+
+      '<p class="body ai-in" id="aiTopicAnswer" hidden></p>'+
       '<p class="qa-why"><b>근거</b> — 일간 '+e.kr+'('+e.ch+') · '+TEN_KR[top]+' '+maxN+'개 · '+EL_KR[weak]+' '+M.count[weak]+'개</p>'+
       memo+
     '</div>');
@@ -3543,9 +3547,10 @@ function manseBody(M, e){
       '<p class="body" style="margin-top:9px">'+elLine+'</p>')+
     msub(syYear+'년 세운에서 얻는 것 · 조심할 점',
       '<p class="body">'+hl(syYear+'년 세운 '+GAN[syS]+ZHI[syB]+'('+GAN_KR[syS]+ZHI_KR[syB]+')')+' — '+EL_KR[GAN_EL[syS]]+'('+GAN[syS]+') 기운은 내 일간 '+e.kr+'('+e.ch+') 기준으로 '+hl(REL_WORD[rel])+'이에요. '+REL_NOTE[rel]+'</p>'+
-      '<p class="body"><b>얻는 것</b> — '+SY_GAIN[rel]+'</p>'+
-      '<p class="body"><b>조심할 점</b> — '+SY_WATCH[rel]+'</p>'+
-      '<p class="body">'+CAT_SY[state.cat]+'</p>')+
+      '<p class="body" id="syGain"><b>얻는 것</b> — '+SY_GAIN[rel]+'</p>'+
+      '<p class="body" id="syWatch"><b>조심할 점</b> — '+SY_WATCH[rel]+'</p>'+
+      '<p class="body" id="syCat">'+CAT_SY[state.cat]+'</p>'+
+      '<p class="body ai-in" id="aiSewoon" hidden></p>')+
     msub('보완 오행 팁',
       '<p class="body">'+(M.count[weak] === 0
         ? '내 사주에는 '+hl(EL_KR[weak]+'('+weak+')')+' 기운이 아예 없어요.'
@@ -3578,19 +3583,22 @@ function tenSection(M, e){
           ? '가장 두꺼운 쪽은 '+hl(tops.map(k=>TEN_KR[k]).join('·'))+'이라 여기서 힘이 나옵니다.'
           : '가장 두꺼운 쪽은 '+hl(TEN_KR[top]+'('+maxN+')')+'이라 여기서 힘이 나옵니다.')+'</p>'+
       bars+
-      '<p class="body" style="margin-top:9px"><b>무기</b> — '+TEN_WEAPON[top]+'</p>'+
-      '<p class="body"><b>비어 있는 곳</b> — '+(lows.length > 1 ? lows.map(k=>TEN_KR[k]).join('·') : TEN_KR[low])+'은 '+(minN === 0 ? '아예 없어요. ' : '가장 얇아요. ')+TEN_WEAK[low]+'</p>')+
+      '<p class="body" id="tenWeapon"><b>무기</b> — '+TEN_WEAPON[top]+'</p>'+
+      '<p class="body" id="tenWeak"><b>비어 있는 곳</b> — '+(lows.length > 1 ? lows.map(k=>TEN_KR[k]).join('·') : TEN_KR[low])+'은 '+(minN === 0 ? '아예 없어요. ' : '가장 얇아요. ')+TEN_WEAK[low]+'</p>'+
+      '<p class="body ai-in" id="aiSipseong" hidden></p>')+
     msub('직업 · 재물 · 컨디션',
-      '<p class="body"><b>일하는 방식</b> — '+TEN_WORK[top]+' '+WORK_EL[overEl]+'</p>'+
-      '<p class="body"><b>재물</b> — '+TEN_MONEY[Math.min(c.jaeseong, 3)]+'</p>'+
-      '<p class="body"><b>컨디션</b> — '+(M.count[weakEl] >= 2 ? '다섯 기운이 고르게 있어 크게 모자란 곳은 없지만, 그래도 가장 얇은 '+EL_KR[weakEl]+' 쪽이 먼저 신호를 보냅니다. ' : '')+TEN_BODY[weakEl]+'</p>')+
+      '<p class="body" id="tenWork"><b>일하는 방식</b> — '+TEN_WORK[top]+' '+WORK_EL[overEl]+'</p>'+
+      '<p class="body" id="tenMoney"><b>재물</b> — '+TEN_MONEY[Math.min(c.jaeseong, 3)]+'</p>'+
+      '<p class="body" id="tenBody"><b>컨디션</b> — '+(M.count[weakEl] >= 2 ? '다섯 기운이 고르게 있어 크게 모자란 곳은 없지만, 그래도 가장 얇은 '+EL_KR[weakEl]+' 쪽이 먼저 신호를 보냅니다. ' : '')+TEN_BODY[weakEl]+'</p>'+
+      '<p class="body ai-in" id="aiWorkMoney" hidden></p>')+
     msub('일상 개운 루틴',
       '<p class="body">사주에서 얇은 '+hl(EL_KR[weakEl]+'('+weakEl+')')+' 기운을 하루 안에서 채우는 방식으로 짰어요. 크게 바꾸지 말고 셋만 붙여 보세요.</p>'+
       '<div class="warm-box">'+
-        '<p><b>아침</b> — '+TEN_ROUTINE[weakEl].a+'</p>'+
-        '<p><b>낮</b> — '+TEN_ROUTINE[weakEl].p+'</p>'+
-        '<p><b>저녁</b> — '+TEN_ROUTINE[weakEl].e+'</p>'+
-        '<p><b>일간 '+e.kr+'</b> — '+DAY_HABIT[e.el]+'</p>'+
+        '<p id="rtA"><b>아침</b> — '+TEN_ROUTINE[weakEl].a+'</p>'+
+        '<p id="rtP"><b>낮</b> — '+TEN_ROUTINE[weakEl].p+'</p>'+
+        '<p id="rtE"><b>저녁</b> — '+TEN_ROUTINE[weakEl].e+'</p>'+
+        '<p id="rtD"><b>일간 '+e.kr+'</b> — '+DAY_HABIT[e.el]+'</p>'+
+        '<p class="ai-in" id="aiRoutine" hidden></p>'+
       '</div>');
 }
 
@@ -3686,7 +3694,7 @@ function dcardHTML(d, i){
         '<span class="cw">'+c.name+' · '+c.kw+'</span></span>'+
     '</div>'+
     '<p class="dl">'+d.l+'</p>'+
-    '<p class="db"><b class="lb"><svg><use href="#arrow"/></svg>'+c.name+' 카드가 말하는 이 자리의 뜻</b>'+body+'</p>'+
+    '<p class="db"><b class="lb"><svg><use href="#arrow"/></svg>'+c.name+' 카드가 말하는 이 자리의 뜻</b><span class="jt">'+body+'</span></p>'+
     (ex.tip ? '<p class="tip">한마디 — <b>'+ex.tip+'</b></p>' : '')+
   '</div>';
 }
@@ -3737,6 +3745,8 @@ function drawOne(quiet){
   const nx = nextSlot();
   $$('#spread .sc.empty').forEach(el=>el.classList.toggle('hot', Number(el.dataset.di) === nx));
   if(!quiet) toast((i+1)+'번 자리에 '+card.name+' 카드를 놓았어요');
+  /* 열 번째 카드가 놓이는 순간 — 열 자리를 하나의 이야기로 엮습니다. */
+  if(nextSlot() < 0) aiTarot10Read();
   return true;
 }
 function fcardHTML(no, label, card, body, bid){
@@ -3792,6 +3802,7 @@ function bindSpread(){
       while(nextSlot() >= 0 && state.drawPile && state.drawPile.length){ if(drawOne(true)) n++; else break; }
       syncTarotChrome();
       toast(n ? '남은 카드 '+n+'장을 한 번에 놓았어요' : '남은 카드가 없어요');
+      if(nextSlot() < 0) aiTarot10Read();
     };
   }
 }
@@ -3938,8 +3949,10 @@ const Daily = {
     }catch(e){ return; }
     /* 소금이가 다듬은 문장도 함께 두면 다시 열었을 때 같은 문장으로 보입니다. (자리가 모자라면 이 부분만 건넘) */
     try{
-      if(state.ai && state.ai.free){
-        const withAi = Object.assign({}, base, { ai: state.ai.free });
+      const pack = {};
+      ['free','full','saju','tarot10'].forEach(k=>{ if(state.ai && state.ai[k]) pack[k] = state.ai[k]; });
+      if(Object.keys(pack).length){
+        const withAi = Object.assign({}, base, { ai: pack });
         localStorage.setItem(this.key(cat, theme), JSON.stringify(withAi));
       }
     }catch(e){}
@@ -3968,7 +3981,15 @@ function restoreDaily(saved){
   state.unlocked = {saju:false, tarot:false, third:false, compat:false};
   RESTORED = true;
   buildReport();
-  if(saved.ai && typeof saved.ai === 'object'){ state.ai.free = saved.ai; aiApply(saved.ai); }
+  /* 저장해 둔 소금이 문장 — 새 형식({free,full,saju,tarot10})과 예전 형식(풀이 하나) 모두 받습니다. */
+  if(saved.ai && typeof saved.ai === 'object'){
+    const A = saved.ai;
+    if(A.sajuLine || A.cards){ state.ai.free = A; aiApply(A); }
+    if(A.free){ state.ai.free = A.free; aiApply(A.free); }
+    if(A.full){ state.ai.full = A.full; if(state.unlocked.third) aiApply(A.full); }
+    if(A.saju){ state.ai.saju = A.saju; if(state.unlocked.saju) aiManseApply(A.saju); }
+    if(A.tarot10){ state.ai.tarot10 = A.tarot10; aiTarot10Apply(A.tarot10); }
+  }
   go('s3');
   toast('오늘 뽑은 카드를 다시 불러왔어요');
   return true;
@@ -4086,6 +4107,7 @@ function buildReport(){
       /* 1. 만세력 8글자 — 990원 */
       '<div class="lock-block'+(lkSaju?'':' unlocked')+'" id="lockSaju">'+
         '<div class="lh"><span class="no">1</span><span class="lt">만세력 사주팔자 8글자<span class="ls">연·월·일·시 네 기둥 · 오행 분포 · '+(cat==='newyear'?'2027':'2026')+'년 세운</span></span></div>'+
+        '<p class="ai-note" id="aiSajuNote" hidden>소금이가 사주를 깊이 읽고 있어요…</p>'+
         '<div class="pil-locked">'+pillarGrid(M, true)+'</div>'+
         '<p class="lock-preview">절기로 세운 연주와 월주, 60갑자로 구한 일주, 시간으로 세운 시주 — 여덟 글자와 오행의 무게, 올해 세운에서 얻을 것과 조심할 것, 채워야 할 오행까지 짚었어요.</p>'+
         '<div class="lock-only">'+pillarGrid(M, false)+manseBody(M, e)+'</div>'+
@@ -4097,12 +4119,15 @@ function buildReport(){
       /* 2. 타로 10장 — 990원 */
       '<div class="lock-block'+(lkTarot?'':' unlocked')+'" id="lockTarot">'+
         '<div class="lh"><span class="no">2</span><span class="lt">타로 열 장 심층 풀이<span class="ls">'+DEEP_SUB[cat]+'</span></span></div>'+
+        '<p class="ai-note" id="aiTarotNote" hidden>소금이가 열 장의 흐름을 엮고 있어요…</p>'+
         '<p class="lock-preview">세 장으로 본 흐름을 열 자리로 나눠 다시 읽어요. 78장 덱에서 1번 자리부터 열 자리를 하나씩 직접 골라 보세요.</p>'+
+        '<p class="body ai-in" id="aiTarot10Over" hidden></p>'+
         spreadHTML()+
         '<div id="deepDeck">'+deckHTML()+'</div>'+
         '<div class="spread-hint" id="spreadHint">'+tarotHintText()+'</div>'+
         '<button class="btn-ghost'+(lkTarot?'':' sm')+'" id="spreadAll">'+(lkTarot?'열 장 모두 펼치기':'남은 카드 한 번에 놓기')+'</button>'+
         '<div class="dcards" id="dcards">'+dcardsHTML()+'</div>'+
+        '<p class="body ai-in" id="aiTarot10Advice" hidden></p>'+
         '<div class="lock-cta"><button class="btn" data-sku="tarot">타로 10장 풀이만 보기 · 990원</button><p>열 자리로 나눠 읽은 열 장 해석만 열려요</p></div>'+
         '<span class="seal"><svg><use href="#lock"/></svg>990</span>'+
         '<span class="grad"></span>'+
@@ -4181,7 +4206,8 @@ function buildReport(){
     '<p class="disclaimer">이 리포트는 재미와 참고를 위한 사주·타로 해석이며, 의료·법률·투자 판단을 대신하지 않아요.<br>입력한 정보는 저장되지 않습니다.</p>';
 
   state.text = {theme, c1, c2, c3, s, e, M, meta, keywords, temp, headline:HEADLINE[theme.k]};
-  state.ai.free = null; state.ai.full = null;
+  /* 새 리포트 — 이전 리포트에 늦게 도착한 응답을 버리도록 토큰을 올리고 AI 결과를 비웁니다. */
+  state.ai = { token: state.ai.token + 1, free: null, full: null, saju: null, tarot10: null };
 
   requestAnimationFrame(()=>{
     const f = $('#tempFill'); if(f) f.style.width = temp+'%';
@@ -4522,7 +4548,7 @@ const AI = Object.assign({
   enabled: true,
   timeout: 90000
 }, window.SOGEUMDANG_AI || {});
-state.ai = { token: 0, free: null, full: null };
+state.ai = { token: 0, free: null, full: null, saju: null, tarot10: null };
 
 function aiEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function aiHtml(t){ return aiEsc(t).replace(/\r/g,'').replace(/([.!?])(?=[가-힣])/g,'$1 ').split('\n').map(s=>s.trim()).filter(Boolean).join('<br>'); }
@@ -4530,8 +4556,8 @@ function aiCut(t, n){ return String(t).replace(/\s+/g,' ').trim().split(' ').sli
 /* 잠금 미리보기용 — HTML 본문을 태그 없이 잘라 씁니다(잘린 <b>가 뒤 레이아웃을 감싸는 일 방지) */
 function plainCut(t, n){ return String(t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().split(' ').slice(0, n).join(' ') + ' …'; }
 
-/* 개인정보 없이 익명화된 정보만 보낸다 (카테고리·주제·메모·사주 여덟 글자·오행·세운·카드 이름/방향) */
-function aiPayload(stage){
+/* 사주 요약 — 모든 단계가 같이 보내는 부분 (이름·생년월일 없이 여덟 글자·오행·십성·세운만) */
+function aiSajuSummary(){
   const t = state.text;
   if(!t || !t.M) return null;
   const M = t.M;
@@ -4541,6 +4567,50 @@ function aiPayload(stage){
   EL_ORDER.forEach(k=>{ elements[EL_KR[k]] = M.count[k]; });
   const syYear = (state.cat === 'newyear') ? 2027 : 2026;
   const syIdx = ((syYear - 4) % 60 + 60) % 60, syS = syIdx % 10, syB = syIdx % 12;
+  const weak = EL_ORDER.slice().sort((a,b)=>M.count[a]-M.count[b])[0];
+  const strong = EL_ORDER.slice().sort((a,b)=>M.count[b]-M.count[a])[0];
+  const c = tenCount(M);
+  const sipseong = {};
+  TEN_ORDER.forEach(k=>{ sipseong[TEN_KR[k]] = c[k]; });
+  return {
+    pillars: pillars,
+    dayMaster: t.e.ch,
+    dayElement: t.e.elK,
+    yinYang: t.s.yin ? '음(陰)' : '양(陽)',
+    elements: elements,
+    sipseong: sipseong,
+    weakElement: EL_KR[weak],
+    strongElement: EL_KR[strong],
+    sewoon: syYear + ' ' + GAN[syS] + ZHI[syB] + '(' + GAN_KR[syS] + ZHI_KR[syB] + ') · ' + EL_KR[GAN_EL[syS]] + ' 기운'
+  };
+}
+/* 개인정보 없이 익명화된 정보만 보낸다 (카테고리·주제·메모·사주 여덟 글자·오행·십성·세운·카드 이름/방향/자리) */
+function aiPayload(stage){
+  const t = state.text;
+  if(!t || !t.M) return null;
+  const base = {
+    stage: stage,
+    category: CATMETA[state.cat] ? CATMETA[state.cat].full : '',
+    theme: t.theme ? t.theme.t : '',
+    memo: (state.memo || '').slice(0, 300),
+    saju: aiSajuSummary()
+  };
+  /* 상세 만세력 — 카드 없이 사주 계산값만 */
+  if(stage === 'saju') return base.saju ? base : null;
+  /* 타로 열 장 — 열 자리에 놓인 카드만 보낸다 */
+  if(stage === 'tarot10'){
+    const deep = state.deep || [];
+    if(deep.length < 10 || deep.some(d=>!d || !d.card)) return null;
+    base.cards = deep.map((d, i)=>({
+      slot: i + 1,
+      position: d.t,
+      name: d.card.name,
+      kw: d.card.kw,
+      orientation: '정방향',
+      meaning: cardMind(d.card)
+    }));
+    return base;
+  }
   const cards = state.picked.map((c, i)=>({
     slot: ['Ⅰ','Ⅱ','Ⅲ'][i],
     name: c.name,
@@ -4548,22 +4618,7 @@ function aiPayload(stage){
     orientation: '정방향',
     meaning: (state.cat === 'newyear' ? ((CARD_EXTRA[c.id]||{}).ny || c.c1) : (c.c2[state.cat] || c.c1))
   }));
-  return {
-    stage: stage,
-    category: CATMETA[state.cat] ? CATMETA[state.cat].full : '',
-    theme: t.theme ? t.theme.t : '',
-    memo: (state.memo || '').slice(0, 300),
-    temperature: t.temp || null,
-    saju: {
-      pillars: pillars,
-      dayMaster: t.e.ch,
-      dayElement: t.e.elK,
-      yinYang: t.s.yin ? '음(陰)' : '양(陽)',
-      elements: elements,
-      sewoon: syYear + ' ' + GAN[syS] + ZHI[syB] + '(' + GAN_KR[syS] + ZHI_KR[syB] + ') · ' + EL_KR[GAN_EL[syS]] + ' 기운'
-    },
-    cards: cards
-  };
+  return Object.assign(base, { temperature: t.temp || null, cards: cards });
 }
 
 /* =========================================================
@@ -4674,6 +4729,38 @@ function aiApply(reading){
   }
 }
 
+/* 상세 만세력 · 타로 10장 — 계산된 표는 그대로 두고, 그 위에 소금이의 해설을 얹습니다.
+   응답에 없는 항목은 손대지 않으므로, 일부만 왔거나 실패하면 화면의 기본 문구가 그대로 남습니다. */
+function aiShow(id, txt){
+  const el = document.getElementById(id);
+  if(!el || !txt || !String(txt).trim()) return false;
+  el.innerHTML = aiHtml(withName(String(txt)));
+  el.hidden = false;
+  return true;
+}
+function aiHide(id){ const el = document.getElementById(id); if(el) el.hidden = true; }
+function aiManseApply(r){
+  if(!r) return;
+  if(aiShow('aiTopicAnswer', r.topicAnswer)){ aiHide('qaVerdict'); aiHide('qaBody'); }
+  if(aiShow('aiSipseong', r.sipseongNote)){ aiHide('tenWeapon'); aiHide('tenWeak'); }
+  if(aiShow('aiWorkMoney', r.workMoneyHealth)){ aiHide('tenWork'); aiHide('tenMoney'); aiHide('tenBody'); }
+  if(aiShow('aiSewoon', r.sewoonNote)){ aiHide('syGain'); aiHide('syWatch'); aiHide('syCat'); }
+  if(aiShow('aiRoutine', r.routineNote)){ aiHide('rtA'); aiHide('rtP'); aiHide('rtE'); aiHide('rtD'); }
+}
+function aiTarot10Apply(r){
+  if(!r) return;
+  aiShow('aiTarot10Over', r.overview);
+  if(Array.isArray(r.slots)){
+    r.slots.forEach(s=>{
+      const i = Number(s && s.slot);
+      if(!i || !s.text) return;
+      const el = $('#dcards .dcard[data-di="'+(i-1)+'"] .jt');
+      if(el) el.innerHTML = aiHtml(withName(String(s.text)));
+    });
+  }
+  aiShow('aiTarot10Advice', r.advice);
+}
+
 async function aiRequest(stage, ms){
   const body = aiPayload(stage);
   if(!AI.enabled || !AI.endpoint || !body) return null;
@@ -4705,7 +4792,7 @@ async function openReading(){
   if(LD.busy) return;
   buildReport();                      /* 리포트 뼈대를 미리 만들어 두고(화면에는 아직 안 보임) */
   ldOpen('free');
-  const reading = await aiRequest('free', 22000);
+  const reading = await aiRequest('free', 45000);
   if(LD.abort){ LD.abort = false; return; }   /* 읽는 동안 뒤로가기를 누르면 그대로 멈춥니다 */
   if(reading){ state.ai.free = reading; aiApply(reading); }
   await ldClose();
@@ -4720,10 +4807,56 @@ async function aiDeepen(){
   if(LD.busy) return;
   const token = state.ai.token;
   ldOpen('full');
-  const reading = await aiRequest('full', 22000);
+  const reading = await aiRequest('full', 45000);
   if(LD.abort){ LD.abort = false; return; }
   if(reading && token === state.ai.token){ state.ai.full = reading; aiApply(reading); }
   await ldClose();
+}
+
+/* 상세 만세력(990) — 해금되는 순간 사주를 깊이 읽습니다.
+   화면 전체를 가리지 않고 만세력 맨 위에 작은 안내만 띄우며, 실패하면 기존 문구 그대로 둡니다. */
+let AI_MANSE_BUSY = false;
+async function aiManseRead(){
+  if(!AI.enabled || !AI.endpoint) return;
+  if(!state.unlocked.saju) return;
+  if(state.ai.saju){ aiManseApply(state.ai.saju); return; }
+  if(!state.text || !state.text.M) return;
+  if(AI_MANSE_BUSY) return;
+  AI_MANSE_BUSY = true;
+  const note = $('#aiSajuNote'); if(note) note.hidden = false;
+  const token = state.ai.token;
+  const reading = await aiRequest('saju', 60000);
+  AI_MANSE_BUSY = false;
+  if(token !== state.ai.token) return;          /* 그사이 리포트를 다시 그렸으면 버립니다 */
+  if(note) note.hidden = true;
+  if(reading){
+    state.ai.saju = reading;
+    aiManseApply(reading);
+    Daily.write(state.cat, state.theme);       /* 같은 날 다시 열면 같은 문장으로 */
+  }
+}
+
+/* 타로 열 장(990) — 10장이 모두 놓이는 순간 열 자리를 하나의 이야기로 엮습니다. */
+let AI_TAROT_BUSY = false;
+async function aiTarot10Read(){
+  if(!AI.enabled || !AI.endpoint) return;
+  if(!state.unlocked.tarot) return;
+  const deep = state.deep || [];
+  if(deep.length < 10 || deep.some(d=>!d || !d.card)) return;
+  if(state.ai.tarot10){ aiTarot10Apply(state.ai.tarot10); return; }
+  if(AI_TAROT_BUSY) return;
+  AI_TAROT_BUSY = true;
+  const note = $('#aiTarotNote'); if(note) note.hidden = false;
+  const token = state.ai.token;
+  const reading = await aiRequest('tarot10', 82000);
+  AI_TAROT_BUSY = false;
+  if(token !== state.ai.token) return;
+  if(note) note.hidden = true;
+  if(reading){
+    state.ai.tarot10 = reading;
+    aiTarot10Apply(reading);
+    Daily.write(state.cat, state.theme);
+  }
 }
 
 /* =========================================================
@@ -4946,6 +5079,9 @@ function unlock(sku){
     : key==='tarot' ? '타로 10장 풀이를 열었어요'
     : '둘이 보는 궁합을 열었어요 · 상대방 생년월일을 넣어 주세요');
   if(key === 'all') aiDeepen();
+  /* 유료 상품별 소금이 심층 읽기 — 만세력은 해금 즉시, 타로는 열 장이 다 놓였으면 바로 */
+  if(key === 'saju' || key === 'all') aiManseRead();
+  if((key === 'tarot' || key === 'all') && nextSlot() < 0) aiTarot10Read();
 }
 
 /* =========================================================
