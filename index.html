@@ -151,6 +151,14 @@
   .theme[aria-pressed="true"]{border-color:var(--ink);border-width:1.5px;background:var(--white);box-shadow:2.5px 2.5px 0 rgba(28,28,28,.10)}
   .theme[aria-pressed="true"] .num{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:50%}
   .theme[aria-pressed="true"] .dot{border-color:var(--ink);background:radial-gradient(circle at 50% 50%,var(--ink) 0 45%,transparent 47%)}
+  /* 오늘 이미 뽑은 주제 — 카드 오른쪽에 작은 표시만 붙입니다 */
+  .theme .tb{flex:none;font-size:9px;letter-spacing:.01em;color:#8B857B;background:#F4F1EB;border-radius:99px;padding:3px 7px;white-space:nowrap;line-height:1.3}
+  .theme[aria-pressed="true"] .tb{background:#EFE9E1;color:var(--ink-2)}
+  /* STEP 3 위쪽 — 오늘 뽑은 카드를 다시 불러왔을 때의 부드러운 안내 */
+  .daily-note{display:flex;align-items:flex-start;gap:7px;margin:0 0 13px;padding:10px 12px;
+    border:1px dashed #DDD6CB;border-radius:13px;background:#FBF9F6;
+    font-size:11px;line-height:1.62;color:#837C71;letter-spacing:-.005em}
+  .daily-note svg{width:12px;height:12px;flex:none;margin-top:2.5px;color:var(--taupe-d)}
 
   /* ---------- form ---------- */
   .form{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--radius);padding:16px 15px 6px;margin-top:10px;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.06)}
@@ -2714,6 +2722,7 @@ function buildThemes(){
     '<button class="theme" data-k="'+t.k+'" aria-pressed="'+(state.theme===t.k)+'">'+
       '<span class="num">'+greek[i]+'</span>'+
       '<span class="tx"><span class="tt">'+t.t+'</span><span class="ts">'+t.s+'</span></span>'+
+      (Daily.has(state.cat, t.k) ? '<span class="tb">오늘 뽑음</span>' : '')+
       '<span class="dot"></span></button>'
   ).join('');
   $$('.theme',wrap).forEach(b=>b.addEventListener('click',()=>{
@@ -3585,14 +3594,31 @@ function tenSection(M, e){
       '</div>');
 }
 
+/* 같은 주제를 다시 열었을 때는 그날 뽑아 둔 열 장과 남은 덱을 그대로 깔아 줍니다. */
+let PENDING_DEEP = null;
 /* 열 자리를 모두 빈자리로 두고, 78장 덱에서 1번 자리부터 열 장을
    사용자가 한 장씩 직접 눌러 뽑습니다. (STEP 2의 세 장은 위 무료 리포트에만 씁니다.) */
 function dealDeep(){
   const pos = DEEP_POS[state.cat] || DEEP_POS.love;
-  const pile = CARDS.slice();
+  let pile = CARDS.slice();
   for(let i=pile.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [pile[i],pile[j]]=[pile[j],pile[i]]; }
+  let slots = pos.map(p=>({ t:p.t, l:p.l, card:null, open:false }));
+  const saved = PENDING_DEEP; PENDING_DEEP = null;
+  if(saved){
+    if(Array.isArray(saved.pile) && saved.pile.length){
+      const rest = saved.pile.map(cardById).filter(Boolean);
+      if(rest.length) pile = rest;
+    }
+    if(Array.isArray(saved.deep)){
+      slots = slots.map((d,i)=>{
+        const v = saved.deep[i];
+        const c = (v && v.card) ? cardById(v.card) : null;
+        return { t:d.t, l:d.l, card:c, open:!!(c && v && v.open) };
+      });
+    }
+  }
   state.drawPile = pile;                       // 78장 덱 — 누를 때마다 한 장씩 빠집니다
-  return pos.map(p=>({ t:p.t, l:p.l, card:null, open:false }));
+  return slots;
 }
 function nextSlot(){
   return state.deep.findIndex(d=>!d.card);
@@ -3706,6 +3732,7 @@ function drawOne(quiet){
   }
   const deckBox = $('#deepDeck'); if(deckBox) deckBox.innerHTML = deckHTML();
   syncTarotChrome();
+  Daily.write(state.cat, state.theme);        /* 오늘 뽑은 열 장도 그대로 기억해 둡니다 */
   /* 다음 빈자리 표시를 옮겨 줌 */
   const nx = nextSlot();
   $$('#spread .sc.empty').forEach(el=>el.classList.toggle('hot', Number(el.dataset.di) === nx));
@@ -3873,7 +3900,83 @@ function flowTemperature(s, c1, c2, c3, cat){
   return Math.round(Math.max(38, Math.min(94, raw)));
 }
 
+/* =========================================================
+   같은 주제는 하루 한 번 — 오늘 뽑은 카드를 브라우저에만 남겨 두었다가 그대로 다시 보여 줍니다
+   · 키: sgd_daily_날짜_카테고리_주제 (날짜는 보는 사람 기기 기준 YYYY-MM-DD)
+   · 저장하는 것은 카드 이름표(id)와 자리뿐이고, 이름·생년월일·메모는 담지 않습니다
+   · localStorage 를 막아 둔 브라우저에서도 그냥 새로 뽑기로 동작하도록 모두 try/catch 로 감쌈
+   ========================================================= */
+const DAILY_PREFIX = 'sgd_daily_';
+function cardById(id){ return CARDS.find(c=>c.id === id) || null; }
+const Daily = {
+  day(){
+    const d = new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  },
+  key(cat, theme){ return DAILY_PREFIX + this.day() + '_' + cat + '_' + theme; },
+  read(cat, theme){
+    if(!cat || !theme) return null;
+    try{
+      const raw = localStorage.getItem(this.key(cat, theme));
+      if(!raw) return null;
+      const o = JSON.parse(raw);
+      return (o && Array.isArray(o.picked) && o.picked.length === 3) ? o : null;
+    }catch(e){ return null; }
+  },
+  has(cat, theme){ return !!this.read(cat, theme); },
+  /* 결과 화면(STEP 3)에 들어선 순간의 세 장 · 열 장 · 남은 덱을 남깁니다. */
+  write(cat, theme){
+    if(!cat || !theme || !state.picked || state.picked.length !== 3) return;
+    const base = {
+      v:1, day:this.day(), cat:cat, theme:theme,
+      picked: state.picked.map(c=>c.id),
+      deep: (state.deep||[]).map(d=>({ card: d.card ? d.card.id : null, open: !!d.open })),
+      pile: (state.drawPile||[]).map(c=>c.id)
+    };
+    try{
+      localStorage.setItem(this.key(cat, theme), JSON.stringify(base));
+    }catch(e){ return; }
+    /* 소금이가 다듬은 문장도 함께 두면 다시 열었을 때 같은 문장으로 보입니다. (자리가 모자라면 이 부분만 건넘) */
+    try{
+      if(state.ai && state.ai.free){
+        const withAi = Object.assign({}, base, { ai: state.ai.free });
+        localStorage.setItem(this.key(cat, theme), JSON.stringify(withAi));
+      }
+    }catch(e){}
+  },
+  /* 지난 날짜에 쌓인 기록은 지웁니다 — 기준은 언제나 '오늘' 하나뿐이라서 */
+  prune(){
+    try{
+      const head = DAILY_PREFIX + this.day() + '_';
+      const kill = [];
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf(DAILY_PREFIX) === 0 && k.indexOf(head) !== 0) kill.push(k);
+      }
+      kill.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+    }catch(e){}
+  }
+};
+
+let RESTORED = false;   /* 이번 리포트가 오늘 뽑아 둔 카드를 되살린 것인지 */
+/* STEP 1에서 오늘 이미 뽑은 주제를 다시 골랐을 때 — STEP 2를 건너뛰고 바로 결과로 */
+function restoreDaily(saved){
+  const cards = saved.picked.map(cardById);
+  if(cards.length !== 3 || cards.some(c=>!c)) return false;
+  state.picked = cards;
+  PENDING_DEEP = saved;                 /* 열 장·남은 덱도 그날 그대로 */
+  RESTORED = true;
+  buildReport();
+  state.unlocked = {saju:false, tarot:false, third:false, compat:false};
+  if(saved.ai && typeof saved.ai === 'object'){ state.ai.free = saved.ai; aiApply(saved.ai); }
+  go('s3');
+  toast('오늘 뽑은 카드를 다시 불러왔어요');
+  return true;
+}
+
 function buildReport(){
+  const dailyNote = RESTORED ? '<p class="daily-note"><svg><use href="#refresh"/></svg><span>같은 주제는 하루에 한 번만 볼 수 있어요 · 오늘 뽑은 카드를 다시 불러왔어요</span></p>' : '';
+  RESTORED = false;
   const cat = state.cat;
   const theme = THEMES[cat].find(t=>t.k===state.theme) || THEMES[cat][0];
   const b = birthSolar() || {y:state.y, m:state.m, d:state.d};
@@ -3925,6 +4028,7 @@ function buildReport(){
       '<h2 class="r-title">'+nameTagHTML()+'의 '+CATMETA[cat].full+'</h2>'+
       '<p class="r-meta">'+meta+'</p>'+
     '</div>'+
+    dailyNote+
 
     '<div class="temp-strip">'+
       '<div class="meter"><span class="mt">지금의 온도</span><span class="bar"><span class="fill" id="tempFill" style="width:'+temp+'%"></span></span><span class="val">'+temp+'</span></div>'+
@@ -4096,9 +4200,11 @@ function buildReport(){
       toast('요약을 길게 눌러 복사해 주세요');
     }
   });
+  /* 같은 주제는 하루 한 번 — '다시 뽑기'는 다른 주제를 고르는 STEP 1로 돌려보냅니다. */
   $('#againBtn').addEventListener('click', ()=>{
     state.unlocked = {saju:false, tarot:false, third:false, compat:false};
-    go('s2'); buildDeck(); window.scrollTo({top:0,behavior:'auto'});
+    go('s1');
+    toast('다른 주제를 고르면 새로 뽑을 수 있어요');
   });
 }
 
@@ -4603,6 +4709,7 @@ async function openReading(){
   if(LD.abort){ LD.abort = false; return; }   /* 읽는 동안 뒤로가기를 누르면 그대로 멈춥니다 */
   if(reading){ state.ai.free = reading; aiApply(reading); }
   await ldClose();
+  Daily.write(state.cat, state.theme);   /* 오늘 이 주제의 세 장을 기억해 둡니다 */
   go('s3');
 }
 
@@ -4853,6 +4960,8 @@ function curStep(){
 }
 /* id: 's0'|'s1'|'s2'|'s3' · fromPop=true면 popstate가 이미 히스토리를 되감았으니 다시 쌓지 않습니다 */
 function go(id, fromPop){
+  /* STEP 1에 들어올 때마다 '오늘 뽑음' 배지를 지금 상태로 다시 칠합니다 */
+  if(id === 's1') buildThemes();
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
   ['dock0','dock1','dock2','dock3'].forEach(d=>$('#'+d).classList.remove('is-on'));
   if(id==='s0') $('#dock0').classList.add('is-on');
@@ -4885,6 +4994,7 @@ function init(){
   buildCats(); buildThemes(); buildDates(); bindSels(); syncCopy();
   read1(); validate0(); validate1(); paintName();
   buildDeck();
+  Daily.prune();
   history.replaceState({step:'s0'}, '', '#s0');
   go('s0', true);
 
@@ -4901,7 +5011,10 @@ function init(){
   });
   $('#goCards').addEventListener('click', ()=>{
     if($('#goCards').disabled) return;
-    read1(); go('s2'); buildDeck();
+    read1();
+    const saved = Daily.read(state.cat, state.theme);
+    if(saved && restoreDaily(saved)) return;      /* 오늘 이미 뽑은 주제면 바로 결과로 */
+    go('s2'); buildDeck();
   });
   $('#goReading').addEventListener('click', ()=>{
     if($('#goReading').disabled) return;
