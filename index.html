@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=no">
-<title>소금당 素金堂 · 사주타로 리포트 (990~2,900원)</title>
+<title>소금당 素金堂 · 사주타로 리포트 (모두 990원)</title>
 <style>
   /* 고운돋움(Gowun Dodum) 한 서체로 제목·본문 통일 — 문서 전체 글자 + KS X 1001 상용 한글 2,350자를 담은 서브셋을 내장(오프라인·이름 입력 대비).
      고운돋움에 없는 한자 등만 'Sogeumdang Hanja'(Noto Sans KR 서브셋)로 보충합니다. */
@@ -692,6 +692,29 @@
   .shop-card.is-open .on{display:block}
   .shop-note{font-size:9.5px;line-height:1.75;color:#A9A49C;text-align:center;margin:10px 4px 0;letter-spacing:.01em}
   .shop-note b{color:var(--taupe-d);font-weight:400}
+  /* 카드가 3장일 때(상대가 없는 주제) — 한 줄에 셋을 나란히, 4장일 때는 2×2 */
+  .shop.n3{grid-template-columns:repeat(3,1fr);gap:7px}
+  .shop.n3 .shop-card{padding:6px 6px 11px;border-radius:15px 13px 15px 14px}
+  .shop.n3 .shop-card .ic{margin:0 -1px 2px}
+  .shop.n3 .shop-card b{font-size:11px;line-height:1.42;letter-spacing:-.01em}
+  .shop.n3 .shop-card .ds{font-size:8.5px;line-height:1.5;margin-top:3px}
+  .shop.n3 .shop-card .bd{right:5px;top:5px;font-size:8px;padding:1.5px 5px 1px;border-width:1.1px}
+  .shop.n3 .shop-card .on{left:5px;top:5px;font-size:7.5px;padding:1.5px 5px 1px}
+
+  /* 무료 세 장이 끝나는 자리 — 답을 다 주지 않고 남기는 티저 */
+  .teaser-lock{position:relative;display:block;margin-top:12px;padding:15px 15px 14px;
+    background:linear-gradient(180deg,#FFF8F2 0%,var(--white) 58%);
+    border:1.5px solid var(--ink);border-radius:22px 19px 22px 20px;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.055);
+    overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .teaser-lock .tl-tag{display:inline-block;font-size:9px;letter-spacing:.08em;color:var(--ink);background:var(--peach-l);border:1.2px solid var(--peach);border-radius:99px;padding:3px 9px}
+  .teaser-lock .tl-q{font-family:var(--hand);font-size:15.5px;line-height:1.7;color:var(--ink);letter-spacing:.002em;margin:11px 0 0}
+  /* 흐린 미리보기 — filter:blur 대신 글자를 투명하게 두고 그림자만 번지게 해 iOS WebKit에서도 안전하게 */
+  .teaser-lock .tl-blur{margin-top:9px;font-size:12.5px;line-height:1.95;color:transparent;user-select:none;pointer-events:none;
+    text-shadow:0 0 3px rgba(40,36,32,.62), 0 0 7px rgba(40,36,32,.5), 0 1px 9px rgba(40,36,32,.32)}
+  .teaser-lock .tl-open{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;padding-top:11px;
+    border-top:1px dashed #DDD8CF;font-size:10.5px;letter-spacing:.02em;color:var(--ink);line-height:1.5}
+  .teaser-lock .tl-open svg{flex:none;width:11px;height:11px;color:var(--taupe-d)}
+  .teaser-lock .tl-open b{font-weight:700}
   .lock-wrap{display:none}
   .lock-wrap.is-on{display:block;margin-top:4px}
 
@@ -825,7 +848,7 @@ window.SOGEUMDANG_AI = Object.assign({
       <span class="m mH"></span>
       <div class="bt">
         <b>소금당 <em style="font-family:var(--sans);font-style:normal;font-weight:400;font-size:12px;letter-spacing:.06em;color:#8A6E5B">素金堂</em></b>
-        <span>SAJU &amp; TAROT · 990~2,900</span>
+        <span>SAJU &amp; TAROT · 990</span>
       </div>
     </div>
     <div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i></div>
@@ -896,7 +919,7 @@ window.SOGEUMDANG_AI = Object.assign({
       </div>
 
       <h1 style="margin-top:24px">오늘은 어떤 이야기를<br>꺼내 볼까요.</h1>
-      <p class="sub">매일 <b>카드 세 장 해석</b>은 무료. <b>만세력 여덟 글자</b>와 <b>카드 열 장</b>은 각 990원, <b>속마음까지 전체</b>는 2,900원이에요.</p>
+      <p class="sub">매일 <b>카드 세 장 해석</b>은 무료. <b>만세력 여덟 글자</b>·<b>카드 열 장</b>·<b>둘 사이 궁합</b>·<b>속마음</b>은 필요한 것만 각 990원이에요.</p>
 
       <div class="sec-label"><b>1. 어떤 고민인가요</b><span>하나만</span></div>
       <div class="cats" id="cats"></div>
@@ -959,9 +982,9 @@ window.SOGEUMDANG_AI = Object.assign({
   </div>
 
   <div class="dock" id="dock3">
-    <div class="prow"><span class="price">2,900<small>원</small></span><span class="pmeta">전체 한 번에 · 광고 없음</span></div>
-    <button class="btn" id="openPaywall">전체 리포트 열기 · 2,900원</button>
-    <div class="note">① 만세력 ② 타로 10장 ③ 속마음 · 둘 사이 궁합은 따로 990원</div>
+    <div class="prow"><span class="price">990<small>원</small></span><span class="pmeta">필요한 풀이만 골라 보기 · 광고 없음</span></div>
+    <button class="btn" id="openPaywall">풀이 메뉴 보기 · 모두 990원</button>
+    <div class="note">만세력 · 타로 10장 · 궁합 · 속마음 모두 990원</div>
   </div>
 </div>
 
@@ -971,29 +994,28 @@ window.SOGEUMDANG_AI = Object.assign({
   <div class="sh-top">
     <span class="m mA"></span>
     <div>
-      <h3 id="sheetTitle">전체 리포트 · 2,900원</h3>
-      <p class="sh-sub" id="sheetSub">만세력 여덟 글자와 타로 열 장, 속마음과 골든타임까지 한 번에 봐 드려요.</p>
+      <h3 id="sheetTitle">리포트 열기 · 990원</h3>
+      <p class="sh-sub" id="sheetSub">필요한 풀이만 골라 990원에 열어 드려요.</p>
     </div>
   </div>
   <ul class="inc" id="sheetInc"></ul>
   <div class="split" id="sheetSplit">
     <div class="srow free"><b>무료</b><span>매일 카드 3장 해석(Ⅰ·Ⅱ·Ⅲ) · 일주 맛보기</span></div>
-    <div class="srow paid"><b>2,900원</b><span>① 만세력 8글자 · ② 타로 10장 · ③ 속마음·골든타임</span></div>
+    <div class="srow paid"><b>990원</b><span>고른 풀이 하나 · 광고 없이 한 번에</span></div>
   </div>
-  <p class="paynote2" id="sheetComboNote" hidden>①·②만 따로 열면 990원 + 990원 = 1,980원이에요. ③까지 한 번에 2,900원으로 열려요.</p>
-  <div class="pricebox"><span class="pl">총 결제 금액</span><span class="pr"><span id="sheetPriceNum">2,900</span><small>원</small></span></div>
+  <div class="pricebox"><span class="pl">총 결제 금액</span><span class="pr"><span id="sheetPriceNum">990</span><small>원</small></span></div>
 
   <div id="payStep1">
     <div class="payopts">
       <button class="paybtn" id="payToss"><b>토스 송금링크로 보내기</b><span id="payTossState">연결 예정</span></button>
       <button class="paybtn" id="payKakao"><b>카카오페이 송금링크로 보내기</b><span id="payKakaoState">연결 예정</span></button>
     </div>
-    <p class="paynote2" id="sheetPayNote">계좌번호는 받지 않아요. 송금링크로만 2,900원을 보내 주세요.</p>
+    <p class="paynote2" id="sheetPayNote">계좌번호는 받지 않아요. 송금링크로만 990원을 보내 주세요.</p>
   </div>
 
   <div id="payStep2" hidden>
     <div class="paydone">
-      <b id="sheetPayDoneTitle">2,900원을 보내 주세요</b>
+      <b id="sheetPayDoneTitle">990원을 보내 주세요</b>
       <p>송금링크로 보낸 뒤, 보내신 분 이름을 적어 주세요. 확인되면 리포트가 열립니다.</p>
     </div>
     <input class="payinput" id="payerName" maxlength="20" placeholder="입금자명 (예: 김소금)">
@@ -1007,7 +1029,7 @@ window.SOGEUMDANG_AI = Object.assign({
   </div>
   <button class="btn ghost" id="demoUnlock">미리보기(데모)로 먼저 열어보기</button>
   <button class="close" id="closeSheet">다음에 볼게요</button>
-  <p class="paynote" id="sheetFootNote">2,900원 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요</p>
+  <p class="paynote" id="sheetFootNote">990원 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요</p>
 </div>
 
 <div class="loading" id="loading" hidden aria-live="polite" aria-busy="true">
@@ -1039,9 +1061,9 @@ window.SOGEUMDANG_AI = Object.assign({
    ========================================================= */
 const THEMES = {
   love: [
-    {k:'sum',   t:'지금 썸, 계속 가도 될까?',   s:'애매한 온도가 요즘 제일 궁금하다면', m:'3주 전부터 답장이 느려졌어요'},
-    {k:'mind',  t:'그 사람 속마음 & 연락운',    s:'왜 읽씹인지, 언제 연락 올지', m:'먼저 연락을 안 해요'},
-    {k:'fight', t:'연애 중 갈등 · 권태기',      s:'같은 말로 또 싸운 그 사이', m:'같은 일로 이번 달에 세 번 싸웠어요'},
+    {k:'sum',   p:1, t:'지금 썸, 계속 가도 될까?',   s:'애매한 온도가 요즘 제일 궁금하다면', m:'3주 전부터 답장이 느려졌어요'},
+    {k:'mind',  p:1, t:'그 사람 속마음 & 연락운',    s:'왜 읽씹인지, 언제 연락 올지', m:'먼저 연락을 안 해요'},
+    {k:'fight', p:1, t:'연애 중 갈등 · 권태기',      s:'같은 말로 또 싸운 그 사이', m:'같은 일로 이번 달에 세 번 싸웠어요'},
     {k:'time',  t:'올해 내 연애 · 결혼 타이밍', s:'내 사람은 언제, 어떤 모습으로', m:'올해 안에 결혼하고 싶어요'}
   ],
   work: [
@@ -1073,6 +1095,31 @@ const CATMETA = {
            memo:'지금 상황 한 줄', slots:['지금의 흐름','돈의 자리','조언']},
   estate: {label:'부동산', full:'부동산운',  partner:'함께 사는 사람이 있나요?', ph:'예) 내년 봄에 이사 생각 중이에요',
            memo:'지금 상황 한 줄', slots:['지금의 흐름','시장의 셈','조언']}
+};
+
+/* 무료 세 장이 끝나는 자리에 남기는 티저 — 답을 다 주지 않고 궁금증만 남깁니다.
+   q는 질문 한 줄, b는 불러 처리되는 미리보기 두 줄입니다. */
+const TEASER = {
+  love: {
+    q:'지금 흐름에서 가장 조심해야 할 시기와, 그 사람이 말하지 않은 이유는…',
+    b:'…이번 달 말에서 다음 달 초로 넘어가는 구간, 답장이 한 박자 늦어지는 자리가 와요. 마음이 식어서가 아니라 그 사람 안에서 정리하는 중이라, 재촉하면 오히려 문이 닫혀요.'
+  },
+  work: {
+    q:'지금 자리에서 가장 조심해야 할 시기와, 윗사람이 말하지 않은 판단은…',
+    b:'…분기가 마무리되는 무렵, 결정이 한 번 뒤집히는 구간이 있어요. 실력보다 타이밍이 크게 작용하니 서두르지 않는 쪽이 유리해요.'
+  },
+  money: {
+    q:'이번 달 가장 크게 새는 곳과, 막아야 할 결정적인 이유는…',
+    b:'…고정지출보다 작은 반복 결제들이 합쳐져 새는 구조예요. 한 항목만 정리해도 다음 달 숫자가 눈에 보이게 달라져요.'
+  },
+  estate: {
+    q:'지금 조건에서 놓치면 가장 아쉬운 시기와, 결정적인 이유는…',
+    b:'…조건이 한 번 바뀌는 구간이 있어요. 지금 보는 매물 중 하나가 그 뒤 기준이 되니, 서두르기보다 순서를 정하는 쪽이 좋아요.'
+  },
+  newyear: {
+    q:'2027년에 가장 조심해야 할 시기와, 그 결정적인 이유는…',
+    b:'…상반기보다 하반기에 판이 한 번 바뀌어요. 그때 무엇을 남겨 두느냐가 한 해 전체의 방향을 정해요.'
+  }
 };
 
 const CARDS = [
@@ -2652,10 +2699,13 @@ const state = {
   name:'', cat:'newyear', theme:null, cal:'solar', solar:null,
   y:null, m:null, d:null, hour:null, noTime:false, leap:false,
   memo:'', cpy:null, cpm:null, cpd:null, cpNoTime:false, cpthour:null,
-  picked:[], deck:[], drawPile:[], deep:[], unlocked:{saju:false, tarot:false, third:false, compat:false}, info:null, text:null
+  picked:[], deck:[], drawPile:[], deep:[], unlocked:{saju:false, tarot:false, compat:false, mind:false}, info:null, text:null
 };
 
-function allOpen(){ return !!(state.unlocked.saju && state.unlocked.tarot && state.unlocked.third); }
+/* 유료 풀이를 하나라도 열었는지 — 잠금 영역·요약 카드를 보여 줄 기준 */
+function anyPaid(){ return !!(state.unlocked.saju || state.unlocked.tarot || state.unlocked.compat || state.unlocked.mind); }
+/* '상대방 속마음 보기'(990원)는 연애운에서 상대가 있는 주제일 때만 — 솔로·새 인연 주제에는 3장만 */
+function hasMind(){ return state.cat === 'love' && !!((THEMES.love.find(t=>t.k===state.theme))||{}).p; }
 
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -3326,7 +3376,7 @@ function wj(w, hanja, a, b){ return w + (hanja ? '('+hanja+')' : '') + josa(w, a
 function compatEmpty(){
   return '<p class="compat-empty">상대방 생년월일을 고르면 두 사람의 궁합이 여기에 펼쳐져요. 내 일주와 상대의 일주를 나란히 놓고, 오행과 일지가 어떻게 만나는지 봐 드려요.</p>';
 }
-/* 두 사람의 사주를 나란히 놓고 오행·일간·일지를 견줍니다. 2,900원 전체 리포트에는 들어가지 않는 단독 상품이에요. */
+/* 두 사람의 사주를 나란히 놓고 오행·일간·일지를 견줍니다. 다른 990원 풀이와 별개인 단독 상품이에요. */
 function compatReading(){
   const t = state.text || {};
   const M = t.M, e = t.e;
@@ -3362,7 +3412,7 @@ function compatReading(){
     '<p class="body">내 일간 '+hl(e.kr+'('+e.ch+') '+EL_KR[e.el])+' 기운과 상대 일간 '+hl(pe.kr+'('+pe.ch+') '+EL_KR[pe.el])+' 기운은 '+hl(R.tag)+' 짝이에요. '+R.speed+'</p>'+
     '<p class="body">일지 '+hl(ZHI_KR[M.day.b]+'('+ZHI[M.day.b]+')')+'과 '+hl(ZHI_KR[P.day.b]+'('+ZHI[P.day.b]+')')+'는 '+ZHI_REL_NOTE[zr]+' '+R.talk+'</p>'+
     '<p class="body">'+R.care+'</p>'+
-    '<p class="body" style="font-size:10px;line-height:1.75;color:#A9A49C;margin-top:9px">궁합은 두 사람의 사주에서 일주·일간·일지와 오행으로 봤어요. 전체 리포트(2,900원)와는 별도 상품입니다.</p>';
+    '<p class="body" style="font-size:10px;line-height:1.75;color:#A9A49C;margin-top:9px">궁합은 두 사람의 사주에서 일주·일간·일지와 오행으로 봤어요. 다른 풀이와는 별도 상품입니다.</p>';
 }
 /* 받침에 따른 '로/으로' — ㄹ 받침(술)은 '로' */
 function roJosa(w){
@@ -3818,16 +3868,14 @@ function shopCard(o){
 }
 function paintShopCards(){
   $$('.shop-card').forEach(b=>{
-    const sku = b.dataset.sku;
-    b.classList.toggle('is-open', sku === 'all' ? allOpen() : !!state.unlocked[sku]);
+    b.classList.toggle('is-open', !!state.unlocked[b.dataset.sku]);
   });
 }
 /* 아직 안 연 카드는 결제 시트를, 이미 연 카드는 그 내용으로 데려다 줍니다. */
 function bindShop(){
   $$('.shop-card').forEach(b=>b.addEventListener('click', ()=>{
     const sku = b.dataset.sku, to = b.dataset.to;
-    const open = sku === 'all' ? allOpen() : !!state.unlocked[sku];
-    if(open && to){
+    if(state.unlocked[sku] && to){
       const t = $('#'+to);
       if(t){ t.classList.add('is-on'); t.scrollIntoView({behavior:'smooth', block:'start'}); return; }
     }
@@ -3978,7 +4026,7 @@ function restoreDaily(saved){
   if(cards.length !== 3 || cards.some(c=>!c)) return false;
   state.picked = cards;
   PENDING_DEEP = saved;                 /* 열 장·남은 덱도 그날 그대로 */
-  state.unlocked = {saju:false, tarot:false, third:false, compat:false};
+  state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
   RESTORED = true;
   buildReport();
   /* 저장해 둔 소금이 문장 — 새 형식({free,full,saju,tarot10})과 예전 형식(풀이 하나) 모두 받습니다. */
@@ -3986,7 +4034,7 @@ function restoreDaily(saved){
     const A = saved.ai;
     if(A.sajuLine || A.cards){ state.ai.free = A; aiApply(A); }
     if(A.free){ state.ai.free = A.free; aiApply(A.free); }
-    if(A.full){ state.ai.full = A.full; if(state.unlocked.third) aiApply(A.full); }
+    if(A.full){ state.ai.full = A.full; if(state.unlocked.mind) aiApply(A.full); }
     if(A.saju){ state.ai.saju = A.saju; if(state.unlocked.saju) aiManseApply(A.saju); }
     if(A.tarot10){ state.ai.tarot10 = A.tarot10; aiTarot10Apply(A.tarot10); }
   }
@@ -4037,9 +4085,10 @@ function buildReport(){
   const patternBody = (e.caution[cat] || e.caution.love) + ' 세 장 중 Ⅲ번 자리(' + c3.name + ')가 이 패턴을 조언 쪽에서 한 번 더 짚었어요. ' + P3_CLOSE[cat];
   const slots = CATMETA[cat].slots;
   const keywords = [c1.kw, c2.kw, e.elK+'의 결'];
-  const lkSaju = !state.unlocked.saju, lkTarot = !state.unlocked.tarot, lkThird = !state.unlocked.third;
-  const anyOn = !!(state.unlocked.saju || state.unlocked.tarot || state.unlocked.third);
-  const syCard = shopCard({sku:'all', to:'lockWrap', img:'newyear', tone:'#F7E2C5', title:'토탈 운세', ds:'타로 10장 · 만세력 · 심층 전체', bd:'2,900원'});
+  const lkSaju = !state.unlocked.saju, lkTarot = !state.unlocked.tarot, lkMind = !state.unlocked.mind;
+  const anyOn = anyPaid();
+  const mindOn = hasMind();
+  const teaserOff = state.unlocked.tarot || state.unlocked.mind;
 
   state.deep = dealDeep();
 
@@ -4080,6 +4129,15 @@ function buildReport(){
       fcardHTML('Ⅲ', slots[2], c3, c3.c3, 'aiCard3')+
     '</section>'+
 
+    /* 무료 세 장이 끝나는 자리 — 답을 다 주지 않고 남기는 한 줄 */
+    (teaserOff ? '' :
+    '<div class="teaser-lock" id="freeTeaser" role="button" tabindex="0" aria-label="990원 심층 풀이 메뉴로 이동">'+
+      '<span class="tl-tag">여기서 끊기 아쉬운 한 가지</span>'+
+      '<p class="tl-q">'+(TEASER[cat]||TEASER.love).q+'</p>'+
+      '<p class="tl-blur" aria-hidden="true">'+(TEASER[cat]||TEASER.love).b+'</p>'+
+      '<span class="tl-open"><svg><use href="#lock"/></svg><span><b>990원 심층 풀이</b>에서 바로 열려요</span></span>'+
+    '</div>')+
+
     '<section class="share-block">'+
       '<div class="sh-top"><span class="m mA"></span><div class="sh-c">'+
         '<div class="sh-t">공유 카드 저장 · 친구에게 보내기</div>'+
@@ -4092,17 +4150,17 @@ function buildReport(){
     '</section>'+
 
     '<section class="deep-sec" id="deepSec">'+
-      '<div class="sechead"><span class="st"><svg><use href="#sparkle"/></svg>심화 리포트</span><span class="sm">990원부터 · 전체 2,900원</span></div>'+
-      '<div class="shop">'+
+      '<div class="sechead"><span class="st"><svg><use href="#sparkle"/></svg>심화 리포트</span><span class="sm">모두 990원 · 필요한 풀이만</span></div>'+
+      '<div class="shop '+(mindOn?'n4':'n3')+'">'+
         shopCard({sku:'tarot',  to:'lockTarot',  img:'tarot',  tone:'#F6ECCE', title:'타로 10장 심층', ds:'열 자리로 나눠 읽는 열 장', bd:'990원'})+
         shopCard({sku:'saju',   to:'lockSaju',   img:'saju',   tone:'#EADECD', title:'내 사주 만세력', ds:'여덟 글자 · 오행 · 세운', bd:'990원'})+
-        shopCard({sku:'compat', to:'lockCompat', img:'compat', tone:'#F7D8C6', title:'둘이 보는 궁합', ds:'단독 · 전체 리포트 미포함', bd:'990원'})+
-        syCard+
+        shopCard({sku:'compat', to:'lockCompat', img:'compat', tone:'#F7D8C6', title:'둘이 보는 궁합', ds:'단독 · 다른 풀이와 따로', bd:'990원'})+
+        (mindOn ? shopCard({sku:'mind', to:'lockMind', img:'mind', tone:'#FCE9E2', title:'상대방 속마음 보기', ds:'속마음 · 좋은 날 · 조심할 패턴', bd:'990원'}) : '')+
       '</div>'+
       '<p class="shop-note">소금이가 더 깊이 봐 둔 부분이에요. 카드를 누르면 결제·해금 시트가 열려요.</p>'+
     '</section>'+
 
-    '<div class="lock-wrap'+(allOpen()?' unlocked':'')+(anyOn?' is-on':'')+'" id="lockWrap">'+
+    '<div class="lock-wrap'+(anyOn?' is-on':'')+'" id="lockWrap">'+
 
       /* 1. 만세력 8글자 — 990원 */
       '<div class="lock-block'+(lkSaju?'':' unlocked')+'" id="lockSaju">'+
@@ -4133,10 +4191,11 @@ function buildReport(){
         '<span class="grad"></span>'+
       '</div>'+
 
-      /* 3. 속마음 · 골든타임 · 조심할 패턴 — 2,900원 전체 */
-      '<div class="lock-block'+(lkThird?'':' unlocked')+'" id="lockThird">'+
+      /* 3. 상대방 속마음 — 990원 (연애운에서 상대가 있는 주제에만) */
+      (mindOn ?
+      '<div class="lock-block'+(lkMind?'':' unlocked')+'" id="lockMind">'+
         '<p class="ai-note" id="aiDeepNote" hidden>소금이가 이 부분을 한 번 더 읽고 있어요…</p>'+
-        '<div class="lh"><span class="no">3</span><span class="lt">속마음 · 골든타임 · 조심할 패턴<span class="ls">'+(cat==='newyear'?'세 장을 겹친 마음 · 2027년의 달 · 반복되는 선택 습관':'세 장을 겹친 마음 · 2주 안의 좋은 날 · 반복되는 선택 습관')+'</span></span></div>'+
+        '<div class="lh"><span class="no">3</span><span class="lt">상대방 속마음<span class="ls">세 장을 겹친 그 사람의 마음 · 2주 안의 좋은 날 · 반복되는 선택 습관</span></span></div>'+
 
         '<div class="lsub">'+
           '<div class="lsub-h">가. '+heads[0][0]+'</div>'+
@@ -4156,11 +4215,13 @@ function buildReport(){
           '<p class="lock-body" id="aiPattern">'+patternBody+'</p>'+
         '</div>'+
 
-        '<p class="lock-note">아래 ‘전체 리포트 열기 · 2,900원’<br>버튼으로 ①·②까지 함께 열려요.</p>'+
-      '</div>'+
+        '<div class="lock-cta"><button class="btn" data-sku="mind">상대방 속마음 보기 · 990원</button><p>속마음 · 좋은 날 · 조심할 패턴까지</p></div>'+
+        '<span class="seal"><svg><use href="#lock"/></svg>990</span>'+
+        '<span class="grad"></span>'+
+      '</div>' : '')+
     '</div>'+
 
-    /* 궁합 — 위 ①·②·③과 분리된 단독 상품 (전체 2,900원에 포함되지 않음) */
+    /* 궁합 — 위 세 풀이와 분리된 단독 상품 */
     '<section class="compat-sec'+(state.unlocked.compat?' is-on':'')+'" id="compatSec">'+
       '<div class="sechead"><span class="st"><svg><use href="#sparkle"/></svg>둘이 보는 궁합</span><span class="sm">990원 · 단독 상품</span></div>'+
       '<div class="lock-block compat unlocked" id="lockCompat">'+
@@ -4187,7 +4248,7 @@ function buildReport(){
       '</span>'+
     '</a>'+
 
-    '<div id="summaryCard" style="display:'+(allOpen()?'block':'none')+'">'+
+    '<div id="summaryCard" style="display:'+(anyOn?'block':'none')+'">'+
     '<section class="summary">'+
       '<div class="in">'+
         '<span class="m mH"></span>'+
@@ -4218,6 +4279,13 @@ function buildReport(){
   paintShopCards();
   bindShare();
 
+  /* 무료 끝 티저 — 누르면 990원 풀이 메뉴로 데려갑니다 */
+  const teaser = $('#freeTeaser');
+  if(teaser) teaser.addEventListener('click', ()=>{
+    const d = $('#deepSec');
+    if(d) d.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
   $('#copyBtn').addEventListener('click', ()=>{
     const txt = '소금당 素金堂 · '+CATMETA[cat].full+'\n'+HEADLINE[theme.k].replace('|',' ')+'\n#'+keywords.join(' #');
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -4228,7 +4296,7 @@ function buildReport(){
   });
   /* 같은 주제는 하루 한 번 — '다시 뽑기'는 다른 주제를 고르는 STEP 1로 돌려보냅니다. */
   $('#againBtn').addEventListener('click', ()=>{
-    state.unlocked = {saju:false, tarot:false, third:false, compat:false};
+    state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
     go('s1');
     toast('다른 주제를 고르면 새로 뽑을 수 있어요');
   });
@@ -4625,21 +4693,36 @@ function aiPayload(stage){
    로딩 화면 — 소금이가 바 위를 뽈뽈 거리며 게이지가 차오른다
    ========================================================= */
 const LD = {
-  raf: 0, pct: 0, busy: false, abort: false,
-  subs: {
-    free: [
-      '사주 여덟 글자를 세우고 있어요',
-      '카드 세 장을 겹쳐 읽고 있어요',
-      '마지막 문장을 쓰고 있어요',
-      '거의 다 읽었어요 · 조금만 기다려 주세요'
-    ],
-    full: [
-      '카드 열 장을 자리마다 펼쳐 놓고 있어요',
-      '속마음과 좋은 날을 짚고 있어요',
-      '거의 다 읽었어요 · 조금만 기다려 주세요'
-    ]
-  }
+  raf: 0, pct: 0, busy: false, abort: false, subs: { now: null }
 };
+
+/* 로딩 문구 — 이름·일주·고른 주제를 섞어 그 사람 이야기로 만듭니다.
+   이름을 비워 두면 이름만 자연스럽게 빠집니다. */
+function ldSubsFor(stage){
+  const t = state.text || {};
+  const nm = String(state.name || '').trim();
+  const who = nm ? nm + '님' : '';
+  const M = t.M;
+  const ilju = (M && M.day)
+    ? (GAN_KR[M.day.s] + ZHI_KR[M.day.b] + '(' + GAN[M.day.s] + ZHI[M.day.b] + ')')
+    : '';
+  const theme = t.theme ? String(t.theme.t).replace(/\?$/, '') : '';
+  if(stage === 'full'){
+    return [
+      who ? who + '의 카드 열 장을 자리마다 펼쳐 놓고 있어요' : '카드 열 장을 자리마다 펼쳐 놓고 있어요',
+      ilju ? ilju + ' 일주로 본 속마음과 좋은 날을 짚고 있어요' : '속마음과 좋은 날을 짚고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ];
+  }
+  return [
+    who && ilju ? who + '의 ' + ilju + ' 일주를 세우고 있어요'
+      : ilju ? ilju + ' 일주를 세우고 있어요'
+      : '사주 여덟 글자를 세우고 있어요',
+    who ? who + '이 뽑은 세 장을 겹쳐 읽고 있어요' : '뽑은 카드 세 장을 겹쳐 읽고 있어요',
+    theme ? '‘' + theme + '’의 답을 정리하고 있어요' : '마지막 문장을 쓰고 있어요',
+    '거의 다 읽었어요 · 조금만 기다려 주세요'
+  ];
+}
 
 function ldPaint(p){
   LD.pct = p;
@@ -4674,7 +4757,7 @@ function ldTo(to, ms){
 function ldOpen(stage){
   const box = $('#loading'); if(!box) return;
   LD.busy = true; LD.abort = false;
-  LD.subs.now = LD.subs[stage] || LD.subs.free;
+  LD.subs.now = ldSubsFor(stage);
   const title = $('#loadTitle');
   if(title) title.textContent = stage === 'full'
     ? '소금이가 심화 리포트를 마저 쓰고 있어요'
@@ -4870,7 +4953,7 @@ const PAY = Object.assign({
   memo: '소금당 990'
 }, window.SOGEUMDANG_PAY || {});
 
-/* 세 가지 상품 — ①만 990원, ②만 990원, ①②③ 전체 2,900원 */
+/* 네 가지 상품 — 모두 990원. 필요한 풀이만 골라 열 수 있습니다. */
 const PRODUCTS = {
   saju: {
     price: 990, title: '만세력 사주팔자 심층', short: '만세력 8글자',
@@ -4884,26 +4967,24 @@ const PRODUCTS = {
     inc: [['② 타로 열 장 심층 풀이', '이번 고민을 열 자리로 나눠 읽은 해석']],
     row: ['990원', '타로 열 장 심층 풀이 · 열 자리 해석']
   },
-  all: {
-    price: 2900, title: '전체 리포트', short: '전체 리포트',
-    sub: '만세력 여덟 글자와 타로 열 장, 속마음과 골든타임까지 한 번에 봐 드려요.',
-    inc: [['① 만세력 사주팔자 8글자', '연·월·일·시 네 기둥 · 오행 분포 · 세운까지'],
-          ['② 타로 열 장 심층 풀이', '이번 고민을 열 자리로 나눠 읽은 해석'],
-          ['③ 속마음 · 골든타임 · 조심할 패턴', '세 장을 겹친 마음 · 2주 안의 좋은 날 · 반복 패턴']],
-    row: ['2,900원', '① 만세력 8글자 · ② 타로 10장 · ③ 속마음·골든타임']
-  },
   compat: {
     price: 990, title: '둘이 보는 궁합', short: '둘이 보는 궁합',
     sub: '상대방 생년월일만 넣으면 두 사람의 사주와 오행, 일지 합충, 말이 통하는 속도까지 봐 드려요.',
     inc: [['둘이 보는 궁합', '내 사주 · 상대 사주 · 오행 · 일지 합충 · 속도와 소통']],
-    row: ['990원', '둘이 보는 궁합 · 전체 리포트와 별도 상품']
+    row: ['990원', '둘이 보는 궁합 · 다른 풀이와 별도 상품']
+  },
+  mind: {
+    price: 990, title: '상대방 속마음 보기', short: '상대방 속마음',
+    sub: '그 사람이 말하지 않은 마음과, 두 사람 사이에 부드러운 날, 반복되는 선택 습관까지 짚어 드려요.',
+    inc: [['상대방 속마음 · 좋은 날 · 조심할 패턴', '세 장을 겹친 그 사람의 마음 · 2주 안의 좋은 날 · 반복 패턴']],
+    row: ['990원', '상대방 속마음 · 좋은 날 · 조심할 패턴']
   }
 };
-let paySku = 'all';
+let paySku = 'saju';
 function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 function openSheet(sku, fromPop){
-  paySku = PRODUCTS[sku] ? sku : 'all';
+  paySku = PRODUCTS[sku] ? sku : 'saju';
   const p = PRODUCTS[paySku];
   const price = won(p.price) + '원';
   $('#sheetTitle').textContent = p.title + ' · ' + price;
@@ -4912,7 +4993,6 @@ function openSheet(sku, fromPop){
   $('#sheetSplit').innerHTML =
     '<div class="srow free"><b>무료</b><span>매일 카드 3장 해석(Ⅰ·Ⅱ·Ⅲ) · 일주 맛보기</span></div>' +
     '<div class="srow paid"><b>'+p.row[0]+'</b><span>'+p.row[1]+'</span></div>';
-  $('#sheetComboNote').hidden = (paySku !== 'all');
   $('#sheetPriceNum').textContent = won(p.price);
   $('#sheetPayNote').textContent = '계좌번호는 받지 않아요. 송금링크로만 ' + price + '을 보내 주세요.';
   $('#sheetPayDoneTitle').textContent = price + '을 보내 주세요';
@@ -5037,16 +5117,16 @@ function payDone(){
 }
 /* 해금 상태를 화면에 반영 — 판 상품마다 그 영역만 열립니다 */
 function applyUnlock(){
-  const any = !!(state.unlocked.saju || state.unlocked.tarot || state.unlocked.third);
+  const any = anyPaid();
   const wrap = $('#lockWrap');
-  if(wrap){ wrap.classList.toggle('unlocked', allOpen()); wrap.classList.toggle('is-on', any); }
-  [['saju','#lockSaju'],['tarot','#lockTarot'],['third','#lockThird']].forEach(pair=>{
+  if(wrap){ wrap.classList.toggle('is-on', any); }
+  [['saju','#lockSaju'],['tarot','#lockTarot'],['mind','#lockMind']].forEach(pair=>{
     const el = $(pair[1]); if(el) el.classList.toggle('unlocked', !!state.unlocked[pair[0]]);
   });
   const cs = $('#compatSec'); if(cs) cs.classList.toggle('is-on', !!state.unlocked.compat);
   paintShopCards();
-  const sum = $('#summaryCard'); if(sum) sum.style.display = allOpen() ? 'block' : 'none';
-  if(allOpen()) $('#dock3').classList.remove('is-on');
+  const sum = $('#summaryCard'); if(sum) sum.style.display = any ? 'block' : 'none';
+  const teaser = $('#freeTeaser'); if(teaser) teaser.hidden = !!(state.unlocked.tarot || state.unlocked.mind);
   syncDisclaimerPad();
   const hint = $('#spreadHint');
   if(hint) hint.textContent = tarotHintText();
@@ -5060,28 +5140,28 @@ function applyUnlock(){
   const dk = $('#deepDeck'); if(dk) dk.innerHTML = deckHTML();
   syncTarotChrome();
 }
-/* sku: 'saju'(990) · 'tarot'(990) · 'compat'(990) · 'all'(2,900)
-   전체(2,900)를 열어도 궁합(unlocked.compat)은 따로 남습니다. */
+/* sku: 'saju' · 'tarot' · 'compat' · 'mind' — 모두 990원, 서로 따로 열립니다. */
+/* sku: 'saju' · 'tarot' · 'compat' · 'mind' — 모두 990원, 서로 따로 열립니다. */
 function unlock(sku){
-  const key = (sku === 'saju' || sku === 'tarot' || sku === 'compat') ? sku : 'all';
+  const key = PRODUCTS[sku] ? sku : 'saju';
   closeSheet();
-  if(key === 'all') state.unlocked = Object.assign({}, state.unlocked, {saju:true, tarot:true, third:true});
-  else state.unlocked[key] = true;
+  state.unlocked[key] = true;
   applyUnlock();
   if(key === 'compat'){ compatFill(); readCompat(); }
   setTimeout(()=>{
     const t = key==='saju' ? $('#lockSaju') : key==='tarot' ? $('#lockTarot')
-            : key==='compat' ? $('#compatSec') : $('#lockWrap');
+            : key==='mind' ? $('#lockMind') : $('#compatSec');
     if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
   }, 260);
-  toast(key==='all' ? '전체 리포트가 열렸어요'
-    : key==='saju' ? '만세력 8글자를 열었어요'
+  toast(key==='saju' ? '만세력 8글자를 열었어요'
     : key==='tarot' ? '타로 10장 풀이를 열었어요'
+    : key==='mind' ? '상대방 속마음을 열었어요'
     : '둘이 보는 궁합을 열었어요 · 상대방 생년월일을 넣어 주세요');
-  if(key === 'all') aiDeepen();
-  /* 유료 상품별 소금이 심층 읽기 — 만세력은 해금 즉시, 타로는 열 장이 다 놓였으면 바로 */
-  if(key === 'saju' || key === 'all') aiManseRead();
-  if((key === 'tarot' || key === 'all') && nextSlot() < 0) aiTarot10Read();
+  /* 유료 상품별 소금이 심층 읽기 — 만세력은 해금 즉시, 타로는 열 장이 다 놓였으면 바로,
+     속마음은 기존 full 응답(mind · pattern · closing)을 그대로 받아 와 세 항목을 채웁니다. */
+  if(key === 'saju') aiManseRead();
+  if(key === 'tarot' && nextSlot() < 0) aiTarot10Read();
+  if(key === 'mind') aiDeepen();
 }
 
 /* =========================================================
@@ -5103,7 +5183,7 @@ function go(id, fromPop){
   if(id==='s0') $('#dock0').classList.add('is-on');
   if(id==='s1') $('#dock1').classList.add('is-on');
   if(id==='s2') $('#dock2').classList.add('is-on');
-  if(id==='s3' && !allOpen()) $('#dock3').classList.add('is-on');
+  if(id==='s3') $('#dock3').classList.add('is-on');
   document.body.classList.toggle('on-s3', id === 's3');
   const step = id==='s0'?0:id==='s1'?1:id==='s2'?2:3;
   $$('#steps i').forEach((el,i)=>el.classList.toggle('on', i<=step));
@@ -5160,7 +5240,12 @@ function init(){
     buildDeck();
     toast('78장에서 열 장을 새로 뽑았어요');
   });
-  $('#openPaywall').addEventListener('click', ()=>openSheet('all'));
+  /* 하단 고정 바 — 한 번에 결제하는 대신 990원 풀이 메뉴로 데려갑니다 */
+  $('#openPaywall').addEventListener('click', ()=>{
+    const d = $('#deepSec');
+    if(d) d.scrollIntoView({behavior:'smooth', block:'start'});
+    else toast('아래 990원 풀이 메뉴에서 하나만 골라 보세요');
+  });
   $('#closeSheet').addEventListener('click', ()=>closeSheet());
   const veilEl = $('#veil');
   veilEl.addEventListener('click', ()=>closeSheet());
@@ -5170,7 +5255,7 @@ function init(){
     const st = e.state || {};
     if(LD.busy){ ldStop(); }
     /* 앞으로가기로 시트 자리에 돌아온 경우엔 시트를 다시 띄웁니다 */
-    if(st.sheet){ openSheet(st.sku || 'all', true); return; }
+    if(st.sheet){ openSheet(st.sku || 'saju', true); return; }
     if($('#sheet').classList.contains('on')) closeSheet(true);
     go(st.step || 's0', true);
   });
