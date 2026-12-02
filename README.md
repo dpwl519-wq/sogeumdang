@@ -299,6 +299,40 @@
 - **상대 정보 없을 때**: 소제목 4개만(내 만세력), `상대방` 문구·궁합 없음 — 2027 신년운세로도 확인.
 - **스크린샷**: `screenshots/sogeumdang-share/live-manseryeok-partner.png`(만세력 블록 전체 — 오행·세운·보완 오행·상대방 사주·궁합), `live-manseryeok-partner-cumhang.png`(궁합 부분), `live-manseryeok-pay-sheet.png`(990원 결제 시트).
 
+## 검증 기록 (2026-12-02 — 유료 만세력·타로 10장 소금이(Gemini) 연동)
+
+- **요청**(예지님): 990원 상세 만세력과 990원 타로 10장이 제미나이를 다녀와 **개인 맞춤 풀이**를 보여 주게. 계산표는 그대로 두고 그 위에 소금이 해설을 얹는 방식.
+- **Edge Function `sogeumdang-reading` v9** (`pyelrhjhsvltayheqgbj`, `verify_jwt=false`): `stage` 4종으로 확장.
+  - `free` / `full` — 기존과 동일(`sajuLine · cards · closing · headline · keywords`, `full`은 `mind · pattern` 추가).
+  - `saju` — `pillars · dayMaster · dayElement · yinYang · elements · sipseong · weakElement · strongElement · sewoon` + `category · theme · memo` → `topicAnswer · sipseongNote · workMoneyHealth · sewoonNote · routineNote`.
+  - `tarot10` — 10장(`slot · position · name · kw · meaning`) + 사주 요약 → `overview · slots[10] · advice`. `slots`는 `slot` 번호로 1~10 순서를 다시 정렬해 반환.
+  - 단계별 `fieldCount`/`passBar` 검증, 잘린 응답은 `salvage()`로 문자열만 건져 냄(부족하면 다음 모델로).
+  - **모델 체인 변경**: 2026-12-02 실측에서 `3.8·3.6·3.5-flash`·`flash-latest`가 줄줄이 503(high demand)이거나 응답 없이 매달렸고, 같은 시각 `flash-lite` 계열은 1초 안에 200이 왔습니다. 체인을 `3.6-flash(16s) → flash-lite-latest(25s) → 3.5-flash-lite(20s) → 3.8-flash(6s)`로 바꾸고 단계별 전체 예산(free/full 42s · saju 58s · tarot10 80s)을 두어 앞 모델에서 시간을 다 쓰지 않게 했습니다.
+- **`index.html` 연동**
+  - `aiSajuSummary()` — 여덟 글자·오행·**십성 분포**·가장 두꺼운/얇은 오행·세운을 모든 단계가 함께 보냄(이름·생년월일 없음).
+  - `aiPayload('saju' | 'tarot10')` — 사주는 카드 없이, 타로는 열 자리에 놓인 카드만.
+  - `aiManseApply()` — `topicAnswer`는 질문 카드의 기본 답을 대신하고 **근거 줄(일간·십성·오행 개수)은 그대로 남김**. `sipseongNote`·`workMoneyHealth`·`sewoonNote`·`routineNote`는 각 소제목의 규칙 기반 문단을 감추고 AI 문단으로 교체. **응답에 없는 항목은 손대지 않음.**
+  - `aiTarot10Apply()` — 총평은 스프레드 위, 자리 해석은 각 카드의 `.jt`(카드 이름 라벨은 유지), 조언은 카드 목록 아래.
+  - **호출 시점**: 만세력은 `unlock('saju'|'all')` 즉시, 타로는 **10번째 카드가 놓이는 순간**(한 장씩이든 `남은 카드 한 번에 놓기`든). 기다리는 동안 `#aiSajuNote`("소금이가 사주를 깊이 읽고 있어요…") · `#aiTarotNote`("소금이가 열 장의 흐름을 엮고 있어요…")만 조용히 표시.
+  - **하루 1회 저장에 AI 결과 포함**: `Daily.write`가 `ai:{free, full, saju, tarot10}`을 함께 저장(예전의 풀이 하나짜리 형식도 복원 가능). 같은 날 다시 열면 저장된 문장을 그대로 쓰고 **재호출하지 않음**.
+  - 리포트를 다시 그리면 `state.ai.token`을 올려 늦게 도착한 응답을 버립니다.
+  - 프론트 타임아웃: free/full 45s · saju 60s · tarot10 82s.
+- **실호출(배포된 함수, curl)**
+
+  | stage | 결과 | 시간 | 모델 |
+  |---|---|---|---|
+  | free | **200**, `sajuLine` 163자 | 20.4s | gemini-3.5-flash-lite |
+  | saju | **200**, 5개 항목 각 145~250자 | 19.2s | gemini-flash-lite-latest |
+  | tarot10 | **200**, `slots` 10개(133~162자) + 총평 218자 + 조언 91자 | 20.3s | gemini-flash-lite-latest |
+
+  (재배포 후엔 3.6-flash 503 → lite로 5~6초에 응답. 프롬프트에 "메모가 없으면 메모를 언급하지 않는다"를 넣어 없는 고민을 지어내던 문장을 막았습니다.)
+- **WebKit 390×844 검증**(로컬 서빙 + 응답 주입): 만세력 5개 항목 모두 표시·기본 문단 14개 숨김, 타로 10자리 전부 AI 문장, 실패(503) 시 기본 문구 14개 그대로 유지·안내만 사라짐, `scrollWidth 390/390`, **페이지 예외 0** (503 상황의 콘솔 리소스 에러만 발생). 하루 1회 복원 세션에서는 **네트워크 호출 0회**로 저장된 문장이 그대로 적용됨.
+- **폰트**: 새 고정 문구 2개(사주를 깊이 읽고 있어요… / 열 장의 흐름을 엮고 있어요…) 내장 폰트 커버 **누락 0자**.
+- **라이브**: https://dpwl519-wq.github.io/sogeumdang/ — 커밋 `d5e21c4`, Pages `built`, 내려받은 HTML md5 `71f32cf3185bc0ce75bc5cbbec17c3a6` = 로컬 동일.
+- **라이브 실사이트 확인**(실제 Gemini, Chrome 원격 브라우저): 예시 채우기 → 3장 → 리포트(무료 AI 문장) → 만세력 데모 해금 → 안내 후 5개 항목 AI 문장 → 타로 데모 해금 → 남은 카드 10장 한 번에 → 안내 후 총평·10자리·조언 AI 문장까지 확인.
+- **스크린샷**: `screenshots/sogeumdang-ai/live-manse-real.png`(라이브 만세력), `live-tarot10-real.png`(라이브 10장), `manse-loading-note.png`(읽는 중 안내), `manse-ai-top.png`·`tarot10-ai-top.png`(WebKit).
+- **참고**: 작업 시작 시 Supabase 프로젝트가 정지 상태라 `pyelrhjhsvltayheqgbj.supabase.co`가 NXDOMAIN이었고, 예지님이 대시보드에서 Restore한 뒤 배포했습니다. 배포용 액세스 토큰은 명령 환경변수로만 쓰고 저장소·커밋에는 남기지 않았습니다.
+
 ## 실행
 
 ```bash
