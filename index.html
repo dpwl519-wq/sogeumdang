@@ -564,15 +564,30 @@
   .pil.me{border-color:var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.10)}
   .pil.mask .pg{color:#DCD7CF}
   .pil.mask .pk{color:#DCD7CF}
-  .mbasis{font-size:10.5px;line-height:1.95;color:#8E8A83;margin-top:12px;padding:10px 11px;border:1.2px dashed #DDD8CF;border-radius:12px;background:var(--white)}
+  .mbasis{font-size:10.5px;line-height:1.95;color:#6E6961;margin-top:12px;padding:10px 11px;border:1.2px dashed #DDD8CF;border-radius:12px;background:var(--white)}
   .mbasis b{color:var(--ink);font-weight:400}
   /* 만세력 안 소제목 단위 — 성격·세운·보완 오행·상대방 궁합 */
-  .lock-block .msub{margin-top:12px;padding-top:11px;border-top:1px dashed #DDD8CF}
-  .lock-block .msub-h{display:flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.03em;color:var(--taupe-d);margin-bottom:6px}
-  .lock-block .msub-h::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--peach);flex:none}
-  .lock-block .msub .body{margin:0;font-size:12.5px;line-height:1.95}
+  .lock-block .msub{margin-top:14px;padding-top:12px;border-top:1px dashed #D8D2C9}
+  .lock-block .msub-h{display:flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.005em;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5}
+  .lock-block .msub-h::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--peach);flex:none}
+  .lock-block .msub .body{margin:0;font-size:12.5px;line-height:1.95;color:#33302C}
   .lock-block .msub .body + .body{margin-top:7px}
+  .lock-block .msub .body b{color:var(--ink);font-weight:700}
   .lock-block .msub .mbasis{margin-top:0}
+  .lock-block .msub .elbox{margin-top:0;border-top:0;padding-top:0}
+  /* 선택한 질문에 사주로 답하는 카드 — 만세력 안에서 제일 먼저 눈에 들어오게 */
+  .qa-card{margin-top:2px;padding:13px 13px 13px 14px;border-radius:6px 14px 14px 6px;background:#FAF6F2;border:1px solid #EFE3D8;border-left:3.5px solid var(--peach)}
+  .qa-lab{font-size:9.5px;letter-spacing:.09em;color:#7A5E4C;line-height:1.4;margin-bottom:5px;font-weight:700}
+  .qa-verdict{font-size:13px;font-weight:700;line-height:1.65;color:var(--ink);letter-spacing:-.005em}
+  .qa-card .body{margin-top:7px!important;font-size:12.5px!important;line-height:1.92!important;color:#33302C!important}
+  .qa-why{margin-top:9px;padding-top:8px;border-top:1px dashed #E7D9CC;font-size:10.5px;line-height:1.7;color:#7E7569}
+  .qa-why b{color:var(--ink);font-weight:700}
+  .qa-memo{margin-top:7px;font-size:11.5px;line-height:1.8;color:#5A544D}
+  /* 일상 개운 루틴 — 아침·낮·저녁을 한 박스에 */
+  .warm-box{margin-top:9px;padding:10px 12px;border-radius:12px;background:#FAF6F2;border:1px solid #F0E5DB}
+  .warm-box p{margin:0;font-size:12.5px;line-height:1.9;color:#33302C}
+  .warm-box p + p{margin-top:6px}
+  .warm-box b{color:var(--ink);font-weight:700}
   .pil.pme{border-color:var(--taupe);box-shadow:2px 2px 0 rgba(28,28,28,.07)}
 
   .elbox{margin-top:12px;border-top:1px dashed #DDD8CF;padding-top:11px}
@@ -581,7 +596,7 @@
   .ebar b{flex:none;width:16px;font-family:var(--hand);font-size:13px;font-weight:700;color:var(--ink);line-height:1}
   .ebar .tr{flex:1;height:7px;border-radius:99px;background:#F2F0EB;overflow:hidden}
   .ebar .fl{display:block;height:100%;border-radius:99px;background:var(--ink)}
-  .ebar .vv{flex:none;width:12px;text-align:right;font-size:9.5px;color:var(--muted)}
+  .ebar .vv{flex:none;width:12px;text-align:right;font-size:9.5px;color:#6F6A62}
 
   .spread{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 0}
   .sc{position:relative;aspect-ratio:2/3;border-radius:8px;border:1.3px solid var(--ink);background:var(--white);padding:0;overflow:hidden;box-shadow:1.5px 1.5px 0 rgba(28,28,28,.09)}
@@ -596,7 +611,7 @@
   .sc.flip .sf{opacity:1}
   .sc .idx{position:absolute;left:3px;top:2px;z-index:2;font-size:7px;color:#C3BFB8;font-family:var(--sans)}
   .sc.flip .idx{color:var(--taupe-d)}
-  /* 남은 일곱 자리 — 덱에서 한 장씩 눌러 채우기 전의 빈자리 */
+  /* 열 자리 — 덱에서 한 장씩 눌러 채우기 전의 빈자리 */
   .sc.empty{display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:#D6D0C7;background:#FCFBF8;box-shadow:none}
   .sc.empty .idx{color:#C6C1B9}
   .sc.empty .plus{font-family:var(--hand);font-size:14px;line-height:1;color:#CFC9C0}
@@ -607,13 +622,13 @@
   .ddeck{margin:12px 0 0}
   .ddeck .dh{font-size:9.5px;letter-spacing:.02em;color:#9C968E;text-align:center;line-height:1.7;margin-bottom:5px}
   .ddeck .dh b{color:var(--taupe-d);font-weight:400}
-  .dfan{position:relative;height:94px;display:flex;justify-content:center;align-items:flex-end}
-  .dk{position:relative;flex:none;width:56px;height:84px;margin:0 -7px;padding:0;border-radius:7px;border:1.3px solid var(--ink);background:var(--white);
-    box-shadow:1.5px 1.5px 0 rgba(28,28,28,.09);transform:translateY(var(--ty,0)) rotate(var(--r,0deg));transform-origin:50% 100%;
+  .dfan{position:relative;height:100px;margin:2px 0 0}
+  .dk{position:absolute;bottom:8px;left:calc(6px + var(--p,0) * (100% - 58px));width:46px;height:68px;padding:0;border-radius:6px;border:1.3px solid var(--ink);background:var(--white);
+    box-shadow:1.5px 1.5px 0 rgba(28,28,28,.09);transform:translateY(var(--ty,0px)) rotate(var(--r,0deg));transform-origin:50% 100%;
     transition:transform .16s ease;-webkit-tap-highlight-color:transparent}
-  .dk::before{content:"";position:absolute;inset:3px;border:1px dashed rgba(28,28,28,.26);border-radius:5px}
-  .dk svg{position:absolute;left:50%;top:50%;width:13px;height:13px;transform:translate(-50%,-50%);color:var(--taupe-d);opacity:.8}
-  .dk:active{--ty:-8px}
+  .dk::before{content:"";position:absolute;inset:3px;border:1px dashed rgba(28,28,28,.26);border-radius:4px}
+  .dk svg{position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);color:var(--taupe-d);opacity:.78}
+  .dk:active{transform:translateY(calc(var(--ty,0px) - 7px)) rotate(var(--r,0deg))}
   .ddeck .done{font-size:10px;line-height:1.7;color:var(--taupe-d);text-align:center;padding:7px 0 2px}
   #spreadAll{width:100%;margin:9px 0 2px}
   #spreadAll.sm{display:block;width:auto;margin:8px auto 0;padding:6px 13px;font-size:10.5px;color:#8E8A83;background:transparent;border:1.1px dashed #DCD6CD;border-radius:99px;line-height:1.5}
@@ -3050,10 +3065,12 @@ function pillarGrid(M, locked){
       '<span class="pe">'+GAN_EL[p.s]+'·'+ZHI_EL[p.b]+'</span></div>';
   }).join('')+'</div>';
 }
+/* 오행 다섯 가지의 색 — 순백 바탕에 어울리는 차분한 톤 (목·화·토·금·수) */
+const EL_COLOR = {木:'#5B8A68', 火:'#D16B5E', 土:'#C99A49', 金:'#9096A0', 水:'#4D7BA8'};
 function elemBars(count){
   const max = Math.max(1, EL_ORDER.reduce((a,k)=>Math.max(a,count[k]),0));
   return '<div class="elbox"><div class="et">오행 분포 · '+(count.木+count.火+count.土+count.金+count.水)+'글자</div>'+
-    EL_ORDER.map(k=>'<div class="ebar"><b>'+k+'</b><span class="tr"><span class="fl" style="width:'+Math.round(count[k]/max*100)+'%"></span></span><span class="vv">'+count[k]+'</span></div>').join('')+
+    EL_ORDER.map(k=>'<div class="ebar"><b style="color:'+EL_COLOR[k]+'">'+k+'</b><span class="tr"><span class="fl" style="width:'+Math.round(count[k]/max*100)+'%;background:'+EL_COLOR[k]+'"></span></span><span class="vv">'+count[k]+'</span></div>').join('')+
   '</div>';
 }
 /* ---------- 사주 풀이 문구 ----------
@@ -3355,6 +3372,146 @@ function freeTraits(M, e){
     '</div>'+
     '<div class="kwchips"><i>성향</i>'+kw.map(k=>'<span>'+k+'</span>').join('')+'</div>';
 }
+/* =========================================================
+   선택한 질문(STEP 2 주제)에 사주 쪽에서 답하는 문장
+   {day}=일간(한자) {top}=가장 두꺼운 십성 {weak}=가장 얇은 오행
+   {over}=가장 두꺼운 오행 {year}=세운 연도 {rel}=세운 관계 {relnote}=세운 설명
+   ========================================================= */
+const TOPIC_ANSWER = {
+  'love:sum': {
+    h: '가도 됩니다. 다만 속도는 상대가 아니라 내 쪽에서 정하세요.',
+    b: '일간 {day}의 사주에 {top} 기운이 두꺼워서, 마음이 정해지면 오래 가는 대신 확인이 늦습니다. 지금의 애매함은 상대가 식어서가 아니라, 두 사람 다 결론을 미루고 있어서예요. 이번 주에 다음 약속 날짜를 내가 먼저 잡아 보세요. 그 한 번으로 온도가 정리됩니다.',
+    m: '그 장면까지 겹쳐 보면 답은 “더 지켜보기”가 아니라 “한 번 확인하기”예요.'
+  },
+  'love:mind': {
+    h: '마음은 있습니다. 지금 없는 건 마음이 아니라 표현이에요.',
+    b: '일간 {day}의 사주는 말보다 말하지 않은 쪽을 먼저 읽어서, 침묵을 부정으로 번역하기 쉬워요. 그런데 이 사주에서 침묵은 대개 정리하는 중이라는 뜻입니다. 연락은 한 번 보내면 답이 오는 흐름이니, 확인을 요구하는 문장만 빼고 보내세요.',
+    m: '이어진 침묵도 사주로는 “끊긴 것”보다 “아직 정리 중”에 가깝습니다.'
+  },
+  'love:fight': {
+    h: '권태가 아니라 두 사람의 속도가 어긋난 구간이에요.',
+    b: '{top} 기운이 두꺼운 사주라 서운함을 그때그때 말하지 않고 모아 두었다가 한 번에 꺼냅니다. 그래서 같은 말로 또 싸우는 것처럼 보여요. 이번에는 결론 대신 “그때 내가 서운했던 지점” 하나만 말해 보세요.',
+    m: '사건이 반복된 게 아니라, 정리되지 않은 한 가지가 세 번 올라온 겁니다.'
+  },
+  'love:time': {
+    h: '자리는 옵니다. 결혼은 내 기준이 정리된 다음이에요.',
+    b: '{over} 기운이 강한 해라 사람을 고르는 기준이 유난히 또렷해집니다. 기준이 좁으면 자리가 와도 지나가니, 조건 하나는 내려놓고 만나 보세요. {year}년 안에 한 번은 “이 사람이다” 싶은 자리가 지나갑니다 — 그때 미루지 마세요.',
+    m: '사주로는 “올해 안에 결정”보다 “올해 안에 기준을 정함”에 가깝습니다.'
+  },
+  'work:leave': {
+    h: '나가는 쪽입니다. 다만 다음 자리를 문서로 받고 나가세요.',
+    b: '일간 {day}의 사주는 버티는 힘이 강해서, 지금 고민은 “못 버텨서”가 아니라 “더 안 자라는 것 같아서”일 가능성이 커요. 그건 나갈 이유로 충분합니다. 조건이 말로만 오갔다면 한 달만 더 확인하고 움직이세요.',
+    m: '제안을 받아 둔 상태라면 사주는 옮기는 쪽에 무게를 둡니다 — 문제는 이동이 아니라, 조건을 안 적고 이동하는 것이에요.'
+  },
+  'work:promo': {
+    h: '올해 안에 한 번 눈에 띄는 자리가 있어요. 준비는 이미 되어 있습니다.',
+    b: '{top} 기운이 두꺼운 사주라 결과를 만들고도 말을 아껴서 평가에서 손해를 봐 왔어요. 이번 심사는 그 말 한마디에서 갈립니다. {weak} 기운을 채우는 자리, 곧 사람 앞에서 한 번 정리해 말하는 시간을 일부러 만들어 보세요.',
+    m: '지금 필요한 건 실적을 더 쌓는 일이 아니라, 실적을 한 장으로 정리하는 일이에요.'
+  },
+  'work:boss': {
+    h: '관계는 바뀝니다. 다만 상대를 바꾸는 방식으로는 안 바뀌어요.',
+    b: '{top} 기운이 강한 사주는 부딪히면 논리로 이기려는 쪽으로 나갑니다. 그래서 말이 계속 어긋나요. 이번 주에는 결론을 말하지 말고 한 번 더 물어보는 쪽으로 바꿔 보세요 — {weak} 기운을 채우는 방식이기도 합니다.',
+    m: '사주로는 상대의 문제보다 전달 순서의 문제로 읽혀요.'
+  },
+  'work:ctime': {
+    h: '벌리는 해보다 정리해서 이름을 붙이는 해예요.',
+    b: '{year}년 세운은 — {relnote} 일간 {day}의 사주에는 새로 벌이기보다 이미 한 일을 매듭지을 때 성과가 남습니다. 이직을 하더라도 “지금 하는 일의 이름을 정리한 뒤”가 훨씬 유리해요. 상반기에 정리, 하반기에 이동이 맞습니다.',
+    m: '사주는 시기를 하반기로 봅니다 — 결정은 상반기에, 움직임은 그 뒤에.'
+  },
+  'money:month': {
+    h: '이번 달은 버는 쪽보다 새는 쪽을 먼저 봐야 합니다.',
+    b: '{top} 기운이 두꺼운 사주는 숫자를 일찍 알아채지만, 결제한 뒤에 확인하는 습관이 붙어 있어요. {weak} 기운이 얇아 그 확인이 더 늦습니다. 이번 달은 결제 전 하루 미루는 규칙 하나로 충분해요.',
+    m: '사주는 “쓴 게 아니라 새는 것”을 먼저 보라고 말해요 — 구독과 자동결제부터요.'
+  },
+  'money:invest': {
+    h: '들어가도 됩니다. 다만 한 번에 넣는 방식이 문제예요.',
+    b: '일간 {day}의 사주에 {top} 기운이 두꺼우면 손에 쥐는 쪽으로 판단이 쏠려서, 오를 때 더 넣고 싶어집니다. 이 사주의 유일한 약점이 그 부분이에요. 금액을 나눠 넣는 규칙만 지키면 변동성은 견딜 만합니다.',
+    m: '사주는 “계속”에는 찬성하고 “증액”에는 반대합니다.'
+  },
+  'money:leak': {
+    h: '새는 돈은 큰 지출이 아니라 작은 자동결제에서 나옵니다.',
+    b: '{top} 기운이 두꺼운 사주는 큰돈은 잘 지키는데 작은 돈은 “이 정도쯤”으로 넘깁니다. {weak} 기운이 얇아 그 감각이 더 둔해요. 이번 주에 고정지출을 종이에 한 번 적어 보세요 — 대개 두세 개가 나옵니다.',
+    m: '사주가 정확히 같은 곳을 짚고 있어요 — 금액이 작아서 안 보이는 것들부터요.'
+  },
+  'money:side': {
+    h: '부수입은 됩니다. 다만 “새로 배우는 일”보다 “이미 반복하는 일”에서 나와요.',
+    b: '일간 {day}의 사주에 {top} 기운이 강하면, 새로 배우는 것보다 손에 붙은 것으로 돈을 만드는 속도가 훨씬 빨라요. 퇴근 후 두 시간을 새로 쓰기보다, 지금 하던 것을 남에게 한 번 팔아 보세요.',
+    m: '시작은 새 프로젝트가 아니라, 이미 하는 일의 첫 결제예요.'
+  },
+  'estate:move': {
+    h: '이사는 됩니다. 다만 봄을 기다리면 조건이 나빠져요.',
+    b: '{over} 기운이 강한 해라 집을 보는 눈이 예민해집니다. 그 눈으로 지금부터 두세 곳을 봐 두면, 봄에 결정할 때 비교 기준이 서 있어요. 봄까지 기다리기보다 이번 달에 조건표부터 만드세요.',
+    m: '사주는 “봄에 결정, 겨울에 조건표”를 권합니다.'
+  },
+  'estate:buyrent': {
+    h: '지금은 사는 쪽보다 조건을 비교하는 쪽이 유리합니다.',
+    b: '{top} 기운이 두꺼운 사주는 숫자로 판단이 빨라서, 비교표를 만들면 답이 금방 나와요. 다만 {weak} 기운이 얇아 대출 조건 같은 세부를 놓치기 쉬워요. 이번 주에 두 곳만 같은 항목으로 나란히 적어 보세요.',
+    m: '사주는 “연장”보다 “한 번 비교하고 정하기”에 가깝습니다.'
+  },
+  'estate:etime': {
+    h: '지금 잡기보다 한 번 더 기다리는 쪽이 낫습니다.',
+    b: '{year}년은 {over} 기운이 강해 판단이 서두르는 쪽으로 흐르기 쉬워요. 사주로 보면 기다림의 끝은 날짜가 아니라 내 조건표가 서는 때입니다. 조건 세 개를 정하고, 셋 다 맞는 곳이 나오면 그때 움직이세요.',
+    m: '사주로는 “아직 기준이 없다”로 읽혀요 — 기준이 서면 판단은 빨라집니다.'
+  },
+  'estate:area': {
+    h: '동네는 조건표를 세우면 두 곳으로 좁혀집니다.',
+    b: '{top} 기운이 두꺼운 사주는 감으로 고르면 오래 후회하는 대신, 기준을 세우면 정확해져요. 통근 시간과 {weak} 기운을 채워 주는 환경을 조건에 넣어 보세요. 그러면 남는 동네가 두 곳으로 줄어듭니다.',
+    m: '사주는 “통근 시간과 가장 얇은 기운을 채워 주는 길”을 먼저 보라고 답합니다.'
+  },
+  'newyear:y27all': {
+    h: '2027년은 문을 여는 해예요. 열쇠는 새 계획이 아니라 정리예요.',
+    b: '{year}년 세운은 — {relnote} 일간 {day}의 사주로 보면, 새로 벌이기보다 지금 들고 있는 것 중 하나를 놓을 때 문이 열립니다. {over} 기운이 강한 해라 밀어붙이는 힘은 충분하니, 힘을 뺄 곳을 정하는 게 관건이에요. 연초에 접을 일 하나와 시작할 일 하나만 정해 두세요.',
+    m: '사주는 2027년의 답을 “더 많이”가 아니라 “하나만 남기기”로 봅니다.'
+  },
+  'newyear:y27love': {
+    h: '2027년 인연은 속도보다 방향에서 갈립니다.',
+    b: '{top} 기운이 두꺼운 사주라 마음이 움직이면 오래 가는 대신, 그 전에 확인이 늦어요. 2027년에는 {weak} 기운이 얇은 만큼 표현을 채우는 쪽이 인연의 열쇠입니다. 만남 자체보다, 만난 뒤에 한 번 더 말을 거는 쪽이 결과를 바꿔요.',
+    m: '인연을 만나고 싶다는 메모에는, 사주가 “자리를 늘리기보다 한 번 더 말 걸기”라고 답합니다.'
+  },
+  'newyear:y27work': {
+    h: '2027년은 옮길 자리를 먼저 정하는 해예요.',
+    b: '{year}년 세운은 — {relnote} 일간 {day}의 사주에는 남는 자리보다 옮겨 앉을 자리를 정하는 쪽이 맞습니다. 상반기에 기준을 세우고, 하반기에 움직이세요. {top} 기운이 두꺼워 맡은 일을 끝까지 하는 힘은 이미 충분합니다.',
+    m: '이직을 결심할까 한다면, 사주는 2027년 하반기를 봅니다.'
+  },
+  'newyear:y27money': {
+    h: '2027년 돈은 버는 쪽보다 새는 곳을 막는 쪽에서 먼저 달라집니다.',
+    b: '{top} 기운이 두꺼운 사주는 큰돈은 지키는데 작은 돈에서 세요. {year}년에는 {weak} 기운이 얇아 그 감각이 더 둔해질 수 있습니다. 투자를 시작한다면 금액을 나눠 넣는 규칙을 먼저 정하고, 고정지출은 1월에 한 번 정리하세요.',
+    m: '투자를 시작하고 싶다는 메모에는, 사주가 “규칙을 먼저, 금액은 나눠서”라고 답합니다.'
+  }
+};
+/* 선택한 질문에 사주로 답하는 카드 — 일간·십성·오행·세운을 그대로 근거로 씁니다. */
+function topicSection(M, e){
+  const cat = state.cat;
+  const themes = THEMES[cat] || THEMES.love;
+  const theme = themes.find(t=>t.k===state.theme) || themes[0];
+  const a = TOPIC_ANSWER[cat+':'+theme.k] || TOPIC_ANSWER['love:sum'];
+  const c = tenCount(M);
+  const maxN = Math.max.apply(null, TEN_ORDER.map(k=>c[k]));
+  const top = TEN_ORDER.filter(k=>c[k] === maxN)[0];
+  const weak = EL_ORDER.slice().sort((x,y)=>M.count[x]-M.count[y])[0];
+  const over = EL_ORDER.slice().sort((x,y)=>M.count[y]-M.count[x])[0];
+  const syYear = (cat==='newyear') ? 2027 : 2026;
+  const syIdx = ((syYear-4)%60+60)%60, syS = syIdx%10;
+  const rel = elRel(e.el, GAN_EL[syS]);
+  const fill = t=>String(t)
+    .replace(/\{day\}/g, e.kr+'('+e.ch+')')
+    .replace(/\{top\}/g, TEN_KR[top])
+    .replace(/\{weak\}/g, EL_KR[weak])
+    .replace(/\{over\}/g, EL_KR[over])
+    .replace(/\{year\}/g, String(syYear))
+    .replace(/\{relnote\}/g, REL_NOTE[rel])
+    .replace(/\{rel\}/g, REL_WORD[rel]);
+  const memo = state.memo
+    ? '<p class="qa-memo">메모에 남긴 “'+state.memo.replace(/</g,'&lt;')+'” — '+fill(a.m)+'</p>' : '';
+  return msub('선택한 질문 — '+theme.t,
+    '<div class="qa-card">'+
+      '<div class="qa-lab">사주로 본 답</div>'+
+      '<p class="qa-verdict">'+fill(a.h)+'</p>'+
+      '<p class="body">'+fill(a.b)+'</p>'+
+      '<p class="qa-why"><b>근거</b> — 일간 '+e.kr+'('+e.ch+') · '+TEN_KR[top]+' '+maxN+'개 · '+EL_KR[weak]+' '+M.count[weak]+'개</p>'+
+      memo+
+    '</div>');
+}
 function manseBody(M, e){
   const over = EL_ORDER.slice().sort((a,b)=>M.count[b]-M.count[a])[0];
   const none = EL_ORDER.find(k=>M.count[k]===0);
@@ -3371,6 +3528,7 @@ function manseBody(M, e){
       '월주 — '+M.month.term+' '+termShort(M.month.termT)+' 이후라 <b>'+GAN[M.month.s]+ZHI[M.month.b]+'</b>월<br>'+
       '일주 — 60갑자 '+(M.day.gi+1)+'번째 · '+(M.hasHour ? '시주 — <b>'+GAN[M.hour.s]+ZHI[M.hour.b]+'</b>시 · '+jisinName(state.hour)+'('+(jisinOf(state.hour)||{}).r+') 기준' : '시주 — 시간을 몰라 비웠어요')+
     '</div>'+
+    topicSection(M, e) +
     msub('오행의 무게',
       elemBars(M.count)+
       '<p class="body" style="margin-top:9px">'+elLine+'</p>')+
@@ -3419,29 +3577,30 @@ function tenSection(M, e){
       '<p class="body"><b>컨디션</b> — '+(M.count[weakEl] >= 2 ? '다섯 기운이 고르게 있어 크게 모자란 곳은 없지만, 그래도 가장 얇은 '+EL_KR[weakEl]+' 쪽이 먼저 신호를 보냅니다. ' : '')+TEN_BODY[weakEl]+'</p>')+
     msub('일상 개운 루틴',
       '<p class="body">사주에서 얇은 '+hl(EL_KR[weakEl]+'('+weakEl+')')+' 기운을 하루 안에서 채우는 방식으로 짰어요. 크게 바꾸지 말고 셋만 붙여 보세요.</p>'+
-      '<p class="body"><b>아침</b> — '+TEN_ROUTINE[weakEl].a+'</p>'+
-      '<p class="body"><b>낮</b> — '+TEN_ROUTINE[weakEl].p+'</p>'+
-      '<p class="body"><b>저녁</b> — '+TEN_ROUTINE[weakEl].e+'</p>'+
-      '<p class="body"><b>일간 '+e.kr+'</b> — '+DAY_HABIT[e.el]+'</p>');
+      '<div class="warm-box">'+
+        '<p><b>아침</b> — '+TEN_ROUTINE[weakEl].a+'</p>'+
+        '<p><b>낮</b> — '+TEN_ROUTINE[weakEl].p+'</p>'+
+        '<p><b>저녁</b> — '+TEN_ROUTINE[weakEl].e+'</p>'+
+        '<p><b>일간 '+e.kr+'</b> — '+DAY_HABIT[e.el]+'</p>'+
+      '</div>');
 }
 
-/* 열 자리 중 앞 세 자리는 STEP 2에서 고른 카드로 채워 두고,
-   나머지 일곱 자리는 남은 덱에서 사용자가 한 장씩 직접 눌러 뽑습니다. */
+/* 열 자리를 모두 빈자리로 두고, 78장 덱에서 1번 자리부터 열 장을
+   사용자가 한 장씩 직접 눌러 뽑습니다. (STEP 2의 세 장은 위 무료 리포트에만 씁니다.) */
 function dealDeep(){
   const pos = DEEP_POS[state.cat] || DEEP_POS.love;
-  const picked = state.picked.slice(0,3);
-  const rest = CARDS.filter(c=>!picked.some(p=>p.id===c.id));
-  for(let i=rest.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; }
-  state.drawPile = rest;                       // 남은 덱 — 누를 때마다 한 장씩 빠집니다
-  return pos.map((p,i)=>({ t:p.t, l:p.l, card:(i<3 ? picked[i] : null), open:(i<3) }));
+  const pile = CARDS.slice();
+  for(let i=pile.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [pile[i],pile[j]]=[pile[j],pile[i]]; }
+  state.drawPile = pile;                       // 78장 덱 — 누를 때마다 한 장씩 빠집니다
+  return pos.map(p=>({ t:p.t, l:p.l, card:null, open:false }));
 }
 function nextSlot(){
   return state.deep.findIndex(d=>!d.card);
 }
-function slotHTML(d, i){
+function slotHTML(d, i, hot){
   if(!d.card){
     if(!state.unlocked.tarot) return spreadBackHTML(i);   // 해금 전에는 지금처럼 카드 뒷면 미리보기
-    return '<span class="sc empty" data-di="'+i+'"><span class="idx">'+(i+1)+'</span><span class="plus">+</span></span>';
+    return '<span class="sc empty'+(hot?' hot':'')+'" data-di="'+i+'"><span class="idx">'+(i+1)+'</span><span class="plus">+</span></span>';
   }
   return '<button class="sc'+(d.open?' flip':'')+'" data-di="'+i+'" aria-label="'+(i+1)+'번 자리 카드">'+
       '<span class="idx">'+(i+1)+'</span>'+
@@ -3457,23 +3616,32 @@ function spreadBackHTML(i){
     '</button>';
 }
 function spreadInner(){
-  return state.deep.map((d,i)=>slotHTML(d,i)).join('');
+  const nx = nextSlot();
+  return state.deep.map((d,i)=>slotHTML(d,i, i===nx)).join('');
 }
 function spreadHTML(){
   return '<div class="spread" id="spread">'+spreadInner()+'</div>';
 }
 /* 덱에서 한 장 뽑을 때 쓰는 카드 뒷면 */
 const DECK_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 4.6a9 9 0 100 14.8A9.4 9.4 0 0110.6 12 9.4 9.4 0 0116 4.6z"/></svg>';
+/* 덱은 78장 중에서 고르는 느낌이 나도록 16장을 아치형 부채꼴로 깔아 보여 줍니다.
+   어느 카드를 눌러도 같은 덱에서 한 장이 나오므로, 한 장씩 눌러 1번 자리부터 채웁니다. */
+const DECK_FAN_MAX = 16;
 function deckHTML(){
   if(!state.unlocked.tarot) return '';
   const empty = nextSlot();
   if(empty < 0) return '<div class="ddeck"><div class="done">열 장을 모두 놓았어요 · 위 카드를 누르면 그 자리 해석으로 내려가요</div></div>';
   const pile = state.drawPile || [];
-  const show = Math.min(pile.length, 6);
+  const n = Math.max(1, Math.min(pile.length, DECK_FAN_MAX));
+  const mid = (n - 1) / 2;
   let fan = '';
-  for(let i=0;i<show;i++){
-    const mid = (show-1)/2, off = i-mid;
-    fan += '<button class="dk" data-draw="1" aria-label="덱에서 카드 한 장 뽑기" style="--r:'+(off*7).toFixed(1)+'deg;--ty:'+(Math.abs(off)*2).toFixed(0)+'px;z-index:'+(20-Math.round(Math.abs(off)))+'">'+DECK_BACK+'</button>';
+  for(let i=0;i<n;i++){
+    const off = i - mid, t = mid ? off / mid : 0;
+    const r = (t * 13).toFixed(1);                                   /* 가운데는 수직, 양끝은 바깥으로 */
+    const ty = (Math.pow(Math.abs(t), 1.7) * 9).toFixed(1);          /* 양끝으로 갈수록 조금씩 내려 아치형 */
+    const z = 30 - Math.round(Math.abs(off) * 2);                    /* 가운데 카드가 위로 */
+    fan += '<button class="dk" data-draw="1" aria-label="덱에서 카드 한 장 뽑기" '+
+      'style="--p:'+(n > 1 ? i / (n - 1) : 0).toFixed(4)+';--r:'+r+'deg;--ty:'+ty+'px;z-index:'+z+'">'+DECK_BACK+'</button>';
   }
   return '<div class="ddeck">'+
     '<div class="dh">남은 덱 <b>'+pile.length+'장</b> · 한 장을 눌러 <b>'+(empty+1)+'번 자리</b>에 놓아 주세요</div>'+
@@ -3504,7 +3672,7 @@ function tarotHintText(){
   if(!state.unlocked.tarot) return '카드를 누르면 타로 10장 풀이에서 열 장이 펼쳐져요';
   const left = nextSlot();
   if(left < 0) return '';
-  return '앞의 세 장은 STEP 2에서 고른 카드예요 · 덱에서 한 장씩 눌러 '+(left+1)+'번 자리부터 채워 보세요';
+  return '78장 덱에서 1번 자리부터 열 장을 직접 골라 보세요 · 지금 '+(left+1)+'번 자리 차례예요';
 }
 /* 힌트와 ‘남은 카드 한 번에 놓기’ 버튼을 지금 상태에 맞춥니다. */
 function syncTarotChrome(){
@@ -3586,7 +3754,8 @@ function bindSpread(){
   const deck = $('#deepDeck');
   if(deck && !deck.dataset.bound){
     deck.dataset.bound = '1';
-    deck.addEventListener('click', e=>{ if(e.target.closest && e.target.closest('.dk')) drawOne(); });
+    deck.addEventListener('click', e=>{ if(!e.target.closest) return;
+      if(e.target.closest('.dk') || e.target.closest('.dfan')) drawOne(); });
   }
   const all = $('#spreadAll');
   if(all){
@@ -3824,7 +3993,7 @@ function buildReport(){
       /* 2. 타로 10장 — 990원 */
       '<div class="lock-block'+(lkTarot?'':' unlocked')+'" id="lockTarot">'+
         '<div class="lh"><span class="no">2</span><span class="lt">타로 열 장 심층 풀이<span class="ls">'+DEEP_SUB[cat]+'</span></span></div>'+
-        '<p class="lock-preview">세 장으로 본 흐름을 열 자리로 나눠 다시 읽었어요. 앞의 세 장은 STEP 2에서 고르신 그대로 두고, 나머지 일곱 장은 남은 덱에서 직접 한 장씩 놓아 보세요.</p>'+
+        '<p class="lock-preview">세 장으로 본 흐름을 열 자리로 나눠 다시 읽어요. 78장 덱에서 1번 자리부터 열 자리를 하나씩 직접 골라 보세요.</p>'+
         spreadHTML()+
         '<div id="deepDeck">'+deckHTML()+'</div>'+
         '<div class="spread-hint" id="spreadHint">'+tarotHintText()+'</div>'+
@@ -4646,7 +4815,7 @@ function applyUnlock(){
     sa.classList.toggle('sm', !state.unlocked.tarot);
     sa.textContent = state.unlocked.tarot ? '남은 카드 한 번에 놓기' : '열 장 모두 펼치기';
   }
-  /* 해금하면 4~10번 자리가 빈자리로 바뀌고, 카드를 고를 덱이 아래에 나타납니다. */
+  /* 해금하면 1~10번 자리가 빈자리로 바뀌고, 카드를 고를 덱이 아래에 나타납니다. */
   const sp = $('#spread'); if(sp) sp.innerHTML = spreadInner();
   const dk = $('#deepDeck'); if(dk) dk.innerHTML = deckHTML();
   syncTarotChrome();
