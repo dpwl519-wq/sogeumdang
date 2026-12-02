@@ -4126,6 +4126,16 @@ function shortSent(t, max){
   if(out.length > max) out = out.slice(0, max).replace(/\s+\S*$/, '') + '…';
   return out;
 }
+/* 카드 뜻은 두 문장까지 — 그 이상은 AI가 덧붙입니다 */
+function twoSents(t, max){
+  const s = String(t || '').replace(/\s+/g, ' ').trim();
+  if(!s) return '';
+  const m = s.match(/[^.!?]*[.!?]/g) || [s];
+  let out = String(m[0] || '').trim();
+  if(m[1] && (out.length + m[1].length) <= max) out = (out + ' ' + m[1]).trim();
+  if(out.length > max) out = out.slice(0, max).replace(/\s+\S*$/, '') + '…';
+  return out;
+}
 function dcardHTML(d, i){
   const c = d.card;
   if(!c) return '';
@@ -4138,7 +4148,7 @@ function dcardHTML(d, i){
         '<span class="cw">'+c.name+' · '+c.kw+'</span></span>'+
     '</div>'+
     '<p class="dl">'+shortSent(d.l, 42)+'</p>'+
-    '<p class="db"><b class="lb">이 자리의 뜻</b><span class="jt">'+shortSent(body, 120)+'</span></p>'+
+    '<p class="db"><b class="lb">이 자리의 뜻</b><span class="jt">'+twoSents(body, 110)+'</span></p>'+
     (ex.tip ? '<p class="tip">한마디 — <b>'+ex.tip+'</b></p>' : '')+
   '</div>';
 }
