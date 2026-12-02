@@ -335,6 +335,12 @@
   .hr{height:1px;background:var(--line-2);margin:15px 0 13px}
   .chips{display:flex;flex-wrap:wrap;gap:5px}
   .chips span{font-size:9.5px;color:var(--ink-2);border:1.2px solid var(--line);border-radius:99px;padding:3px 9px;background:var(--white);letter-spacing:.02em}
+  .tcap{font-size:10px;letter-spacing:.04em;color:var(--taupe-d);margin-bottom:9px}
+  .trait p{margin:0;font-size:12.5px;line-height:1.95;color:var(--ink-2)}
+  .trait p + p{margin-top:7px}
+  .kwchips{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .kwchips i{font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--muted)}
+  .kwchips span{font-size:10.5px;color:var(--ink);background:var(--peach-l);border:1.2px solid #F4CFC9;border-radius:99px;padding:3.5px 10px;letter-spacing:.02em}
 
   .cardline{display:flex;align-items:center;gap:11px;padding:12px;border-radius:14px;background:var(--white);border:1.2px solid var(--line);margin-bottom:13px}
   .cardline .gl{width:36px;height:36px;flex:none;color:var(--ink);display:grid;place-items:center;border-radius:11px 9px 11px 10px;background:var(--white);border:1.4px solid var(--ink)}
@@ -3030,21 +3036,21 @@ function elemBars(count){
     EL_ORDER.map(k=>'<div class="ebar"><b>'+k+'</b><span class="tr"><span class="fl" style="width:'+Math.round(count[k]/max*100)+'%"></span></span><span class="vv">'+count[k]+'</span></div>').join('')+
   '</div>';
 }
-/* ---------- 만세력 풀이 보강 문구 ----------
-   일지 12지의 결 · 일간×일지 조합 · 세운에서 얻는 것/조심할 것 · 보완 오행 · 상대방 궁합 */
+/* ---------- 사주 풀이 문구 ----------
+   일지 12지의 속마음(무료 일주 맛보기) · 일간×일지 조합 · 세운에서 얻는 것/조심할 것 · 보완 오행 · 상대방 궁합 */
 const ZHI_TRAIT = [
-  '밤의 물이 놓인 자리라, 생각이 많고 머릿속에서 먼저 시뮬레이션을 돌리는 편이에요. 그래서 결정이 늦어 보이지만, 실제로는 이미 답을 정해 두고 때를 기다리는 경우가 많습니다.',
-  '언 땅이 놓인 자리라, 느리지만 한 번 마음먹은 일은 계절이 바뀌어도 놓지 않습니다. 주변에서는 답답해 보일 수 있지만, 이 뚝심이 오래 가는 힘이에요.',
-  '새벽의 나무가 놓인 자리라, 마음보다 몸이 먼저 움직입니다. 고민이 길어지기 전에 일단 나가 보고, 그 과정에서 답을 찾는 쪽이에요.',
-  '봄의 풀이 놓인 자리라, 사람 사이의 공기를 잘 읽고 어색한 자리를 부드럽게 만듭니다. 다만 모두를 맞추다 보면 정작 내 자리가 뒤로 밀립니다.',
-  '물을 머금은 흙이 놓인 자리라, 크게 그리는 상상과 현실을 챙기는 감각이 함께 있어요. 벌이는 것도 크고 뒷정리도 혼자 해내는 편입니다.',
-  '한낮의 불이 놓인 자리라, 관찰이 길고 말은 필요한 순간에만 꺼냅니다. 그래서 말수가 적은데도 사람들은 이 판단을 믿습니다.',
-  '한여름의 불이 놓인 자리라, 드러내는 힘이 세고 앞에 서는 자리가 잘 어울립니다. 감정의 온도가 높은 만큼 식는 속도도 남들보다 빠릅니다.',
-  '마른 흙이 놓인 자리라, 정리와 마무리에 강합니다. 남이 벌여 놓은 일을 조용히 끝내는 자리에 자주 서게 돼요.',
-  '가을의 쇠가 놓인 자리라, 요령이 좋고 판을 빨리 읽습니다. 여러 일을 동시에 굴리다 깊이를 잃지 않도록 한 가지만 붙잡아 두세요.',
-  '단단한 쇠가 놓인 자리라, 기준이 정확하고 마무리가 깔끔합니다. 그 기준이 나 자신에게도 그대로 적용돼 혼자 피곤해지는 날이 있어요.',
-  '산의 흙이 놓인 자리라, 의리가 있고 맡은 것을 오래 지킵니다. 사람을 쉽게 바꾸지 않는 대신, 한 번 상하면 마음의 문을 오래 닫아 둡니다.',
-  '겨울의 물이 놓인 자리라, 크게 품고 좀처럼 서두르지 않습니다. 마음속에 담아 둔 것이 많은 만큼 가끔은 꺼내 놓아야 가벼워져요.'
+  '속으로는 계산이 빠른데 겉으로는 조용해서, 마음에 든 것도 한참 뒤에 티가 납니다.',
+  '마음에 든 사람은 겉으로 티 내지 않으면서 조용히 곁을 지킵니다.',
+  '고민이 생기면 앉아서 재기보다 몸을 먼저 움직여 보고, 그 과정에서 답을 찾습니다.',
+  '사람들 사이의 공기를 먼저 살피고, 어색한 자리면 내가 나서서 풉니다.',
+  '속에 담아 둔 생각이 많아서, 막상 이야기를 꺼내면 생각보다 깊습니다.',
+  '사람을 볼 때는 첫인상보다 몇 번의 행동을 오래 지켜봅니다.',
+  '좋으면 크게 표현하고, 서운한 것은 말로 해 두어야 마음이 풀립니다.',
+  '남이 벌여 놓은 일을 조용히 이어받아 끝내는 자리에 자주 섭니다.',
+  '판을 빨리 읽고 요령 있게 움직이는데, 속은 생각보다 진지합니다.',
+  '기준이 정확해서 마음에 없는 말은 잘 못 하고, 대신 서운함은 오래 담아 둡니다.',
+  '한 번 정한 사람은 오래 곁에 두고, 그 사람 일이면 먼저 나서서 챙깁니다.',
+  '마음속에 담아 두는 것이 많아서, 다 알고도 모르는 척하는 일이 있습니다.'
 ];
 const DAY_COMBO = {
   木:{木:'밀고 나가는 힘이 두 번 겹쳐, 시작한 일을 끝까지 끌고 가는 사람으로 읽혀요.',
@@ -3053,7 +3059,7 @@ const DAY_COMBO = {
       金:'자라려는 마음과 기준이 서로를 다듬어서, 일의 완성도가 높게 나옵니다.',
       水:'물을 머금은 나무처럼, 배운 것을 오래 키워 결실로 바꾸는 편이에요.'},
   火:{木:'타오르는 마음에 연료가 계속 붙어서, 사람을 끌고 가는 추진력이 세요.',
-      火:'열정이 두 겹이라 시작이 빠르고 표정이 밝습니다. 같은 속도로 식는다는 것도 함께 기억해 두세요.',
+      火:'열정이 두 겹이라 시작이 빠르고, 앞에 나서는 자리에서 힘이 납니다. 같은 속도로 식는다는 것도 함께 기억해 두세요.',
       土:'뜨거운 마음을 흙이 받아 주어, 감정이 오래 남고 결과물도 남습니다.',
       金:'불이 쇠를 다루듯, 하고 싶은 것을 정확한 형태로 만들어 냅니다.',
       水:'뜨거움과 차가움이 함께 있어서, 사람을 대한 온도가 순간마다 달라 보일 수 있어요.'},
@@ -3073,6 +3079,31 @@ const DAY_COMBO = {
       金:'맑은 판단이 두 번 겹쳐서, 남보다 먼저 흐름을 읽는 편이에요.',
       水:'물이 두 겹이라 유연함이 크고, 대신 방향을 정하는 데 시간이 걸립니다.'}
 };
+/* 무료 · 일주 맛보기 — 일간 타고난 기질 · 강점 · 성향 키워드 (만세력 유료 풀이와 겹치지 않는 문장) */
+const GAN_TONE = [
+  '겉은 담백한데 속에 세운 계획이 또렷해서, 남이 정해 준 것보다 내가 정한 길로 가야 마음이 편합니다.',
+  '겉으로는 잘 맞춰 주지만, 마음속 기준은 생각보다 또렷해서 쉽게 꺾이지 않습니다.',
+  '기분이 얼굴에 먼저 나와서 사람들이 내 상태를 금방 알아채고, 그만큼 마음을 여는 데도 오래 걸리지 않습니다.',
+  '조용히 오래 챙기는 편이라, 처음엔 관심이 없어 보여도 시간이 지나면 가장 오래 남아 있는 사람이 됩니다.',
+  '말수가 적고 표정의 변화가 크지 않아서, 좋은지 싫은지 남들이 한 번 더 물어보게 됩니다.',
+  '분위기를 부드럽게 만드는 데 능하고, 정작 내 속마음은 좀처럼 꺼내지 않습니다.',
+  '좋고 싫음이 분명해서 애매한 자리를 오래 견디지 못하고, 한번 정리하면 뒤돌아보지 않습니다.',
+  '감각이 예민해서 작은 어긋남도 먼저 알아채고, 그 감각으로 사람의 마음을 잘 읽습니다.',
+  '생각이 넓게 퍼지는 편이라 한 가지에 매달리기보다 판 전체를 먼저 보려 합니다.',
+  '조용하고 부드러워서 존재감이 크지 않아 보이지만, 사람의 마음은 오래 기억합니다.'
+];
+const GAN_STRENGTH = {
+  木:'일에서는 한 번 맡으면 끝을 보는 책임감이 강점이고, 사람에게는 내 사람을 쉽게 바꾸지 않습니다.',
+  火:'일에서는 분위기를 끌어올려 사람을 움직이는 힘이 강점이고, 연애에서는 마음을 숨기지 않아 상대가 안심합니다.',
+  土:'일에서는 맡은 일을 끝까지 매듭짓는 힘이 강점이고, 사람에게는 한번 들인 정을 쉽게 거두지 않습니다.',
+  金:'일에서는 기준이 분명해 결과가 깔끔한 것이 강점이고, 사람에게는 선을 지키면서도 필요한 순간에 정확히 손을 내밉니다.',
+  水:'일에서는 흐름을 읽고 맞춰 움직이는 것이 강점이고, 사람에게는 말하지 않은 것까지 알아채는 쪽으로 드러납니다.'
+};
+const GAN_KW = [
+  ['#결단력','#추진력'], ['#유연함','#섬세함'], ['#열정','#솔직함'], ['#집중력','#지구력'], ['#중심','#신중함'],
+  ['#배려','#포용력'], ['#기준','#결단력'], ['#감각','#정확함'], ['#통찰','#유연함'], ['#공감','#끈기']
+];
+const ZHI_KW = ['#직관','#뚝심','#행동력','#친화력','#큰 그림','#관찰력','#표현력','#마무리','#순발력','#꼼꼼함','#의리','#든든함'];
 const SY_GAIN = {
   same:'내 힘으로 밀어붙인 일이 그대로 결과로 남는 해입니다. 내 이름으로 끝내야 하는 일 하나를 올해 안에 매듭지어 두세요.',
   out:'준비만 하던 일을 세상에 꺼낼 수 있는 해입니다. 말로만 꺼내 두었던 것을 올해 한 번 실제로 시작해 보세요.',
@@ -3204,6 +3235,26 @@ function compatReading(){
     '<p class="body">'+R.care+'</p>'+
     '<p class="body" style="font-size:10px;line-height:1.75;color:#A9A49C;margin-top:9px">궁합은 두 사람의 사주에서 일주·일간·일지와 오행으로 봤어요. 전체 리포트(2,900원)와는 별도 상품입니다.</p>';
 }
+/* 받침에 따른 '로/으로' — ㄹ 받침(술)은 '로' */
+function roJosa(w){
+  const c = String(w).charCodeAt(String(w).length-1) - 0xAC00;
+  const bat = (c >= 0 && c < 11172) ? c % 28 : 0;
+  return (bat === 0 || bat === 8) ? '로' : '으로';
+}
+/* 무료 섹션 — 일간·일지·조합으로 읽는 기본 성향 4문장 + 성향 키워드 3개 */
+function freeTraits(M, e){
+  const kw = GAN_KW[M.day.s].concat(ZHI_KW[M.day.b]);
+  const jl = ZHI_KR[M.day.b];
+  return '<div class="hr"></div>'+
+    '<div class="tcap">일간 '+e.kr+'('+e.ch+') · 일지 '+jl+'('+ZHI[M.day.b]+')'+roJosa(jl)+' 본 기본 성향</div>'+
+    '<div class="trait">'+
+      '<p>'+GAN_TONE[M.day.s]+'</p>'+
+      '<p>'+ZHI_TRAIT[M.day.b]+'</p>'+
+      '<p>'+DAY_COMBO[e.el][ZHI_EL[M.day.b]]+'</p>'+
+      '<p>'+GAN_STRENGTH[e.el]+'</p>'+
+    '</div>'+
+    '<div class="kwchips"><i>성향</i>'+kw.map(k=>'<span>'+k+'</span>').join('')+'</div>';
+}
 function manseBody(M, e){
   const over = EL_ORDER.slice().sort((a,b)=>M.count[b]-M.count[a])[0];
   const none = EL_ORDER.find(k=>M.count[k]===0);
@@ -3220,10 +3271,6 @@ function manseBody(M, e){
       '월주 — '+M.month.term+' '+termShort(M.month.termT)+' 이후라 <b>'+GAN[M.month.s]+ZHI[M.month.b]+'</b>월<br>'+
       '일주 — 60갑자 '+(M.day.gi+1)+'번째 · '+(M.hasHour ? '시주 — <b>'+GAN[M.hour.s]+ZHI[M.hour.b]+'</b>시 · '+jisinName(state.hour)+'('+(jisinOf(state.hour)||{}).r+') 기준' : '시주 — 시간을 몰라 비웠어요')+
     '</div>'+
-    msub('내 사주 핵심 성격과 강점',
-      '<p class="body">'+e.line+'</p>'+
-      '<p class="body">'+ZHI_TRAIT[M.day.b]+'</p>'+
-      '<p class="body">일간 '+wj(e.kr, e.ch, '은','는')+' '+EL_KR[e.el]+' 기운이고, 일지 '+wj(ZHI_KR[M.day.b], ZHI[M.day.b], '은','는')+' '+EL_KR[ZHI_EL[M.day.b]]+' 기운이에요. 두 기운이 만나면, '+DAY_COMBO[e.el][ZHI_EL[M.day.b]]+'</p>')+
     msub('오행의 무게',
       elemBars(M.count)+
       '<p class="body" style="margin-top:9px">'+elLine+'</p>')+
@@ -3498,6 +3545,7 @@ function buildReport(){
       '<div class="label">사주로 본 '+nameTagHTML()+'의 일주</div>'+
       '<p class="quote">'+e.line+'<br><em>'+tline+'</em></p>'+
       '<p class="body" id="aiSaju" hidden style="margin-top:10px"></p>'+
+      freeTraits(M, e)+
       '<div class="hr"></div>'+
       '<div class="chips"><span>일주 '+GAN[M.day.s]+ZHI[M.day.b]+' · '+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+'</span>'+
         '<span>일간 '+e.ch+' · '+e.el+'('+e.elK+')</span><span>'+(s.yin?'음(陰)':'양(陽)')+'</span><span>'+theme.t+'</span></div>'+
@@ -3528,8 +3576,8 @@ function buildReport(){
       '<div class="shop">'+
         shopCard({sku:'tarot',  to:'lockTarot',  img:'tarot',  tone:'#F6ECCE', title:'타로 10장 심층', ds:'열 자리로 나눠 읽는 열 장', bd:'990원'})+
         shopCard({sku:'saju',   to:'lockSaju',   img:'saju',   tone:'#EADECD', title:'내 사주 만세력', ds:'여덟 글자 · 오행 · 세운', bd:'990원'})+
-        syCard+
         shopCard({sku:'compat', to:'lockCompat', img:'compat', tone:'#F7D8C6', title:'둘이 보는 궁합', ds:'단독 · 전체 리포트 미포함', bd:'990원'})+
+        syCard+
       '</div>'+
       '<p class="shop-note">소금이가 더 깊이 봐 둔 부분이에요. 카드를 누르면 결제·해금 시트가 열려요.</p>'+
     '</section>'+
@@ -3538,11 +3586,11 @@ function buildReport(){
 
       /* 1. 만세력 8글자 — 990원 */
       '<div class="lock-block'+(lkSaju?'':' unlocked')+'" id="lockSaju">'+
-        '<div class="lh"><span class="no">1</span><span class="lt">만세력 사주팔자 8글자<span class="ls">연·월·일·시 네 기둥 · 성격과 강점 · 오행 분포 · '+(cat==='newyear'?'2027':'2026')+'년 세운</span></span></div>'+
+        '<div class="lh"><span class="no">1</span><span class="lt">만세력 사주팔자 8글자<span class="ls">연·월·일·시 네 기둥 · 오행 분포 · '+(cat==='newyear'?'2027':'2026')+'년 세운</span></span></div>'+
         '<div class="pil-locked">'+pillarGrid(M, true)+'</div>'+
-        '<p class="lock-preview">절기로 세운 연주와 월주, 60갑자로 구한 일주, 시간으로 세운 시주 — 여덟 글자로 성격의 결과 강점, 올해 세운에서 얻을 것과 조심할 것, 채워야 할 오행까지 짚었어요.</p>'+
+        '<p class="lock-preview">절기로 세운 연주와 월주, 60갑자로 구한 일주, 시간으로 세운 시주 — 여덟 글자와 오행의 무게, 올해 세운에서 얻을 것과 조심할 것, 채워야 할 오행까지 짚었어요.</p>'+
         '<div class="lock-only">'+pillarGrid(M, false)+manseBody(M, e)+'</div>'+
-        '<div class="lock-cta"><button class="btn" data-sku="saju">만세력 8글자만 보기 · 990원</button><p>여덟 글자 · 성격과 강점 · 세운 · 보완 오행</p></div>'+
+        '<div class="lock-cta"><button class="btn" data-sku="saju">만세력 8글자만 보기 · 990원</button><p>여덟 글자 · 오행 분포 · 세운 · 보완 오행</p></div>'+
         '<span class="seal"><svg><use href="#lock"/></svg>990</span>'+
         '<span class="grad"></span>'+
       '</div>'+
