@@ -332,6 +332,9 @@
   .tcap{font-size:10px;letter-spacing:.04em;color:var(--taupe-d);margin-bottom:9px}
   .trait p{margin:0;font-size:12.5px;line-height:1.95;color:var(--ink-2)}
   .trait p + p{margin-top:7px}
+  /* 무료 통합 풀이 — 일주를 고른 큰 주제로 잇는 문장과 세 장 안내 */
+  .tie{padding-left:9px;border-left:2px solid #F4CFC9;font-size:12.5px;line-height:1.95}
+  .fnote{font-size:10px;line-height:1.7;color:#A9A49C;margin:0 0 13px;letter-spacing:.01em}
   .kwchips{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:13px}
   .kwchips i{font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--muted)}
   .kwchips span{font-size:10.5px;color:var(--ink);background:var(--peach-l);border:1.2px solid #F4CFC9;border-radius:99px;padding:3.5px 10px;letter-spacing:.02em}
@@ -1061,7 +1064,7 @@ window.SOGEUMDANG_AI = Object.assign({
   </div>
   <ul class="inc" id="sheetInc"></ul>
   <div class="split" id="sheetSplit">
-    <div class="srow free"><b>무료</b><span>매일 카드 3장 해석(Ⅰ·Ⅱ·Ⅲ) · 일주 맛보기</span></div>
+    <div class="srow free"><b>무료</b><span>내 일주 × 고른 주제 × 세 장 통합 풀이</span></div>
     <div class="srow paid"><b>990원</b><span>고른 풀이 하나 · 광고 없이 한 번에</span></div>
   </div>
   <div class="pricebox"><span class="pl">총 결제 금액</span><span class="pr"><span id="sheetPriceNum">990</span><small>원</small></span></div>
@@ -1168,14 +1171,18 @@ const THEMES = {
 
 const CATMETA = {
   love:   {label:'연애운', full:'연애운',  partner:'그 사람 정보도 함께 볼까요?', ph:'예) 3주 전부터 답장이 느려졌어요',
-           memo:'지금 상황 한 줄', slots:['현재 흐름','그 사람 마음','조언']},
+           memo:'지금 상황 한 줄', slots:['지금 내 연애운','다가오는 인연·마음','조언']},
   work:   {label:'직장운', full:'직장운',  partner:'회사 · 상사 정보도 볼까요?', ph:'예) 이직 제안을 받았는데 고민이에요',
            memo:'지금 상황 한 줄', slots:['지금의 흐름','조직의 시선','조언']},
   money:  {label:'재물운', full:'재물운',  partner:'함께 보는 지출도 있을까요?', ph:'예) 카드값이 갑자기 늘었어요',
            memo:'지금 상황 한 줄', slots:['지금의 흐름','돈의 자리','조언']},
   estate: {label:'이사운', full:'이사운',  partner:'함께 사는 사람이 있나요?', ph:'예) 내년 봄에 이사 생각 중이에요',
-           memo:'지금 상황 한 줄', slots:['지금의 흐름','시장의 셈','조언']}
+           memo:'지금 상황 한 줄', slots:['지금의 흐름','집·터의 기운','조언']}
 };
+
+/* 2026-12-03 예지님 요청 — '여기서 끊기 아쉬운 한 가지' 블러 티저는 지금 화면에서 빼 둡니다.
+   코드와 문구(TEASER)는 그대로 남겨 두고, 맨 나중에 다시 켜서 넣습니다. */
+const TEASER_ON = false;
 
 /* 무료 세 장이 끝나는 자리에 남기는 티저 — 답을 다 주지 않고 궁금증만 남깁니다.
    q는 질문 한 줄, b는 불러 처리되는 미리보기 두 줄입니다. */
@@ -2172,7 +2179,7 @@ CATMETA.newyear = {
   partner:'함께 볼 사람이 있나요?',
   ph:'예) 2027년에 이직을 준비하고 있어요',
   memo:'2027년에 가장 궁금한 것',
-  slots:['2027 총운','2027의 마음','2027 조언']
+  slots:['2027 총운','핵심 기회·변수','2027 조언']
 };
 
 THEMES.newyear = [
@@ -3802,6 +3809,39 @@ function roJosa(w){
   const bat = (c >= 0 && c < 11172) ? c % 28 : 0;
   return (bat === 0 || bat === 8) ? '로' : '으로';
 }
+/* =========================================================
+   무료 통합 풀이 — 내 일주 × 고른 큰 주제 × 타로 3장을 한 이야기로 잇는 기본 문구
+   (소금이 AI의 stage:'free' sajuLine·cards 가 오면 그 문장으로 바뀝니다)
+   ========================================================= */
+const EL_FORCE = {
+  木:'한 번 맡은 일을 끝까지 밀고 가는 힘', 火:'사람을 움직여 분위기를 끌어올리는 힘',
+  土:'맡은 일을 끝까지 매듭짓는 힘', 金:'기준이 분명해 결과가 깔끔한 힘', 水:'흐름을 읽고 맞춰 움직이는 힘'
+};
+const ILJU_TIE = {
+  love:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 연애에서 \u201c내 속도\u201d로 먼저 드러납니다. {force}이 사람에게도 그대로 쓰여서, 마음이 열리면 오래 가는 대신 시작이 늦어요. 그래서 연애운은 누가 올까를 기다리는 문제보다, 내가 어떤 사람 앞에서 편해지는지 알아가는 문제에 가깝습니다. 상대가 정해져 있지 않아도 괜찮아요 — 세 장은 그 기준 위에서 읽었습니다.',
+  work:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 직장에서 {force}으로 드러납니다. 그 힘은 결과를 만들지만, 만든 결과를 말하지 않으면 평가에서 한 걸음 늦어요. 그래서 직장운은 일을 더 잘하는 문제보다, 한 일이 누구의 기억에 남는지의 문제에 가깝습니다. 세 장은 그 자리에서 읽었습니다.',
+  money:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 돈에서 쓰는 방식으로 먼저 드러납니다. {force}이 돈에도 그대로 쓰여서, 크게 벌기보다 한 번 잡은 것을 오래 지키는 쪽이에요. 그래서 재물운은 얼마가 들어오느냐보다, 들어온 돈이 어디로 나가는지에서 갈립니다. 세 장은 그 흐름에서 읽었습니다.',
+  estate:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 집을 고를 때 결정하는 속도로 드러납니다. {force}이 조건을 오래 재는 쪽으로 쓰여서, 마음에 들수록 결정이 늦어져요. 그래서 이사운은 좋은 집을 찾는 문제보다, 언제 움직일지 정하는 문제에 가깝습니다. 세 장은 그 기준 위에서 읽었습니다.',
+  newyear:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운이 2027년 한 해의 중심을 잡습니다. {force}이 2027년에는 강점으로 남지만, 방향을 정하지 않으면 그 힘이 여기저기로 흔들려요. 그래서 2027년은 무엇을 벌이느냐보다, 무엇을 남기고 무엇을 접느냐에서 갈립니다. 세 장은 그 한 해의 흐름으로 읽었습니다.'
+};
+function iljuTieHTML(cat, M, e){
+  const t = ILJU_TIE[cat] || ILJU_TIE.love;
+  return t.replace('{il}', GAN_KR[M.day.s] + ZHI_KR[M.day.b])
+          .replace('{kr}', e.kr).replace('{ch}', e.ch).replace('{el}', e.elK)
+          .replace('{force}', EL_FORCE[e.el] || '그 사람의 결');
+}
+/* Ⅰ번 자리 — 일주에서 카드로 넘어가는 첫 연결 */
+function cardOneLead(cat, M, e){
+  const il = GAN_KR[M.day.s] + ZHI_KR[M.day.b];
+  if(cat === 'newyear') return '<b>' + il + ' 일주</b>의 결이 2027년에는 이렇게 나타납니다. ';
+  return '<b>' + il + ' 일주</b>로 보면 — ';
+}
+/* Ⅱ번 자리 — 상대가 정해지지 않은 연애운에서도 어색하지 않게 */
+function cardTwoLead(cat){
+  if(cat === 'love') return '아직 상대가 정해지지 않았다면, 다가올 인연에게 이 카드의 결이 어떻게 나타나는지로 읽어 보세요. ';
+  return '';
+}
+
 /* 무료 섹션 — 일간·일지·조합으로 읽는 기본 성향 4문장 + 성향 키워드 3개 */
 function freeTraits(M, e){
   const kw = GAN_KW[M.day.s].concat(ZHI_KW[M.day.b]);
@@ -4635,28 +4675,27 @@ function buildReport(){
     '</div>'+
     '<p class="meter-note">사주 일주와 뽑은 세 장의 기운, 고른 주제를 함께 더해 본 오늘의 흐름 온도예요.</p>'+
 
-    '<section class="paper">'+
-      '<div class="tagrow"><span class="tag">무료 · 일주 맛보기</span><span class="tag ghost">사주</span></div>'+
+    /* 무료 통합 풀이 — 일주 · 고른 큰 주제 · 세 장을 한 카드 안에서 한 이야기로 잇습니다 */
+    '<section class="paper" id="freePaper">'+
+      '<div class="tagrow"><span class="tag">무료 · 통합 풀이</span><span class="tag ghost">일주 × '+CATMETA[cat].label+' × 세 장</span></div>'+
       '<div class="label">사주로 본 '+nameTagHTML()+'의 일주</div>'+
       '<p class="quote">'+e.line+'<br><em>'+tline+'</em></p>'+
-      '<p class="body" id="aiSaju" hidden style="margin-top:10px"></p>'+
+      '<p class="body tie" id="aiSaju" style="margin-top:11px">'+iljuTieHTML(cat, M, e)+'</p>'+
       freeTraits(M, e)+
       '<div class="hr"></div>'+
       '<div class="chips"><span>일주 '+GAN[M.day.s]+ZHI[M.day.b]+' · '+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+'</span>'+
         '<span>일간 '+e.ch+' · '+e.el+'('+e.elK+')</span><span>'+(s.yin?'음(陰)':'양(陽)')+'</span><span>'+theme.t+'</span></div>'+
-    '</section>'+
-
-    '<section class="paper">'+
-      '<div class="tagrow"><span class="tag">무료 · 매일 3장</span><span class="tag ghost">카드 Ⅰ · Ⅱ · Ⅲ</span></div>'+
-      '<div class="label">세 장이 말하는 지금</div>'+
-      fcardHTML('Ⅰ', slots[0], c1, c1.c1+' '+FLOW_ADD[cat], 'aiCard1')+
+      '<div class="hr"></div>'+
+      '<div class="tcap" style="margin-bottom:5px">세 장이 \u2018'+CATMETA[cat].label+'\u2019 안에서 말하는 지금</div>'+
+      '<p class="fnote">'+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+' 일주의 흐름을 이어받아 Ⅰ → Ⅱ → Ⅲ 순서로 읽었어요</p>'+
+      fcardHTML('Ⅰ', slots[0], c1, cardOneLead(cat, M, e)+c1.c1+' '+FLOW_ADD[cat], 'aiCard1')+
       memoLine+
-      fcardHTML('Ⅱ', slots[1], c2, cardMind(c2), 'aiCard2')+
+      fcardHTML('Ⅱ', slots[1], c2, cardTwoLead(cat)+cardMind(c2), 'aiCard2')+
       fcardHTML('Ⅲ', slots[2], c3, c3.c3, 'aiCard3')+
     '</section>'+
 
-    /* 무료 세 장이 끝나는 자리 — 답을 다 주지 않고 남기는 한 줄 */
-    (teaserOff ? '' :
+    /* 무료 세 장이 끝나는 자리 — 답을 다 주지 않고 남기는 한 줄 (TEASER_ON=false 이면 그리지 않습니다) */
+    ((!TEASER_ON || teaserOff) ? '' :
     '<div class="teaser-lock" id="freeTeaser" role="button" tabindex="0" aria-label="990원 심층 풀이 메뉴로 이동">'+
       '<span class="tl-tag">여기서 끊기 아쉬운 한 가지</span>'+
       '<p class="tl-q">'+TZ.q+'</p>'+
@@ -5260,8 +5299,10 @@ function aiPayload(stage){
     }
     return base;
   }
+  const slotNames = (CATMETA[state.cat] && CATMETA[state.cat].slots) ? CATMETA[state.cat].slots : [];
   const cards = state.picked.map((c, i)=>({
     slot: ['Ⅰ','Ⅱ','Ⅲ'][i],
+    position: slotNames[i] || '',
     name: c.name,
     kw: c.kw,
     orientation: '정방향',
@@ -5960,7 +6001,7 @@ function openSheet(sku, fromPop){
   $('#sheetSub').textContent = p.sub;
   $('#sheetInc').innerHTML = p.inc.map(h=>'<li><svg><use href="#check"/></svg><span><b>'+h[0]+'</b><br>'+h[1]+'</span></li>').join('');
   $('#sheetSplit').innerHTML =
-    '<div class="srow free"><b>무료</b><span>매일 카드 3장 해석(Ⅰ·Ⅱ·Ⅲ) · 일주 맛보기</span></div>' +
+    '<div class="srow free"><b>무료</b><span>내 일주 × 고른 주제 × 세 장 통합 풀이</span></div>' +
     '<div class="srow paid"><b>'+p.row[0]+'</b><span>'+p.row[1]+'</span></div>';
   $('#sheetPriceNum').textContent = won(p.price);
   $('#sheetPayNote').textContent = '계좌번호는 받지 않아요. 송금링크로만 ' + price + '을 보내 주세요.';
