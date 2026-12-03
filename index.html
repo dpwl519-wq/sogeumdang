@@ -798,6 +798,25 @@
   /* AI 풀이 안내 */
   .ai-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin:0 0 10px;padding-left:2px}
   .ai-note[hidden]{display:none}
+
+  /* 유료 풀이 — AI 응답이 실제로 성공했을 때만 결과를 엽니다 (기본 풀이가 먼저 보였다 바뀌지 않게) */
+  #lockSaju.ai-wait .lock-only,
+  #lockSaju.ai-fail .lock-only,
+  #lockTarot.ai-wait .lock-only,
+  #lockTarot.ai-fail .lock-only{display:none!important}
+  .lock-block.ai-wait #dcards,
+  .lock-block.ai-fail #dcards{display:none}
+  .lock-block.ai-wait #compatOut,
+  .lock-block.ai-fail #compatOut{display:none}
+  .lock-block.ai-wait #mindOut,
+  .lock-block.ai-fail #mindOut{display:none}
+  .ai-gate{display:none;margin-top:10px;padding:19px 15px 16px;border:1px dashed #D9D2C7;border-radius:14px 13px 14px 13px;background:#FFFDFA;text-align:center}
+  .lock-block.ai-fail .ai-gate{display:block}
+  .ai-gate[hidden]{display:none!important}
+  .ai-gate .ag-t{display:block;font-size:12.5px;font-weight:700;line-height:1.65;color:var(--ink);letter-spacing:-.005em}
+  .ai-gate .ag-s{font-size:11px;line-height:1.72;color:var(--muted);margin:6px 0 0}
+  .ai-gate .ag-b{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;margin-top:13px;border-radius:13px;border:1.4px solid var(--ink);background:var(--white);font-size:12px;color:var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.09)}
+  .ai-gate .ag-b:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.09)}
   /* AI가 덧붙인 문단 — 계산된 표·근거와 함께 읽히도록 본문과 같은 톤으로 */
   .ai-in{margin-top:7px!important}
   .ai-in[hidden]{display:none}
@@ -4442,11 +4461,17 @@ function readCompat(quiet){
     out.innerHTML = '<p class="compat-empty">오늘 뒤의 날짜는 넣을 수 없어요. 생년월일을 다시 골라 주세요.</p>';
     return;
   }
-  out.innerHTML = compatReading();
+  /* 속마음 칸과 맞추느라 조용히 다시 그리는 경우, 이미 소금이 답이 있으면 그 문장을 그대로 둡니다
+     (입력이 바뀐 뒤 궁합 카드를 다시 열면 그때 새로 읽습니다) */
+  if(!(quiet && state.ai.compat)) out.innerHTML = compatReading();
   /* 상대 생년월일이 바뀌면 속마음(A) 칸도 같이 따라갑니다 */
   syncMindInputs();
-  /* 날짜를 고르면, 두 사람의 궁합을 소금이가 한 번 더 읽습니다 (입력이 멈춘 뒤 한 번만) */
-  if(!quiet) clearTimeout(readCompat._t), readCompat._t = setTimeout(()=>aiCompatRead(), 700);
+  /* 날짜를 고르면, 두 사람의 궁합을 소금이가 한 번 더 읽습니다 (입력이 멈춘 뒤 한 번만).
+     읽는 동안에는 기본 궁합 문장을 먼저 보여 주지 않고, AI가 답한 뒤 한 번에 엽니다. */
+  if(!quiet){
+    if(AI.enabled && AI.endpoint && compatPartner()) aiGate('compat', 'wait');
+    clearTimeout(readCompat._t), readCompat._t = setTimeout(()=>aiCompatRead(), 700);
+  }
 }
 function bindCompat(){
   const y = $('#cpy');
@@ -4805,6 +4830,7 @@ function buildReport(){
         '<div class="pil-locked">'+pillarGrid(M, true)+'</div>'+
         '<p class="lock-preview">절기로 세운 연주와 월주, 60갑자로 구한 일주, 시간으로 세운 시주 — 여덟 글자와 오행의 무게, 올해 세운에서 얻을 것과 조심할 것, 채워야 할 오행까지 짚었어요.</p>'+
         '<div class="lock-only">'+pillarGrid(M, false)+manseBody(M, e)+'</div>'+
+        aiGateHTML('saju')+
         '<div class="lock-cta"><button class="btn" data-sku="saju">만세력 8글자만 보기 · 990원</button><p>여덟 글자 · 오행 분포 · 세운 · 보완 오행</p></div>'+
         '<span class="seal"><svg><use href="#lock"/></svg>990</span>'+
         '<span class="grad"></span>'+
@@ -4822,6 +4848,7 @@ function buildReport(){
         '<button class="btn-ghost'+(lkTarot?'':' sm')+'" id="spreadAll">'+(lkTarot?'열 장 모두 펼치기':'남은 카드 한 번에 놓기')+'</button>'+
         '<div class="dcards" id="dcards">'+dcardsHTML()+'</div>'+
         '<div class="lock-only" id="t10End">'+tarotEndHTML()+'</div>'+
+        aiGateHTML('tarot10')+
         '<div class="lock-cta"><button class="btn" data-sku="tarot">타로 10장 풀이만 보기 · 990원</button><p>열 자리로 나눠 읽은 열 장 해석만 열려요</p></div>'+
         '<span class="seal"><svg><use href="#lock"/></svg>990</span>'+
         '<span class="grad"></span>'+
@@ -4843,6 +4870,7 @@ function buildReport(){
           '<div class="mpanel" id="mindTarotPanel" hidden>'+mindTarotPanelHTML()+'</div>'+
           '<div id="mindOut"'+(mindBasisReady()?'':' hidden')+'>'+mindOutHTML()+'</div>'+
         '</div>'+
+        aiGateHTML('mind')+
 
         '<div class="lock-cta"><button class="btn" data-sku="mind">상대방 속마음 보기 · 990원</button><p>속마음 · 좋은 날 · 조심할 패턴까지</p></div>'+
         '<span class="seal"><svg><use href="#lock"/></svg>990</span>'+
@@ -4863,6 +4891,7 @@ function buildReport(){
         '</div>'+
         '<p class="ai-note" id="aiCompatNote" hidden>소금이가 두 사람을 함께 읽고 있어요…</p>'+
         '<div class="compat-out" id="compatOut">'+compatEmpty()+'</div>'+
+        aiGateHTML('compat')+
       '</div>'+
     '</section>'+
 
@@ -5408,6 +5437,34 @@ function ldSubsFor(stage){
       '거의 다 읽었어요 · 조금만 기다려 주세요'
     ];
   }
+  if(stage === 'saju'){
+    return [
+      who ? who + '의 여덟 글자를 다시 세우고 있어요' : '여덟 글자를 다시 세우고 있어요',
+      ilju ? ilju + ' 일주와 오행의 무게를 짚고 있어요' : '오행의 무게와 세운을 짚고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ];
+  }
+  if(stage === 'tarot10'){
+    return [
+      '열 자리에 놓인 카드를 하나로 이어 읽고 있어요',
+      '자리마다의 뜻과 전체 흐름을 겹쳐 보고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ];
+  }
+  if(stage === 'compat'){
+    return [
+      '두 사람의 사주를 나란히 놓고 있어요',
+      '오행과 일지가 만나는 자리를 겹쳐 보고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ];
+  }
+  if(stage === 'mind'){
+    return [
+      '그 사람의 마음을 카드와 사주로 읽고 있어요',
+      '말하지 않은 마음과 좋은 날을 짚고 있어요',
+      '거의 다 읽었어요 · 조금만 기다려 주세요'
+    ];
+  }
   return [
     who && ilju ? who + '의 ' + ilju + ' 일주를 세우고 있어요'
       : ilju ? ilju + ' 일주를 세우고 있어요'
@@ -5562,6 +5619,83 @@ function aiTarot10Apply(r){
   aiShow('aiTarot10Advice', r.advice);
 }
 
+/* =========================================================
+   유료 풀이 — AI가 실제로 답했을 때만 결과를 엽니다
+   · 읽는 동안에는 소금이 로딩 화면이 리포트를 가리고,
+   · 실패·시간 초과면 자동으로 한 번 더 읽은 뒤
+   · 그래도 안 되면 기본 풀이 대신 안내와 '다시 시도하기'만 둡니다.
+   ========================================================= */
+const AI_GATE_BLOCK = { saju:'lockSaju', tarot10:'lockTarot', compat:'lockCompat', mind:'lockMind' };
+function aiGateHTML(key){
+  return '<div class="ai-gate" data-agate="'+key+'" hidden>'+
+    '<b class="ag-t">잠시 연결이 고르지 못해 풀이를 불러오지 못했어요</b>'+
+    '<p class="ag-s">결제는 그대로 유지돼요. 다시 시도하면 이어서 읽어 드릴게요.</p>'+
+    '<button type="button" class="ag-b" data-airt="'+key+'">다시 시도하기</button>'+
+  '</div>';
+}
+/* mode: 'wait' | 'fail' | '' — 결과 영역은 AI 성공 뒤에만 보입니다 */
+function aiGate(key, mode){
+  const el = document.getElementById(AI_GATE_BLOCK[key] || '');
+  if(!el) return;
+  el.classList.toggle('ai-wait', mode === 'wait');
+  el.classList.toggle('ai-fail', mode === 'fail');
+  const box = el.querySelector('.ai-gate');
+  if(box) box.hidden = mode !== 'fail';
+  /* 속마음 결과는 hidden 속성으로도 감춰 두었다가, AI 성공 뒤에만 펼칩니다 */
+  if(key === 'mind'){
+    const out = document.getElementById('mindOut');
+    if(out) out.hidden = (mode !== '') || !mindBasisReady();
+  }
+}
+function aiGateActive(key){
+  const el = document.getElementById(AI_GATE_BLOCK[key] || '');
+  return !!(el && (el.classList.contains('ai-wait') || el.classList.contains('ai-fail')));
+}
+/* 1차 16초 → 실패하면 한 번 더 16초 (총 32초 안팎) */
+const AI_TRY_MS = 16000;
+async function aiPaidRequest(stage){
+  const r = await aiRequest(stage, AI_TRY_MS);
+  if(r || LD.abort) return r;
+  if(!AI.enabled || !AI.endpoint) return null;
+  await new Promise(done=>setTimeout(done, 350));
+  if(LD.abort) return null;
+  ldRetryNote();
+  return await aiRequest(stage, AI_TRY_MS);
+}
+/* 재시도 중 로딩 문구 — 같은 말이 반복되지 않게 한 번 바꿉니다 */
+function ldRetryNote(){
+  LD.subs.now = ['한 번 더 연결해 보고 있어요', '이번에는 조금 더 기다려 볼게요', '연결이 잠깐 흔들려서 한 번 더 읽고 있어요'];
+  if(LD.pct < 78) ldTo(86, 6000); else ldTo(92, 12000);
+  ldPaint(Math.max(LD.pct, 62));
+}
+/* 앞선 로딩이 완전히 걷힐 때까지 잠깐 기다립니다 (사라지는 동안 누른 경우) */
+async function ldWaitIdle(max){
+  const t0 = Date.now();
+  while(LD.busy && Date.now() - t0 < (max || 4000)) await new Promise(done=>setTimeout(done, 100));
+  return !LD.busy;
+}
+/* 유료 읽기 하나를 끝까지 — 로딩·재시도·성공 시에만 오픈·실패 안내까지 공통 */
+async function aiPaidRun(key, stage, token, finish){
+  aiGate(key, 'wait');
+  if(!(await ldWaitIdle(4000))){ aiGate(key, 'fail'); return null; }
+  if(token !== state.ai.token){ aiGate(key, ''); return null; }
+  ldOpen(stage);
+  const reading = await aiPaidRequest(stage);
+  if(LD.abort){                          /* 읽는 중 뒤로가기를 누르면 화면만 닫고 결과는 숨긴 채 둡니다 */
+    LD.abort = false;
+    if(token === state.ai.token) aiGate(key, 'fail');
+    return null;
+  }
+  if(token !== state.ai.token){          /* 그사이 리포트를 다시 그렸으면 이 응답은 버립니다 */
+    await ldClose();
+    return null;
+  }
+  if(reading) finish(reading);           /* 결과 문장을 먼저 넣고 */
+  aiGate(key, reading ? '' : 'fail');    /* 성공했을 때만 열고, 실패면 안내만 */
+  await ldClose();                       /* 로딩을 걷어 완성된 화면을 한 번에 보여 줍니다 */
+  return reading;
+}
+
 async function aiRequest(stage, ms){
   const body = aiPayload(stage);
   if(!AI.enabled || !AI.endpoint || !body) return null;
@@ -5615,49 +5749,45 @@ async function aiDeepen(){
 }
 
 /* 상세 만세력(990) — 해금되는 순간 사주를 깊이 읽습니다.
-   화면 전체를 가리지 않고 만세력 맨 위에 작은 안내만 띄우며, 실패하면 기존 문구 그대로 둡니다. */
+   소금이 로딩으로 기다렸다가, AI가 실제로 답했을 때만 만세력을 엽니다. */
 let AI_MANSE_BUSY = false;
-async function aiManseRead(){
+async function aiManseRead(retry){
   if(!AI.enabled || !AI.endpoint) return;
   if(!state.unlocked.saju) return;
-  if(state.ai.saju){ aiManseApply(state.ai.saju); return; }
+  if(state.ai.saju && !retry){ aiManseApply(state.ai.saju); aiGate('saju', ''); return; }
   if(!state.text || !state.text.M) return;
   if(AI_MANSE_BUSY) return;
   AI_MANSE_BUSY = true;
   const note = $('#aiSajuNote'); if(note) note.hidden = false;
   const token = state.ai.token;
-  const reading = await aiRequest('saju', 60000);
-  AI_MANSE_BUSY = false;
-  if(token !== state.ai.token) return;          /* 그사이 리포트를 다시 그렸으면 버립니다 */
-  if(note) note.hidden = true;
-  if(reading){
+  await aiPaidRun('saju', 'saju', token, reading=>{
     state.ai.saju = reading;
     aiManseApply(reading);
     Daily.write(state.cat);       /* 같은 날 다시 열면 같은 문장으로 */
-  }
+  });
+  if(note) note.hidden = true;
+  AI_MANSE_BUSY = false;
 }
 
 /* 타로 열 장(990) — 10장이 모두 놓이는 순간 열 자리를 하나의 이야기로 엮습니다. */
 let AI_TAROT_BUSY = false;
-async function aiTarot10Read(){
+async function aiTarot10Read(retry){
   if(!AI.enabled || !AI.endpoint) return;
   if(!state.unlocked.tarot) return;
   const deep = state.deep || [];
   if(deep.length < 10 || deep.some(d=>!d || !d.card)) return;
-  if(state.ai.tarot10){ aiTarot10Apply(state.ai.tarot10); return; }
+  if(state.ai.tarot10 && !retry){ aiTarot10Apply(state.ai.tarot10); aiGate('tarot10', ''); return; }
   if(AI_TAROT_BUSY) return;
   AI_TAROT_BUSY = true;
   const note = $('#aiTarotNote'); if(note) note.hidden = false;
   const token = state.ai.token;
-  const reading = await aiRequest('tarot10', 82000);
-  AI_TAROT_BUSY = false;
-  if(token !== state.ai.token) return;
-  if(note) note.hidden = true;
-  if(reading){
+  await aiPaidRun('tarot10', 'tarot10', token, reading=>{
     state.ai.tarot10 = reading;
     aiTarot10Apply(reading);
     Daily.write(state.cat);
-  }
+  });
+  if(note) note.hidden = true;
+  AI_TAROT_BUSY = false;
 }
 
 /* =========================================================
@@ -5865,7 +5995,7 @@ function mindOutHTML(){
 function renderMindOut(){
   const out = $('#mindOut'); if(!out) return;
   out.innerHTML = mindOutHTML();
-  out.hidden = !mindBasisReady();
+  out.hidden = !mindBasisReady() || aiGateActive('mind');
 }
 function mindFill(){
   const y = $('#mpy'), m = $('#mpm'), d = $('#mpd'), h = $('#mpthour');
@@ -5913,7 +6043,7 @@ function syncMindInputs(){
     nb.setAttribute('aria-pressed', String(!!state.cpNoTime));
     const h = $('#mpthour'); if(h) h.disabled = !!state.cpNoTime;
   }
-  const out = $('#mindOut'); if(out) out.hidden = !mindBasisReady();
+  const out = $('#mindOut'); if(out) out.hidden = !mindBasisReady() || aiGateActive('mind');
   /* 상대 생년월일이 이미 있으면 A(생년월일로 보기)를 먼저 열어 둡니다 */
   if(!state.mindMode && state.cpy && state.cpm && state.cpd) state.mindMode = 'saju';
   syncMind();
@@ -5922,11 +6052,14 @@ function syncMindInputs(){
 function mindReadCompat(){
   const y = $('#mpy'), m = $('#mpm'), d = $('#mpd'), h = $('#mpthour');
   if(!y) return;
+  const before = [state.cpy, state.cpm, state.cpd, state.cpNoTime ? 'x' : state.cpthour].join('|');
   state.cpy = Number(y.value) || null;
   state.cpm = Number(m.value) || null;
   state.cpd = Number(d.value) || null;
   const hv = h ? h.value : '';
   state.cpthour = state.cpNoTime ? null : (hv === '' ? null : Number(hv));
+  /* 상대가 바뀌면 속마음도 새로 읽어야 하므로, 이전 AI 문장은 버립니다 */
+  if([state.cpy, state.cpm, state.cpd, state.cpNoTime ? 'x' : state.cpthour].join('|') !== before) state.ai.mind = null;
   /* 궁합 카드 쪽 입력도 같이 맞춰 둡니다 (한 곳에만 넣어도 서로 연결) */
   const cy = $('#cpy'), cm = $('#cpm'), cd = $('#cpd'), ch = $('#cpthour');
   if(cy){
@@ -5944,7 +6077,11 @@ function syncMind(){
   const sp = $('#mindSajuPanel'), tp = $('#mindTarotPanel'), out = $('#mindOut');
   if(sp) sp.hidden = state.mindMode !== 'saju';
   if(tp) tp.hidden = state.mindMode !== 'tarot';
-  if(out) out.hidden = !mindBasisReady();
+  if(out){
+    /* 기준은 정해졌는데 아직 소금이 답이 없으면, 기본 문장 대신 기다리는 상태로 둡니다 */
+    if(mindBasisReady() && !state.ai.mind && AI.enabled && AI.endpoint) aiGate('mind', 'wait');
+    out.hidden = !mindBasisReady() || aiGateActive('mind');
+  }
 }
 function bindMind(){
   const box = $('#lockMind');
@@ -6001,22 +6138,22 @@ function aiCompatApply(r){
   aiShow('aiCompatCare', r.care);
 }
 let AI_COMPAT_BUSY = false;
-async function aiCompatRead(){
+async function aiCompatRead(retry){
   if(!AI.enabled || !AI.endpoint) return;
   if(!state.unlocked.compat) return;
   const p = compatPartner();
   if(!p) return;
   const sig = [birthSig(), state.cpy, state.cpm, state.cpd, state.cpNoTime ? 'x' : state.cpthour].join('|');
-  if(state.ai.compat && state.ai.compatSig === sig){ aiCompatApply(state.ai.compat); return; }
+  if(state.ai.compat && state.ai.compatSig === sig && !retry){ aiCompatApply(state.ai.compat); aiGate('compat', ''); return; }
   if(AI_COMPAT_BUSY) return;
   AI_COMPAT_BUSY = true;
   const note = $('#aiCompatNote'); if(note) note.hidden = false;
   const token = state.ai.token;
-  const reading = await aiRequest('compat', 60000);
-  AI_COMPAT_BUSY = false;
-  if(token !== state.ai.token) return;
+  await aiPaidRun('compat', 'compat', token, reading=>{
+    state.ai.compat = reading; state.ai.compatSig = sig; aiCompatApply(reading); Daily.write(state.cat);
+  });
   if(note) note.hidden = true;
-  if(reading){ state.ai.compat = reading; state.ai.compatSig = sig; aiCompatApply(reading); Daily.write(state.cat); }
+  AI_COMPAT_BUSY = false;
 }
 function aiMindApply(r){
   if(!r) return;
@@ -6025,20 +6162,20 @@ function aiMindApply(r){
   aiShow('aiPattern', r.pattern);
 }
 let AI_MIND_BUSY = false;
-async function aiMindRead(){
+async function aiMindRead(retry){
   if(!AI.enabled || !AI.endpoint) return;
   if(!state.unlocked.mind) return;
   if(!mindBasisReady()) return;
-  if(state.ai.mind){ aiMindApply(state.ai.mind); return; }
+  if(state.ai.mind && !retry){ aiMindApply(state.ai.mind); aiGate('mind', ''); return; }
   if(AI_MIND_BUSY) return;
   AI_MIND_BUSY = true;
   const note = $('#aiDeepNote'); if(note) note.hidden = false;
   const token = state.ai.token;
-  const reading = await aiRequest('mind', 60000);
-  AI_MIND_BUSY = false;
-  if(token !== state.ai.token) return;
+  await aiPaidRun('mind', 'mind', token, reading=>{
+    state.ai.mind = reading; aiMindApply(reading); Daily.write(state.cat);
+  });
   if(note) note.hidden = true;
-  if(reading){ state.ai.mind = reading; aiMindApply(reading); Daily.write(state.cat); }
+  AI_MIND_BUSY = false;
 }
 
 /* =========================================================
@@ -6406,6 +6543,16 @@ function init(){
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncDisclaimerPad);
   syncDisclaimerPad();
   /* 대운 기준(여성·남성)을 바꾸면 대운·연운만 다시 계산하고, 소금이 문장도 새 기준으로 받습니다 */
+  /* 유료 풀이를 불러오지 못했을 때 — 결제창 없이 그 풀이만 다시 읽습니다 */
+  document.addEventListener('click', function(e){
+    const b = (e.target && e.target.closest) ? e.target.closest('[data-airt]') : null;
+    if(!b || b.disabled) return;
+    const k = b.dataset.airt;
+    if(k === 'saju') aiManseRead(true);
+    else if(k === 'tarot10') aiTarot10Read(true);
+    else if(k === 'compat') aiCompatRead(true);
+    else if(k === 'mind') aiMindRead(true);
+  });
   document.addEventListener('click', function(e){
     const b = (e.target && e.target.closest) ? e.target.closest('.dwseg button') : null;
     if(!b) return;
