@@ -85,6 +85,8 @@
   .eyebrow::before{content:"";width:16px;height:1.5px;background:var(--taupe);opacity:.9;border-radius:99px}
   h1{font-family:var(--hand);font-size:31px;line-height:1.28;font-weight:700;letter-spacing:-.018em;margin:4px 0 10px;color:var(--ink)}
   #s0 h1{font-size:clamp(21px,7.2vw,31px);letter-spacing:-.02em}
+  /* STEP 1 제목 — 390px 모바일에서도 줄바꿈 없이 한 줄 */
+  #s1 h1.s1-title{font-size:clamp(17px,5.9vw,23px);line-height:1.35;letter-spacing:-.03em;white-space:nowrap}
   h2{font-family:var(--hand);font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-.018em;margin:4px 0 8px;color:var(--ink)}
   .sub{font-size:12.8px;line-height:1.85;color:var(--ink-2);max-width:312px}
   .sub b{font-weight:400;color:var(--ink);box-shadow:inset 0 -6px 0 var(--peach-l)}
@@ -914,6 +916,14 @@
   .t10-note{margin:6px 0 0;font-size:9.5px;line-height:1.6;color:#A9A49C}
   .t10-lab{margin:9px 0 4px;font-size:9.5px;letter-spacing:.05em;color:#A9A49C}
 
+  /* ---------- 최근 입력 칩 (STEP 0 아래) ---------- */
+  .recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px}
+  .recent[hidden]{display:none}
+  .rec-lb{font-size:9.5px;letter-spacing:.05em;color:#A9A49C;margin-right:1px}
+  .rec-chip{font-family:var(--sans);font-size:10.5px;line-height:1.4;color:#6E6961;background:#FCFBF8;
+    border:1.1px solid #E3DDD4;border-radius:99px;padding:6px 10px;text-align:left}
+  .rec-chip:active{background:var(--peach-l);border-color:var(--ink);color:var(--ink)}
+
   /* ---------- 속마음 A/B ---------- */
   .mway{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 4px}
   .mway-b{position:relative;text-align:left;padding:10px 10px 11px;border:1.2px solid #E3DDD4;border-radius:12px;background:var(--white)}
@@ -1053,6 +1063,9 @@ window.SOGEUMDANG_AI = Object.assign({
         <svg><use href="#shield"/></svg>
         <span>이름·연락처 없이 사주와 카드 내용만 풀이에 쓰여요. 입력한 값은 이 기기에만 남고 서버로 보내지 않아요.</span>
       </div>
+
+      <!-- 최근에 넣었던 이름·생년월일 — 누르면 그대로 다시 채워집니다 (이 기기에만 저장) -->
+      <div class="recent" id="recentWrap" hidden></div>
     </section>
 
     <!-- ============ STEP 1 · 고민 고르기 ============ -->
@@ -1066,7 +1079,7 @@ window.SOGEUMDANG_AI = Object.assign({
         <div class="bubble">안녕하세요, <b id="gName">김소금님</b> <svg class="paw-ic"><use href="#paw"/></svg><br>요즘 마음에 걸리는 거, 하나만 골라 주세요.</div>
       </div>
 
-      <h1 style="margin-top:24px">오늘은 어떤 이야기를<br>꺼내 볼까요.</h1>
+      <h1 class="s1-title" style="margin-top:24px">오늘은 어떤 이야기를 꺼내 볼까요.</h1>
       <p class="sub">매일 <b>카드 세 장 해석</b>은 무료. <b>만세력 여덟 글자</b>·<b>카드 열 장</b>·<b>둘 사이 궁합</b>·<b>속마음</b>은 필요한 것만 각 990원이에요.</p>
 
       <div class="sec-label"><b>어떤 고민인가요</b><span>하나만</span></div>
@@ -1091,7 +1104,7 @@ window.SOGEUMDANG_AI = Object.assign({
 
       <div class="mascot-note">
         <span class="m mA"></span>
-        <p><b>소금이의 팁</b> — 고민하다 고른 카드가 보통 더 정확해요. 너무 오래 생각하지 않아도 괜찮아요.</p>
+        <p><b>소금이의 팁</b> — 가장 먼저 눈에 들어온 카드가 보통 더 정확해요. 끌리는 대로 가볍게 골라 보세요.</p>
       </div>
     </section>
 
@@ -1183,10 +1196,11 @@ window.SOGEUMDANG_AI = Object.assign({
   <ul class="daily-cards" id="dailyPickedList"></ul>
   <div class="daily-actions">
     <button class="btn" id="dailySeeResult">오늘 뽑은 결과 보기</button>
+    <button class="btn ghost" id="dailyOpenExtra" hidden>추가 열기 · 990원</button>
     <button class="btn ghost" id="dailyRedraw">새로 다시 뽑기</button>
   </div>
   <button class="close" id="dailyClose">다음에 볼게요</button>
-  <p class="paynote">하루에 한 주제만 · 새로 뽑으면 오늘 기록이 새 카드로 바뀌어요</p>
+  <p class="paynote" id="dailySheetFoot">하루에 한 주제만 · 새로 뽑으면 오늘 기록이 새 카드로 바뀌어요</p>
 </div>
 
 <div class="loading" id="loading" hidden aria-live="polite" aria-busy="true">
@@ -3061,86 +3075,86 @@ function y2027Section(M, e){
 
 /* 음력 → 양력 (한국천문연구원 음력 데이터 기반, 1950~2030) */
 const LUNAR_DATA = {
-  1950:[2,17,0,1325],
+  1950:[2,17,0,1334],
   1951:[2,6,0,2733],
-  1952:[1,27,5,6826],
-  1953:[2,14,0,3506],
-  1954:[2,4,0,3492],
-  1955:[1,24,3,7841],
+  1952:[1,27,5,6858],
+  1953:[2,14,0,1458],
+  1954:[2,3,0,3493],
+  1955:[1,24,3,7842],
   1956:[2,12,0,3402],
-  1957:[1,31,8,3477],
-  1958:[2,19,0,2710],
+  1957:[1,31,8,1429],
+  1958:[2,18,0,2711],
   1959:[2,8,0,1366],
   1960:[1,28,6,1397],
   1961:[2,15,0,2773],
   1962:[2,5,0,1746],
   1963:[1,25,4,1877],
   1964:[2,13,0,3749],
-  1965:[2,2,0,3658],
-  1966:[1,22,3,1614],
+  1965:[2,2,0,1610],
+  1966:[1,21,3,1615],
   1967:[2,9,0,2715],
-  1968:[1,30,7,2774],
+  1968:[1,30,7,2778],
   1969:[2,17,0,1386],
-  1970:[2,6,0,2905],
+  1970:[2,6,0,2921],
   1971:[1,27,5,2994],
-  1972:[2,15,0,1874],
-  1973:[2,3,0,1829],
+  1972:[2,15,0,2898],
+  1973:[2,3,0,2853],
   1974:[1,23,4,2859],
   1975:[2,11,0,2635],
-  1976:[1,31,8,2475],
+  1976:[1,31,8,2731],
   1977:[2,18,0,685],
-  1978:[2,7,0,1387],
+  1978:[2,7,0,1389],
   1979:[1,28,6,5545],
   1980:[2,16,0,3497],
   1981:[2,5,0,3474],
-  1982:[1,25,4,3477],
+  1982:[1,25,4,3733],
   1983:[2,13,0,3365],
   1984:[2,2,10,3661],
   1985:[2,20,0,2646],
   1986:[2,9,0,694],
-  1987:[1,29,6,2797],
-  1988:[2,18,0,1748],
-  1989:[2,6,0,3497],
-  1990:[1,27,5,3794],
+  1987:[1,29,6,757],
+  1988:[2,17,0,1749],
+  1989:[2,6,0,3753],
+  1990:[1,27,5,3922],
   1991:[2,15,0,3730],
   1992:[2,4,0,3366],
   1993:[1,23,3,1326],
   1994:[2,10,0,2647],
-  1995:[1,31,8,2486],
-  1996:[2,19,0,2906],
-  1997:[2,8,0,1748],
-  1998:[1,28,5,1897],
+  1995:[1,31,8,2774],
+  1996:[2,19,0,858],
+  1997:[2,7,0,1749],
+  1998:[1,28,5,2921],
   1999:[2,16,0,1865],
   2000:[2,5,0,1683],
-  2001:[1,24,4,2711],
+  2001:[1,24,4,2715],
   2002:[2,12,0,1323],
   2003:[2,1,0,2651],
   2004:[1,22,2,2734],
-  2005:[2,9,0,874],
+  2005:[2,9,0,1386],
   2006:[1,29,7,3541],
   2007:[2,18,0,2980],
   2008:[2,7,0,2889],
   2009:[1,26,5,3411],
   2010:[2,14,0,2709],
   2011:[2,3,0,1325],
-  2012:[1,23,3,5421],
-  2013:[2,10,0,2733],
+  2012:[1,23,4,1373],
+  2013:[2,10,0,2741],
   2014:[1,31,9,2986],
   2015:[2,19,0,1490],
   2016:[2,8,0,3493],
-  2017:[1,28,5,3754],
+  2017:[1,28,6,7818],
   2018:[2,16,0,3402],
-  2019:[2,5,0,2709],
-  2020:[1,25,4,2717],
+  2019:[2,5,0,3221],
+  2020:[1,25,4,2718],
   2021:[2,12,0,1366],
   2022:[2,1,0,2741],
-  2023:[1,22,2,2774],
+  2023:[1,22,2,2778],
   2024:[2,10,0,1746],
   2025:[1,29,6,1893],
-  2026:[2,17,0,3749],
-  2027:[2,7,0,3658],
-  2028:[1,27,5,1622],
-  2029:[2,13,0,3227],
+  2026:[2,17,0,1829],
+  2027:[2,6,0,1611],
+  2028:[1,26,5,1623],
+  2029:[2,13,0,3243],
   2030:[2,3,0,1370]
 };
 function lunarMonthLen(mask, m){ return ((mask >> (m-1)) & 1) ? 30 : 29; }
@@ -3187,7 +3201,7 @@ const state = {
   name:'', cat:'newyear', theme:null, cal:'solar', solar:null,
   y:null, m:null, d:null, hour:null, noTime:false, leap:false,
   memo:'', cpy:null, cpm:null, cpd:null, cpNoTime:false, cpthour:null,
-  gender:'f', tTheme:null, tMemo:'', t10Shuffled:false, mindMode:null, mindCards:[], mindPile:[],
+  gender:'f', tTheme:null, tMemo:'', t10Shuffled:false, mindNote:'', mindMode:null, mindCards:[], mindPile:[],
   compatMode:null, compatCards:[], compatPile:[],
   picked:[], deck:[], drawPile:[], deep:[], unlocked:{saju:false, tarot:false, compat:false, mind:false}, info:null, text:null
 };
@@ -3381,6 +3395,89 @@ function fillSample(){
   toast('예시 정보를 채웠어요');
 }
 
+/* ---------- 최근 입력 ----------
+   홈으로 돌아오면 입력칸을 비우되, 방금까지 넣었던 이름·생년월일은 이 기기에만(최근 2건)
+   남겨 두고 STEP 0 아래에 작은 칩으로 보여 줍니다. 누르면 그대로 다시 채워져요. */
+const RECENT_KEY = 'sgd_recent_v1';
+function recentsRead(){
+  try{
+    const o = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(o) ? o.filter(x=>x && x.y && x.m && x.d).slice(0, 2) : [];
+  }catch(e){ return []; }
+}
+function recentsSave(list){
+  try{ localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 2))); }catch(e){}
+}
+function recentSig(r){ return [r.cal, r.y, r.m, r.d, r.leap ? 1 : 0, r.noTime ? 'x' : r.hour].join('-'); }
+/* 지금 입력을 최근 목록 맨 앞에 남깁니다 (같은 입력은 하나만) */
+function rememberInput(){
+  const b = birthSolar();
+  if(!(b && b.y && b.m && b.d) || !notFuture(b.y, b.m, b.d)) return;
+  const r = {
+    name: String(state.name || '').trim().slice(0, 12), cal: state.cal,
+    y: state.y, m: state.m, d: state.d,
+    solarY: b.y, solarM: b.m, solarD: b.d,
+    hour: state.noTime ? null : state.hour, noTime: !!state.noTime, leap: !!state.leap,
+    at: Date.now()
+  };
+  const list = recentsRead().filter(x=>recentSig(x) !== recentSig(r));
+  list.unshift(r);
+  recentsSave(list);
+  paintRecents();
+}
+function paintRecents(){
+  const wrap = $('#recentWrap'); if(!wrap) return;
+  const list = recentsRead();
+  if(!list.length){ wrap.hidden = true; wrap.innerHTML = ''; return; }
+  wrap.hidden = false;
+  wrap.innerHTML = '<span class="rec-lb">최근</span>' + list.map((r, i)=>{
+    /* 음력으로 넣었던 입력은 음력 날짜로 보여 줍니다 */
+    const yy = (r.cal === 'lunar') ? r.y : (r.solarY || r.y);
+    const mm = (r.cal === 'lunar') ? r.m : (r.solarM || r.m);
+    const dd = (r.cal === 'lunar') ? r.d : (r.solarD || r.d);
+    const lb = (r.name ? r.name : '이름 없음') + ' · ' + dateLabel(yy, mm, dd) + (r.cal === 'lunar' ? ' (음력)' : '');
+    return '<button type="button" class="rec-chip" data-rec="' + i + '">' + lb.replace(/</g, '&lt;') + '</button>';
+  }).join('');
+}
+function applyRecent(r){
+  if(!r) return;
+  state.name = r.name || '';
+  const nm = $('#userName'); if(nm) nm.value = state.name;
+  state.cal = (r.cal === 'lunar') ? 'lunar' : 'solar';
+  $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.cal === state.cal)));
+  const set = (id, v)=>{ const el = $('#'+id); if(!el) return; el.value = String(v); el.classList.remove('isEmpty'); };
+  if($('#by')){
+    set('by', r.y); set('bm', r.m); rebuildDays('bd','by','bm'); set('bd', r.d);
+    const lc = $('#leapMonth'); if(lc) lc.checked = !!(state.cal === 'lunar' && r.leap);
+    const lw = $('#leapWrap'); if(lw) lw.hidden = !(state.cal === 'lunar' && lunarLeapOf(r.y) === r.m);
+  }
+  state.noTime = !!r.noTime;
+  const nt = $('#noTime'); if(nt) nt.setAttribute('aria-pressed', String(state.noTime));
+  const th = $('#thour'); if(th) th.disabled = state.noTime;
+  if(!state.noTime && r.hour !== null && r.hour !== undefined) set('thour', r.hour);
+  else if(th){ th.value = ''; th.classList.add('isEmpty'); }
+  read1(); validate0(); validate1(); paintName();
+  toast((r.name || '최근 입력') + ' 정보로 채웠어요');
+}
+/* 홈으로 돌아올 때 — 입력칸을 빈 상태로 (최근 입력은 위에서 따로 남겨 둡니다) */
+function resetStep0(){
+  state.name = ''; state.y = state.m = state.d = null; state.hour = null;
+  state.noTime = false; state.cal = 'solar'; state.leap = false; state.solar = null;
+  const nm = $('#userName'); if(nm) nm.value = '';
+  $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.cal === 'solar')));
+  ['by','bm','bd','thour'].forEach(id=>{
+    const el = $('#'+id); if(!el) return;
+    el.value = ''; el.classList.add('isEmpty');
+  });
+  const th = $('#thour'); if(th) th.disabled = false;
+  const nt = $('#noTime'); if(nt) nt.setAttribute('aria-pressed', 'false');
+  const lc = $('#leapMonth'); if(lc) lc.checked = false;
+  const lw = $('#leapWrap'); if(lw) lw.hidden = true;
+  rebuildDays('bd','by','bm');
+  read1(); validate0(); validate1(); paintName();
+  paintRecents();
+}
+
 function read1(){
   state.y = Number($('#by').value)||null;
   state.m = Number($('#bm').value)||null;
@@ -3572,9 +3669,9 @@ function nextDates(){
   const offsets = [3, 7, 11];
   return offsets.map(o=>{ const dd = new Date(base.getTime()); dd.setDate(dd.getDate()+o); return dd; });
 }
-function weeksGrid(dates){
+function weeksGrid(dates, baseDate){
   let html = '';
-  const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate()+1);
+  const start = baseDate ? new Date(baseDate.getTime()) : new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate()+1);
   const gold = dates.map(d=>d.getTime());
   for(let i=0;i<14;i++){
     const d = new Date(start.getTime()); d.setDate(d.getDate()+i);
@@ -4862,30 +4959,96 @@ const Daily = {
   },
   /* 하루에 큰 주제 하나만 — 키에 카테고리를 붙이지 않습니다 */
   key(){ return DAILY_PREFIX + this.day(); },
-  read(){
+  /* 오늘 하루 기록 — 한 주제만이 아니라 '오늘 연 주제들'을 함께 담습니다.
+     · first : 오늘 무료로 처음 연 주제 (하루 한 주제)
+     · extra : 990원으로 오늘 추가로 연 주제들
+     · recs  : 주제별 기록 — 주제마다 따로 저장·복원됩니다
+     예전(v3) 기록은 그 주제 하나짜리 기록으로 그대로 읽어 옵니다. */
+  raw(){
     try{
       const raw = localStorage.getItem(this.key());
       if(!raw) return null;
       const o = JSON.parse(raw);
-      return (o && Array.isArray(o.picked) && o.picked.length === 3) ? o : null;
+      if(!o || typeof o !== 'object') return null;
+      if(!o.recs || typeof o.recs !== 'object'){
+        if(Array.isArray(o.picked) && o.picked.length === 3 && o.cat){
+          const only = Object.assign({}, o);
+          delete only.recs;
+          o.recs = {}; o.recs[o.cat] = only;
+          o.first = o.cat; o.extra = []; o.v = 4;
+        } else return null;
+      }
+      if(!Array.isArray(o.extra)) o.extra = [];
+      return o;
     }catch(e){ return null; }
   },
+  save(o){
+    try{ localStorage.setItem(this.key(), JSON.stringify(o)); return true; }catch(e){ return false; }
+  },
+  /* cat 을 주면 그 주제 기록. 안 주면 오늘 처음 연 주제(없으면 마지막에 본 주제) 기록 */
+  read(cat){
+    const o = this.raw(); if(!o) return null;
+    const recs = o.recs || {};
+    const ok = r => (r && Array.isArray(r.picked) && r.picked.length === 3) ? r : null;
+    if(cat) return ok(recs[cat]);
+    const order = [o.first].concat(o.extra || [], Object.keys(recs));
+    for(let i=0;i<order.length;i++){ const r = ok(recs[order[i]]); if(r) return r; }
+    return null;
+  },
+  /* 오늘 연 주제 목록 — first 는 무료 한 주제, extra 는 990원으로 추가한 주제 */
+  meta(){
+    const o = this.raw(); if(!o) return null;
+    const recs = o.recs || {};
+    const cats = Object.keys(recs).filter(c=>recs[c] && Array.isArray(recs[c].picked) && recs[c].picked.length === 3);
+    if(!cats.length) return null;
+    const first = (o.first && cats.indexOf(o.first) >= 0) ? o.first : cats[0];
+    const extra = (o.extra || []).filter(c=>c !== first);
+    return { first: first, extra: extra, cats: cats, opened: [first].concat(extra.filter(c=>cats.indexOf(c) >= 0)) };
+  },
+  /* 오늘 이 주제를 이미 열어 두었는지 — 무료 한 주제이거나 990원으로 추가 해금한 주제 */
+  viewed(cat){
+    const o = this.raw(); if(!o || !cat) return false;
+    if(o.first === cat) return true;
+    if((o.extra || []).indexOf(cat) >= 0) return true;
+    const r = (o.recs || {})[cat];
+    return !!(r && Array.isArray(r.picked) && r.picked.length === 3);
+  },
   has(){ return !!this.read(); },
-  /* '새로 다시 뽑기' — 오늘 기록을 지워 STEP 2에서 새 카드를 고르게 합니다 */
-  clear(){
+  /* '새로 다시 뽑기' — 그 주제의 오늘 기록만 지웁니다 (다른 주제·추가 해금은 그대로) */
+  clear(cat){
+    const o = this.raw(); if(!o) return;
+    if(cat){ if(o.recs && o.recs[cat]) delete o.recs[cat]; this.save(o); return; }
     try{ localStorage.removeItem(this.key()); }catch(e){}
   },
-  /* 결과 화면(STEP 3)에 들어선 순간의 세 장 · 열 장 · 남은 덱을 남깁니다. */
+  /* 990원으로 오늘 다른 주제를 추가 해금 */
+  markExtra(cat){
+    if(!cat) return;
+    const o = this.raw() || { v:4, day:this.day(), first:null, extra:[], cat:cat, recs:{} };
+    if(!o.recs) o.recs = {};
+    if((o.extra || []).indexOf(cat) < 0) o.extra.push(cat);
+    if(!o.first) o.first = cat;
+    o.cat = cat;
+    this.save(o);
+  },
+  /* 결과 화면(STEP 3)에 들어선 순간의 세 장 · 열 장 · 남은 덱을 그 주제 칸에 남깁니다. */
   write(cat){
     if(!cat || !state.picked || state.picked.length !== 3) return;
+    const o = this.raw() || { v:4, day:this.day(), first:null, extra:[], cat:cat, recs:{} };
+    if(!o.recs) o.recs = {};
+    if(!o.first) o.first = cat;        /* 오늘 처음 연 주제가 그날의 무료 한 주제 */
+    o.cat = cat;
     const base = {
-      v:3, day:this.day(), cat:cat, theme:state.theme,
+      v:4, day:this.day(), cat:cat, theme:state.theme,
       birth: birthSig(),                    /* 생년월일이 바뀌면 저장해 둔 AI 문장은 쓰지 않습니다 */
       /* 오늘 다시 열 때 리포트를 그대로 세우기 위해, 이 기기에만 남기는 최소 정보 */
       nm: String(state.name || '').slice(0, 12),
       noTime: !!state.noTime,
-      me: (()=>{ const b = birthSolar(); return (b && b.y && b.m && b.d) ? {cal: state.cal, y:b.y, m:b.m, d:b.d, hour: state.noTime ? null : state.hour, leap: !!state.leap} : null; })(),
+      /* 음력은 고른 음력 날짜(inY·inM·inD)도 함께 남깁니다 — 양력으로 바꾼 값만 남기면 다시 열 때 날짜가 어긋납니다 */
+      me: (()=>{ const b = birthSolar(); if(!(b && b.y && b.m && b.d)) return null;
+        return {cal: state.cal, y:b.y, m:b.m, d:b.d, hour: state.noTime ? null : state.hour, leap: !!state.leap,
+          inY: (state.cal === 'lunar' ? state.y : null), inM: (state.cal === 'lunar' ? state.m : null), inD: (state.cal === 'lunar' ? state.d : null)}; })(),
       tt: state.tTheme || null, tm: state.tMemo || '', ts: !!state.t10Shuffled,
+      ms: state.mindNote || '',
       gender: state.gender, mm: state.mindMode || null,
       mc: (state.mindCards || []).map(c=>c.id),
       cm: state.compatMode || null,
@@ -4894,16 +5057,15 @@ const Daily = {
       deep: (state.deep||[]).map(d=>({ card: d.card ? d.card.id : null, open: !!d.open })),
       pile: (state.drawPile||[]).map(c=>c.id)
     };
-    try{
-      localStorage.setItem(this.key(), JSON.stringify(base));
-    }catch(e){ return; }
+    o.recs[cat] = base;
+    this.save(o);
     /* 소금이가 다듬은 문장도 함께 두면 다시 열었을 때 같은 문장으로 보입니다. (자리가 모자라면 이 부분만 건넘) */
     try{
       const pack = {};
       ['free','full','saju','tarot10','compat','mind'].forEach(k=>{ if(state.ai && state.ai[k]) pack[k] = state.ai[k]; });
       if(Object.keys(pack).length){
-        const withAi = Object.assign({}, base, { ai: pack, csig: state.ai.compatSig || '' });
-        localStorage.setItem(this.key(), JSON.stringify(withAi));
+        o.recs[cat] = Object.assign({}, base, { ai: pack, csig: state.ai.compatSig || '' });
+        this.save(o);
       }
     }catch(e){}
   },
@@ -4945,11 +5107,20 @@ function restoreDaily(saved){
     state.noTime = !!saved.noTime;
     state.leap = !!saved.me.leap;
     const setv = (id, v)=>{ const el = $('#'+id); if(!el) return; el.value = String(v); el.classList.remove('isEmpty'); };
-    if($('#by')){ setv('by', saved.me.y); setv('bm', saved.me.m); rebuildDays('bd','by','bm'); setv('bd', saved.me.d); }
+    /* 음력은 그때 고른 음력 날짜로 되돌립니다. 양력으로 바꾼 값만 남아 있는 예전 기록은 양력 날짜로 읽습니다. */
+    const lunar = state.cal === 'lunar';
+    const ry = (lunar && saved.me.inY) ? saved.me.inY : saved.me.y;
+    const rm = (lunar && saved.me.inM) ? saved.me.inM : saved.me.m;
+    const rd = (lunar && saved.me.inD) ? saved.me.inD : saved.me.d;
+    if($('#by')){
+      setv('by', ry); setv('bm', rm); rebuildDays('bd','by','bm'); setv('bd', rd);
+      const lc = $('#leapMonth'); if(lc) lc.checked = !!(lunar && saved.me.leap);
+      const lw = $('#leapWrap'); if(lw) lw.hidden = !(lunar && lunarLeapOf(ry) === rm);
+    }
     $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.cal === state.cal)));
     const nt = $('#noTime'); if(nt){ nt.setAttribute('aria-pressed', String(!!state.noTime)); }
     const th = $('#thour'); if(th){ th.disabled = !!state.noTime; if(saved.me.hour !== null && saved.me.hour !== undefined) setv('thour', saved.me.hour); }
-    read1();
+    read1(); validate0(); validate1();   /* 되살린 입력 그대로 첫 화면의 '다음'이 열리게 */
   }
   if(typeof saved.nm === 'string'){
     state.name = saved.nm.slice(0, 12);
@@ -4962,12 +5133,15 @@ function restoreDaily(saved){
   /* 그날 고른 타로 10장 질문과 속마음 기준도 같이 되살립니다 */
   if(saved.tt) state.tTheme = saved.tt;
   if(typeof saved.tm === 'string') state.tMemo = saved.tm;
+  if(typeof saved.ms === 'string') state.mindNote = saved.ms;
   if(saved.gender) state.gender = saved.gender;
   if(saved.mm) state.mindMode = saved.mm;
   if(Array.isArray(saved.mc)) state.mindCards = saved.mc.map(cardById).filter(Boolean);
   if(saved.cm) state.compatMode = saved.cm;
   if(Array.isArray(saved.cc)) state.compatCards = saved.cc.map(cardById).filter(Boolean);
   if(state.compatMode === 'tarot' && (state.compatCards || []).length >= 3) state.compatPile = [];
+  /* 다른 주제를 오갈 때 앞 주제의 AI 문장이 새 리포트에 남지 않도록 비우고 시작합니다 */
+  state.ai = { token: state.ai.token + 1, free:null, full:null, saju:null, tarot10:null, compat:null, compatSig:'', mind:null };
   RESTORED = true;
   buildReport();
   /* 오늘 덱을 섞어 둔 상태였는지 — 예전 기록(ts 없음)은 놓인 카드가 있으면 섞은 것으로 봅니다.
@@ -4993,15 +5167,42 @@ function restoreDaily(saved){
   return true;
 }
 
-/* 오늘 이미 뽑은 주제를 다시 골랐을 때 — 말없이 결과로 넘기지 않고 무엇을 할지 먼저 물어봅니다 */
-let DAILY_PENDING = null;      /* 시트에서 '오늘 뽑은 결과 보기'를 누를 때 되살릴 기록 */
-function openDailySheet(saved){
-  DAILY_PENDING = saved;
+/* 오늘 이미 주제를 본 상태에서 STEP 1 의 주제를 누르면 — 같은 주제든 다른 주제든
+   말없이 결과로 넘기지 않고 먼저 이 안내 시트를 띄웁니다.
+   · mode 'same'  : 오늘 그 주제를 이미 봤어요 → [오늘 본 결과 다시 보기] · [새로 다시 뽑기]
+   · mode 'other' : 오늘 본 주제는 따로 있어요 → [오늘 본 결과 다시 보기] · [990원 추가 열기] */
+let DAILY_PENDING = null;      /* 시트에서 '다시 보기'를 누를 때 되살릴 기록 */
+let DAILY_MODE = 'same';
+let DAILY_SHOWN = null;        /* 시트에 보여 주는(되살릴) 주제 */
+function lblOf(cat){ return (CATMETA[cat] || {}).label || '이 주제'; }
+function openDailySheet(saved, opts){
+  const o = opts || {};
+  const mode = o.mode === 'other' ? 'other' : 'same';
+  const shownCat = (saved && saved.cat) || o.chosen || state.cat;
+  DAILY_PENDING = saved || null; DAILY_MODE = mode; DAILY_SHOWN = shownCat;
+  const m = Daily.meta() || {};
+  const firstLbl = lblOf(m.first || shownCat);
+  const chosenLbl = lblOf(o.chosen || state.cat);
+  const lb = (mode === 'other') ? firstLbl : chosenLbl;
+  const title = $('#dailySheetTitle');
+  if(title) title.textContent = (mode === 'other' || saved)
+    ? '오늘은 이미 ‘' + lb + '’' + josa(lb, '을', '를') + ' 보셨어요'
+    : '‘' + chosenLbl + '’는 오늘 열어 두었어요';
   const sub = $('#dailySheetSub');
   if(sub){
-    const lb = (CATMETA[state.cat] || {}).label || '이 주제';
-    sub.textContent = '오늘 뽑아둔 ' + lb + ' 카드가 있어요. 아까 뽑은 결과를 다시 볼까요?';
+    sub.textContent = (mode === 'other')
+      ? '하루 한 주제만 무료로 열려요. 오늘 본 주제를 다시 보거나, 990원으로 ‘' + chosenLbl + '’' + josa(chosenLbl, '을', '를') + ' 추가로 열 수 있어요.'
+      : (saved ? '오늘 뽑은 결과로 바로 이어서 보실 수 있어요.' : '카드 세 장을 뽑으면 리포트가 열려요.');
   }
+  const see = $('#dailySeeResult');
+  if(see) see.textContent = saved ? ('오늘 본 [' + lblOf(shownCat) + '] 다시 보기') : ('[' + chosenLbl + '] 카드 뽑으러 가기');
+  const ex = $('#dailyOpenExtra');
+  if(ex){ ex.hidden = mode !== 'other'; ex.textContent = '[' + chosenLbl + '] 추가 열기 · 990원'; }
+  const rd = $('#dailyRedraw'); if(rd) rd.hidden = mode !== 'same';
+  const foot = $('#dailySheetFoot');
+  if(foot) foot.textContent = (mode === 'other')
+    ? '하루 한 주제는 무료 · 990원으로 오늘 다른 주제도 볼 수 있어요'
+    : '새로 다시 뽑으면 오늘 그 주제 기록이 새 카드로 바뀌어요';
   const list = $('#dailyPickedList');
   if(list){
     const greek = ['Ⅰ','Ⅱ','Ⅲ'];
@@ -5009,6 +5210,7 @@ function openDailySheet(saved){
       const c = cardById(id);
       return '<li><b>'+greek[i]+'</b><span>'+(c ? c.name : '')+'</span></li>';
     }).join('');
+    list.hidden = !(saved && saved.picked && saved.picked.length);
   }
   $('#dailySheet').scrollTop = 0;
   $('#dailyVeil').classList.add('on');
@@ -5026,7 +5228,7 @@ function closeDailySheet(fromPop){
 /* 새로 다시 뽑기 — 오늘 그 주제의 기록을 지우고 STEP 2로.
    결과 화면에서는 히스토리 칸을 STEP 2로 바꿔, 뒤로가기가 빈 결과 화면으로 돌아가지 않게 합니다. */
 function startRedraw(){
-  Daily.clear();
+  Daily.clear(state.cat);   /* 오늘 그 주제의 기록만 지웁니다 · 다른 주제·추가 해금은 그대로 */
   PENDING_DEEP = null;
   state.deep = [];
   state.t10Shuffled = false;
@@ -5201,6 +5403,7 @@ function buildReport(){
         '<p class="lock-preview">상대방 생년월일을 알면 두 사람의 만세력으로, 모르면 속마음 전용 카드 세 장을 새로 뽑아 그 사람의 마음을 읽어 드려요.</p>'+
 
         '<div class="lock-only">'+
+          mindSitHTML()+
           '<div class="mway" id="mindWays">'+
             '<button class="mway-b" data-mode="saju"><b>A</b><span>상대방 생년월일을 알아요</span><i>두 사람의 만세력으로 읽어요</i></button>'+
             '<button class="mway-b" data-mode="tarot"><b>B</b><span>생년월일을 몰라요</span><i>속마음 카드 세 장을 새로 뽑아요</i></button>'+
@@ -5755,6 +5958,17 @@ function aiPayload(stage){
       if(cards.length < 3) return null;
       base.cards = cards;
     }
+    /* 두 사람 사이 상황 한 줄 — 맞춤형 마음 읽기에 반영 */
+    const note = String(state.mindNote || '').trim();
+    if(note) base.situation = note.slice(0, 40);
+    /* 2주 안의 좋은 날 — 화면에서 이미 계산해 둔 세 날짜와 그 근거를 그대로 넘겨
+       소금이가 날짜를 새로 만들지 않고 이유만 풀어 쓰게 합니다 */
+    const gd = mindGoodDays();
+    if(gd.length) base.goodDays = gd.map(g=>({
+      date: g.m + '월 ' + g.d + '일 (' + ['일','월','화','수','목','금','토'][g.date.getDay()] + ')',
+      ganzi: g.g.ganzi + '(' + g.g.kr + ') · ' + EL_KR[g.g.el],
+      basis: g.why
+    }));
     return base;
   }
   const slotNames = (CATMETA[state.cat] && CATMETA[state.cat].slots) ? CATMETA[state.cat].slots : [];
@@ -6096,6 +6310,7 @@ async function openReading(){
   if(reading){ state.ai.free = reading; aiApply(reading); }
   await ldClose();
   Daily.write(state.cat);   /* 오늘 이 대주제의 세 장을 기억해 둡니다 */
+  rememberInput();          /* 다음에 홈에서 바로 다시 채울 수 있게 최근 입력으로 남깁니다 */
   go('s3');
 }
 
@@ -6287,6 +6502,93 @@ function bindT10(){
 /* =========================================================
    상대방 속마음 — A 상대 생년월일 / B 속마음 전용 카드 세 장
    ========================================================= */
+/* 지금 두 사람 사이 — 짧게 고르거나 한 줄로 적습니다. 적은 내용은 AI 프롬프트에만 들어가고
+   실명·연락처 같은 개인정보는 받지 않습니다. */
+const MIND_SITU = ['썸 타는 중','연인','재회 준비','짝사랑','요즘 갈등','이별 후'];
+function mindSitHTML(){
+  const note = String(state.mindNote || '');
+  const chips = MIND_SITU.map(t=>'<button type="button" class="t10-chip" data-mnote="'+t+'" aria-pressed="'+(note === t)+'">'+t+'</button>').join('');
+  return '<div class="t10opt mind-sit" id="mindSit">'+
+    '<div class="t10-h"><b>지금 두 사람 사이</b><span>선택</span></div>'+
+    '<div class="t10-chips" id="mindSitChips">'+chips+'</div>'+
+    '<div class="t10-lab">상황 한 줄</div>'+
+    '<div class="t10-memo"><input id="mindNote" type="text" maxlength="40" autocomplete="off" placeholder="예: 썸 타는 중인데 연락이 뜸해요" value="'+note.replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+
+      '<span class="t10-cnt" id="mindNoteCnt">'+note.length+'/40</span></div>'+
+    '<p class="t10-note">적어 주신 상황이 그 사람의 마음과 2주 안의 좋은 날을 읽는 데 함께 들어갑니다.</p>'+
+  '</div>';
+}
+/* ---------- 2주 안의 좋은 날 ----------
+   예전에는 오늘 +3·+7·+11일로 고정했습니다. 이제는 오늘(한국 시간)부터 14일 안에서
+   · 그날 천간이 내 일간과 어떤 관계인지 (나를 채우는 · 같은 · 내가 쓰는 · 내가 다스리는 · 나를 누르는)
+   · 그날 지지와 내 일지의 자리 (같은 자리 · 짝을 이루는 자리 · 정면으로 부딪히는 자리)
+   · 상대 사주를 알면 그 사람의 일간, 모르면 뽑은 카드의 결
+   을 겹쳐 점수를 내고, 서로 사흘 이상 떨어진 세 날을 고릅니다. */
+const SUIT_EL = { wand:'火', cup:'水', sword:'木', pent:'土' };
+function suitEl(c){ return c ? (SUIT_EL[c.g] || '') : ''; }
+function todayKST(){
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+}
+function ganjiOfDay(y, m, d){
+  const i = ((jdn(y, m, d) + 49) % 60 + 60) % 60;
+  return { i:i, s:i%10, b:i%12, ganzi:GAN[i%10]+ZHI[i%12], kr:GAN_KR[i%10]+ZHI_KR[i%12], el:GAN_EL[i%10], zel:ZHI_EL[i%12] };
+}
+function goodDayTitle(g){
+  if(g.rel === 'out')   return '먼저 연락을 꺼내기 좋은 날';
+  if(g.rel === 'in')    return '마음이 채워지는 만남';
+  if(g.rel === 'same')  return '내 속도대로 말해도 되는 날';
+  if(g.rel === 'press') return '확인 대신 기다리기 좋은 날';
+  return '정리하고 확인하기 좋은 날';
+}
+function mindGoodDays(){
+  const t = state.text;
+  if(!t || !t.M || !t.e) return [];
+  const myEl = t.e.el, myB = t.M.day.b;
+  const ps = (state.mindMode === 'saju') ? compatPartner() : null;
+  const pEl = ps ? ELEM[ps.stem].el : '';
+  const cardEls = (state.mindMode === 'tarot') ? (state.mindCards || []).map(suitEl).filter(Boolean) : [];
+  const base = todayKST();
+  const out = [];
+  for(let off=1; off<=14; off++){
+    const dt = new Date(base.getTime()); dt.setDate(dt.getDate() + off);
+    const g = ganjiOfDay(dt.getFullYear(), dt.getMonth()+1, dt.getDate());
+    const r = elRel(myEl, g.el);
+    let score = 0, why = '';
+    if(r === 'in'){ score += 5; why = '그날의 ' + EL_KR[g.el] + ' 기운이 내 일간 ' + EL_KR[myEl] + josa(EL_KR[myEl], '을', '를') + ' 채워 주는 날이에요'; }
+    else if(r === 'same'){ score += 3; why = '그날의 ' + EL_KR[g.el] + ' 기운이 내 일간과 같은 결이라 내 속도가 그대로 나와요'; }
+    else if(r === 'out'){ score += 2; why = '내 기운이 밖으로 나가는 날이라 먼저 말을 꺼내기 좋아요'; }
+    else if(r === 'give'){ score += 0; why = '내가 그날 기운을 다스리는 날이라 정리하고 확인하기에 맞아요'; }
+    else { score -= 2; why = '그날 기운이 내 일간을 누르는 날이라 무리하지 않는 편이 좋아요'; }
+    const bd = (myB - g.b + 12) % 12;
+    let chung = false;
+    if(bd === 0){ score += 2; why += ', 일지도 같은 자리라 마음이 흔들리지 않아요'; }
+    else if(bd === 6){ score -= 3; chung = true; why += ', 다만 일지가 정면으로 부딪히는 날이라 약속을 크게 잡지는 마세요'; }
+    else if((myB + g.b) % 12 === 1){ score += 2; why += ', 일지가 짝을 이루는 날이라 대화가 부드럽게 풀려요'; }
+    if(pEl){
+      const pr = elRel(pEl, g.el);
+      if(pr === 'in'){ score += 3; why += ', 그 사람의 일간도 그날 기운에 채워져 마음이 열리기 쉬워요'; }
+      else if(pr === 'same'){ score += 2; why += ', 그 사람의 기운과 같은 결이라 편하게 반응해요'; }
+      else if(pr === 'press'){ score -= 1; }
+    }
+    if(cardEls.length && cardEls.indexOf(g.zel) >= 0){ score += 2; why += ', 뽑은 카드의 ' + EL_KR[g.zel] + ' 기운이 그날 지지와 맞물려요'; }
+    out.push({ off:off, date:dt, y:dt.getFullYear(), m:dt.getMonth()+1, d:dt.getDate(), g:g, score:score, why:why, rel:r, chung:chung });
+  }
+  /* 점수가 높은 날부터, 서로 사흘 이상 떨어지게 세 날. 일지가 부딪히는 날은 되도록 빼 둡니다. */
+  const sorted = out.slice().filter(c=>!c.chung).sort((a,b)=> (b.score - a.score) || (a.off - b.off));
+  const pick = [];
+  sorted.forEach(c=>{ if(pick.length < 3 && pick.every(p=>Math.abs(p.off - c.off) >= 3)) pick.push(c); });
+  if(pick.length < 3) sorted.forEach(c=>{ if(pick.length < 3 && pick.indexOf(c) < 0) pick.push(c); });
+  if(pick.length < 3){
+    out.slice().sort((a,b)=> (b.score - a.score) || (a.off - b.off))
+      .forEach(c=>{ if(pick.length < 3 && pick.indexOf(c) < 0) pick.push(c); });
+  }
+  pick.sort((a,b)=>a.off - b.off);
+  return pick;
+}
+function mindGoodDayListHTML(gd){
+  return gd.map(g=>'<div class="window"><div class="wd"><b>'+g.m+'월 '+g.d+'일</b><span>'+['일','월','화','수','목','금','토'][g.date.getDay()]+'요일</span></div>'+
+    '<div class="wb"><b>'+goodDayTitle(g)+'</b><br>'+g.why+'</div></div>').join('');
+}
 function mindBasisReady(){
   if(state.mindMode === 'tarot') return (state.mindCards || []).length >= 3;
   if(state.mindMode === 'saju') return !!(state.cpy && state.cpm && state.cpd);
@@ -6389,15 +6691,19 @@ function mindLocal(){
 const MIND_CTX = { heads:null, calHTML:'', goldBody:'', patternBody:'', cat:'love' };
 function mindOutHTML(){
   const heads = MIND_CTX.heads || [['속마음'],['좋은 날'],['조심할 패턴']];
-  const cat = MIND_CTX.cat;
+  const gd = mindGoodDays();
+  const cal = gd.length ? weeksGrid(gd.map(g=>g.date), todayKST()) : '';
+  const dayList = gd.length ? mindGoodDayListHTML(gd) : '';
   return '<div class="lsub">'+
       '<div class="lsub-h">가. ' + (heads[0][0] || '속마음') + '</div>'+
       '<p class="lock-body" id="aiMind">' + mindLocal() + '</p>'+
     '</div>'+
     '<div class="lsub">'+
       '<div class="lsub-h">나. ' + (heads[1][0] || '좋은 날') + '</div>'+
-      '<p class="lock-body" style="font-size:12px">' + (cat === 'newyear' ? '2027년 열두 달 중에서' : '카드 Ⅱ·Ⅲ의 결을 날짜로 옮기면') + ' 아래 세 구간이 가장 부드럽습니다.</p>'+
-      '<div class="mind-cal">' + MIND_CTX.calHTML + MIND_CTX.goldBody + '</div>'+
+      '<p class="lock-body" style="font-size:12px">' + (gd.length
+        ? '내 일주와 그날의 일진, ' + (state.mindMode === 'saju' ? '그 사람의 사주' : '뽑은 세 장의 결') + '을 겹쳐 2주 안에서 고른 세 날이에요.'
+        : '카드 Ⅱ·Ⅲ의 결을 날짜로 옮기면 아래 세 구간이 가장 부드럽습니다.') + '</p>'+
+      '<div class="mind-cal">' + (gd.length ? (cal + dayList) : (MIND_CTX.calHTML + MIND_CTX.goldBody)) + '</div>'+
       '<p class="lock-body ai-in" id="aiGoodDays" hidden></p>'+
     '</div>'+
     '<div class="lsub">'+
@@ -6505,6 +6811,17 @@ function bindMind(){
   box.dataset.mindBound = '1';
   box.addEventListener('click', e=>{
     if(!e.target.closest) return;
+    /* '지금 두 사람 사이' 빠른 선택 */
+    const chip = e.target.closest('[data-mnote]');
+    if(chip){
+      if(!state.unlocked.mind) return;
+      state.mindNote = chip.dataset.mnote || '';
+      const inp = $('#mindNote'); if(inp) inp.value = state.mindNote;
+      const cnt = $('#mindNoteCnt'); if(cnt) cnt.textContent = state.mindNote.length + '/40';
+      $$('[data-mnote]', box).forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mnote === state.mindNote)));
+      state.ai.mind = null;
+      return;
+    }
     const way = e.target.closest('.mway-b');
     if(way){
       if(!state.unlocked.mind) return;
@@ -6526,7 +6843,14 @@ function bindMind(){
     if(e.target.closest('[data-mdraw]') || e.target.closest('#mindDeck .dfan')){ mindDrawOne(); return; }
   });
   box.addEventListener('input', e=>{
-    if(e.target && e.target.id === 't10Memo') return;
+    if(!e.target) return;
+    if(e.target.id === 't10Memo') return;
+    if(e.target.id === 'mindNote'){
+      state.mindNote = String(e.target.value || '').slice(0, 40);
+      const cnt = $('#mindNoteCnt'); if(cnt) cnt.textContent = state.mindNote.length + '/40';
+      $$('[data-mnote]', box).forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mnote === state.mindNote)));
+      state.ai.mind = null;
+    }
   });
 }
 function mindReadNow(){
@@ -6672,6 +6996,19 @@ function openSheet(sku, fromPop){
      (popstate로 시트 자리에 다시 돌아온 경우(fromPop)에는 이미 그 칸이라 쌓지 않습니다) */
   if(!wasOn && !fromPop) history.pushState({step:curStep(), sheet:true, sku:paySku}, '', '#pay');
 }
+/* 오늘 이미 한 주제를 본 손님이 다른 주제를 990원으로 더 열 때 — 기존 결제 시트를 그대로 씁니다 */
+function openTopicPay(){
+  const cat = state.cat;
+  const c = CATMETA[cat] || {};
+  const lb = c.label || '다른 주제';
+  PRODUCTS.topic = {
+    price: 990, title: '‘' + lb + '’ 오늘 추가 열기', short: lb,
+    sub: '오늘 한 주제는 이미 보셨어요. 990원으로 ‘' + lb + '’까지 오늘 안에 열려요. 타로 세 장부터 리포트까지 이어집니다.',
+    inc: [['‘' + lb + '’ 오늘 추가 열기', '타로 세 장 직접 뽑기 · 오늘의 리포트 · 오늘 안에 다시 보기']],
+    row: ['990원', '‘' + lb + '’ 오늘 추가 열기']
+  };
+  openSheet('topic');
+}
 /* fromPop=true면 popstate가 이미 히스토리를 되감은 경우라 되감지 않습니다 */
 function closeSheet(fromPop){
   const wasOn = $('#sheet').classList.contains('on');
@@ -6805,6 +7142,20 @@ function applyUnlock(){
 /* sku: 'saju' · 'tarot' · 'compat' · 'mind' — 모두 990원, 서로 따로 열립니다. */
 /* sku: 'saju' · 'tarot' · 'compat' · 'mind' — 모두 990원, 서로 따로 열립니다. */
 function unlock(sku){
+  /* 오늘 다른 주제 추가 열기 — 유료 풀이 상품이 아니라 '오늘의 주제 해금'입니다 */
+  if(sku === 'topic'){
+    /* 시트를 닫으면서 히스토리가 한 칸 되감기면 STEP 1로 돌아가므로, 그 칸을 STEP 2로 바꿔 두고 닫습니다. */
+    const st = history.state;
+    const replaced = !!(st && st.sheet);
+    if(replaced) history.replaceState({step:'s2'}, '', '#s2');
+    closeSheet(true);
+    const lb = lblOf(state.cat);
+    Daily.markExtra(state.cat);
+    go('s2', replaced);
+    buildDeck();
+    toast('‘' + lb + '’' + josa(lb, '을', '를') + ' 오늘 추가로 열었어요 · 카드 세 장을 뽑아 주세요');
+    return;
+  }
   const key = PRODUCTS[sku] ? sku : 'saju';
   closeSheet();
   state.unlocked[key] = true;
@@ -6869,7 +7220,10 @@ function goHome(){
   const ds = $('#dailySheet'); if(ds && ds.classList.contains('on')) closeDailySheet(true);
   const sh = $('#sheet'); if(sh && sh.classList.contains('on')) closeSheet(true);
   const cur = curStep();
-  if(cur === 's0'){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  if(cur === 's0'){ window.scrollTo({top:0, behavior:'smooth'}); paintRecents(); return; }
+  /* 지금 입력을 '최근 입력'으로 남긴 뒤, 첫 화면은 빈 상태로 돌려 줍니다 */
+  rememberInput();
+  resetStep0();
   go('s0');
 }
 
@@ -6889,6 +7243,7 @@ function init(){
   read1(); validate0(); validate1(); paintName();
   buildDeck();
   Daily.prune();
+  paintName(); paintRecents();
   history.replaceState({step:'s0'}, '', '#s0');
   go('s0', true);
 
@@ -6915,13 +7270,11 @@ function init(){
     if($('#goCards').disabled) return;
     read1();
     const chosen = state.cat;
-    const saved = Daily.read();
-    if(saved && restoreDaily(saved)){
-      /* 하루 한 주제 — 다른 주제를 골라도 오늘 결과로 바로 들어가고, 바꾸고 싶으면 결과 화면의 '새로 다시 뽑기' */
-      if(saved.cat && saved.cat !== chosen){
-        const lb = (CATMETA[saved.cat] || {}).label || '한 주제';
-        toast('오늘은 ' + lb + roJosa(lb) + ' 뽑았어요 · 하루에 한 주제만');
-      }
+    const m = Daily.meta();
+    /* 오늘 본 기록이 있으면 — 같은 주제를 다시 누르든 다른 주제를 누르든 먼저 안내 시트를 띄웁니다 */
+    if(m && m.first){
+      const seen = Daily.viewed(chosen);
+      openDailySheet(seen ? Daily.read(chosen) : Daily.read(m.first), { mode: seen ? 'same' : 'other', chosen: chosen });
       return;
     }
     go('s2'); buildDeck();
@@ -6946,11 +7299,20 @@ function init(){
     const saved = DAILY_PENDING;
     closeDailySheet(true);
     if(saved && restoreDaily(saved)) return;
+    /* 결제로 열어 둔 주제인데 아직 카드를 안 뽑은 경우 — 바로 카드 뽑기로 */
+    if(DAILY_MODE === 'same' && !saved && state.cat && Daily.viewed(state.cat)){ go('s2'); buildDeck(); return; }
     toast('오늘 뽑은 카드를 찾지 못했어요 · 다시 골라 주세요');
     go('s2'); buildDeck();
   });
+  /* 오늘 다른 주제를 990원으로 추가 열기 — 기존 결제 시트를 거쳐 해금됩니다 */
+  $('#dailyOpenExtra').addEventListener('click', ()=>{
+    closeDailySheet(true);
+    openTopicPay();
+  });
   $('#dailyRedraw').addEventListener('click', ()=>{
     closeDailySheet(true);
+    if(DAILY_SHOWN && CATMETA[DAILY_SHOWN]) state.cat = DAILY_SHOWN;
+    buildCats(); syncCopy();
     startRedraw();
   });
   $('#dailyClose').addEventListener('click', ()=>closeDailySheet());
@@ -7009,6 +7371,12 @@ function init(){
     Daily.write(state.cat);
     toast(g === 'f' ? '대운을 여성 기준으로 다시 계산했어요' : '대운을 남성 기준으로 다시 계산했어요');
     if(state.unlocked.saju) aiManseRead();
+  });
+  document.addEventListener('click', function(e){
+    const b = (e.target && e.target.closest) ? e.target.closest('[data-rec]') : null;
+    if(!b) return;
+    const list = recentsRead();
+    applyRecent(list[Number(b.dataset.rec)]);
   });
   $('#demoUnlock').addEventListener('click', ()=>unlock(paySku));
   $('#payToss').addEventListener('click', ()=>payOpen('toss'));
