@@ -351,8 +351,15 @@
   .trio .sn{display:block;font-size:9px;color:var(--taupe-d);letter-spacing:.01em;line-height:1.4;margin-top:8px;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .trio .cn{display:block;font-family:var(--hand);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.35;margin-top:2px;text-align:center;max-width:100%}
   .syn p{margin:0;font-size:12.5px;line-height:1.95;color:var(--ink-2)}
-  .syn p + p{margin-top:11px}
+  .syn > p + p{margin-top:11px}
+  /* 무료 종합 풀이 — 문단마다 작은 소제목을 얹어 훑어보기 쉽게 */
+  .syn .sb{margin:0}
+  .syn .sb + .sb{margin-top:15px}
+  .syn h4{margin:0 0 6px;font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--taupe-d);line-height:1.4;display:flex;align-items:center;gap:7px}
+  .syn h4::before{content:"";flex:none;width:12px;height:1.4px;background:var(--peach);border-radius:2px}
   .syn b{font-weight:400;color:var(--ink);box-shadow:inset 0 -6px 0 var(--peach-l)}
+  /* 핵심 구절 하이라이트 — 굵기 + 은은한 살구빛 밑줄 */
+  .syn mark.hl{background:none;color:var(--ink);font-weight:700;padding:0;box-shadow:inset 0 -.44em 0 #FBE2DC;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
   .cardline{display:flex;align-items:center;gap:11px;padding:12px;border-radius:14px;background:var(--white);border:1.2px solid var(--line);margin-bottom:13px}
   .cardline .gl{width:36px;height:36px;flex:none;color:var(--ink);display:grid;place-items:center;border-radius:11px 9px 11px 10px;background:var(--white);border:1.4px solid var(--ink)}
@@ -3833,11 +3840,11 @@ const EL_FORCE = {
   土:'맡은 일을 끝까지 매듭짓는 힘', 金:'기준이 분명해 결과가 깔끔한 힘', 水:'흐름을 읽고 맞춰 움직이는 힘'
 };
 const ILJU_TIE = {
-  love:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 연애에서 \u201c내 속도\u201d로 먼저 드러납니다. {force}이 사람에게도 그대로 쓰여서, 마음이 열리면 오래 가는 대신 시작이 늦어요. 그래서 연애운은 누가 올까를 기다리는 문제보다, 내가 어떤 사람 앞에서 편해지는지 알아가는 문제에 가깝습니다. 상대가 정해져 있지 않아도 괜찮아요 — 세 장은 그 기준 위에서 읽었습니다.',
-  work:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 직장에서 {force}으로 드러납니다. 그 힘은 결과를 만들지만, 만든 결과를 말하지 않으면 평가에서 한 걸음 늦어요. 그래서 직장운은 일을 더 잘하는 문제보다, 한 일이 누구의 기억에 남는지의 문제에 가깝습니다. 세 장은 그 자리에서 읽었습니다.',
-  money:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 돈에서 쓰는 방식으로 먼저 드러납니다. {force}이 돈에도 그대로 쓰여서, 크게 벌기보다 한 번 잡은 것을 오래 지키는 쪽이에요. 그래서 재물운은 얼마가 들어오느냐보다, 들어온 돈이 어디로 나가는지에서 갈립니다. 세 장은 그 흐름에서 읽었습니다.',
-  estate:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 집을 고를 때 결정하는 속도로 드러납니다. {force}이 조건을 오래 재는 쪽으로 쓰여서, 마음에 들수록 결정이 늦어져요. 그래서 이사운은 좋은 집을 찾는 문제보다, 언제 움직일지 정하는 문제에 가깝습니다. 세 장은 그 기준 위에서 읽었습니다.',
-  newyear:'{il} 일주, 그중에서도 일간 {kr}({ch})의 {el} 기운이 2027년 한 해의 중심을 잡습니다. {force}이 2027년에는 강점으로 남지만, 방향을 정하지 않으면 그 힘이 여기저기로 흔들려요. 그래서 2027년은 무엇을 벌이느냐보다, 무엇을 남기고 무엇을 접느냐에서 갈립니다. 세 장은 그 한 해의 흐름으로 읽었습니다.'
+  love:'{il}일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 연애에서 \u201c내 속도\u201d로 먼저 드러납니다. 마음이 열리면 오래 가지만 시작이 늦어서, **누가 올까를 기다리기보다 내가 어떤 사람 앞에서 편해지는지**가 먼저예요.',
+  work:'{il}일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 직장에서 {force}으로 드러납니다. 일은 해내지만 말을 아끼면 평가에서 한 걸음 늦으니, **한 일이 누구 기억에 남는지**까지 챙기세요.',
+  money:'{il}일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 돈에서 쓰는 방식으로 먼저 드러납니다. 크게 벌기보다 한 번 잡은 것을 오래 지키는 쪽이라, **들어온 돈이 어디로 나가는지**가 재물운을 가릅니다.',
+  estate:'{il}일주, 그중에서도 일간 {kr}({ch})의 {el} 기운은 집을 고를 때 결정하는 속도로 드러납니다. 조건을 오래 재는 쪽이라 마음에 들수록 늦어지니, **언제 움직일지**를 먼저 정해 두세요.',
+  newyear:'{il}일주, 그중에서도 일간 {kr}({ch})의 {el} 기운이 2027년 한 해의 중심을 잡습니다. {force}이 강점으로 남지만 방향을 정하지 않으면 흔들리니, **무엇을 남기고 무엇을 접을지**가 2027년을 가릅니다.'
 };
 function iljuTieHTML(cat, M, e){
   const t = ILJU_TIE[cat] || ILJU_TIE.love;
@@ -3845,24 +3852,47 @@ function iljuTieHTML(cat, M, e){
           .replace('{kr}', e.kr).replace('{ch}', e.ch).replace('{el}', e.elK)
           .replace('{force}', EL_FORCE[e.el] || '그 사람의 결');
 }
-/* 무료 종합 풀이 — 내 일주 성향 · 고른 큰 주제 · 세 장을 2~3문단 한 이야기로 엮습니다.
+/* 무료 종합 풀이 — 3단 구성: 일주 결 · 세 장의 흐름 · 오늘의 방향.
+   AI가 자체 문단을 주지 않거나 실패할 때 쓰는 기본 문구입니다. */
+const SYN_HEAD = {
+  newyear:['1. 타고난 결','2. 2027의 세 장','3. 한 해의 방향'],
+  love:   ['1. 타고난 결','2. 세 장의 흐름','3. 다가올 인연'],
+  work:   ['1. 타고난 결','2. 세 장의 흐름','3. 일의 방향'],
+  money:  ['1. 타고난 결','2. 세 장의 흐름','3. 돈의 흐름'],
+  estate: ['1. 타고난 결','2. 세 장의 흐름','3. 움직일 때']
+};
+const SYN_HEAD_DEF = ['1. 타고난 결','2. 세 장의 흐름','3. 오늘의 방향'];
+const SYN_CLOSE = {
+  love:   '이번 2주는 확인보다 표현이 먼저예요. 연락은 **짧게 자주**가 이 사람에게 잘 맞고, 길게 쓴 메시지는 부담으로 읽힙니다.',
+  work:   '지금 필요한 건 실적을 더 쌓는 일이 아니라 **한 장으로 정리하는 일**이에요. 말은 결론부터, 감정이 올라온 날의 메신저는 하루 미루세요.',
+  money:  '이번 달은 버는 쪽보다 **새는 쪽**을 먼저 보세요. 구독·자동결제·보험료, 세 가지만 확인해도 절반은 정리됩니다.',
+  estate: '같은 예산이면 **관리비와 교통**을 함께 보세요. 계약 전 등기부와 관리비 고지서는 한 번 더 확인하고요.',
+  newyear:'2027년은 한 번에 크게가 아니라 **분기마다 한 칸**씩 옮기는 쪽이 맞아요. 연초에 정한 계획을 3월에 한 번만 다시 읽어 보세요.'
+};
+/* 소금이 문장을 화면용 HTML로 — 먼저 이스케이프하고, **핵심 구절**만 형광펜으로 바꿉니다 */
+function synHtml(t){
+  return aiEsc(t).replace(/\r/g,'').replace(/\*\*([^*\n]{1,160}?)\*\*/g,'<mark class="hl">$1</mark>')
+    .replace(/\*\*/g,'').replace(/([.!?])(?=[가-힣])/g,'$1 ')
+    .split('\n').map(s=>s.trim()).filter(Boolean).join('<br>');
+}
+/* 문단 배열 → 소제목 + 문단 묶음 (최대 3단) */
+function synBlocksHTML(paras, cat){
+  const heads = SYN_HEAD[cat] || SYN_HEAD_DEF;
+  return paras.slice(0,3).map((t,i)=>'<div class="sb"><h4>'+heads[i]+'</h4><p>'+synHtml(withName(t))+'</p></div>').join('');
+}
+/* 무료 종합 풀이 — 내 일주 성향 · 고른 큰 주제 · 세 장을 세 문단 한 이야기로 엮습니다.
    (소금이 AI가 freeSynthesis 를 보내 오면 이 문단들을 통째로 대신합니다) */
 function freeSynthesisHTML(cat, M, e, cards, theme){
   if(!cards || cards.length < 3) return '';
   const c1 = cards[0], c2 = cards[1], c3 = cards[2];
   const meta = CATMETA[cat] || {};
   const slots = meta.slots || ['Ⅰ', 'Ⅱ', 'Ⅲ'];
-  const lb = meta.label || '이번 주제';
   const p1 = iljuTieHTML(cat, M, e);
-  const p2 = '그 기준 위에 오늘 세 장이 놓였어요. Ⅰ번 자리 \u2018' + slots[0] + '\u2019에 <b>' + c1.name +
-    '</b>(' + c1.kw + ') 카드가 와서 ' + shortSent(c1.c1, 62) +
-    ' 그 위로 Ⅱ번 자리 \u2018' + slots[1] + '\u2019의 <b>' + c2.name + '</b>(' + c2.kw + ') 카드는 ' +
-    shortSent(cardMind(c2), 62) +
-    ' 마지막 Ⅲ번 자리 \u2018' + slots[2] + '\u2019의 <b>' + c3.name + '</b> 카드는 ' + shortSent(c3.c3, 62) + ' ' +
-    (FLOW_ADD[cat] || '');
-  const p3 = '이번 ' + lb + '에서 소금이가 먼저 챙기고 싶은 건 이거예요. ' +
-    (P2_CLOSE[cat] || '') + ' ' + (P3_CLOSE[cat] || '');
-  return '<p>' + p1 + '</p><p>' + p2 + '</p><p>' + p3 + '</p>';
+  const p2 = '그 위에 Ⅰ번 자리 \u2018' + slots[0] + '\u2019의 **' + c1.name + '(' + c1.kw + ')**이 문을 열고, Ⅱ번 자리 \u2018' + slots[1] +
+    '\u2019의 ' + c2.name + '(' + c2.kw + ')이 그 흐름을 안쪽으로 데려옵니다. Ⅲ번 자리 \u2018' + slots[2] + '\u2019의 ' + c3.name +
+    '은 ' + shortSent(c3.c3, 58) + ' 세 장이 한 줄로 이어집니다.';
+  const p3 = SYN_CLOSE[cat] || SYN_CLOSE.love;
+  return synBlocksHTML([p1, p2, p3], cat);
 }
 /* Ⅰ번 자리 — 일주에서 카드로 넘어가는 첫 연결 */
 function cardOneLead(cat, M, e){
@@ -5445,13 +5475,13 @@ function ldStop(){
   LD.busy = false;
 }
 
-/* 무료 종합 풀이 문단 교체 — AI가 준 2~3문단을 실제 문단으로 나눠 넣습니다 */
+/* 무료 종합 풀이 문단 교체 — AI가 준 문단을 소제목 3단으로 나눠 넣고, **핵심 구절**은 형광펜으로 */
 function setSynthesis(txt){
   const el = $('#aiSynthesis');
   if(!el || !txt || !String(txt).trim()) return;
   const paras = String(txt).replace(/\r/g, '')
     .split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
-  el.innerHTML = (paras.length ? paras : [String(txt)]).map(t=>'<p>'+aiHtml(withName(t))+'</p>').join('');
+  el.innerHTML = synBlocksHTML(paras.length ? paras : [String(txt)], state.cat);
   el.hidden = false;
 }
 function aiApply(reading){
