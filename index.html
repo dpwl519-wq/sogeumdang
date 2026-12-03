@@ -4693,8 +4693,8 @@ function readCompat(quiet){
      (입력이 바뀐 뒤 궁합 카드를 다시 열면 그때 새로 읽습니다) */
   if(!(quiet && state.ai.compat && out.querySelector('.msub'))){
     out.innerHTML = compatOutHTML();
-    /* 오늘 저장해 둔 소금이 문장이 있으면, 새로 그린 결과에도 그대로 얹어 둡니다 */
-    if(state.ai.compat) aiCompatApply(state.ai.compat);
+    /* 지금 길(A/B)과 같은 기준으로 받아 둔 소금이 문장이면, 새로 그린 결과에도 그대로 얹어 둡니다 */
+    if(state.ai.compat && state.ai.compatSig === compatSig()) aiCompatApply(state.ai.compat);
   }
   /* 상대 생년월일이 바뀌면 속마음(A) 칸도 같이 따라갑니다 */
   syncMindInputs();
@@ -4710,6 +4710,12 @@ function compatBasisReady(){
   if(state.compatMode === 'tarot') return (state.compatCards||[]).length >= 3;
   if(state.compatMode === 'saju') return !!compatPartner();
   return false;
+}
+/* 지금 길(A 사주 궁합 / B 카드 세 장)의 입력 지문 — 이게 같으면 받아 둔 문장을 그대로 씁니다 */
+function compatSig(){
+  return state.compatMode === 'tarot'
+    ? [birthSig(), 'tarot', (state.compatCards || []).map(c=>c.id).join(',')].join('|')
+    : [birthSig(), state.cpy, state.cpm, state.cpd, state.cpNoTime ? 'x' : state.cpthour].join('|');
 }
 function syncCompat(){
   const box = $('#lockCompat'); if(!box) return;
@@ -4736,14 +4742,15 @@ function pickCompatMode(mode){
   if(!state.unlocked.compat) return;
   if(state.compatMode === mode){ syncCompat(); return; }
   state.compatMode = mode;
-  state.ai.compat = null;
   const out = $('#compatOut'); if(out) out.innerHTML = compatOutHTML();
   syncCompat();
   if(mode === 'saju'){
     if(compatPartner()) readCompat();
     else toast('상대 생년월일을 넣어 주세요');
   }else{
-    toast('카드를 한 장씩 눌러 세 장을 뽑아 주세요');
+    /* 이미 세 장을 뽑아 둔 상태로 돌아오면 그 카드로 바로 읽습니다 (오늘 받은 문장은 그대로) */
+    if((state.compatCards || []).length >= 3) aiCompatRead();
+    else toast('카드를 한 장씩 눌러 세 장을 뽑아 주세요');
   }
 }
 function compatDrawOne(){
@@ -6552,11 +6559,14 @@ async function aiCompatRead(retry){
   if(mode === 'tarot'){
     if((state.compatCards || []).length < 3) return;
   }else if(!compatPartner()) return;
-  const sig = mode === 'tarot'
-    ? [birthSig(), 'tarot', (state.compatCards || []).map(c=>c.id).join(',')].join('|')
-    : [birthSig(), state.cpy, state.cpm, state.cpd, state.cpNoTime ? 'x' : state.cpthour].join('|');
+  const sig = compatSig();
   if(state.ai.compat && state.ai.compatSig === sig && !retry){ aiCompatApply(state.ai.compat); aiGate('compat', ''); return; }
-  if(AI_COMPAT_BUSY) return;
+  if(AI_COMPAT_BUSY){
+    /* 다른 읽기가 로딩을 걷는 중이면, 끝날 때까지 조금 기다렸다가 같은 기준으로 다시 확인합니다 */
+    for(let i=0;i<50 && AI_COMPAT_BUSY;i++) await new Promise(done=>setTimeout(done, 200));
+    if(AI_COMPAT_BUSY) return;
+    if(state.ai.compat && state.ai.compatSig === compatSig() && !retry){ aiCompatApply(state.ai.compat); aiGate('compat', ''); return; }
+  }
   AI_COMPAT_BUSY = true;
   const note = $('#aiCompatNote'); if(note) note.hidden = false;
   const token = state.ai.token;
