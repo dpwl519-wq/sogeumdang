@@ -3875,6 +3875,8 @@ function synHtml(t){
     .replace(/\*\*/g,'').replace(/([.!?])(?=[가-힣])/g,'$1 ')
     .split('\n').map(s=>s.trim()).filter(Boolean).join('<br>');
 }
+/* 카드 문구에 섞인 <b> 같은 태그는 글자로만 씁니다 (여기서는 이스케이프되므로) */
+function synPlain(t){ return String(t || '').replace(/<[^>]*>/g, ''); }
 /* 한 문단에 형광펜이 여러 곳 찍히면 첫 한 곳만 남깁니다 (문단마다 핵심 한 곳) */
 function synOneMark(html){
   let n = 0;
@@ -3897,7 +3899,7 @@ function freeSynthesisHTML(cat, M, e, cards, theme){
   const p1 = iljuTieHTML(cat, M, e);
   const p2 = '그 위에 Ⅰ번 자리 \u2018' + slots[0] + '\u2019의 **' + c1.name + '(' + c1.kw + ')**이 문을 열고, Ⅱ번 자리 \u2018' + slots[1] +
     '\u2019의 ' + c2.name + '(' + c2.kw + ')이 그 흐름을 안쪽으로 데려옵니다. Ⅲ번 자리 \u2018' + slots[2] + '\u2019의 ' + c3.name +
-    '은 ' + shortSent(c3.c3, 58) + ' 세 장이 한 줄로 이어집니다.';
+    '은 ' + shortSent(synPlain(c3.c3), 58) + ' 세 장이 한 줄로 이어집니다.';
   const p3 = SYN_CLOSE[cat] || SYN_CLOSE.love;
   return synBlocksHTML([p1, p2, p3], cat);
 }
