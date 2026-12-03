@@ -7358,6 +7358,10 @@ function syncDisclaimerPad(){
   /* STEP 3은 아래 고정 독이 마지막 요소(흑당관 배너)를 가리지 않게 리포트 끝에 같은 높이의 여백을 둡니다 */
   const rep = $('#report');
   if(rep) rep.style.paddingBottom = (d && document.body.classList.contains('on-s3')) ? Math.round(d.offsetHeight + 10) + 'px' : '';
+  /* STEP 0은 하단 공통 푸터를 숨긴 대신(#s0 안의 개인정보·오락 안내와 최근 입력 칩이 마지막),
+     화면 끝에 독 높이만큼 여백을 둬 마지막 줄이 '다음' 버튼 뒤로 가리지 않게 합니다 */
+  const s0 = $('#s0');
+  if(s0) s0.style.paddingBottom = (d && document.body.classList.contains('on-s0')) ? Math.round(d.offsetHeight + 16) + 'px' : '';
   const f = document.querySelector('footer.disclaimer'); if(!f) return;
   f.style.paddingBottom = d ? Math.round(d.offsetHeight + 8) + 'px' : '';
 }
