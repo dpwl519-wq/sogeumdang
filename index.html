@@ -3875,12 +3875,17 @@ function synHtml(t){
     .replace(/\*\*/g,'').replace(/([.!?])(?=[가-힣])/g,'$1 ')
     .split('\n').map(s=>s.trim()).filter(Boolean).join('<br>');
 }
+/* 한 문단에 형광펜이 여러 곳 찍히면 첫 한 곳만 남깁니다 (문단마다 핵심 한 곳) */
+function synOneMark(html){
+  let n = 0;
+  return html.replace(/<mark class="hl">([\s\S]*?)<\/mark>/g, (m, t) => (++n <= 1 ? m : t));
+}
 /* 문단 배열 → 소제목 + 문단 묶음 (최대 3단) */
 function synBlocksHTML(paras, cat){
   const heads = SYN_HEAD[cat] || SYN_HEAD_DEF;
   let ps = paras.filter(Boolean);
   if(ps.length > 3) ps = ps.slice(0,2).concat([ps.slice(2).join(' ')]);  /* 문단이 더 오면 끝을 버리지 않고 3단에 합칩니다 */
-  return ps.map((t,i)=>'<div class="sb"><h4>'+heads[i]+'</h4><p>'+synHtml(withName(t))+'</p></div>').join('');
+  return ps.map((t,i)=>'<div class="sb"><h4>'+heads[i]+'</h4><p>'+synOneMark(synHtml(withName(t)))+'</p></div>').join('');
 }
 /* 무료 종합 풀이 — 내 일주 성향 · 고른 큰 주제 · 세 장을 세 문단 한 이야기로 엮습니다.
    (소금이 AI가 freeSynthesis 를 보내 오면 이 문단들을 통째로 대신합니다) */
