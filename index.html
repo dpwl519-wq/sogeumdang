@@ -150,6 +150,8 @@
   .daily-cards li{display:flex;align-items:baseline;gap:8px;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
   .daily-cards li b{flex:none;font-family:var(--hand);font-size:11px;color:var(--taupe-d)}
   .daily-actions{display:grid;gap:8px}
+  /* .btn 은 display:flex 라 hidden 속성만으로는 숨지 않습니다 — 이 시트의 버튼은 hidden 을 그대로 따릅니다 */
+  .daily-actions .btn[hidden]{display:none}
 
   /* ---------- form ---------- */
   .form{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--radius);padding:16px 15px 6px;margin-top:10px;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.06)}
@@ -1196,7 +1198,7 @@ window.SOGEUMDANG_AI = Object.assign({
   <ul class="daily-cards" id="dailyPickedList"></ul>
   <div class="daily-actions">
     <button class="btn" id="dailySeeResult">오늘 뽑은 결과 보기</button>
-    <button class="btn ghost" id="dailyOpenExtra" hidden>추가 열기 · 990원</button>
+    <button class="btn ghost" id="dailyOpenExtra" hidden>열기 · 490원</button>
     <button class="btn ghost" id="dailyRedraw">새로 다시 뽑기</button>
   </div>
   <button class="close" id="dailyClose">다음에 볼게요</button>
@@ -4944,26 +4946,45 @@ function flowTemperature(s, c1, c2, c3, cat){
 }
 
 /* =========================================================
-   같은 대주제는 하루 한 번 — 오늘 뽑은 카드를 브라우저에만 남겨 두었다가 그대로 다시 보여 줍니다
-   · 키: sgd_daily_날짜_카테고리 (날짜는 보는 사람 기기 기준 YYYY-MM-DD)
-   · 소주제가 없어져 하루 잠금도 카테고리 단위로 딱 떨어집니다
+   오늘 한 번 — 오늘 뽑은 카드를 브라우저에만 남겨 두었다가 그대로 다시 보여 줍니다
+   · 키: sgd_daily_YYYY-MM-DD (날짜는 보는 사람 기기 기준)
+   · 한 칸 = '사람(이름·생년월일·시진) + 주제'. 기기당 무료는 그날 첫 칸(first) 하나뿐이고,
+     다른 사람의 생년월일을 넣거나 다른 주제를 고르면 490원으로 그 칸을 오늘 안에 엽니다.
    · 저장하는 것은 카드 이름표(id)와 자리뿐이고, 이름·생년월일·메모는 담지 않습니다
    · localStorage 를 막아 둔 브라우저에서도 그냥 새로 뽑기로 동작하도록 모두 try/catch 로 감쌈
    ========================================================= */
 const DAILY_PREFIX = 'sgd_daily_';
 function cardById(id){ return CARDS.find(c=>c.id === id) || null; }
+/* 지금 입력한 사람의 지문 — 이름까지 넣어, 생년월일이 같아도 다른 사람이면 다른 칸이 됩니다 */
+function personSig(){
+  const b = birthSolar();
+  return [dispName(), state.cal, b?b.y:'', b?b.m:'', b?b.d:'', state.noTime ? 'x' : (state.hour===null ? 'n' : state.hour)].join('-');
+}
+/* 기록에 남은 이름·생년월일로 그때 사람의 지문을 다시 만듭니다 (예전 기록을 옮길 때) */
+function recPersonSig(r){
+  if(!r) return '';
+  if(r.pk) return r.pk;
+  const me = r.me || {};
+  const nm = String(r.nm || '').trim() || '김소금';
+  const h = r.noTime ? 'x' : (me.hour===null || me.hour===undefined ? 'n' : me.hour);
+  return [nm, me.cal || 'solar', me.y || '', me.m || '', me.d || '', h].join('-');
+}
+/* 지금 입력한 사람 + 주제 = 오늘 기록 한 칸 */
+function dailySlot(cat){ return personSig() + '#' + (cat || state.cat); }
+function slotCat(slot){ const t = String(slot || ''); const i = t.lastIndexOf('#'); return i < 0 ? t : t.slice(i + 1); }
 const Daily = {
   day(){
     const d = new Date();
     return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   },
-  /* 하루에 큰 주제 하나만 — 키에 카테고리를 붙이지 않습니다 */
+  /* 하루 기록 하나 — 사람·주제별 칸을 이 키 안에 함께 담습니다 */
   key(){ return DAILY_PREFIX + this.day(); },
-  /* 오늘 하루 기록 — 한 주제만이 아니라 '오늘 연 주제들'을 함께 담습니다.
-     · first : 오늘 무료로 처음 연 주제 (하루 한 주제)
-     · extra : 990원으로 오늘 추가로 연 주제들
-     · recs  : 주제별 기록 — 주제마다 따로 저장·복원됩니다
-     예전(v3) 기록은 그 주제 하나짜리 기록으로 그대로 읽어 옵니다. */
+  /* 오늘 하루 기록 — '오늘 연 칸들(사람 + 주제)'을 함께 담습니다.
+     · first : 오늘 무료로 처음 연 칸 (기기당 하나)
+     · extra : 490원으로 오늘 추가로 연 칸들 (다른 주제 · 다른 사람)
+     · slot  : 마지막으로 연 칸 — 다시 열면 그 사람 리포트로 이어집니다
+     · recs  : 칸별 기록 — 사람·주제마다 따로 저장·복원됩니다
+     예전(v3·v4) 기록은 그 주제 하나짜리 기록으로 그대로 읽어 옵니다. */
   raw(){
     try{
       const raw = localStorage.getItem(this.key());
@@ -4979,66 +5000,97 @@ const Daily = {
         } else return null;
       }
       if(!Array.isArray(o.extra)) o.extra = [];
+      if(!o.v || o.v < 5){ this.migrate(o); this.save(o); }
       return o;
     }catch(e){ return null; }
+  },
+  /* 예전(v4 이하) 기록 — 주제 이름으로만 나뉘어 있던 칸을 '사람 + 주제' 칸으로 옮깁니다 */
+  migrate(o){
+    const recs = o.recs || {};
+    const out = {}, map = {};
+    Object.keys(recs).forEach(cat=>{
+      const r = recs[cat]; if(!r) return;
+      const pk = recPersonSig(r);
+      const slot = cat.indexOf('#') >= 0 ? cat : (pk + '#' + (r.cat || cat));
+      map[cat] = slot;
+      out[slot] = Object.assign({}, r, { pk: pk, cat: (r.cat || cat) });
+    });
+    const any = Object.keys(out)[0] || '';
+    const fb = any ? String(out[any].pk) : '';
+    o.recs = out;
+    o.first = o.first ? (map[o.first] || (String(o.first).indexOf('#') >= 0 ? o.first : null)) : null;
+    o.extra = (o.extra || []).map(c => {
+      if(map[c]) return map[c];
+      if(String(c).indexOf('#') >= 0) return c;
+      return fb ? (fb + '#' + c) : null;     /* 카드 없이 열어 둔 예전 칸은 그날 첫 사람으로 */
+    }).filter(Boolean);
+    o.slot = o.slot ? (map[o.slot] || (String(o.slot).indexOf('#') >= 0 ? o.slot : null)) : (o.first || null);
+    o.v = 5;
   },
   save(o){
     try{ localStorage.setItem(this.key(), JSON.stringify(o)); return true; }catch(e){ return false; }
   },
-  /* cat 을 주면 그 주제 기록. 안 주면 오늘 처음 연 주제(없으면 마지막에 본 주제) 기록 */
-  read(cat){
+  /* 칸(slot)을 주면 그 칸 기록. 주제(cat)를 주면 지금 입력한 사람의 그 주제 칸.
+     안 주면 마지막으로 연 칸 → 오늘 처음 연 칸 순서로 오늘 기록 하나를 돌려줍니다. */
+  read(slotOrCat){
     const o = this.raw(); if(!o) return null;
     const recs = o.recs || {};
     const ok = r => (r && Array.isArray(r.picked) && r.picked.length === 3) ? r : null;
-    if(cat) return ok(recs[cat]);
-    const order = [o.first].concat(o.extra || [], Object.keys(recs));
+    if(slotOrCat){
+      const t = String(slotOrCat);
+      return ok(recs[t.indexOf('#') >= 0 ? t : dailySlot(t)]);
+    }
+    const order = [o.slot].concat(o.first, o.extra || [], Object.keys(recs));
     for(let i=0;i<order.length;i++){ const r = ok(recs[order[i]]); if(r) return r; }
     return null;
   },
-  /* 오늘 연 주제 목록 — first 는 무료 한 주제, extra 는 990원으로 추가한 주제 */
+  /* 오늘 연 칸 목록 — first 는 무료로 처음 연 칸, extra 는 490원으로 추가한 칸 */
   meta(){
     const o = this.raw(); if(!o) return null;
     const recs = o.recs || {};
-    const cats = Object.keys(recs).filter(c=>recs[c] && Array.isArray(recs[c].picked) && recs[c].picked.length === 3);
-    if(!cats.length) return null;
-    const first = (o.first && cats.indexOf(o.first) >= 0) ? o.first : cats[0];
-    const extra = (o.extra || []).filter(c=>c !== first);
-    return { first: first, extra: extra, cats: cats, opened: [first].concat(extra.filter(c=>cats.indexOf(c) >= 0)) };
+    const slots = Object.keys(recs).filter(k=>recs[k] && Array.isArray(recs[k].picked) && recs[k].picked.length === 3);
+    if(!slots.length) return null;
+    const first = (o.first && slots.indexOf(o.first) >= 0) ? o.first : slots[0];
+    const extra = (o.extra || []).filter(k=>k !== first);
+    return { first: first, extra: extra, slots: slots, opened: [first].concat(extra) };
   },
-  /* 오늘 이 주제를 이미 열어 두었는지 — 무료 한 주제이거나 990원으로 추가 해금한 주제 */
+  /* 오늘 이 사람의 이 주제를 이미 열어 두었는지 — 무료 첫 칸이거나 490원으로 해금한 칸 */
   viewed(cat){
     const o = this.raw(); if(!o || !cat) return false;
-    if(o.first === cat) return true;
-    if((o.extra || []).indexOf(cat) >= 0) return true;
-    const r = (o.recs || {})[cat];
+    const slot = dailySlot(cat);
+    if(o.first === slot) return true;
+    if((o.extra || []).indexOf(slot) >= 0) return true;
+    const r = (o.recs || {})[slot];
     return !!(r && Array.isArray(r.picked) && r.picked.length === 3);
   },
   has(){ return !!this.read(); },
-  /* '새로 다시 뽑기' — 그 주제의 오늘 기록만 지웁니다 (다른 주제·추가 해금은 그대로) */
+  /* '새로 다시 뽑기' — 지금 사람의 그 주제 칸만 지웁니다 (다른 칸·추가 해금은 그대로) */
   clear(cat){
     const o = this.raw(); if(!o) return;
-    if(cat){ if(o.recs && o.recs[cat]) delete o.recs[cat]; this.save(o); return; }
+    if(cat){ const slot = dailySlot(cat); if(o.recs && o.recs[slot]) delete o.recs[slot]; this.save(o); return; }
     try{ localStorage.removeItem(this.key()); }catch(e){}
   },
-  /* 990원으로 오늘 다른 주제를 추가 해금 */
+  /* 490원으로 오늘 이 사람의 이 주제 칸을 열기 */
   markExtra(cat){
     if(!cat) return;
-    const o = this.raw() || { v:4, day:this.day(), first:null, extra:[], cat:cat, recs:{} };
+    const slot = dailySlot(cat);
+    const o = this.raw() || { v:5, day:this.day(), first:null, extra:[], slot:slot, cat:cat, recs:{} };
     if(!o.recs) o.recs = {};
-    if((o.extra || []).indexOf(cat) < 0) o.extra.push(cat);
-    if(!o.first) o.first = cat;
-    o.cat = cat;
+    if((o.extra || []).indexOf(slot) < 0) o.extra.push(slot);
+    if(!o.first) o.first = slot;
+    o.slot = slot; o.cat = cat; o.v = 5;
     this.save(o);
   },
-  /* 결과 화면(STEP 3)에 들어선 순간의 세 장 · 열 장 · 남은 덱을 그 주제 칸에 남깁니다. */
+  /* 결과 화면(STEP 3)에 들어선 순간의 세 장 · 열 장 · 남은 덱을 그 사람·주제 칸에 남깁니다. */
   write(cat){
     if(!cat || !state.picked || state.picked.length !== 3) return;
-    const o = this.raw() || { v:4, day:this.day(), first:null, extra:[], cat:cat, recs:{} };
+    const slot = dailySlot(cat);
+    const o = this.raw() || { v:5, day:this.day(), first:null, extra:[], slot:slot, cat:cat, recs:{} };
     if(!o.recs) o.recs = {};
-    if(!o.first) o.first = cat;        /* 오늘 처음 연 주제가 그날의 무료 한 주제 */
-    o.cat = cat;
+    if(!o.first) o.first = slot;       /* 오늘 처음 연 칸이 그날의 무료 한 칸 */
+    o.slot = slot; o.cat = cat; o.v = 5;
     const base = {
-      v:4, day:this.day(), cat:cat, theme:state.theme,
+      v:5, day:this.day(), cat:cat, pk: personSig(), theme:state.theme,
       birth: birthSig(),                    /* 생년월일이 바뀌면 저장해 둔 AI 문장은 쓰지 않습니다 */
       /* 오늘 다시 열 때 리포트를 그대로 세우기 위해, 이 기기에만 남기는 최소 정보 */
       nm: String(state.name || '').slice(0, 12),
@@ -5057,14 +5109,14 @@ const Daily = {
       deep: (state.deep||[]).map(d=>({ card: d.card ? d.card.id : null, open: !!d.open })),
       pile: (state.drawPile||[]).map(c=>c.id)
     };
-    o.recs[cat] = base;
+    o.recs[slot] = base;
     this.save(o);
     /* 소금이가 다듬은 문장도 함께 두면 다시 열었을 때 같은 문장으로 보입니다. (자리가 모자라면 이 부분만 건넘) */
     try{
       const pack = {};
       ['free','full','saju','tarot10','compat','mind'].forEach(k=>{ if(state.ai && state.ai[k]) pack[k] = state.ai[k]; });
       if(Object.keys(pack).length){
-        o.recs[cat] = Object.assign({}, base, { ai: pack, csig: state.ai.compatSig || '' });
+        o.recs[slot] = Object.assign({}, base, { ai: pack, csig: state.ai.compatSig || '' });
         this.save(o);
       }
     }catch(e){}
@@ -5167,10 +5219,10 @@ function restoreDaily(saved){
   return true;
 }
 
-/* 오늘 이미 주제를 본 상태에서 STEP 1 의 주제를 누르면 — 같은 주제든 다른 주제든
-   말없이 결과로 넘기지 않고 먼저 이 안내 시트를 띄웁니다.
-   · mode 'same'  : 오늘 그 주제를 이미 봤어요 → [오늘 본 결과 다시 보기] · [새로 다시 뽑기]
-   · mode 'other' : 오늘 본 주제는 따로 있어요 → [오늘 본 결과 다시 보기] · [990원 추가 열기] */
+/* 오늘 이미 한 칸(사람 + 주제)을 연 상태에서 STEP 1 의 주제를 누르면 — 말없이 결과로 넘기지 않고
+   먼저 이 안내 시트를 띄웁니다.
+   · mode 'same'  : 지금 입력한 사람이 오늘 그 주제를 이미 봤어요 → [오늘 본 결과 다시 보기] · [새로 다시 뽑기]
+   · mode 'other' : 오늘의 무료 칸은 이미 다른 사람·다른 주제로 썼어요 → [오늘 본 … 다시 보기] · [490원 열기] */
 let DAILY_PENDING = null;      /* 시트에서 '다시 보기'를 누를 때 되살릴 기록 */
 let DAILY_MODE = 'same';
 let DAILY_SHOWN = null;        /* 시트에 보여 주는(되살릴) 주제 */
@@ -5181,27 +5233,46 @@ function openDailySheet(saved, opts){
   const shownCat = (saved && saved.cat) || o.chosen || state.cat;
   DAILY_PENDING = saved || null; DAILY_MODE = mode; DAILY_SHOWN = shownCat;
   const m = Daily.meta() || {};
-  const firstLbl = lblOf(m.first || shownCat);
+  /* 오늘 무료 칸(first)이 누구의 어떤 주제였는지 — '예디님의 연애운'처럼 불러 줍니다 */
+  const firstSlot = o.firstSlot || m.first || null;
+  const firstCat = firstSlot ? slotCat(firstSlot) : '';
+  const firstRec = (mode === 'other' && firstSlot) ? Daily.read(firstSlot) : null;
+  const firstNm = firstRec ? (String(firstRec.nm || '').trim() || '김소금') : '';
+  const firstLbl = firstCat ? lblOf(firstCat) : '';
   const chosenLbl = lblOf(o.chosen || state.cat);
-  const lb = (mode === 'other') ? firstLbl : chosenLbl;
+  const curNm = dispName();
   const title = $('#dailySheetTitle');
-  if(title) title.textContent = (mode === 'other' || saved)
-    ? '오늘은 이미 ‘' + lb + '’' + josa(lb, '을', '를') + ' 보셨어요'
-    : '‘' + chosenLbl + '’는 오늘 열어 두었어요';
+  if(title){
+    if(mode === 'other'){
+      title.textContent = (firstNm && firstCat)
+        ? '오늘은 이미 ‘' + firstNm + '님의 ' + firstLbl + '’' + josa(firstLbl, '을', '를') + ' 보셨어요'
+        : '오늘은 이미 오늘의 무료 사주를 보셨어요';
+    } else {
+      title.textContent = saved
+        ? '오늘은 이미 ‘' + chosenLbl + '’' + josa(chosenLbl, '을', '를') + ' 보셨어요'
+        : '‘' + chosenLbl + '’는 오늘 열어 두었어요';
+    }
+  }
   const sub = $('#dailySheetSub');
   if(sub){
     sub.textContent = (mode === 'other')
-      ? '하루 한 주제만 무료로 열려요. 오늘 본 주제를 다시 보거나, 990원으로 ‘' + chosenLbl + '’' + josa(chosenLbl, '을', '를') + ' 추가로 열 수 있어요.'
+      ? '하루 무료는 기기당 한 번이에요. 오늘 본 결과를 다시 보거나, 490원으로 ‘' + curNm + '님 ' + chosenLbl + '’' + josa(chosenLbl, '을', '를') + ' 오늘 안에 열 수 있어요.'
       : (saved ? '오늘 뽑은 결과로 바로 이어서 보실 수 있어요.' : '카드 세 장을 뽑으면 리포트가 열려요.');
   }
   const see = $('#dailySeeResult');
-  if(see) see.textContent = saved ? ('오늘 본 [' + lblOf(shownCat) + '] 다시 보기') : ('[' + chosenLbl + '] 카드 뽑으러 가기');
+  if(see){
+    see.textContent = saved
+      ? ((mode === 'other' && firstNm)
+          ? '오늘 본 (' + firstNm + ' ' + lblOf(shownCat) + ') 다시 보기'
+          : '오늘 본 [' + lblOf(shownCat) + '] 다시 보기')
+      : (mode === 'other' ? '오늘 본 결과 다시 보기' : '[' + chosenLbl + '] 카드 뽑으러 가기');
+  }
   const ex = $('#dailyOpenExtra');
-  if(ex){ ex.hidden = mode !== 'other'; ex.textContent = '[' + chosenLbl + '] 추가 열기 · 990원'; }
+  if(ex){ ex.hidden = mode !== 'other'; ex.textContent = '[' + curNm + '님 ' + chosenLbl + '] 열기 · 490원'; }
   const rd = $('#dailyRedraw'); if(rd) rd.hidden = mode !== 'same';
   const foot = $('#dailySheetFoot');
   if(foot) foot.textContent = (mode === 'other')
-    ? '하루 한 주제는 무료 · 990원으로 오늘 다른 주제도 볼 수 있어요'
+    ? '하루 무료는 기기당 한 번 · 490원으로 오늘 다른 주제·다른 사람도 볼 수 있어요'
     : '새로 다시 뽑으면 오늘 그 주제 기록이 새 카드로 바뀌어요';
   const list = $('#dailyPickedList');
   if(list){
@@ -6996,16 +7067,16 @@ function openSheet(sku, fromPop){
      (popstate로 시트 자리에 다시 돌아온 경우(fromPop)에는 이미 그 칸이라 쌓지 않습니다) */
   if(!wasOn && !fromPop) history.pushState({step:curStep(), sheet:true, sku:paySku}, '', '#pay');
 }
-/* 오늘 이미 한 주제를 본 손님이 다른 주제를 990원으로 더 열 때 — 기존 결제 시트를 그대로 씁니다 */
+/* 오늘 무료 칸을 이미 쓴 손님이 다른 주제·다른 사람을 490원으로 더 열 때 — 기존 결제 시트를 그대로 씁니다 */
 function openTopicPay(){
   const cat = state.cat;
-  const c = CATMETA[cat] || {};
-  const lb = c.label || '다른 주제';
+  const lb = lblOf(cat);
+  const nm = dispName();
   PRODUCTS.topic = {
-    price: 990, title: '‘' + lb + '’ 오늘 추가 열기', short: lb,
-    sub: '오늘 한 주제는 이미 보셨어요. 990원으로 ‘' + lb + '’까지 오늘 안에 열려요. 타로 세 장부터 리포트까지 이어집니다.',
-    inc: [['‘' + lb + '’ 오늘 추가 열기', '타로 세 장 직접 뽑기 · 오늘의 리포트 · 오늘 안에 다시 보기']],
-    row: ['990원', '‘' + lb + '’ 오늘 추가 열기']
+    price: 490, title: '‘' + nm + '님 ' + lb + '’ 열기', short: lb,
+    sub: '오늘의 무료 사주는 이미 보셨어요. 490원으로 ‘' + nm + '님 ' + lb + '’까지 오늘 안에 열려요. 타로 세 장부터 리포트까지 이어집니다.',
+    inc: [[nm + '님 ' + lb + ' 열기', '타로 세 장 직접 뽑기 · 오늘의 리포트 · 오늘 안에 다시 보기']],
+    row: ['490원', '‘' + nm + '님 ' + lb + '’ 오늘 열기']
   };
   openSheet('topic');
 }
@@ -7268,13 +7339,13 @@ function init(){
   });
   $('#goCards').addEventListener('click', ()=>{
     if($('#goCards').disabled) return;
-    read1();
+    read1(); paintName();
     const chosen = state.cat;
     const m = Daily.meta();
-    /* 오늘 본 기록이 있으면 — 같은 주제를 다시 누르든 다른 주제를 누르든 먼저 안내 시트를 띄웁니다 */
+    /* 오늘 한 칸이라도 열어 두었으면 — 지금 입력한 사람의 그 주제인지, 다른 칸인지 먼저 안내합니다 */
     if(m && m.first){
       const seen = Daily.viewed(chosen);
-      openDailySheet(seen ? Daily.read(chosen) : Daily.read(m.first), { mode: seen ? 'same' : 'other', chosen: chosen });
+      openDailySheet(seen ? Daily.read(chosen) : Daily.read(m.first), { mode: seen ? 'same' : 'other', chosen: chosen, firstSlot: m.first });
       return;
     }
     go('s2'); buildDeck();
@@ -7294,17 +7365,18 @@ function init(){
     else toast('아래 990원 풀이 메뉴에서 하나만 골라 보세요');
   });
   $('#closeSheet').addEventListener('click', ()=>closeSheet());
-  /* 오늘 이미 뽑은 주제 안내 시트 — 결과 보기 / 새로 다시 뽑기 / 닫기 */
+  /* 오늘 이미 뽑은 칸 안내 시트 — 결과 보기 / 새로 다시 뽑기 / 닫기 */
   $('#dailySeeResult').addEventListener('click', ()=>{
     const saved = DAILY_PENDING;
     closeDailySheet(true);
+    /* 다른 사람·다른 주제를 보던 중이면 그 기록의 사람으로 입력까지 되돌려 리포트를 그대로 엽니다 */
     if(saved && restoreDaily(saved)) return;
-    /* 결제로 열어 둔 주제인데 아직 카드를 안 뽑은 경우 — 바로 카드 뽑기로 */
-    if(DAILY_MODE === 'same' && !saved && state.cat && Daily.viewed(state.cat)){ go('s2'); buildDeck(); return; }
+    /* 오늘 그 칸을 열어 두었는데 아직 카드를 안 뽑은 경우 — 바로 카드 뽑기로 */
+    if(!saved){ toast('오늘은 아직 카드를 안 뽑았어요 · 세 장을 골라 주세요'); go('s2'); buildDeck(); return; }
     toast('오늘 뽑은 카드를 찾지 못했어요 · 다시 골라 주세요');
     go('s2'); buildDeck();
   });
-  /* 오늘 다른 주제를 990원으로 추가 열기 — 기존 결제 시트를 거쳐 해금됩니다 */
+  /* 오늘 다른 주제·다른 사람을 490원으로 열기 — 기존 결제 시트를 거쳐 해금됩니다 */
   $('#dailyOpenExtra').addEventListener('click', ()=>{
     closeDailySheet(true);
     openTopicPay();
