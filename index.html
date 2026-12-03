@@ -5450,7 +5450,7 @@ function setSynthesis(txt){
   const el = $('#aiSynthesis');
   if(!el || !txt || !String(txt).trim()) return;
   const paras = String(txt).replace(/\r/g, '')
-    .split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    .split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
   el.innerHTML = (paras.length ? paras : [String(txt)]).map(t=>'<p>'+aiHtml(withName(t))+'</p>').join('');
   el.hidden = false;
 }
@@ -5463,7 +5463,7 @@ function aiApply(reading){
     /* 예전 저장 형식(사주 한 단락 + 카드 세 단락)도 새 화면에서 한 이야기로 이어 보이게 */
     const old = reading.cards || {};
     const parts = [reading.sajuLine, old.one, old.two, old.three].filter(Boolean);
-    if(parts.length) setSynthesis(parts.join('\n'));
+    if(parts.length) setSynthesis(parts.join('\n\n'));
   }
   set('#aiSaju', reading.sajuLine);
   const c = reading.cards || {};
