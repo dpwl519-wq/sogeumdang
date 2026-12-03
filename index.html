@@ -89,6 +89,7 @@
   #s1 h1.s1-title{font-size:clamp(17px,5.9vw,23px);line-height:1.35;letter-spacing:-.03em;white-space:nowrap}
   h2{font-family:var(--hand);font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-.018em;margin:4px 0 8px;color:var(--ink)}
   .sub{font-size:12.8px;line-height:1.85;color:var(--ink-2);max-width:312px}
+  .sub.one{white-space:nowrap;line-height:1.5;max-width:none;font-size:12.4px}
   .sub b{font-weight:400;color:var(--ink);box-shadow:inset 0 -6px 0 var(--peach-l)}
 
   /* ---------- intro / mascot ---------- */
@@ -210,7 +211,7 @@
   .memo:focus,.sel select:focus,button:focus-visible{outline:2px solid rgba(184,156,135,.55);outline-offset:1px}
   .counter{position:absolute;right:10px;bottom:7px;font-size:9.5px;color:#B6B2AB;letter-spacing:.04em}
 
-  .privacy{display:flex;align-items:flex-start;gap:6px;font-size:10px;line-height:1.65;color:#A9A49C;padding:12px 2px 0}
+  .privacy{display:flex;align-items:flex-start;gap:6px;font-size:10px;line-height:1.4;color:#A9A49C;padding:9px 2px 0;white-space:nowrap}
   .privacy svg{width:11px;height:11px;flex:none;margin-top:2px}
 
   /* ---------- dock ---------- */
@@ -513,11 +514,12 @@
   .sum-actions .btn-dark svg{width:13px;height:13px;color:#FFFFFF}
   .sum-actions > *:active{transform:translateY(1px)}
 
-  .disclaimer{font-size:9.5px;line-height:1.8;color:#B0ABA3;text-align:center;padding:16px 8px 6px}
+  .disclaimer{font-size:9.5px;line-height:1.4;color:#B0ABA3;text-align:center;padding:10px 8px 4px;white-space:nowrap}
   /* 하단 여백은 지금 떠 있는 독 높이에 맞춰 JS(syncDisclaimerPad)가 계산해 넣습니다 */
   footer.disclaimer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-  /* STEP 3은 리포트 끝에 같은 취지의 문구가 있어 하단 공통 문구는 숨깁니다(중복 제거) */
-  body.on-s3 footer.disclaimer{display:none}
+  /* STEP 3 · STEP 0은 아래에 같은 취지의 문구가 있어 하단 공통 문구는 숨깁니다(중복 제거) */
+  body.on-s3 footer.disclaimer,
+  body.on-s0 footer.disclaimer{display:none}
 
   /* ---------- sheet ---------- */
   .veil{position:fixed;inset:0;z-index:60;background:rgba(28,28,28,.42);opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -590,6 +592,17 @@
   .leapchk[hidden]{display:none}
   .leapchk input{width:15px;height:15px;accent-color:#1C1C1C}
   .hintline{font-size:10px;color:#A9A49C;margin:-6px 0 12px;line-height:1.7}
+  /* STEP 0 — 한 화면에 담기게 살짝 조입니다 (다른 화면 간격은 그대로) */
+  #s0 .hintline{margin:-6px 0 8px}
+  #s0 .intro{padding-top:10px}
+  #s0 .eyebrow{padding-top:14px;padding-bottom:6px}
+  #s0 h1{margin:2px 0 6px}
+  #s0 .form{margin-top:8px;padding:14px 15px 4px}
+  #s0 .row{margin-bottom:7px}
+  #s0 .fields{margin-bottom:11px}
+  #s0 .privacy{padding-top:7px}
+  #s0 .recent{margin:8px 0 2px;gap:5px}
+  #s0 .rec-chip{padding:5px 9px}
   .hintline b{color:var(--taupe-d);font-weight:400}
 
   .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:2px 0 4px}
@@ -1024,14 +1037,14 @@ window.SOGEUMDANG_AI = Object.assign({
 
       <div class="eyebrow" id="todayLine"></div>
       <h1>먼저, 두 가지만 알려 주세요.</h1>
-      <p class="sub">이름은 리포트에서 불러 드리는 데만, 생년월일은 <b>사주 여덟 글자</b>를 세우는 데만 써요.</p>
+      <p class="sub one">이름은 리포트에, 생년월일은 <b>사주</b>에만 써요.</p>
 
       <div class="form">
         <div class="row">
           <span class="flabel">이름 또는 닉네임</span>
           <button class="hint" id="fillSample" style="color:#8A6E5B;letter-spacing:.02em;font-size:9.5px">예시로 채우기</button>
         </div>
-        <div style="margin-bottom:14px">
+        <div style="margin-bottom:11px">
           <input class="nameinput" id="userName" type="text" maxlength="12"
                  placeholder="이름 또는 닉네임 (비우면 김소금)" autocomplete="nickname" enterkeyhint="done">
         </div>
@@ -1058,12 +1071,12 @@ window.SOGEUMDANG_AI = Object.assign({
         <div class="fields">
           <div class="sel w-t"><select id="thour" aria-label="태어난 시간"></select></div>
         </div>
-        <p class="hintline">시간을 몰라도 괜찮아요. 시주(時柱)를 비우고 세 기둥으로 읽어드려요.<br>태어난 시각은 12시진(두 시간 단위)으로 골라 주세요. 자시(23:00~00:59)는 00시 기준으로 계산하니, 밤 11시대에 태어나셨다면 날짜를 다음 날로 넣어 주세요.</p>
+        <p class="hintline">시간을 몰라도 괜찮아요 · 시주 없이 세 기둥으로 읽어요.<br>12시진 단위로 고르고, 밤 11시대생은 날짜를 다음 날로 넣어 주세요.</p>
       </div>
 
       <div class="privacy">
         <svg><use href="#shield"/></svg>
-        <span>이름·연락처 없이 사주와 카드 내용만 풀이에 쓰여요. 입력한 값은 이 기기에만 남고 서버로 보내지 않아요.</span>
+        <span>입력한 정보는 기기에만 저장되며 서버로 전송되지 않아요.<br>사주·타로는 오락·참고용으로만 즐겨 주세요.</span>
       </div>
 
       <!-- 최근에 넣었던 이름·생년월일 — 누르면 그대로 다시 채워집니다 (이 기기에만 저장) -->
@@ -1114,7 +1127,7 @@ window.SOGEUMDANG_AI = Object.assign({
     <section class="screen" id="s3">
       <div id="report"></div>
     </section>
-  <footer class="disclaimer">사주와 타로는 오락 및 자기성찰용이며 미래를 보장하지 않습니다. 출생 시각은 시간 단위로 계산합니다.</footer>
+  <footer class="disclaimer">사주·타로는 오락·참고용으로만 즐겨 주세요.</footer>
   </main>
 
   <!-- docks -->
@@ -2129,7 +2142,7 @@ const WINDOW_ACT = {
 };
 
 /* 소금이의 한마디 — 카테고리별 15문장(온도 고·중·저 각 5문장).
-   온도 76 이상 high(확신·추진) · 60~75 mid(균형·점검) · 59 이하 low(정리·쉬어가기) 묶음에서
+   온도 70 이상 high(확신·추진) · 50~69 mid(균형·점검) · 49 이하 low(정리·쉬어가기) 묶음에서
    뽑힌 세 장 · 일주 · 고민 주제의 조합으로 한 문장을 골라 보여 줍니다. */
 const CLOSING = {
   love:{
@@ -2248,10 +2261,10 @@ const CLOSING = {
     ]
   }
 };
-function tempBand(t){ return t >= 76 ? 'high' : (t >= 60 ? 'mid' : 'low'); }
+function tempBand(t){ return t >= 70 ? 'high' : (t >= 50 ? 'mid' : 'low'); }
 function closingFor(cat, c1, c2, c3, s, theme, temp, html){
   const set = CLOSING[cat] || CLOSING.love;
-  const pool = set[tempBand(typeof temp === 'number' ? temp : 68)] || set.mid;
+  const pool = set[tempBand(typeof temp === 'number' ? temp : 55)] || set.mid;
   const key = [cat, theme && theme.k, c1 && c1.id, c2 && c2.id, c3 && c3.id].join('|');
   let h = (s && typeof s.ganzi === 'number') ? (s.ganzi * 7 + 11) : 0;
   for(let i=0;i<key.length;i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
@@ -2843,14 +2856,19 @@ function saju(y, m, d, hour){
 }
 
 /* =========================================================
-   대운(大運) · 연운(年運) — 10년 흐름과 2026 · 2027 세운
+   대운(大運) · 연운(年運) — 10년 흐름과 올해·내년·내후년 세운
    · 대운의 순행·역행은 태어난 해 간지의 음양과 성별로 갈립니다.
      양년생 남자·음년생 여자는 순행, 양년생 여자·음년생 남자는 역행이에요.
    · 대운수 = 태어난 때에서 그 방향의 가장 가까운 절입까지 날수 ÷ 3 (3일 = 1년).
    · 대운 간지는 월주에서 한 칸씩 옮겨 갑니다.
    ========================================================= */
-/* 연운에서 보는 두 해 — 서비스의 기준 연도 */
+/* 연운에서 함께 보는 세 해 — 한국 시간 기준 올해·내년·내후년.
+   (신년운세·대운의 기준 연도는 지금처럼 SY_YEAR 로 둡니다) */
+function thisYearKST(){ return todayKST().getFullYear(); }
 const SY_YEAR = 2026;
+const SEWOON_YEARS = (function(){ const y = thisYearKST(); return [y, y + 1, y + 2]; })();
+/* 세운·대운을 보는 기준 해 — 신년운세는 내년, 나머지는 올해 */
+function sewoonYear(){ return state.cat === 'newyear' ? (SEWOON_YEARS[1] || SY_YEAR + 1) : SEWOON_YEARS[0]; }
 function ganzhi60(s, b){
   for(let i=0;i<60;i++){ if(i%10===s && i%12===b) return i; }
   return 0;
@@ -3000,7 +3018,7 @@ function sewoonLine(y, e, topic){
 
 /* 대운·연운 섹션 — 만세력 안에 들어갑니다. gender 를 바꾸면 다시 계산합니다. */
 function daewoonSection(M, e){
-  const dw = daewoonInfo(M, state.gender, state.cat === 'newyear' ? SY_YEAR + 1 : SY_YEAR);
+  const dw = daewoonInfo(M, state.gender, sewoonYear());
   const seg = '<div class="dw-head"><span class="dw-cap">대운을 보는 기준</span>' +
     '<div class="seg dwseg" role="group" aria-label="대운 기준 성별">' +
       '<button data-gender="f" aria-pressed="' + (state.gender === 'f') + '">여성</button>' +
@@ -3026,8 +3044,7 @@ function daewoonSection(M, e){
     seg +
     '<p class="body" id="dwLocal">' + head + '. ' + DW_TONE[relCur] + (toneSel ? ' ' + toneSel : '') + '</p>' +
     '<div class="dw-list">' + rows + '</div>' +
-    '<p class="body">' + yLine(SY_YEAR) + '</p>' +
-    '<p class="body">' + yLine(SY_YEAR + 1) + '</p>' +
+    SEWOON_YEARS.map(y=>'<p class="body">' + yLine(y) + '</p>').join('') +
     '<p class="body ai-in" id="aiDaewoon" hidden></p>' +
     '<p class="body" style="font-size:10px;line-height:1.75;color:#A9A49C;margin-top:8px">대운은 ' + (dw.forward?'순행':'역행') + '으로 잡았어요 · 가장 가까운 절입(' + (dw.near || '절입') + ')까지 ' + dw.start + '년으로 계산했습니다.</p>');
 }
@@ -3231,7 +3248,16 @@ function nameTag(){ return dispName() + '님'; }
 function escName(){ return dispName().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function nameTagHTML(){ return escName() + '님'; }
 /* html=true 로 부르면 HTML 조립용으로 이름을 이스케이프해 끼웁니다 */
-function withName(t, html){ return String(t).replace(/김소금님/g, html ? nameTagHTML() : nameTag()); }
+/* AI가 '김소금님' 또는 '손님'이라고 부른 자리를 입력한 이름 + '님'으로 바꿉니다.
+   '손님들'·'손님용'처럼 단어의 일부일 때는 건드리지 않고, 이름을 비워 두었으면 '손님'은 그대로 둡니다. */
+const ADDRESS_RE = /(김소금님|손님)(?![들용])/g;
+function withName(t, html){
+  const named = !!String(state.name || '').trim();
+  return String(t).replace(ADDRESS_RE, function(m){
+    if(m === '손님' && !named) return m;
+    return html ? nameTagHTML() : nameTag();
+  });
+}
 function paintName(){
   /* 브라우저 자동완성 등으로 입력칸 값이 바뀌어도 state 를 따라가게 */
   const nm = $('#userName'); if(nm) state.name = nm.value.slice(0, 12);
@@ -3398,17 +3424,17 @@ function fillSample(){
 }
 
 /* ---------- 최근 입력 ----------
-   홈으로 돌아오면 입력칸을 비우되, 방금까지 넣었던 이름·생년월일은 이 기기에만(최근 2건)
+   홈으로 돌아오면 입력칸을 비우되, 방금까지 넣었던 이름·생년월일은 이 기기에만(최근 3건)
    남겨 두고 STEP 0 아래에 작은 칩으로 보여 줍니다. 누르면 그대로 다시 채워져요. */
 const RECENT_KEY = 'sgd_recent_v1';
 function recentsRead(){
   try{
     const o = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-    return Array.isArray(o) ? o.filter(x=>x && x.y && x.m && x.d).slice(0, 2) : [];
+    return Array.isArray(o) ? o.filter(x=>x && x.y && x.m && x.d).slice(0, 3) : [];
   }catch(e){ return []; }
 }
 function recentsSave(list){
-  try{ localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 2))); }catch(e){}
+  try{ localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 3))); }catch(e){}
 }
 function recentSig(r){ return [r.cal, r.y, r.m, r.d, r.leap ? 1 : 0, r.noTime ? 'x' : r.hour].join('-'); }
 /* 지금 입력을 최근 목록 맨 앞에 남깁니다 (같은 입력은 하나만) */
@@ -4936,13 +4962,41 @@ function cardHeat(c){
   if(SUIT_HEAT[c.g] !== undefined) return SUIT_HEAT[c.g] + (RANK_HEAT[c.n] || 0);
   return MAJOR_HEAT[c.id] !== undefined ? MAJOR_HEAT[c.id] : 0;
 }
-/* 일주(0~59)로 기본 온도를 잡고, 뽑은 세 장을 50%·30%·20%로 더한 뒤 고민 주제를 얹습니다.
-   38~94 범위로 잘라 카드 조합마다 온도가 달라집니다. */
-function flowTemperature(s, c1, c2, c3, cat){
-  const base = 61 + (s.ganzi % 12) * 0.9;
+/* 내 일주와 오늘(한국 시간) 일진의 궁합 — 천간은 오행 상생·상극·비화로,
+   지지는 육합·충·같은 자리로 봅니다. 상생·비화·육합은 +, 상극·충은 -.
+   -15~+15 안으로 잘라 오늘 하루의 기운 차이만큼 온도를 옮깁니다. */
+const YUKHAP_SUM = 1;   /* 지지 육합 — 두 지지의 자리 번호를 더하면 1 (子丑·寅亥·卯戌·辰酉·巳申·午未) */
+function dayHarmony(s){
+  if(!s || !s.m || !s.m.day) return 0;
+  const myS = s.m.day.s, myB = s.m.day.b;
+  const t = todayKST();
+  const g = ganjiOfDay(t.getFullYear(), t.getMonth()+1, t.getDate());
+  const sr = elRel(GAN_EL[myS], g.el);
+  const stem = sr === 'in' ? 6 : sr === 'same' ? 5 : sr === 'out' ? 4 : sr === 'give' ? 2 : -7;
+  const gap = (myB - g.b + 12) % 12;
+  const br = elRel(ZHI_EL[myB], g.zel);
+  let branch;
+  if((myB + g.b) % 12 === YUKHAP_SUM) branch = 9;      /* 육합 */
+  else if(gap === 6) branch = -9;                       /* 충 */
+  else if(gap === 0) branch = 5;                        /* 같은 자리(비화) */
+  else if(br === 'in') branch = 4;
+  else if(br === 'out') branch = 2;
+  else if(br === 'give') branch = 0;
+  else branch = -4;                                     /* 오늘 지지가 내 일지를 누름 */
+  return Math.max(-15, Math.min(15, stem + branch));
+}
+/* 뽑은 세 장의 기운 — Ⅰ 50% · Ⅱ 30% · Ⅲ 20%로 겹친 뒤 1.8배로 펼쳐
+   좋은 카드가 모이면 +29, 조심할 카드가 모이면 -25까지 벌어집니다. */
+function cardTemperature(c1, c2, c3){
   const heat = cardHeat(c1) * 0.5 + cardHeat(c2) * 0.3 + cardHeat(c3) * 0.2;
-  const raw = base + heat * 1.5 + (CAT_HEAT[cat] || 0);
-  return Math.round(Math.max(38, Math.min(94, raw)));
+  return Math.max(-25, Math.min(29, Math.round(heat * 1.8)));
+}
+/* 지금의 온도 — 50에서 시작해
+   ① 내 일주 × 오늘 일진의 궁합(-15~+15) ② 뽑은 세 장의 기운(-25~+29) ③ 고른 주제(CAT_HEAT)
+   를 더하고 25~95도로 자릅니다. */
+function flowTemperature(s, c1, c2, c3, cat){
+  const raw = 50 + dayHarmony(s) + cardTemperature(c1, c2, c3) + (CAT_HEAT[cat] || 0);
+  return Math.round(Math.max(25, Math.min(95, raw)));
 }
 
 /* =========================================================
@@ -5383,7 +5437,7 @@ function buildReport(){
         '<div><div class="ct">소금이의 한마디</div><p id="aiClosing">'+closingFor(cat, c1, c2, c3, s, theme, temp)+'</p></div>'+
       '</div>'+
     '</div>'+
-    '<p class="meter-note">사주 일주와 뽑은 세 장의 기운, 고른 주제를 함께 더해 본 오늘의 흐름 온도예요.</p>'+
+    '<p class="meter-note">내 일주와 오늘 일진, 뽑은 세 장의 기운, 고른 주제를 함께 더해 본 오늘의 흐름 온도예요.</p>'+
 
     /* 무료 종합 풀이 — 뽑은 세 장은 위에 나란히, 일주 · 큰 주제 · 세 장은 아래 한 이야기로 */
     '<section class="paper" id="freePaper">'+
@@ -5936,16 +5990,16 @@ function aiSajuSummary(){
   if(!t || !t.M) return null;
   const d = sajuDigest({ m:t.M, stem:t.s.stem, yin:t.s.yin });
   if(!d) return null;
-  const dw = daewoonInfo(t.M, state.gender, state.cat === 'newyear' ? SY_YEAR + 1 : SY_YEAR);
-  const y26 = yearGanzhi(SY_YEAR), y27 = yearGanzhi(SY_YEAR + 1);
+  const dw = daewoonInfo(t.M, state.gender, sewoonYear());
+  const sy = sewoonYear();
   return Object.assign(d, {
-    sewoon: (state.cat === 'newyear' ? yearLine(SY_YEAR + 1, y27, t.e.el) : yearLine(SY_YEAR, y26, t.e.el)),
+    sewoon: yearLine(sy, yearGanzhi(sy), t.e.el),
     daewoon: dw
       ? ('대운수 ' + dw.start + ' · ' + (dw.forward ? '순행' : '역행') + ' · 지금 나이 ' + dw.age + '세' +
          (dw.cur ? ' · 지금 ' + dw.cur.n + '대운 ' + dw.cur.ganzi + '(' + dw.cur.kr + ', ' + dw.cur.from + '~' + dw.cur.to + '세)' : ' · 아직 첫 대운 전') +
          (dw.next ? ' · 다음 ' + dw.next.n + '대운 ' + dw.next.ganzi + '(' + dw.next.from + '~' + dw.next.to + '세)' : ''))
       : '',
-    years: yearLine(SY_YEAR, y26, t.e.el) + ' / ' + yearLine(SY_YEAR + 1, y27, t.e.el)
+    years: SEWOON_YEARS.map(y=>yearLine(y, yearGanzhi(y), t.e.el)).join(' / ')
   });
 }
 /* 상대방 사주 요약 — 궁합과 속마음(A)에서만 씀 */
@@ -5954,8 +6008,7 @@ function partnerSajuSummary(){
   if(!ps) return null;
   const d = sajuDigest(ps);
   if(!d) return null;
-  const y26 = yearGanzhi(SY_YEAR), y27 = yearGanzhi(SY_YEAR + 1);
-  return Object.assign(d, { years: yearLine(SY_YEAR, y26, ps.el) + ' / ' + yearLine(SY_YEAR + 1, y27, ps.el) });
+  return Object.assign(d, { years: SEWOON_YEARS.map(y=>yearLine(y, yearGanzhi(y), ps.el)).join(' / ') });
 }
 /* 개인정보 없이 익명화된 정보만 보낸다 (카테고리·주제·메모·사주 여덟 글자·오행·십성·세운·카드 이름/방향/자리) */
 function aiPayload(stage){
@@ -7275,6 +7328,7 @@ function go(id, fromPop){
   if(id==='s2') $('#dock2').classList.add('is-on');
   if(id==='s3') $('#dock3').classList.add('is-on');
   document.body.classList.toggle('on-s3', id === 's3');
+  document.body.classList.toggle('on-s0', id === 's0');
   const step = id==='s0'?0:id==='s1'?1:id==='s2'?2:3;
   $$('#steps i').forEach((el,i)=>el.classList.toggle('on', i<=step));
   window.scrollTo({top:0, behavior:'auto'});
