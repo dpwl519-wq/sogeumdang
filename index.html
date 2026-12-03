@@ -338,6 +338,21 @@
   .kwchips{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:13px}
   .kwchips i{font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--muted)}
   .kwchips span{font-size:10.5px;color:var(--ink);background:var(--peach-l);border:1.2px solid #F4CFC9;border-radius:99px;padding:3.5px 10px;letter-spacing:.02em}
+  .kwchips.small{margin-top:0}
+  .kwchips.small span{font-size:9.5px;padding:3px 8px}
+
+  /* 무료 종합 풀이 — 뽑은 세 장을 위에 나란히, 아래에 일주 · 세 장 · 큰 주제를 한 이야기로 */
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:2px 0 0}
+  .trio .t{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .trio .tc{position:relative;width:100%;max-width:70px;aspect-ratio:62/94;border:1.4px solid var(--ink);border-radius:8px;background:var(--white);display:grid;place-items:center;box-shadow:1.5px 1.5px 0 rgba(28,28,28,.09)}
+  .trio .tc svg{width:54%;height:auto;color:var(--ink)}
+  .trio .tc .rk{position:absolute;top:4px;left:5px;font-family:var(--sans);font-size:7.5px;font-style:normal;line-height:1;color:var(--taupe-d)}
+  .trio .tc .no{position:absolute;top:-5px;right:-5px;width:17px;height:17px;border-radius:50%;background:var(--peach-l);border:1.2px solid var(--peach);display:grid;place-items:center;font-family:var(--sans);font-size:8.5px;font-style:normal;color:var(--ink);line-height:1}
+  .trio .sn{display:block;font-size:9px;color:var(--taupe-d);letter-spacing:.01em;line-height:1.4;margin-top:8px;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trio .cn{display:block;font-family:var(--hand);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.35;margin-top:2px;text-align:center;max-width:100%}
+  .syn p{margin:0;font-size:12.5px;line-height:1.95;color:var(--ink-2)}
+  .syn p + p{margin-top:11px}
+  .syn b{font-weight:400;color:var(--ink);box-shadow:inset 0 -6px 0 var(--peach-l)}
 
   .cardline{display:flex;align-items:center;gap:11px;padding:12px;border-radius:14px;background:var(--white);border:1.2px solid var(--line);margin-bottom:13px}
   .cardline .gl{width:36px;height:36px;flex:none;color:var(--ink);display:grid;place-items:center;border-radius:11px 9px 11px 10px;background:var(--white);border:1.4px solid var(--ink)}
@@ -3830,6 +3845,25 @@ function iljuTieHTML(cat, M, e){
           .replace('{kr}', e.kr).replace('{ch}', e.ch).replace('{el}', e.elK)
           .replace('{force}', EL_FORCE[e.el] || '그 사람의 결');
 }
+/* 무료 종합 풀이 — 내 일주 성향 · 고른 큰 주제 · 세 장을 2~3문단 한 이야기로 엮습니다.
+   (소금이 AI가 freeSynthesis 를 보내 오면 이 문단들을 통째로 대신합니다) */
+function freeSynthesisHTML(cat, M, e, cards, theme){
+  if(!cards || cards.length < 3) return '';
+  const c1 = cards[0], c2 = cards[1], c3 = cards[2];
+  const meta = CATMETA[cat] || {};
+  const slots = meta.slots || ['Ⅰ', 'Ⅱ', 'Ⅲ'];
+  const lb = meta.label || '이번 주제';
+  const p1 = iljuTieHTML(cat, M, e);
+  const p2 = '그 기준 위에 오늘 세 장이 놓였어요. Ⅰ번 자리 \u2018' + slots[0] + '\u2019에 <b>' + c1.name +
+    '</b>(' + c1.kw + ') 카드가 와서 ' + shortSent(c1.c1, 62) +
+    ' 그 위로 Ⅱ번 자리 \u2018' + slots[1] + '\u2019의 <b>' + c2.name + '</b>(' + c2.kw + ') 카드는 ' +
+    shortSent(cardMind(c2), 62) +
+    ' 마지막 Ⅲ번 자리 \u2018' + slots[2] + '\u2019의 <b>' + c3.name + '</b> 카드는 ' + shortSent(c3.c3, 62) + ' ' +
+    (FLOW_ADD[cat] || '');
+  const p3 = '이번 ' + lb + '에서 소금이가 먼저 챙기고 싶은 건 이거예요. ' +
+    (P2_CLOSE[cat] || '') + ' ' + (P3_CLOSE[cat] || '');
+  return '<p>' + p1 + '</p><p>' + p2 + '</p><p>' + p3 + '</p>';
+}
 /* Ⅰ번 자리 — 일주에서 카드로 넘어가는 첫 연결 */
 function cardOneLead(cat, M, e){
   const il = GAN_KR[M.day.s] + ZHI_KR[M.day.b];
@@ -4675,23 +4709,21 @@ function buildReport(){
     '</div>'+
     '<p class="meter-note">사주 일주와 뽑은 세 장의 기운, 고른 주제를 함께 더해 본 오늘의 흐름 온도예요.</p>'+
 
-    /* 무료 통합 풀이 — 일주 · 고른 큰 주제 · 세 장을 한 카드 안에서 한 이야기로 잇습니다 */
+    /* 무료 종합 풀이 — 뽑은 세 장은 위에 나란히, 일주 · 큰 주제 · 세 장은 아래 한 이야기로 */
     '<section class="paper" id="freePaper">'+
-      '<div class="tagrow"><span class="tag">무료 · 통합 풀이</span><span class="tag ghost">일주 × '+CATMETA[cat].label+' × 세 장</span></div>'+
-      '<div class="label">사주로 본 '+nameTagHTML()+'의 일주</div>'+
-      '<p class="quote">'+e.line+'<br><em>'+tline+'</em></p>'+
-      '<p class="body tie" id="aiSaju" style="margin-top:11px">'+iljuTieHTML(cat, M, e)+'</p>'+
-      freeTraits(M, e)+
+      '<div class="tagrow"><span class="tag">무료 · 종합 풀이</span><span class="tag ghost">일주 × '+CATMETA[cat].label+' × 세 장</span></div>'+
+      '<div class="trio">'+
+        cards.map((c,i)=>'<div class="t">'+
+          '<span class="tc" aria-hidden="true"><i class="rk">'+(c.n||'')+'</i>'+glyphSVG(c.g)+'<i class="no">'+['Ⅰ','Ⅱ','Ⅲ'][i]+'</i></span>'+
+          '<span class="sn">'+slots[i]+'</span><b class="cn">'+c.name+'</b>'+
+        '</div>').join('')+
+      '</div>'+
+      '<div class="body syn" id="aiSynthesis" style="margin-top:16px">'+freeSynthesisHTML(cat, M, e, cards, theme)+'</div>'+
       '<div class="hr"></div>'+
-      '<div class="chips"><span>일주 '+GAN[M.day.s]+ZHI[M.day.b]+' · '+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+'</span>'+
-        '<span>일간 '+e.ch+' · '+e.el+'('+e.elK+')</span><span>'+(s.yin?'음(陰)':'양(陽)')+'</span><span>'+theme.t+'</span></div>'+
-      '<div class="hr"></div>'+
-      '<div class="tcap" style="margin-bottom:5px">세 장이 \u2018'+CATMETA[cat].label+'\u2019 안에서 말하는 지금</div>'+
-      '<p class="fnote">'+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+' 일주의 흐름을 이어받아 Ⅰ → Ⅱ → Ⅲ 순서로 읽었어요</p>'+
-      fcardHTML('Ⅰ', slots[0], c1, cardOneLead(cat, M, e)+c1.c1+' '+FLOW_ADD[cat], 'aiCard1')+
-      memoLine+
-      fcardHTML('Ⅱ', slots[1], c2, cardTwoLead(cat)+cardMind(c2), 'aiCard2')+
-      fcardHTML('Ⅲ', slots[2], c3, c3.c3, 'aiCard3')+
+      '<div class="kwchips small"><i>일주</i>'+
+        '<span>'+GAN[M.day.s]+ZHI[M.day.b]+' · '+GAN_KR[M.day.s]+ZHI_KR[M.day.b]+'</span>'+
+        '<span>일간 '+e.ch+' · '+e.elK+'</span><span>'+(s.yin?'음(陰)':'양(陽)')+'</span>'+
+        GAN_KW[M.day.s].concat(ZHI_KW[M.day.b]).map(k=>'<span>'+k+'</span>').join('')+'</div>'+
     '</section>'+
 
     /* 무료 세 장이 끝나는 자리 — 답을 다 주지 않고 남기는 한 줄 (TEASER_ON=false 이면 그리지 않습니다) */
@@ -5202,6 +5234,7 @@ function sajuDigest(s){
   const e = ELEM[s.stem];
   return {
     pillars: pillars,
+    ilju: GAN_KR[M.day.s] + ZHI_KR[M.day.b],   /* 일주 — 소금이 문장이 'OO일주'라고 부를 수 있게 */
     dayMaster: e.ch,
     dayElement: e.elK,
     yinYang: s.yin ? '음(陰)' : '양(陽)',
@@ -5412,9 +5445,26 @@ function ldStop(){
   LD.busy = false;
 }
 
+/* 무료 종합 풀이 문단 교체 — AI가 준 2~3문단을 실제 문단으로 나눠 넣습니다 */
+function setSynthesis(txt){
+  const el = $('#aiSynthesis');
+  if(!el || !txt || !String(txt).trim()) return;
+  const paras = String(txt).replace(/\r/g, '')
+    .split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  el.innerHTML = (paras.length ? paras : [String(txt)]).map(t=>'<p>'+aiHtml(withName(t))+'</p>').join('');
+  el.hidden = false;
+}
 function aiApply(reading){
   if(!reading) return;
   const set = (sel, txt)=>{ const el = $(sel); if(el && txt){ el.innerHTML = aiHtml(withName(txt)); el.hidden = false; } };
+  if(reading.freeSynthesis){
+    setSynthesis(reading.freeSynthesis);
+  } else if(reading.sajuLine && !reading.mind && !reading.pattern){
+    /* 예전 저장 형식(사주 한 단락 + 카드 세 단락)도 새 화면에서 한 이야기로 이어 보이게 */
+    const old = reading.cards || {};
+    const parts = [reading.sajuLine, old.one, old.two, old.three].filter(Boolean);
+    if(parts.length) setSynthesis(parts.join('\n'));
+  }
   set('#aiSaju', reading.sajuLine);
   const c = reading.cards || {};
   set('#aiCard1', c.one); set('#aiCard2', c.two); set('#aiCard3', c.three);
