@@ -143,10 +143,6 @@
     border:1px dashed #DDD6CB;border-radius:13px;background:#FBF9F6;
     font-size:11px;line-height:1.62;color:#837C71;letter-spacing:-.005em}
   .daily-note svg{width:12px;height:12px;flex:none;margin-top:2.5px;color:var(--taupe-d)}
-  .daily-note .daily-redraw{position:relative;margin-left:auto;flex:none;white-space:nowrap;font-size:10px;line-height:1.4;letter-spacing:.005em;
-    color:var(--ink);padding:1px 0;border-bottom:1px solid #D5CEC3;background:none}
-  .daily-note .daily-redraw::after{content:'';position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
-  .daily-note .daily-redraw:active{opacity:.55}
   .daily-cards{display:grid;gap:5px;margin:0 0 14px;padding:11px 13px;border:1px dashed #DDD6CB;border-radius:13px;background:#FBF9F6}
   .daily-cards li{display:flex;align-items:baseline;gap:8px;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
   .daily-cards li b{flex:none;font-family:var(--hand);font-size:11px;color:var(--taupe-d)}
@@ -158,7 +154,6 @@
   .form{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--radius);padding:16px 15px 6px;margin-top:10px;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.06)}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
   .flabel{font-size:10.5px;letter-spacing:.05em;color:var(--muted);font-weight:400}
-  .row .hint{font-size:9.5px;color:#B6B2AB}
   .fields{display:flex;gap:6px;margin-bottom:14px}
   .sel{position:relative;flex:1}
   .sel select{
@@ -547,11 +542,6 @@
   .pricebox .pl{font-size:11px;color:var(--muted)}
   .pricebox .pr{font-family:var(--hand);font-size:25px;font-weight:700;letter-spacing:.01em;line-height:1}
   .pricebox .pr small{font-family:var(--sans);font-size:11px;margin-left:2px;color:var(--ink-2)}
-  .demo{
-    display:flex;gap:8px;padding:11px 12px;border-radius:13px;background:var(--white);border:1.3px dashed var(--taupe);
-    font-size:10.5px;line-height:1.7;color:#6F675E;margin-bottom:13px;
-  }
-  .demo svg{width:13px;height:13px;flex:none;margin-top:1px;color:var(--taupe-d)}
   .sheet .btn{height:50px;font-size:13.5px}
   .sheet .close{margin-top:9px;text-align:center;font-size:11px;color:var(--muted);padding:8px;width:100%}
   .sheet .paynote{text-align:center;font-size:9.5px;color:#B0ABA3;margin-top:8px}
@@ -984,7 +974,7 @@
      · toss   : 토스 송금링크 (예: https://toss.me/abcd)
      · kakao  : 카카오페이 송금링크 (예: https://qr.kakaopay.com/abcd)
      · openchat: 확인이 늦어질 때 안내할 오픈채팅 주소 (없으면 비워 두세요)
-     링크를 비워 두면 버튼은 "연결 예정"으로 표시되고, 미리보기(데모)로 열 수 있어요.
+     링크를 비워 두면 버튼은 "연결 예정"으로 표시되고, 링크를 넣으면 그때부터 실제 송금으로 이어집니다.
      계좌번호는 어디에도 표시하지 않습니다.
      ========================================================= -->
 <script>
@@ -1042,7 +1032,6 @@ window.SOGEUMDANG_AI = Object.assign({
       <div class="form">
         <div class="row">
           <span class="flabel">이름 또는 닉네임</span>
-          <button class="hint" id="fillSample" style="color:#8A6E5B;letter-spacing:.02em;font-size:9.5px">예시로 채우기</button>
         </div>
         <div style="margin-bottom:11px">
           <input class="nameinput" id="userName" type="text" maxlength="12"
@@ -1189,11 +1178,6 @@ window.SOGEUMDANG_AI = Object.assign({
     <p class="paynote2" id="payWait" style="margin-top:9px"></p>
   </div>
 
-  <div class="demo">
-    <svg><use href="#info"/></svg>
-    <span>지금은 <b style="color:#1C1C1C">프로토타입</b>이라 결제 연동 전이에요. 아래 버튼으로 고른 리포트를 먼저 확인할 수 있습니다.</span>
-  </div>
-  <button class="btn ghost" id="demoUnlock">미리보기(데모)로 먼저 열어보기</button>
   <button class="close" id="closeSheet">다음에 볼게요</button>
   <p class="paynote" id="sheetFootNote">990원 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요</p>
 </div>
@@ -1212,7 +1196,6 @@ window.SOGEUMDANG_AI = Object.assign({
   <div class="daily-actions">
     <button class="btn" id="dailySeeResult">오늘 뽑은 결과 보기</button>
     <button class="btn ghost" id="dailyOpenExtra" hidden>열기 · 490원</button>
-    <button class="btn ghost" id="dailyRedraw">새로 다시 뽑기</button>
   </div>
   <button class="close" id="dailyClose">다음에 볼게요</button>
   <p class="paynote" id="dailySheetFoot">하루에 한 주제만 · 새로 뽑으면 오늘 기록이 새 카드로 바뀌어요</p>
@@ -3321,7 +3304,7 @@ function fillSelect(el, from, to, unit, placeholder){
 
 /* 연도 칸(#by) — '년'(빈 값, 기본 선택) 바로 다음에 올해부터 1955년까지 역순으로 깝니다.
    아이폰 기본 피커는 지금 고른 값('년')에서 열리므로, 열자마자 2026년부터 바로 보입니다.
-   (월·일도 비워 두므로 다음 버튼은 계속 잠겨 있어요. '예시로 채우기'는 그대로 1991년을 채웁니다.) */
+   (월·일도 비워 두므로 다음 버튼은 계속 잠겨 있어요.) */
 function fillYearSelect(el, from, to){
   let html = '<option value="" disabled selected>년</option>';
   for(let y=to;y>=from;y--) html += '<option value="'+y+'">'+y+'년</option>';
@@ -3404,23 +3387,6 @@ function bindSels(){
     state.name = e.target.value.slice(0, 12);
     paintName();
   });
-  $('#fillSample').addEventListener('click', fillSample);
-}
-
-function fillSample(){
-  /* 예시: 예디 · 1991.05.19 · 진시 — STEP 0의 두 칸만 먼저 채워 봅니다 */
-  const nm = $('#userName');
-  if(nm){ nm.value = '예디'; }
-  state.name = '예디';
-  state.cal = 'solar';
-  $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.cal==='solar'));
-  const set = (id,v)=>{ const el=$('#'+id); if(v){el.value=String(v); el.classList.remove('isEmpty');} };
-  set('by',1991); set('bm',5); set('bd',19); rebuildDays('bd','by','bm'); set('bd',19);
-  state.noTime = false; $('#noTime').setAttribute('aria-pressed', 'false');
-  $('#thour').disabled = false;
-  set('thour', 8);
-  paintName(); read1(); validate0(); validate1();
-  toast('예시 정보를 채웠어요');
 }
 
 /* ---------- 최근 입력 ----------
@@ -5323,7 +5289,6 @@ function openDailySheet(saved, opts){
   }
   const ex = $('#dailyOpenExtra');
   if(ex){ ex.hidden = mode !== 'other'; ex.textContent = '[' + curNm + '님 ' + chosenLbl + '] 열기 · 490원'; }
-  const rd = $('#dailyRedraw'); if(rd) rd.hidden = mode !== 'same';
   const foot = $('#dailySheetFoot');
   if(foot) foot.textContent = (mode === 'other')
     ? '하루 무료는 기기당 한 번 · 490원으로 오늘 다른 주제·다른 사람도 볼 수 있어요'
@@ -5351,7 +5316,9 @@ function closeDailySheet(fromPop){
 }
 
 /* 새로 다시 뽑기 — 오늘 그 주제의 기록을 지우고 STEP 2로.
-   결과 화면에서는 히스토리 칸을 STEP 2로 바꿔, 뒤로가기가 빈 결과 화면으로 돌아가지 않게 합니다. */
+   결과 화면에서는 히스토리 칸을 STEP 2로 바꿔, 뒤로가기가 빈 결과 화면으로 돌아가지 않게 합니다.
+   2026-12-08 오픈 준비: 임시 '새로 다시 뽑기' 버튼을 화면에서 뺐습니다(안내 시트 · 결과 화면 위).
+   다시 켤 때는 이 함수를 버튼 클릭에 그대로 붙이면 됩니다. */
 function startRedraw(){
   Daily.clear(state.cat);   /* 오늘 그 주제의 기록만 지웁니다 · 다른 주제·추가 해금은 그대로 */
   PENDING_DEEP = null;
@@ -5369,10 +5336,10 @@ function startRedraw(){
 }
 
 function buildReport(){
-  /* 결과 화면에는 언제나 '오늘 뽑은 결과' 표시와 새로 다시 뽑기 버튼을 함께 둡니다 */
+  /* 결과 화면에는 언제나 '오늘 뽑은 결과' 표시를 둡니다 */
   const dailyNote = '<p class="daily-note"><svg><use href="#refresh"/></svg><span>'+
     (RESTORED ? '오늘 뽑은 결과예요 · 아까 뽑은 카드를 그대로 불러왔어요' : '오늘 뽑은 결과예요')+
-    '</span><button type="button" class="daily-redraw" id="dailyRedrawTop">새로 다시 뽑기</button></p>';
+    '</span></p>';
   RESTORED = false;
   const cat = state.cat;
   const theme = THEMES[cat].find(t=>t.k===state.theme) || THEMES[cat][0];
@@ -5608,8 +5575,6 @@ function buildReport(){
   bindCompat();
   paintShopCards();
   bindShare();
-  const rdTop = $('#dailyRedrawTop');
-  if(rdTop) rdTop.addEventListener('click', ()=>startRedraw());
 
   /* 무료 끝 티저 — 누르면 990원 풀이 메뉴로 데려갑니다 */
   const teaser = $('#freeTeaser');
@@ -7104,7 +7069,6 @@ function openSheet(sku, fromPop){
   $('#sheetPayNote').textContent = '계좌번호는 받지 않아요. 송금링크로만 ' + price + '을 보내 주세요.';
   $('#sheetPayDoneTitle').textContent = price + '을 보내 주세요';
   $('#sheetFootNote').textContent = price + ' 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요';
-  $('#demoUnlock').textContent = '미리보기(데모)로 ' + p.short + ' 먼저 열어보기';
   $('#payTossState').textContent = PAY.toss ? price + ' 보내기' : '연결 예정';
   $('#payKakaoState').textContent = PAY.kakao ? price + ' 보내기' : '연결 예정';
   $('#payToss').classList.toggle('off', !PAY.toss);
@@ -7423,7 +7387,7 @@ function init(){
     else toast('아래 990원 풀이 메뉴에서 하나만 골라 보세요');
   });
   $('#closeSheet').addEventListener('click', ()=>closeSheet());
-  /* 오늘 이미 뽑은 칸 안내 시트 — 결과 보기 / 새로 다시 뽑기 / 닫기 */
+  /* 오늘 이미 뽑은 칸 안내 시트 — 결과 보기 / 닫기 */
   $('#dailySeeResult').addEventListener('click', ()=>{
     const saved = DAILY_PENDING;
     closeDailySheet(true);
@@ -7438,12 +7402,6 @@ function init(){
   $('#dailyOpenExtra').addEventListener('click', ()=>{
     closeDailySheet(true);
     openTopicPay();
-  });
-  $('#dailyRedraw').addEventListener('click', ()=>{
-    closeDailySheet(true);
-    if(DAILY_SHOWN && CATMETA[DAILY_SHOWN]) state.cat = DAILY_SHOWN;
-    buildCats(); syncCopy();
-    startRedraw();
   });
   $('#dailyClose').addEventListener('click', ()=>closeDailySheet());
   const dailyVeilEl = $('#dailyVeil');
@@ -7508,7 +7466,6 @@ function init(){
     const list = recentsRead();
     applyRecent(list[Number(b.dataset.rec)]);
   });
-  $('#demoUnlock').addEventListener('click', ()=>unlock(paySku));
   $('#payToss').addEventListener('click', ()=>payOpen('toss'));
   $('#payKakao').addEventListener('click', ()=>payOpen('kakao'));
   $('#paidBtn').addEventListener('click', payDone);
