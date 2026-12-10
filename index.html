@@ -406,15 +406,9 @@
   .share-block .sh-actions .btn-ghost{height:40px;font-size:11.5px;border-radius:12px 10px 12px 11px;box-shadow:none;gap:5px;padding:0 4px}
   .share-block .sh-actions .btn-ghost svg{width:13px;height:13px;color:var(--taupe-d)}
 
-  /* 요약 카드 미리보기 — 공유 시트·다운로드를 못 쓰는 브라우저용 */
-  .card-veil{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(28,28,28,.52)}
-  .card-veil[hidden]{display:none}
-  .card-box{width:100%;max-width:330px;max-height:86vh;max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--white);border-radius:20px;padding:14px 14px 16px;box-shadow:0 18px 50px rgba(28,28,28,.28)}
-  .card-box .cb-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-  .card-box .cb-h b{font-family:var(--hand);font-size:13px;font-weight:700;color:var(--ink)}
-  .card-box .cb-h button{font-size:11px;color:var(--muted);padding:4px 6px}
-  .card-box img{display:block;width:100%;height:auto;border-radius:12px;border:1.2px solid var(--line)}
-  .card-box .cb-n{font-size:10px;line-height:1.7;color:#A9A49C;text-align:center;margin-top:9px}
+  /* 요약 카드 미리보기 — 공유 시트·다운로드를 못 쓰는 브라우저용 (풀페이지) */
+  #cardPage .card-img{display:block;width:100%;max-width:330px;height:auto;margin:4px auto 0;border-radius:12px;border:1.2px solid var(--line);box-shadow:0 10px 30px rgba(28,28,28,.10)}
+  #cardPage .cb-n{font-size:10px;line-height:1.7;color:#A9A49C;text-align:center;margin-top:12px}
 
   /* locked */
   .sechead{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 11px}
@@ -516,24 +510,42 @@
   body.on-s3 footer.disclaimer,
   body.on-s0 footer.disclaimer{display:none}
 
-  /* ---------- sheet ---------- */
-  .veil{position:fixed;inset:0;z-index:60;background:rgba(28,28,28,.42);opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .veil.on{opacity:1;pointer-events:auto}
-  .sheet{
-    position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:430px;margin:0 auto;
-    background:var(--white);border-radius:26px 26px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));
-    transform:translateY(105%);transition:transform .42s cubic-bezier(.22,.9,.3,1);
-    box-shadow:0 -14px 44px rgba(28,28,28,.16);
-    max-height:86vh;max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  /* ---------- 전체 화면 페이지 (이전 바텀시트 → 풀페이지) ---------- */
+  /* 고정 오버레이·반투명 배경·body overflow 잠금을 쓰지 않습니다.
+     페이지가 열리면 앱 본문(헤더·단계 화면·하단 독)만 숨기고 document가 그대로 스크롤됩니다.
+     → iOS Safari에서 키보드·터치 스크롤이 막히지 않고, ← 뒤로로 돌아오면 원래 스크롤 위치로 복원됩니다. */
+  .page-view{
+    display:none;width:100%;background:var(--white);
+    padding:0 20px calc(24px + env(safe-area-inset-bottom));
   }
-  .sheet.on{transform:none}
-  .sheet .handle{width:38px;height:4px;border-radius:99px;background:#E2DED6;margin:2px auto 16px}
-  .sheet .sh-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-  .sheet .sh-top .m{width:48px;height:48px;flex:none}
-  .sheet.dragging{transition:none}
-  .sheet .handle{cursor:grab;touch-action:none}
-  .sheet h3{font-family:var(--hand);font-size:22px;font-weight:700;letter-spacing:.005em}
-  .sheet .sh-sub{font-size:11px;color:var(--muted);margin:3px 0 15px}
+  .page-view.open{display:block;animation:pvIn .28s cubic-bezier(.22,.9,.3,1)}
+  @keyframes pvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  body.page-open .app > .top,
+  body.page-open .app > main,
+  body.page-open .app > .dock{display:none !important}
+  /* .app 의 overflow-x:hidden 은 overflow-y 까지 auto 로 만드는 스크롤 상자라,
+     그 안의 position:sticky 헤더가 화면에 붙지 않습니다. 풀페이지가 열린 동안만 풀어 둡니다. */
+  body.page-open .app{overflow:visible}
+  .pv-top{
+    position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;
+    margin:0 -20px;padding:calc(9px + env(safe-area-inset-top)) 20px 9px;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line-2);
+  }
+  .pv-back{
+    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 11px;
+    border:1.3px solid var(--line);border-radius:99px;background:var(--white);color:var(--ink);
+    font-size:11.5px;letter-spacing:.01em;box-shadow:1.5px 1.5px 0 rgba(28,28,28,.045);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .pv-back:active{transform:translateY(1px);box-shadow:none}
+  .pv-back svg{width:13px;height:13px;flex:none;color:var(--taupe-d)}
+  .pv-brand{margin-left:auto;font-size:9px;letter-spacing:.2em;color:#B6B2AB}
+  .page-view .sh-top{display:flex;align-items:center;gap:10px;margin:18px 0 4px}
+  .page-view .sh-top .m{width:48px;height:48px;flex:none}
+  .page-view h3{font-family:var(--hand);font-size:22px;font-weight:700;letter-spacing:.005em;line-height:1.35}
+  .page-view .sh-sub{font-size:11.5px;line-height:1.7;color:var(--muted);margin:4px 0 18px}
   .inc{display:grid;gap:8px;margin-bottom:13px}
   .inc li{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;line-height:1.65;color:var(--ink-2)}
   .inc li svg{width:12px;height:12px;flex:none;margin-top:3px;color:var(--ink)}
@@ -542,9 +554,9 @@
   .pricebox .pl{font-size:11px;color:var(--muted)}
   .pricebox .pr{font-family:var(--hand);font-size:25px;font-weight:700;letter-spacing:.01em;line-height:1}
   .pricebox .pr small{font-family:var(--sans);font-size:11px;margin-left:2px;color:var(--ink-2)}
-  .sheet .btn{height:50px;font-size:13.5px}
-  .sheet .close{margin-top:9px;text-align:center;font-size:11px;color:var(--muted);padding:8px;width:100%}
-  .sheet .paynote{text-align:center;font-size:9.5px;color:#B0ABA3;margin-top:8px}
+  .page-view .btn{height:50px;font-size:13.5px}
+  .page-view .close{margin-top:12px;text-align:center;font-size:11px;color:var(--muted);padding:10px;width:100%}
+  .page-view .paynote{text-align:center;font-size:9.5px;color:#B0ABA3;margin-top:10px}
 
   .toast{
     position:fixed;left:50%;bottom:calc(102px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
@@ -831,7 +843,7 @@
   .paydone{padding:11px 12px;border:1.2px dashed var(--taupe);border-radius:12px;background:var(--white);margin-bottom:10px}
   .paydone b{display:block;font-size:11.5px;font-weight:400;color:var(--ink);margin-bottom:4px}
   .paydone p{font-size:10.5px;line-height:1.7;color:#6F675E}
-  .sheet .btn.ghost{background:var(--white);color:var(--ink);border:1.4px solid var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.08)}
+  .page-view .btn.ghost{background:var(--white);color:var(--ink);border:1.4px solid var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.08)}
 
   .paw-ic{width:13px;height:13px;color:var(--taupe);display:inline-block;vertical-align:-2px;margin-left:2px}
 
@@ -996,6 +1008,7 @@ window.SOGEUMDANG_AI = Object.assign({
     <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 6.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.9c0 4.4-2.9 7.6-7 9.5-4.1-1.9-7-5.1-7-9.5V5.6z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4M10.5 5.5L4 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 5.5H6.8A2.3 2.3 0 004.5 7.8v8.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.1-5M19 4.5V9h-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5.4M12 7.8v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -1141,11 +1154,13 @@ window.SOGEUMDANG_AI = Object.assign({
     <button class="btn" id="openPaywall">풀이 메뉴 보기 · 모두 990원</button>
     <div class="note">만세력 · 타로 10장 · 궁합 · 속마음 모두 990원</div>
   </div>
-</div>
 
-<div class="veil" id="veil"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="handle"></div>
+<!-- ============ 전체 화면 · 결제/송금 안내 (이전 결제 바텀시트) ============ -->
+<section class="page-view" id="payPage" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="pv-top">
+    <button type="button" class="pv-back" data-back aria-label="뒤로 가기"><svg><use href="#back"/></svg>뒤로</button>
+    <span class="pv-brand">素金堂</span>
+  </div>
   <div class="sh-top">
     <span class="m mA"></span>
     <div>
@@ -1180,11 +1195,14 @@ window.SOGEUMDANG_AI = Object.assign({
 
   <button class="close" id="closeSheet">다음에 볼게요</button>
   <p class="paynote" id="sheetFootNote">990원 1회 결제 · 광고 없음 · 계좌번호는 표시하지 않아요</p>
-</div>
+</section>
 
-<div class="veil" id="dailyVeil"></div>
-<div class="sheet" id="dailySheet" role="dialog" aria-modal="true" aria-labelledby="dailySheetTitle">
-  <div class="handle"></div>
+<!-- ============ 전체 화면 · 하루 1회 잠금 안내 (이전 안내 바텀시트) ============ -->
+<section class="page-view" id="dailyPage" aria-labelledby="dailySheetTitle" aria-hidden="true">
+  <div class="pv-top">
+    <button type="button" class="pv-back" data-back aria-label="뒤로 가기"><svg><use href="#back"/></svg>뒤로</button>
+    <span class="pv-brand">素金堂</span>
+  </div>
   <div class="sh-top">
     <span class="m mA"></span>
     <div>
@@ -1199,6 +1217,22 @@ window.SOGEUMDANG_AI = Object.assign({
   </div>
   <button class="close" id="dailyClose">다음에 볼게요</button>
   <p class="paynote" id="dailySheetFoot">하루에 한 주제만 · 새로 뽑으면 오늘 기록이 새 카드로 바뀌어요</p>
+</section>
+
+<!-- ============ 전체 화면 · 요약 카드 미리보기 ============ -->
+<section class="page-view" id="cardPage" aria-label="소금당 요약 카드" aria-hidden="true">
+  <div class="pv-top">
+    <button type="button" class="pv-back" data-back aria-label="뒤로 가기"><svg><use href="#back"/></svg>뒤로</button>
+    <span class="pv-brand">素金堂</span>
+  </div>
+  <div class="sh-top">
+    <div>
+      <h3>소금당 요약 카드</h3>
+      <p class="sh-sub">이미지를 길게 눌러 사진에 저장할 수 있어요.</p>
+    </div>
+  </div>
+  <img class="card-img" id="cardPreviewImg" alt="소금당 요약 카드 미리보기">
+</section>
 </div>
 
 <div class="loading" id="loading" hidden aria-live="polite" aria-busy="true">
@@ -1216,13 +1250,7 @@ window.SOGEUMDANG_AI = Object.assign({
 
 <div class="toast" id="toast"></div>
 
-<div class="card-veil" id="cardVeil" hidden>
-  <div class="card-box" role="dialog" aria-modal="true" aria-label="소금당 요약 카드">
-    <div class="cb-h"><b>소금당 요약 카드</b><button id="cardClose">닫기</button></div>
-    <img id="cardPreviewImg" alt="소금당 요약 카드 미리보기">
-    <p class="cb-n">이미지를 길게 눌러 사진에 저장할 수 있어요.</p>
-  </div>
-</div>
+
 
 <script>
 /* =========================================================
@@ -5243,15 +5271,17 @@ function restoreDaily(saved){
    먼저 이 안내 시트를 띄웁니다.
    · mode 'same'  : 지금 입력한 사람이 오늘 그 주제를 이미 봤어요 → [오늘 본 결과 다시 보기] · [새로 다시 뽑기]
    · mode 'other' : 오늘의 무료 칸은 이미 다른 사람·다른 주제로 썼어요 → [오늘 본 … 다시 보기] · [490원 열기] */
-let DAILY_PENDING = null;      /* 시트에서 '다시 보기'를 누를 때 되살릴 기록 */
+let DAILY_PENDING = null;      /* 페이지에서 '다시 보기'를 누를 때 되살릴 기록 */
 let DAILY_MODE = 'same';
-let DAILY_SHOWN = null;        /* 시트에 보여 주는(되살릴) 주제 */
+let DAILY_SHOWN = null;        /* 페이지에 보여 주는(되살릴) 주제 */
+let DAILY_REOPEN = { saved:null, opts:null };   /* 뒤로/앞으로가기로 이 페이지에 다시 돌아올 때 쓰는 값 */
 function lblOf(cat){ return (CATMETA[cat] || {}).label || '이 주제'; }
 function openDailySheet(saved, opts){
   const o = opts || {};
   const mode = o.mode === 'other' ? 'other' : 'same';
   const shownCat = (saved && saved.cat) || o.chosen || state.cat;
   DAILY_PENDING = saved || null; DAILY_MODE = mode; DAILY_SHOWN = shownCat;
+  DAILY_REOPEN = { saved: saved || null, opts: opts || null };
   const m = Daily.meta() || {};
   /* 오늘 무료 칸(first)이 누구의 어떤 주제였는지 — '예디님의 연애운'처럼 불러 줍니다 */
   const firstSlot = o.firstSlot || m.first || null;
@@ -5302,17 +5332,17 @@ function openDailySheet(saved, opts){
     }).join('');
     list.hidden = !(saved && saved.picked && saved.picked.length);
   }
-  $('#dailySheet').scrollTop = 0;
-  $('#dailyVeil').classList.add('on');
-  $('#dailySheet').classList.add('on');
-  if(!history.state || !history.state.daily) history.pushState({step:curStep(), daily:true}, '', '#picked');
+  const wasOn = isPageOpen('dailyPage');
+  openPage('dailyPage');
+  if(!wasOn && !(history.state && history.state.page === 'daily')){
+    history.pushState({step:curStep(), page:'daily'}, '', '#picked');
+  }
 }
 function closeDailySheet(fromPop){
-  const wasOn = $('#dailySheet').classList.contains('on');
-  $('#dailyVeil').classList.remove('on');
-  $('#dailySheet').classList.remove('on');
+  const wasOn = isPageOpen('dailyPage');
+  closePage(fromPop);
   if(fromPop === true || !wasOn) return;
-  if(history.state && history.state.daily) history.back();
+  if(history.state && history.state.page === 'daily') history.back();
 }
 
 /* 새로 다시 뽑기 — 오늘 그 주제의 기록을 지우고 STEP 2로.
@@ -5824,20 +5854,33 @@ function isIOS(){
   const ua = navigator.userAgent || '';
   return /iP(hone|od|ad)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
+let LAST_CARD_DATA = '';      /* 마지막으로 만든 요약 카드 — 뒤로/앞으로가기로 미리보기에 돌아올 때 */
 function openCardPreview(canvas){
-  const img = $('#cardPreviewImg'), veil = $('#cardVeil');
-  if(!img || !veil) return;
+  const img = $('#cardPreviewImg');
+  if(!img) return;
   const data = canvas.toDataURL('image/png');
   if(!data || data.length < 2000){ toast('카드를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요'); return; }
+  LAST_CARD_DATA = data;
   img.src = data;
-  veil.hidden = false;
-  document.body.style.overflow = 'hidden';
+  /* 요약 카드도 바텀시트·어두운 오버레이 대신 전체 화면으로 엽니다 */
+  const wasOn = isPageOpen('cardPage');
+  openPage('cardPage');
+  if(!wasOn && !(history.state && history.state.page === 'card')){
+    history.pushState({step:curStep(), page:'card'}, '', '#card');
+  }
 }
-function closeCardPreview(){
-  const veil = $('#cardVeil');
-  if(!veil || veil.hidden) return;
-  veil.hidden = true;
-  document.body.style.overflow = '';
+function closeCardPreview(fromPop){
+  const wasOn = isPageOpen('cardPage');
+  closePage(fromPop);
+  if(fromPop === true || !wasOn) return;
+  if(history.state && history.state.page === 'card') history.back();
+}
+/* 앞으로가기로 요약 카드 화면에 돌아온 경우 */
+function openCardPreviewLast(){
+  const img = $('#cardPreviewImg');
+  if(!img || !LAST_CARD_DATA) return;
+  img.src = LAST_CARD_DATA;
+  openPage('cardPage');
 }
 
 async function saveCardImage(){
@@ -5894,14 +5937,6 @@ function bindShare(){
   const sv = $('#cardSaveBtn'), sh = $('#cardShareBtn');
   if(sv) sv.addEventListener('click', saveCardImage);
   if(sh) sh.addEventListener('click', shareToFriend);
-  const veil = $('#cardVeil');
-  if(veil && !veil.dataset.bound){
-    veil.dataset.bound = '1';
-    veil.addEventListener('click', (e)=>{
-      if(e.target === veil || (e.target.closest && e.target.closest('#cardClose'))) closeCardPreview();
-    });
-    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeCardPreview(); });
-  }
 }
 
 /* =========================================================
@@ -7076,15 +7111,12 @@ function openSheet(sku, fromPop){
   showPayStep(1);
   $('#payerName').value = '';
   $('#payWait').innerHTML = '';
-  $('#sheet').scrollTop = 0;
-  const wasOn = $('#sheet').classList.contains('on');
-  $('#veil').classList.add('on');
-  $('#sheet').classList.add('on');
-  /* 시트가 열려 있을 때의 뒤로가기는 먼저 시트를 닫도록 히스토리를 한 칸 쌓습니다
-     (popstate로 시트 자리에 다시 돌아온 경우(fromPop)에는 이미 그 칸이라 쌓지 않습니다) */
-  if(!wasOn && !fromPop) history.pushState({step:curStep(), sheet:true, sku:paySku}, '', '#pay');
+  const wasOn = isPageOpen('payPage');
+  /* 전체 화면으로 열립니다 — 열 때의 스크롤 위치는 closePage가 기억했다가 돌려놓습니다 */
+  openPage('payPage');
+  if(!wasOn && !fromPop) history.pushState({step:curStep(), page:'pay', sku:paySku}, '', '#pay');
 }
-/* 오늘 무료 칸을 이미 쓴 손님이 다른 주제·다른 사람을 490원으로 더 열 때 — 기존 결제 시트를 그대로 씁니다 */
+/* 오늘 무료 칸을 이미 쓴 손님이 다른 주제·다른 사람을 490원으로 더 열 때 — 결제 페이지를 그대로 씁니다 */
 function openTopicPay(){
   const cat = state.cat;
   const lb = lblOf(cat);
@@ -7099,83 +7131,93 @@ function openTopicPay(){
 }
 /* fromPop=true면 popstate가 이미 히스토리를 되감은 경우라 되감지 않습니다 */
 function closeSheet(fromPop){
-  const wasOn = $('#sheet').classList.contains('on');
-  $('#veil').classList.remove('on');
-  $('#sheet').classList.remove('on');
+  const wasOn = isPageOpen('payPage');
+  closePage(fromPop);
   if(fromPop === true || !wasOn) return;
-  /* 시트를 열 때 쌓아 둔 히스토리 한 칸을 지워, 다음 뒤로가기가 단계 이동으로 이어지게 */
-  if(history.state && history.state.sheet) history.back();
+  /* 페이지를 열 때 쌓아 둔 히스토리 한 칸을 지워, 다음 뒤로가기가 단계 이동으로 이어지게 */
+  if(history.state && history.state.page === 'pay') history.back();
 }
-/* 시트를 손가락으로 아래로 쓸어 내려 닫기 — 핸들·머리에서 시작하거나 스크롤이 맨 위일 때만 */
-function bindSheetDrag(sheet, onClose){
-  /* 결제 시트와 '오늘 이미 뽑은 카드' 안내 시트가 같은 손가락 동작으로 닫히게 함께 묶습니다 */
-  const dismiss = onClose || (()=>closeSheet());
-  const CLOSE_PX = 84;      // 이만큼 내리면 닫힘
-  const FLICK_PX = 36;      // 짧게 내려도 빠르게 튕기면 닫힘
-  const FLICK_V = 0.5;      // px/ms
-  let startY = 0, startT = 0, dy = 0, active = false, fromTop = false;
-  let settleTimer = null, pendingClose = false;
 
-  function flushSettle(){
-    if(settleTimer){ window.clearTimeout(settleTimer); settleTimer = null; }
-    sheet.classList.remove('dragging');
-    sheet.style.transition = '';
-    sheet.style.transform = '';
-    if(pendingClose){ pendingClose = false; dismiss(); }
+/* =========================================================
+   전체 화면 페이지 (이전 바텀시트 → 풀페이지)
+   · 어두운 반투명 배경(scrim)·바텀시트·body overflow 잠금 없이
+     문서 흐름에서 페이지를 열고, 이전 화면은 스택에 쌓아 ← 뒤로가 그 순서대로 돌아갑니다.
+   · 첫 페이지를 열 때의 문서 스크롤 위치를 기억해, 다 닫으면 그 자리로 돌려놓습니다.
+   ========================================================= */
+let PAGE_STACK = [];     /* 지금 열린 페이지 바로 아래에 쌓인 이전 페이지들 */
+let PAGE_SCROLL = 0;     /* 첫 페이지를 열기 전의 문서 스크롤 위치 */
+/* 뒤로가기 때 브라우저가 제 나름의 스크롤 위치를 되돌려 우리 복원과 어긋나지 않게,
+   스크롤 복원은 소금당이 직접 합니다(풀페이지를 닫으면 열기 전 위치로). */
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* 숨겨 두었던 본문이 다시 그려진 뒤에 스크롤을 옮깁니다.
+   display:none → block 직후에는 문서 높이가 아직 반영되지 않아 scrollTo가 잘리는 경우가 있어,
+   레이아웃을 한 번 강제로 계산한 뒤 옮기고, 그래도 어긋나면 다음 프레임에 한 번 더 맞춥니다. */
+function scrollToY(y){
+  const target = Math.max(0, Math.round(y || 0));
+  void document.documentElement.scrollHeight;
+  window.scrollTo(0, target);
+  if(Math.abs((window.scrollY || 0) - target) > 2){
+    requestAnimationFrame(()=>window.scrollTo(0, target));
   }
-  function settle(close){
-    active = false;
-    dy = 0;
-    if(settleTimer){ window.clearTimeout(settleTimer); settleTimer = null; }
-    sheet.classList.remove('dragging');
-    sheet.style.transition = 'transform .32s cubic-bezier(.22,.9,.3,1)';
-    sheet.style.transform = close ? 'translateY(105%)' : 'translateY(0)';
-    pendingClose = !!close;
-    settleTimer = window.setTimeout(function(){
-      settleTimer = null;
-      sheet.style.transition = '';
-      sheet.style.transform = '';
-      if(pendingClose){ pendingClose = false; dismiss(); }
-    }, 330);
+}
+function openPageEl(){
+  const all = $$('.page-view.open');
+  return all.length ? all[all.length - 1] : null;
+}
+function isPageOpen(id){
+  const el = typeof id === 'string' ? $('#' + id) : id;
+  return !!(el && el.classList.contains('open'));
+}
+/* 풀페이지가 하나라도 열려 있으면 앱 본문을 숨깁니다 → 문서(document)가 그대로 스크롤 */
+function syncPageMode(){
+  const any = !!document.querySelector('.page-view.open');
+  document.body.classList.toggle('page-open', any);
+  document.body.style.overflow = '';   /* 이전 바텀시트가 쓰던 overflow 잠금을 확실히 풀어 둡니다 */
+  syncDisclaimerPad();                 /* 숨어 있는 동안 계산된 하단 여백을 원래 화면 기준으로 되돌립니다 */
+}
+function openPage(id, fromPop){
+  const el = typeof id === 'string' ? $('#' + id) : id;
+  if(!el) return;
+  const cur = openPageEl();
+  if(cur === el){ syncPageMode(); window.scrollTo(0, 0); return; }
+  if(cur){
+    cur.classList.remove('open');
+    cur.setAttribute('aria-hidden', 'true');
+    PAGE_STACK.push(cur);
+  }else{
+    PAGE_SCROLL = window.scrollY || window.pageYOffset || 0;
   }
-
-  sheet.addEventListener('touchstart', function(e){
-    flushSettle();
-    if(!sheet.classList.contains('on')){ active = false; return; }
-    if(e.touches.length !== 1){ active = false; return; }
-    fromTop = !!(e.target.closest && e.target.closest('.handle, .sh-top'));
-    if(!fromTop && sheet.scrollTop > 0){ active = false; return; }
-    startY = e.touches[0].clientY;
-    startT = Date.now();
-    dy = 0;
-    active = true;
-  }, {passive:true});
-
-  sheet.addEventListener('touchmove', function(e){
-    if(!active) return;
-    if(e.touches.length !== 1){ settle(false); return; }
-    const d = e.touches[0].clientY - startY;
-    if(d <= 0){
-      if(dy > 0) settle(false);
-      active = false;   // 위로 미는 제스처는 스크롤에 맡깁니다
-      return;
-    }
-    if(!fromTop && sheet.scrollTop > 0){ settle(false); return; }
-    dy = d;
-    sheet.classList.add('dragging');
-    sheet.style.transform = 'translateY(' + dy + 'px)';
-    if(e.cancelable) e.preventDefault();
-  }, {passive:false});
-
-  function endDrag(){
-    if(!active) return;
-    const dt = Math.max(1, Date.now() - startT);
-    const v = dy / dt;
-    const close = dy >= CLOSE_PX || (dy >= FLICK_PX && v >= FLICK_V);
-    settle(close);
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  syncPageMode();
+  window.scrollTo(0, 0);
+}
+function closePage(fromPop){
+  const el = openPageEl();
+  if(!el) return false;
+  const active = document.activeElement;
+  if(active && el.contains(active) && active.blur) active.blur();
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden', 'true');
+  const prev = PAGE_STACK.pop();
+  if(prev){
+    prev.classList.add('open');
+    prev.setAttribute('aria-hidden', 'false');
+    syncPageMode();
+    window.scrollTo(0, 0);
+    return true;
   }
-  sheet.addEventListener('touchend', endDrag);
-  sheet.addEventListener('touchcancel', function(){ if(active) settle(false); });
+  syncPageMode();
+  scrollToY(PAGE_SCROLL);
+  return true;
+}
+/* 모든 페이지를 조용히 닫습니다(히스토리는 popstate가 이미 되감은 경우 등) */
+function closeAllPages(silent){
+  while(openPageEl()) closePage(true);
+  PAGE_STACK.length = 0;
+  syncPageMode();
+  scrollToY(PAGE_SCROLL);
 }
 function showPayStep(n){
   $('#payStep1').hidden = (n!==1);
@@ -7232,9 +7274,9 @@ function applyUnlock(){
 function unlock(sku){
   /* 오늘 다른 주제 추가 열기 — 유료 풀이 상품이 아니라 '오늘의 주제 해금'입니다 */
   if(sku === 'topic'){
-    /* 시트를 닫으면서 히스토리가 한 칸 되감기면 STEP 1로 돌아가므로, 그 칸을 STEP 2로 바꿔 두고 닫습니다. */
+    /* 페이지를 닫으면서 히스토리가 한 칸 되감기면 STEP 1로 돌아가므로, 그 칸을 STEP 2로 바꿔 두고 닫습니다. */
     const st = history.state;
-    const replaced = !!(st && st.sheet);
+    const replaced = !!(st && st.page);
     if(replaced) history.replaceState({step:'s2'}, '', '#s2');
     closeSheet(true);
     const lb = lblOf(state.cat);
@@ -7299,15 +7341,14 @@ function go(id, fromPop){
   syncDisclaimerPad();
   if(!fromPop){
     const st = history.state;
-    if(!st || !st.step || st.step !== id || st.sheet) history.pushState({step:id}, '', '#'+id);
+    if(!st || !st.step || st.step !== id || st.page) history.pushState({step:id}, '', '#'+id);
   }
 }
 /* 상단 소금당 로고·소금이 — 어디서든 맨 첫 화면(STEP 0 · 이름·생년월일)으로 돌아갑니다.
    읽는 중이면 화면만 조용히 멈추고, 이미 그 화면이면 맨 위로만 올립니다. */
 function goHome(){
   if(LD.busy) ldStop();
-  const ds = $('#dailySheet'); if(ds && ds.classList.contains('on')) closeDailySheet(true);
-  const sh = $('#sheet'); if(sh && sh.classList.contains('on')) closeSheet(true);
+  if(openPageEl()) closeAllPages(true);
   const cur = curStep();
   if(cur === 's0'){ window.scrollTo({top:0, behavior:'smooth'}); paintRecents(); return; }
   /* 지금 입력을 '최근 입력'으로 남긴 뒤, 첫 화면은 빈 상태로 돌려 줍니다 */
@@ -7356,7 +7397,7 @@ function init(){
   $('#backTo0').addEventListener('click', ()=>{
     read1(); validate0(); paintName();
     const st = history.state;
-    if(st && st.step && st.step !== 's0' && !st.sheet) history.back();
+    if(st && st.step && st.step !== 's0' && !st.page) history.back();
     else go('s0');
   });
   $('#goCards').addEventListener('click', ()=>{
@@ -7404,32 +7445,47 @@ function init(){
     openTopicPay();
   });
   $('#dailyClose').addEventListener('click', ()=>closeDailySheet());
-  const dailyVeilEl = $('#dailyVeil');
-  dailyVeilEl.addEventListener('click', ()=>closeDailySheet());
-  dailyVeilEl.addEventListener('touchend', function(e){ e.preventDefault(); closeDailySheet(); }, {passive:false});
-  const veilEl = $('#veil');
-  veilEl.addEventListener('click', ()=>closeSheet());
-  veilEl.addEventListener('touchend', function(e){ e.preventDefault(); closeSheet(); }, {passive:false});
-  /* 브라우저 뒤로가기(iOS <·왼쪽 스와이프 포함) — 시트가 열려 있으면 먼저 닫고, 그다음 단계를 되돌립니다 */
+  /* 모든 풀페이지의 ← 뒤로 버튼 — 지금 열린 페이지를 닫고, 중첩이면 이전 화면으로 */
+  document.addEventListener('click', function(e){
+    const b = (e.target && e.target.closest) ? e.target.closest('[data-back]') : null;
+    if(!b) return;
+    const page = openPageEl();
+    if(!page || !page.contains(b)) return;
+    e.preventDefault();
+    if(page.id === 'payPage') closeSheet();
+    else if(page.id === 'dailyPage') closeDailySheet();
+    else if(page.id === 'cardPage') closeCardPreview();
+    else closePage();
+  });
+  /* 브라우저 뒤로가기(iOS <·왼쪽 스와이프 포함) — 페이지가 열려 있으면 먼저 닫고, 그다음 단계를 되돌립니다 */
   window.addEventListener('popstate', function(e){
     const st = e.state || {};
     if(LD.busy){ ldStop(); }
-    if($('#dailySheet').classList.contains('on')) closeDailySheet(true);
-    /* 앞으로가기로 시트 자리에 돌아온 경우엔 시트를 다시 띄웁니다 */
-    if(st.sheet){ openSheet(st.sku || 'saju', true); return; }
-    /* 오늘 이미 뽑은 주제 안내는 '지금 단계'로 돌아온 것과 같아, 다시 띄우지 않고 그 단계로 */
-    if(st.daily){ go(st.step || 's1', true); return; }
-    if($('#sheet').classList.contains('on')) closeSheet(true);
-    go(st.step || 's0', true);
+    /* 앞으로가기로 페이지 자리에 돌아온 경우엔 그 페이지를 다시 엽니다 */
+    if(st.page){
+      /* 지금 열린 페이지는 쌓아 두지 않고 모두 닫은 뒤, 그 페이지를 처음부터 다시 엽니다 */
+      closeAllPages(true);
+      if(st.page === 'pay') openSheet(st.sku || 'saju', true);
+      else if(st.page === 'daily') openDailySheet(DAILY_REOPEN.saved, DAILY_REOPEN.opts);
+      else if(st.page === 'card') openCardPreviewLast();
+      return;
+    }
+    /* 페이지가 열려 있으면 조용히 닫고, 단계가 바뀌었을 때만 그 단계로 이동합니다.
+       같은 단계라면 closePage가 돌려놓은 원래 스크롤 위치를 그대로 둡니다. */
+    closeAllPages(true);
+    const target = st.step || 's0';
+    if(target !== curStep()) go(target, true);
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' || e.keyCode === 27){
-      if($('#dailySheet').classList.contains('on')) closeDailySheet();
-      else if($('#sheet').classList.contains('on')) closeSheet();
+      const page = openPageEl();
+      if(!page) return;
+      if(page.id === 'payPage') closeSheet();
+      else if(page.id === 'dailyPage') closeDailySheet();
+      else if(page.id === 'cardPage') closeCardPreview();
+      else closePage();
     }
   });
-  bindSheetDrag($('#sheet'));
-  bindSheetDrag($('#dailySheet'), ()=>closeDailySheet());
   window.addEventListener('resize', syncDisclaimerPad);
   window.addEventListener('orientationchange', syncDisclaimerPad);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncDisclaimerPad);

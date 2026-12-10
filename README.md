@@ -9,6 +9,22 @@
 - 폰트: **Gowun Dodum(고운돋움) 한 서체로 제목·본문 통일** — 400 한 벌만 내장하고 제목은 브라우저가 굵게 그립니다. **문서에 등장하는 모든 글자를 빠짐없이 담은 서브셋**을 woff2로 내장하고, 고운돋움에 없는 한자·기호(素金堂·丁丑·辛未 등 34자)는 Noto Sans KR에서 뽑은 `Sogeumdang Hanja`로 함께 내장했습니다. `unicode-range` 밖의 글자(사용자가 입력한 메모 등)는 개인정보 보호를 위해 외부로 보내지 않고 기기 기본 글꼴로 대체됩니다.
 - 라이브: https://dpwl519-wq.github.io/sogeumdang/
 
+## 2026-12-10 — 바텀시트·오버레이 모달을 모두 전체 화면(풀페이지)으로
+
+소금당에 남아 있던 시트형 UI 세 개를 **문서 흐름의 풀페이지**로 바꿨습니다. **가격·문구·해금 조건·히스토리 규칙·화면 순서는 그대로**이고, 겉포장(올라오는 시트·어두운 배경)만 없앴습니다.
+
+- **바뀐 것**: 결제/송금 안내(`#sheet` + `#veil`) → `#payPage`, 하루 1회 잠금 안내(`#dailySheet` + `#dailyVeil`) → `#dailyPage`, 요약 카드 미리보기(어두운 오버레이 `#cardVeil` + 가운데 카드 상자 `.card-box`) → `#cardPage`. 셋 다 `<section class="page-view">` 하나로 같은 규칙을 씁니다.
+- **걷어낸 것**: `.sheet`(fixed·bottom:0·`transform:translateY(105%)`·`max-height:86vh`·`border-radius:26px 26px 0 0`) · `.veil`/`.scrim`(어두운 반투명 배경) · `.handle`(grab 손잡이, `cursor:grab`) · `bindSheetDrag()`(손가락으로 쓸어 내려 닫기) · `#cardClose`·`.card-box` · 배경 탭·`touchend`로 닫기 리스너. `body{overflow:'hidden'}` 잠금(`openCardPreview`)도 없앴습니다.
+- **풀페이지 방식**(동네한줌에서 검증한 방식 그대로): 페이지가 열리면 `body.page-open`이 붙고 `.app > .top`·`main`·`.dock`만 `display:none`이 되어 **document 자체가 스크롤**됩니다. 페이지는 `position:static`이고 상단에 `← 뒤로` 고정 헤더(`.pv-top`·`.pv-back`, `position:sticky`)가 붙습니다. body 스크롤을 잠그지 않으므로 iOS Safari에서 키보드·터치 스크롤이 막히지 않고, 입금자명(`#payerName`) 입력도 그대로 됩니다.
+- **뒤로가기**: 페이지를 열 때 `history.pushState({step, page:'pay'|'daily'|'card'})` 한 칸을 쌓고, `← 뒤로`·`다음에 볼게요`·Escape·브라우저 뒤로가기 모두 **한 번에 페이지가 닫히고 다음 뒤로가기가 단계 이동으로** 이어집니다(빈 칸이 남지 않음). 중첩 이동(안내 페이지 → `490원 열기` 결제 페이지)은 `PAGE_STACK`에 이전 페이지를 쌓아 `← 뒤로`가 그 페이지로 돌아갑니다. 앞으로가기로 페이지 자리에 돌아오면 그 페이지를 다시 엽니다.
+- **스크롤 복원**: 첫 페이지를 열 때의 `window.scrollY`를 `PAGE_SCROLL`에 두고, 다 닫으면 그 자리로 돌려놓습니다. `display:none→block` 직후에는 문서 높이가 아직 반영되지 않아 `scrollTo`가 잘리므로 `scrollToY()`가 레이아웃을 한 번 강제로 계산한 뒤 옮기고, 어긋나면 다음 프레임에 한 번 더 맞춥니다. 브라우저가 제멋대로 되돌리지 않게 `history.scrollRestoration = 'manual'`.
+- **고정 헤더 버그**: `.app{overflow-x:hidden}`이 `overflow-y:auto`까지 만들어 스크롤 상자가 되면서 그 안의 `position:sticky` 헤더가 화면에 붙지 않았습니다. 페이지가 열린 동안만 `.app{overflow:visible}`로 풀었습니다(그때는 `main`이 숨겨져 있어 가로 넘침 없음).
+- **그대로 둔 것**: 무료 1일 1회(타로 3장 + 일주 + 종합 풀이), 유료 4종 990원, 다른 주제·다른 사람 490원 추가 열기, 하루 1회 잠금 안내 문구, 임시 버튼 제거 상태(`#fillSample`·`#demoUnlock`·`#dailyRedraw` 없음), 기본값 `예디 · 1991.05.19 · 진시`, 흑당관 배너.
+- **검증** (Playwright 390×844, 로컬 서빙, `SOGEUMDANG_AI.enabled=false`):
+  - **WebKit**: 홈 → STEP 0 직접 입력 → STEP 1 연애운 → STEP 2 카드 3장 정상. 결제 페이지는 `position:static`·`body` overflow `visible`·`main`/`.top`/`.dock` 모두 `display:none`·`.veil`/`.scrim`/`.handle` 0개·`← 뒤로` 헤더 top 9px. 390×520(키보드가 올라온 높이)에서 문서 스크롤 61px 동작, 스크롤해도 헤더 top 9px 유지, 입금자명 포커스에서도 overflow 잠금 없음, `← 뒤로` 후 스크롤 **35 → 35** 복원. 하루 1회 안내 페이지(카드 3장·`490원 열기`) → 490원 결제 페이지(중첩) → `← 뒤로`로 안내 페이지 복귀, 요약 카드 페이지(카드 이미지 1080px) 열기/닫기, 이동 중 가로 넘침 없음, 콘솔·페이지 예외 0.
+  - **Chromium**(같은 조건, 이미지까지 그대로): 리포트 → 만세력 990 결제 페이지 → `← 뒤로` 시 스크롤 **1222 → 1222** 복원, 브라우저 뒤로가기로 닫아도 1222 유지, 안내 페이지 → `오늘 뽑은 결과 보기` → STEP 3, 요약 카드 페이지, 콘솔·페이지 예외 0. `다음에 볼게요`로 닫아도 히스토리에 빈 칸이 남지 않고 다음 뒤로가기가 STEP 2로 갑니다.
+  - 이 샌드박스 WebKit은 **STEP 3 리포트를 그리는 순간 렌더러가 죽는 기존 문제**가 있습니다(변경 전 `HEAD` 빌드에서도 동일, 이미지 요청을 막아도·캔버스만 남겨도 동일). 그래서 리포트 렌더가 필요한 구간만 Chromium으로 함께 확인했고, 그 외 전 구간은 WebKit으로 확인했습니다. 스크린샷: `screenshots/sogeumdang-pages/`.
+
 ## 2026-12-08 — 오픈 준비: 테스트용 UI 세 가지 제거 (미리보기 데모 · 예시로 채우기 · 새로 다시 뽑기)
 
 오픈 전 마지막 정리로, 개발·테스트용으로 남아 있던 버튼 세 가지만 걷어냈습니다. **유료 메뉴 4종(각 990원)·추가 열기 490원·가격·문구·AI 호출 조건·Supabase 연동은 손대지 않았습니다.**
