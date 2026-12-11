@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
+<!-- 홈 화면에 추가(아이폰·안드로이드) — 소금이 아이콘 · 웹 앱 매니페스트 -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소금당">
+<link rel="manifest" href="manifest.json">
 <meta name="format-detection" content="telephone=no">
 <title>소금당 素金堂 · 사주타로 리포트 (모두 990원)</title>
 <style>
@@ -522,7 +528,7 @@
   @keyframes pvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   body.page-open .app > .top,
   body.page-open .app > main,
-  body.page-open .app > .dock{display:none !important}
+  body.page-open .app > .dock,body.page-open #dock0{display:none !important}
   /* .app 의 overflow-x:hidden 은 overflow-y 까지 auto 로 만드는 스크롤 상자라,
      그 안의 position:sticky 헤더가 화면에 붙지 않습니다. 풀페이지가 열린 동안만 풀어 둡니다. */
   body.page-open .app{overflow:visible}
@@ -831,6 +837,42 @@
   .heuk b{display:block;font-family:var(--hand);font-size:12.5px;font-weight:700;line-height:1.5;color:#FBF5EA}
   .heuk .heuk-sub{display:block;font-size:9.5px;line-height:1.65;color:rgba(244,237,228,.62);margin-top:4px}
 
+  /* 첫 화면(STEP 0) 흑당관 슬림 배너 — 폼 아래 빈 공간을 채우는 한 줄짜리 밤하늘 배너 */
+  .heuks{display:flex;align-items:center;gap:10px;margin:13px 0 0;padding:11px 12px;border-radius:15px 13px 15px 14px;
+    background:radial-gradient(125% 165% at 88% 6%,#2B3049 0%,#1B1F33 50%,#141726 100%);
+    border:1.4px solid #0F1220;box-shadow:2px 2px 0 rgba(28,28,28,.10);overflow:hidden;
+    text-decoration:none;color:#F4EDE4;position:relative}
+  .heuks::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(1.3px 1.3px at 18% 26%,rgba(244,237,228,.55) 50%,transparent 52%),radial-gradient(1.1px 1.1px at 66% 20%,rgba(244,237,228,.40) 50%,transparent 52%),radial-gradient(1.4px 1.4px at 89% 68%,rgba(244,237,228,.30) 50%,transparent 52%),radial-gradient(1px 1px at 38% 80%,rgba(244,237,228,.26) 50%,transparent 52%)}
+  .heuks .hs-mk{position:relative;flex:none;width:26px;height:26px;border-radius:50%;border:1.1px solid rgba(244,237,228,.34);
+    background:rgba(244,237,228,.07);display:grid;place-items:center}
+  .heuks .hs-mk svg{width:14px;height:14px;color:#F1E4C9}
+  .heuks .hs-tx{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .heuks .hs-tag{display:block;font-family:var(--hand);font-size:8.5px;letter-spacing:.13em;line-height:1.3;color:rgba(241,228,201,.72)}
+  .heuks .hs-tag .hj{font-family:var(--sans);letter-spacing:.1em}
+  .heuks b{display:block;font-family:var(--hand);font-size:11.5px;font-weight:700;line-height:1.35;color:#FBF5EA;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* STEP 0 전용 — '다음' 버튼을 바닥 고정 독이 아니라 문서 흐름(폼·배너 바로 아래)에 놓습니다 */
+  .dock.dock-inflow{position:static;left:auto;right:auto;bottom:auto;z-index:auto;max-width:none;margin:17px 0 0;padding:0;
+    background:none;border-top:0;box-shadow:none}
+  .dock.dock-inflow .note{margin-top:7px}
+
+  /* 짧은 화면(예: 390×664)에서도 첫 화면이 한 판에 담기도록 간격만 살짝 즐입니다 */
+  @media (max-height:700px){
+    #s0 .intro{padding-top:2px}
+    #s0 .intro .m{width:52px;height:52px}
+    #s0 .eyebrow{padding-top:2px}
+    #s0 .form{margin-top:8px;padding:10px 14px 1px}
+    #s0 .nameinput{height:42px}
+    #s0 .sel select{height:40px}
+    #s0 .fields{margin-bottom:7px}
+    #s0 .check{padding:5px 10px}
+    .heuks{margin-top:10px;padding:8px 12px}
+    .dock.dock-inflow{margin-top:13px}
+    .dock.dock-inflow .note{margin-top:5px}
+  }
+
   .split{display:grid;gap:5px;margin-bottom:11px}
   .split .srow{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:11px;border:1.2px solid var(--line);background:var(--white)}
   .split .srow b{flex:none;font-size:9.5px;font-weight:400;letter-spacing:.02em;padding:2px 7px;border-radius:99px;border:1.2px solid var(--peach);background:var(--peach-l);color:var(--ink)}
@@ -1099,6 +1141,21 @@ window.SOGEUMDANG_AI = Object.assign({
 
       <!-- 최근에 넣었던 이름·생년월일 — 누르면 그대로 다시 채워집니다 (이 기기에만 저장) -->
       <div class="recent" id="recentWrap" hidden></div>
+
+      <!-- 흑당관 — 소금이 친구 흑당이의 태국 점성술로 이어지는 슬림 배너 -->
+      <a class="heuks" href="https://dpwl519-wq.github.io/heukdangkwan/" target="_blank" rel="noopener">
+        <span class="hs-mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 3.6a8.4 8.4 0 100 16.8 9.6 9.6 0 01-4.8-8.4 9.6 9.6 0 014.8-8.4z"/><path d="M18.6 5.2v2.7M17.3 6.6h2.7"/></svg></span>
+        <span class="hs-tx">
+          <span class="hs-tag"><span class="hj">黑堂館</span> · 태국 점성술</span>
+          <b>흑당이의 태국 별자리 &amp; 탁사 보기 →</b>
+        </span>
+      </a>
+
+      <!-- STEP 0의 '다음' 버튼 — 바닥 고정이 아니라 폼·배너 바로 아래에 이어 붙입니다 -->
+      <div class="dock dock-inflow" id="dock0">
+        <button class="btn" id="goThemes" disabled>다음 · 고민 고르기 <svg class="arw"><use href="#arrow"/></svg></button>
+        <div class="note">이름은 비워 두어도 괜찮아요</div>
+      </div>
     </section>
 
     <!-- ============ STEP 1 · 고민 고르기 ============ -->
@@ -1149,11 +1206,6 @@ window.SOGEUMDANG_AI = Object.assign({
   </main>
 
   <!-- docks -->
-  <div class="dock" id="dock0">
-    <button class="btn" id="goThemes" disabled>다음 · 고민 고르기 <svg class="arw"><use href="#arrow"/></svg></button>
-    <div class="note">이름은 비워 두어도 괜찮아요</div>
-  </div>
-
   <div class="dock" id="dock1">
     <button class="btn" id="goCards" disabled>카드 뽑으러 가기 <svg class="arw"><use href="#arrow"/></svg></button>
     <div class="note">다음 · 타로 카드 3장</div>
@@ -7425,7 +7477,8 @@ function goHome(){
 
 /* 하단 고정 독에 면책 문구가 가리지 않게, 지금 떠 있는 독 높이만큼만 여백을 준다 */
 function syncDisclaimerPad(){
-  const d = $$('.dock').find(el=>el.classList.contains('is-on'));
+  /* 문서 흐름 안에 놓인 STEP 0 독(dock-inflow)은 여백을 계산할 때 세지 않습니다 */
+  const d = $$('.dock').find(el=>el.classList.contains('is-on') && !el.classList.contains('dock-inflow'));
   /* STEP 3은 아래 고정 독이 마지막 요소(흑당관 배너)를 가리지 않게 리포트 끝에 같은 높이의 여백을 둡니다 */
   const rep = $('#report');
   if(rep) rep.style.paddingBottom = (d && document.body.classList.contains('on-s3')) ? Math.round(d.offsetHeight + 10) + 'px' : '';
