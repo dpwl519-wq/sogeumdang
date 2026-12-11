@@ -936,12 +936,21 @@
   .lock-block.ai-wait #mindOut,
   .lock-block.ai-fail #mindOut{display:none}
   .ai-gate{display:none;margin-top:10px;padding:19px 15px 16px;border:1px dashed #D9D2C7;border-radius:14px 13px 14px 13px;background:#FFFDFA;text-align:center}
-  .lock-block.ai-fail .ai-gate{display:block}
+  .lock-block.ai-fail .ai-gate,
+  .lock-block.ai-wait .ai-gate{display:block}
   .ai-gate[hidden]{display:none!important}
   .ai-gate .ag-t{display:block;font-size:12.5px;font-weight:700;line-height:1.65;color:var(--ink);letter-spacing:-.005em}
   .ai-gate .ag-s{font-size:11px;line-height:1.72;color:var(--muted);margin:6px 0 0}
   .ai-gate .ag-b{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;margin-top:13px;border-radius:13px;border:1.4px solid var(--ink);background:var(--white);font-size:12px;color:var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.09)}
   .ai-gate .ag-b:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.09)}
+  .ai-gate .ag-b[hidden]{display:none!important}
+  /* 진행 중 배지 — 작은 점 세 개가 천천히 깜빡입니다 */
+  .ai-gate .ag-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:4px 10px 4px 9px;border-radius:99px;background:#FBF3EC;border:1px solid #EADFD2;font-size:9.5px;letter-spacing:.06em;color:#8A6E5B}
+  .ai-gate .ag-dots{display:inline-flex;gap:3px}
+  .ai-gate .ag-dots i{width:3.5px;height:3.5px;border-radius:50%;background:#C08A6E;animation:agPulse 1.15s ease-in-out infinite}
+  .ai-gate .ag-dots i:nth-child(2){animation-delay:.16s}
+  .ai-gate .ag-dots i:nth-child(3){animation-delay:.32s}
+  @keyframes agPulse{0%,100%{opacity:.28;transform:scale(.82)}50%{opacity:1;transform:scale(1)}}
   /* AI가 덧붙인 문단 — 계산된 표·근거와 함께 읽히도록 본문과 같은 톤으로 */
   .ai-in{margin-top:7px!important}
   .ai-in[hidden]{display:none}
@@ -971,7 +980,12 @@
   .ld-foot b{font-weight:400;color:var(--taupe-d);letter-spacing:.06em}
   @keyframes ldBob{0%,100%{transform:translateY(-3px) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
   @keyframes ldHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-  @media (prefers-reduced-motion:reduce){.ld-m,.ld-run .m{animation:none}}
+  .ld-go{display:inline-flex;align-items:center;justify-content:center;height:40px;margin-top:22px;padding:0 18px;border-radius:12px;border:1.4px solid var(--ink);background:#fff;font-family:inherit;font-size:12px;color:var(--ink);box-shadow:2px 2px 0 rgba(28,28,28,.09)}
+  .ld-go[hidden]{display:none!important}
+  .ld-go:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.09)}
+  .ld-go-note{margin-top:9px;font-size:10.5px;line-height:1.7;color:var(--muted)}
+  .ld-go-note[hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){.ld-m,.ld-run .m,.ai-gate .ag-dots i{animation:none}}
 
   /* ---------- 대운 · 연운 ---------- */
   .dw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
@@ -1409,6 +1423,8 @@ window.SOGEUMDANG_AI = Object.assign({
       <span class="ld-run" id="loadRunner"><span class="m"></span></span>
     </div>
     <div class="ld-foot"><b>리포트 쓰는 중</b><span id="loadPct">0%</span></div>
+    <button type="button" class="ld-go" id="ldGo" hidden>나가서 기다리기</button>
+    <p class="ld-go-note" id="ldGoNote" hidden>창을 닫아도 이어서 읽고, 끝나면 그 자리에 보여 드려요</p>
   </div>
 </div>
 
@@ -5330,6 +5346,8 @@ const Daily = {
           inY: (state.cal === 'lunar' ? state.y : null), inM: (state.cal === 'lunar' ? state.m : null), inD: (state.cal === 'lunar' ? state.d : null)}; })(),
       tt: state.tTheme || null, tm: state.tMemo || '', ts: !!state.t10Shuffled,
       ms: state.mindNote || '',
+      /* 오늘 해금해 둔 유료 풀이 — 결제한 날에는 다시 들어와도 그 자리가 열려 있게 함께 남깁니다 */
+      uk: {saju:!!state.unlocked.saju, tarot:!!state.unlocked.tarot, compat:!!state.unlocked.compat, mind:!!state.unlocked.mind},
       gender: state.gender, mm: state.mindMode || null,
       mc: (state.mindCards || []).map(c=>c.id),
       cm: state.compatMode || null,
@@ -5410,7 +5428,9 @@ function restoreDaily(saved){
   paintName();
   state.picked = cards;
   PENDING_DEEP = saved;                 /* 열 장·남은 덱도 그날 그대로 */
-  state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
+  /* 오늘 해금해 둔 유료 풀이는 다시 들어와도 그대로 — 아직 문장이 없으면 아래에서 이어 읽습니다 */
+  const ukSaved = saved.uk || {};
+  state.unlocked = {saju:!!ukSaved.saju, tarot:!!ukSaved.tarot, compat:!!ukSaved.compat, mind:!!ukSaved.mind};
   /* 그날 고른 타로 10장 질문과 속마음 기준도 같이 되살립니다 */
   if(saved.tt) state.tTheme = saved.tt;
   if(typeof saved.tm === 'string') state.tMemo = saved.tm;
@@ -5440,11 +5460,84 @@ function restoreDaily(saved){
     if(A.full){ state.ai.full = A.full; if(state.unlocked.mind) aiApply(A.full); }
     if(A.saju){ state.ai.saju = A.saju; if(state.unlocked.saju) aiManseApply(A.saju); }
     if(A.tarot10){ state.ai.tarot10 = A.tarot10; aiTarot10Apply(A.tarot10); }
-    if(A.compat){ state.ai.compat = A.compat; state.ai.compatSig = saved.csig || ''; }
-    if(A.mind){ state.ai.mind = A.mind; }
+    if(A.compat){ state.ai.compat = A.compat; state.ai.compatSig = saved.csig || ''; if(state.unlocked.compat) aiCompatApply(A.compat); }
+    if(A.mind){ state.ai.mind = A.mind; if(state.unlocked.mind) aiMindApply(A.mind); }
   }
   go('s3');
   if(!sameBirth) toast('오늘 뽑은 카드는 그대로 · 생년월일로 다시 계산했어요');
+  resumePaidReads();     /* 해금해 둔 유료 풀이가 아직 비어 있으면 이어서 읽습니다 */
+  return true;
+}
+
+/* 오늘 결제해 둔 유료 풀이 — 카드를 뽑지 않는 1안 리포트에는 일일 기록이 없어서,
+   같은 사람으로 다시 들어왔을 때 그대로 열려 있도록 작은 기록 하나를 따로 남깁니다. */
+const PAID_KEY = 'sgd_paid';
+function paidRead(){
+  try{
+    const o = JSON.parse(localStorage.getItem(PAID_KEY) || 'null');
+    if(!o || o.day !== Daily.day()) return null;      /* 오늘 결제한 것만 */
+    return o;
+  }catch(e){ return null; }
+}
+function paidSave(){
+  try{
+    const any = state.unlocked.saju || state.unlocked.tarot || state.unlocked.compat || state.unlocked.mind;
+    if(!any){ localStorage.removeItem(PAID_KEY); return; }
+    localStorage.setItem(PAID_KEY, JSON.stringify({
+      day: Daily.day(), birth: birthSig(), pk: personSig(),
+      uk: {saju:!!state.unlocked.saju, tarot:!!state.unlocked.tarot, compat:!!state.unlocked.compat, mind:!!state.unlocked.mind},
+      ai: {saju: state.ai.saju || null, tarot10: state.ai.tarot10 || null,
+           compat: state.ai.compat || null, csig: state.ai.compatSig || '', mind: state.ai.mind || null}
+    }));
+  }catch(e){}
+}
+/* 1안 리포트를 다시 세울 때 — 같은 사람이면 해금 상태만 먼저 되살립니다 (buildReport 가 잠금을 그리기 전에) */
+function paidRestore1an(){
+  const p = paidRead(); if(!p) return null;
+  if(p.birth !== birthSig()) return null;
+  state.unlocked = {saju:!!p.uk.saju, tarot:!!p.uk.tarot, compat:!!p.uk.compat, mind:!!p.uk.mind};
+  return p;
+}
+/* 되살린 뒤 — 저장해 둔 문장을 리포트에 얹습니다 (buildReport 가 state.ai 를 비우므로 그 뒤에) */
+function paidApply1an(p){
+  if(!p) return;
+  const A = p.ai || {};
+  state.ai = Object.assign({}, state.ai, {
+    saju: A.saju || null, tarot10: A.tarot10 || null,
+    compat: A.compat || null, compatSig: A.csig || '', mind: A.mind || null
+  });
+  if(state.unlocked.saju && state.ai.saju) aiManseApply(state.ai.saju);
+  if(state.unlocked.tarot && state.ai.tarot10) aiTarot10Apply(state.ai.tarot10);
+  if(state.unlocked.compat && state.ai.compat) aiCompatApply(state.ai.compat);
+  if(state.unlocked.mind && state.ai.mind && mindBasisReady()) aiMindApply(state.ai.mind);
+}
+
+/* 다시 들어왔을 때 — 오늘 해금해 둔 유료 풀이 중 문장이 아직 없는 것만 이어서 읽습니다.
+   · 기본 문구가 먼저 보였다가 바뀌지 않도록 읽는 동안은 '진행 중' 안내로 가려 두고,
+   · 로딩 화면은 띄우지 않아 들어오자마자 리포트를 볼 수 있게 합니다. */
+function resumePaidReads(){
+  if(!AI.enabled || !AI.endpoint) return false;
+  const deep = state.deep || [];
+  const todo = [];
+  if(state.unlocked.saju && !state.ai.saju) todo.push('saju');
+  if(state.unlocked.tarot && !state.ai.tarot10 && deep.length === 10 && !deep.some(d=>!d || !d.card)) todo.push('tarot10');
+  if(state.unlocked.compat && !state.ai.compat && compatBasisReady()) todo.push('compat');
+  if(state.unlocked.mind && !state.ai.mind && mindBasisReady()) todo.push('mind');
+  if(!todo.length) return false;
+  todo.forEach(k=>aiGate(k, 'wait'));
+  (async ()=>{
+    for(let i=0;i<todo.length;i++){
+      const k = todo[i];
+      AI_QUIET_NEXT = true;
+      try{
+        if(k === 'saju') await aiManseRead();
+        else if(k === 'tarot10') await aiTarot10Read();
+        else if(k === 'compat') await aiCompatRead();
+        else if(k === 'mind') await aiMindRead();
+      }catch(e){}
+      AI_QUIET_NEXT = false;
+    }
+  })();
   return true;
 }
 
@@ -6447,8 +6540,10 @@ function aiPayload(stage){
    로딩 화면 — 소금이가 바 위를 뽈뽈 거리며 게이지가 차오른다
    ========================================================= */
 const LD = {
-  raf: 0, pct: 0, busy: false, abort: false, subs: { now: null }
+  raf: 0, pct: 0, busy: false, abort: false, min: false, opened: 0, stage: '', subs: { now: null }
 };
+/* '나가서 기다리기'를 둔 유료 풀이 — 이 단계들만 로딩 화면 아래에 버튼을 보여 줍니다 */
+const LD_GATE_STAGE = { saju:'saju', tarot10:'tarot10', compat:'compat', mind:'mind' };
 
 /* 로딩 문구 — 이름·일주·고른 주제를 섞어 그 사람 이야기로 만듭니다.
    이름을 비워 두면 이름만 자연스럽게 빠집니다. */
@@ -6555,8 +6650,14 @@ function ldTo(to, ms){
 }
 
 function ldOpen(stage){
-  const box = $('#loading'); if(!box) return;
-  LD.busy = true; LD.abort = false;
+  const box = $('#loading'); if(!box) return 0;
+  LD.busy = true; LD.abort = false; LD.min = false; LD.stage = stage;
+  LD.opened = (LD.opened || 0) + 1;
+  /* 유료 풀이만 '나가서 기다리기' — 무료 리포트는 잠깐이라 그대로 둡니다 */
+  const paid = !!LD_GATE_STAGE[stage];
+  const go = $('#ldGo'), gn = $('#ldGoNote');
+  if(go) go.hidden = !paid;
+  if(gn) gn.hidden = !paid;
   LD.subs.now = ldSubsFor(stage);
   const title = $('#loadTitle');
   if(title) title.textContent = stage === 'full'
@@ -6568,22 +6669,42 @@ function ldOpen(stage){
   ldPaint(0);
   void box.offsetWidth;
   box.classList.add('on');
-  ldTo(85, 11000);      /* 응답이 오면 100까지 마저 칠해지고, 오래 걸리면 85에서 기다립니다 */
+  ldTo(85, 24000);      /* 35초를 기다리는 동안에도 멈춰 보이지 않게 천천히 — 응답이 오면 100까지 */
+  return LD.opened;
 }
 
-async function ldClose(){
-  await ldTo(100, 420);
-  await new Promise(r=>setTimeout(r, 170));
+/* 나가서 기다리기 — 요청은 그대로 두고 로딩 화면만 닫습니다.
+   바깥 리포트의 그 자리에 '진행 중' 안내를 남겨 두고, 답이 오면 거기에 바로 담습니다. */
+function ldMinimize(){
+  if(!LD.busy || LD.min) return;
+  LD.min = true;                    /* 읽기는 계속 — 뒤로가기가 이 읽기를 취소하지 않습니다 */
+  if(LD.raf){ cancelAnimationFrame(LD.raf); LD.raf = 0; }
   const box = $('#loading');
   if(box) box.classList.remove('on');
-  await new Promise(r=>setTimeout(r, 330));
-  if(box) box.hidden = true;
-  LD.busy = false;
+  setTimeout(()=>{ if(LD.min && box) box.hidden = true; }, 340);
+  const key = LD_GATE_STAGE[LD.stage] || '';
+  if(key) aiGate(key, 'wait');
+  toast('소금이가 뒤에서 마저 읽고 있어요 · 끝나면 그 자리에 보여 드릴게요');
+  const el = key ? document.getElementById(AI_GATE_BLOCK[key]) : null;
+  if(el) setTimeout(()=>{ try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }, 430);
+}
+
+async function ldClose(gen){
+  const box = $('#loading');
+  const owns = (gen === undefined) || (gen === LD.opened);   /* 다른 읽기가 로딩을 이어받았으면 그대로 둡니다 */
+  if(owns && box && box.classList.contains('on')){
+    await ldTo(100, 420);
+    await new Promise(r=>setTimeout(r, 170));
+    box.classList.remove('on');
+    await new Promise(r=>setTimeout(r, 330));
+  }
+  if(owns && box) box.hidden = true;
+  if(owns){ LD.busy = false; LD.min = false; }
 }
 
 /* 뒤로가기 등으로 읽기를 그만둘 때 — 화면만 조용히 닫습니다 */
 function ldStop(){
-  LD.abort = true;
+  LD.abort = true; LD.min = false;
   if(LD.raf){ cancelAnimationFrame(LD.raf); LD.raf = 0; }
   const box = $('#loading');
   if(box){ box.classList.remove('on'); box.hidden = true; }
@@ -6677,19 +6798,31 @@ function aiTarot10Apply(r){
 const AI_GATE_BLOCK = { saju:'lockSaju', tarot10:'lockTarot', compat:'lockCompat', mind:'lockMind' };
 function aiGateHTML(key){
   return '<div class="ai-gate" data-agate="'+key+'" hidden>'+
-    '<b class="ag-t">잠시 연결이 고르지 못해 풀이를 불러오지 못했어요</b>'+
-    '<p class="ag-s">결제는 그대로 유지돼요. 다시 시도하면 이어서 읽어 드릴게요.</p>'+
-    '<button type="button" class="ag-b" data-airt="'+key+'">다시 시도하기</button>'+
+    '<span class="ag-badge"><span class="ag-dots" aria-hidden="true"><i></i><i></i><i></i></span>진행 중</span>'+
+    '<b class="ag-t">소금이가 풀이를 이어서 진행 중이에요</b>'+
+    '<p class="ag-s">결제는 그대로 유지돼요. 잠시 뒤 다시 확인하면 이어서 보여 드릴게요.</p>'+
+    '<button type="button" class="ag-b" data-airt="'+key+'">진행 상태 다시 불러오기</button>'+
   '</div>';
 }
-/* mode: 'wait' | 'fail' | '' — 결과 영역은 AI 성공 뒤에만 보입니다 */
+/* mode: 'wait' | 'fail' | '' — 결과 영역은 AI 성공 뒤에만 보입니다
+   · wait : 소금이가 읽는 중 (로딩 화면을 닫고 나가서 기다려도 이 자리에 안내가 남습니다)
+   · fail : 두 번 다 못 받았지만, 에러가 아니라 '계속 진행 중'으로 보여 주고 다시 불러오기만 둡니다 */
 function aiGate(key, mode){
   const el = document.getElementById(AI_GATE_BLOCK[key] || '');
   if(!el) return;
+  const on = (mode === 'wait' || mode === 'fail');
   el.classList.toggle('ai-wait', mode === 'wait');
   el.classList.toggle('ai-fail', mode === 'fail');
   const box = el.querySelector('.ai-gate');
-  if(box) box.hidden = mode !== 'fail';
+  if(box){
+    box.hidden = !on;
+    const t = box.querySelector('.ag-t'), s = box.querySelector('.ag-s'), b = box.querySelector('.ag-b');
+    if(t) t.textContent = (mode === 'wait') ? '소금이가 풀이를 진행 중이에요' : '소금이가 풀이를 이어서 진행 중이에요';
+    if(s) s.textContent = (mode === 'wait')
+      ? '결제는 그대로예요. 결과가 나오면 이 자리에 바로 보여 드려요.'
+      : '결제는 그대로 유지돼요. 잠시 뒤 다시 확인하면 이어서 보여 드릴게요.';
+    if(b){ b.hidden = mode !== 'fail'; b.textContent = '진행 상태 다시 불러오기'; }
+  }
   /* 속마음 결과는 hidden 속성으로도 감춰 두었다가, AI 성공 뒤에만 펼칩니다 */
   if(key === 'mind'){
     const out = document.getElementById('mindOut');
@@ -6700,8 +6833,8 @@ function aiGateActive(key){
   const el = document.getElementById(AI_GATE_BLOCK[key] || '');
   return !!(el && (el.classList.contains('ai-wait') || el.classList.contains('ai-fail')));
 }
-/* 1차 16초 → 실패하면 한 번 더 16초 (총 32초 안팎) */
-const AI_TRY_MS = 16000;
+/* 1차 35초 → 실패하면 한 번 더 35초 (총 70초 안팎) */
+const AI_TRY_MS = 35000;
 async function aiPaidRequest(stage){
   const r = await aiRequest(stage, AI_TRY_MS);
   if(r || LD.abort) return r;
@@ -6720,28 +6853,43 @@ function ldRetryNote(){
 /* 앞선 로딩이 완전히 걷힐 때까지 잠깐 기다립니다 (사라지는 동안 누른 경우) */
 async function ldWaitIdle(max){
   const t0 = Date.now();
-  while(LD.busy && Date.now() - t0 < (max || 4000)) await new Promise(done=>setTimeout(done, 100));
-  return !LD.busy;
+  while(LD.busy && !LD.min && Date.now() - t0 < (max || 4000)) await new Promise(done=>setTimeout(done, 100));
+  return !LD.busy || LD.min;      /* 나가서 기다리는 중이면 화면은 비어 있으니 그대로 진행 */
 }
-/* 유료 읽기 하나를 끝까지 — 로딩·재시도·성공 시에만 오픈·실패 안내까지 공통 */
+/* 유료 읽기 하나를 끝까지 — 로딩·재시도·성공 시에만 오픈·실패 안내까지 공통
+   · '나가서 기다리기'로 로딩을 닫아도 읽기는 그대로 이어지고,
+     답이 오면 사용자가 다른 화면을 보고 있어도 그 자리에 결과를 담아 둡니다. */
+let AI_QUIET_NEXT = false;      /* 다시 들어왔을 때 — 다음 읽기 한 번만 로딩 화면 없이 */
+function aiReadSig(){
+  let s = [birthSig(), personSig(), state.cat].join('~');
+  try{ s += '~' + compatSig(); }catch(e){}
+  return s + '~' + (state.mindMode || '') + '~' + (state.mindCards || []).map(c=>c.id).join(',');
+}
 async function aiPaidRun(key, stage, token, finish){
+  const quiet = AI_QUIET_NEXT; AI_QUIET_NEXT = false;
   aiGate(key, 'wait');
-  if(!(await ldWaitIdle(4000))){ aiGate(key, 'fail'); return null; }
+  if(!quiet && !(await ldWaitIdle(4000))){ aiGate(key, 'fail'); return null; }
   if(token !== state.ai.token){ aiGate(key, ''); return null; }
-  ldOpen(stage);
+  const sig0 = aiReadSig();
+  const gen = quiet ? 0 : ldOpen(stage);
   const reading = await aiPaidRequest(stage);
+  /* 그사이 다른 사람·다른 주제의 리포트로 바뀌었으면 이 응답은 버립니다 */
+  const same = (token === state.ai.token) || (sig0 === aiReadSig());
   if(LD.abort){                          /* 읽는 중 뒤로가기를 누르면 화면만 닫고 결과는 숨긴 채 둡니다 */
     LD.abort = false;
+    if(gen) await ldClose(gen);
     if(token === state.ai.token) aiGate(key, 'fail');
     return null;
   }
-  if(token !== state.ai.token){          /* 그사이 리포트를 다시 그렸으면 이 응답은 버립니다 */
-    await ldClose();
-    return null;
+  if(reading && same){
+    finish(reading);                     /* 결과 문장을 먼저 넣고 */
+    aiGate(key, '');                     /* 성공했을 때만 열고, 실패면 안내만 */
+    paidSave();                          /* 다시 들어와도 같은 문장으로 */
+    if(LD.min && gen === LD.opened) toast('소금이가 풀이를 마저 읽었어요 · 그 자리에 담아 뒀어요');
+  }else{
+    aiGate(key, 'fail');                 /* 두 번 다 못 받으면 '이어서 진행 중' 안내로 */
   }
-  if(reading) finish(reading);           /* 결과 문장을 먼저 넣고 */
-  aiGate(key, reading ? '' : 'fail');    /* 성공했을 때만 열고, 실패면 안내만 */
-  await ldClose();                       /* 로딩을 걷어 완성된 화면을 한 번에 보여 줍니다 */
+  if(gen) await ldClose(gen);            /* 로딩을 걷어 완성된 화면을 한 번에 보여 줍니다 */
   return reading;
 }
 
@@ -6790,13 +6938,16 @@ async function openReading(){
    카드 세 장을 뽑지 않으니 무료 AI 호출은 하지 않고, 준비된 문장으로 바로 채웁니다. */
 async function openReading1an(){
   if(LD.busy) return;
+  const backPaid = paidRestore1an();    /* 같은 사람으로 다시 들어왔으면 오늘 해금해 둔 풀이를 먼저 엽니다 */
   buildReport();
+  if(backPaid) paidApply1an(backPaid);
   ldOpen('free');
   await new Promise(r=>setTimeout(r, 1500));
   if(LD.abort){ LD.abort = false; return; }
   await ldClose();
   rememberInput();          /* 다음에 홈에서 바로 다시 채울 수 있게 최근 입력으로 남깁니다 */
   go('s3');
+  resumePaidReads();        /* 아직 문장이 없는 유료 풀이는 이어서 읽습니다 */
 }
 
 /* 심화 해금 — 속마음·조심할 패턴을 한 번 더 깊게 읽는다 */
@@ -7706,6 +7857,7 @@ function unlock(sku){
   closeSheet();
   state.unlocked[key] = true;
   applyUnlock();
+  paidSave();                     /* 창을 닫았다 다시 들어와도 오늘은 그대로 열려 있게 */
   if(key === 'compat'){
     compatFill();
     /* 상대 생년월일이 이미 들어 있으면 A를 먼저 열어 두고, 없으면 A/B를 고르게 둡니다 */
@@ -7764,7 +7916,7 @@ function go(id, fromPop){
 /* 상단 소금당 로고·소금이 — 어디서든 맨 첫 화면(STEP 0 · 이름·생년월일)으로 돌아갑니다.
    읽는 중이면 화면만 조용히 멈추고, 이미 그 화면이면 맨 위로만 올립니다. */
 function goHome(){
-  if(LD.busy) ldStop();
+  if(LD.busy && !LD.min) ldStop();
   if(openPageEl()) closeAllPages(true);
   const cur = curStep();
   if(cur === 's0'){ window.scrollTo({top:0, behavior:'smooth'}); paintRecents(); return; }
@@ -7864,6 +8016,9 @@ function init(){
     else toast('아래 990원 풀이 메뉴에서 하나만 골라 보세요');
   });
   $('#closeSheet').addEventListener('click', ()=>closeSheet());
+  /* 로딩 화면의 '나가서 기다리기' — 읽기는 그대로 두고 화면만 닫습니다 */
+  const lgo = $('#ldGo');
+  if(lgo) lgo.addEventListener('click', ldMinimize);
   /* 오늘 이미 뽑은 칸 안내 시트 — 결과 보기 / 닫기 */
   $('#dailySeeResult').addEventListener('click', ()=>{
     const saved = DAILY_PENDING;
@@ -7896,7 +8051,7 @@ function init(){
   /* 브라우저 뒤로가기(iOS <·왼쪽 스와이프 포함) — 페이지가 열려 있으면 먼저 닫고, 그다음 단계를 되돌립니다 */
   window.addEventListener('popstate', function(e){
     const st = e.state || {};
-    if(LD.busy){ ldStop(); }
+    if(LD.busy && !LD.min){ ldStop(); }   /* 나가서 기다리는 중이면 읽기는 그대로 둡니다 */
     /* 앞으로가기로 페이지 자리에 돌아온 경우엔 그 페이지를 다시 엽니다 */
     if(st.page){
       /* 지금 열린 페이지는 쌓아 두지 않고 모두 닫은 뒤, 그 페이지를 처음부터 다시 엽니다 */
