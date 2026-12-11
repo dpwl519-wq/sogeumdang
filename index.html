@@ -602,19 +602,44 @@
   .hintline{font-size:10px;color:#A9A49C;margin:-6px 0 12px;line-height:1.7}
   /* STEP 0 — 아이폰 한 화면에 담기게 조입니다 (다른 화면 간격은 그대로).
      입력칸 44px · 선택칸 42px, 토글은 원래 크기(23~28px) 그대로 둬 터치에 무리가 없게 했습니다. */
-  #s0 .intro{padding-top:5px}
-  #s0 .intro .m{width:60px;height:60px}
-  #s0 .bubble{padding:9px 12px;line-height:1.55;border-radius:17px 15px 17px 5px}
-  #s0 .eyebrow{padding-top:5px;padding-bottom:1px;font-size:9px}
+  /* STEP 0 — 큰 히어로 카드: 소금이 일러스트를 크게 깔고 인사는 카드 하단에 겹칩니다 */
+  #s0 .hero{padding-top:0}
+  .hero .frame{
+    position:relative;padding:4px;border-radius:22px;
+    background:linear-gradient(152deg,#FDF9F3,#F4EAE0 52%,#EFE3D5);
+    border:1.5px solid var(--ink);
+    box-shadow:2.5px 2.5px 0 rgba(28,28,28,.07);
+  }
+  .hero .frame img{display:block;width:100%;height:auto;border-radius:17px}
+  .hero .tag{
+    position:absolute;left:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+    padding:5px 9px 5px 8px;border-radius:99px;
+    background:rgba(255,255,255,.93);border:1px solid rgba(28,28,28,.16);
+    font-size:9.2px;letter-spacing:.02em;color:var(--taupe-d);
+    box-shadow:0 2px 6px rgba(28,28,28,.08);
+  }
+  .hero .tag svg{width:10px;height:10px;flex:none;color:var(--peach)}
+  #s0 .hero .bubble{
+    position:relative;z-index:4;margin:-35px 10px 0;padding:9px 13px 9px;
+    background:var(--white);border:1.5px solid var(--ink);border-radius:18px 17px 18px 5px;
+    font-size:11.8px;line-height:1.55;color:var(--ink-2);
+    box-shadow:2px 2px 0 rgba(28,28,28,.06);
+  }
+  #s0 .hero .bubble::before{
+    content:"";position:absolute;left:20px;top:-6.5px;width:11px;height:11px;
+    background:var(--white);border-left:1.5px solid var(--ink);border-top:1.5px solid var(--ink);
+    transform:rotate(45deg);border-radius:2px 0 0 0;
+  }
+  #s0 .eyebrow{padding-top:6px;padding-bottom:0;font-size:9px}
   #s0 h1{font-size:clamp(20px,6.5vw,26px);line-height:1.24;margin:1px 0 0}
-  #s0 .form{margin-top:11px;padding:12px 14px 2px}
-  #s0 .row{margin-bottom:6px}
+  #s0 .form{margin-top:10px;padding:6px 14px 0}
+  #s0 .row{margin-bottom:5px}
   #s0 .nameinput{height:44px;padding:0 12px}
-  #s0 .fields{margin-bottom:9px}
+  #s0 .fields{margin-bottom:8px}
   #s0 .sel select{height:42px;font-size:15px;padding:0 24px 0 11px}
   #s0 .check{padding:6px 10px}
-  #s0 .hintline{margin:-5px 0 6px;font-size:10px;line-height:1.6}
-  #s0 .privacy{padding-top:6px;font-size:10px}
+  #s0 .hintline{margin:-4px 0 5px;font-size:10px;line-height:1.55}
+  #s0 .privacy{padding-top:3px;font-size:10px}
   #s0 .recent{margin:5px 0 0;gap:5px}
   #s0 .rec-body{padding:5px 2px 5px 9px}
   #s0 .rec-del{width:24px;height:24px;margin:0 1px 0 0}
@@ -860,8 +885,7 @@
 
   /* 짧은 화면(예: 390×664)에서도 첫 화면이 한 판에 담기도록 간격만 살짝 즐입니다 */
   @media (max-height:700px){
-    #s0 .intro{padding-top:2px}
-    #s0 .intro .m{width:52px;height:52px}
+    #s0 .hero .bubble{margin-top:-30px;font-size:11.2px}
     #s0 .eyebrow{padding-top:2px}
     #s0 .form{margin-top:8px;padding:10px 14px 1px}
     #s0 .nameinput{height:42px}
@@ -930,7 +954,9 @@
   .loading.on{opacity:1;pointer-events:auto}
   .loading[hidden]{display:none}
   .ld-wrap{width:100%;max-width:296px;padding:0 26px;text-align:center}
-  .ld-m{width:104px;height:104px;margin:0 auto 14px;box-shadow:none;border-radius:0;background-color:transparent;background-image:url("assets/sogeumdang/bell-sogeum.webp");background-size:contain;background-position:center;background-repeat:no-repeat;animation:ldHop 2.6s ease-in-out infinite}
+  /* 로딩 첫 그림 — 진지하게 사주를 풀이하는 소금이 (두 번째 일러스트, 카드처럼 모서리를 다듬음) */
+  .ld-m{display:block;width:186px;height:186px;margin:0 auto 16px;border-radius:19px;border:1.5px solid var(--ink);
+    background:none;object-fit:cover;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.07);animation:ldHop 3.4s ease-in-out infinite}
   .ld-title{font-family:var(--hand);font-size:15px;line-height:1.62;letter-spacing:-.005em;color:var(--ink)}
   .ld-sub{font-size:11px;line-height:1.75;color:var(--muted);margin-top:7px;min-height:3.3em}
   .ld-bar{
@@ -1092,10 +1118,14 @@ window.SOGEUMDANG_AI = Object.assign({
   <main>
     <!-- ============ STEP 0 · 이름·생년월일 ============ -->
     <section class="screen is-active" id="s0">
-      <div class="intro">
-        <span class="m mH"></span>
-        <div class="bubble">안녕하세요, <b>소금당</b>이에요 <svg class="paw-ic"><use href="#paw"/></svg><br>이름은 리포트에, 생년월일은 <b>사주</b>에만 쓸게요.</div>
-      </div>
+      <figure class="hero">
+        <div class="frame">
+          <img src="assets/sogeumdang/hero-sogeumi.webp" width="1024" height="795"
+               alt="사주와 타로를 보는 소금이 — 깡통모자를 눌러쓴 하얀 말티즈">
+          <span class="tag"><svg><use href="#sparkle"/></svg>오늘의 사주·타로 · 소금이</span>
+        </div>
+        <figcaption class="bubble">안녕하세요, <b>소금당</b>이에요 <svg class="paw-ic"><use href="#paw"/></svg><br>이름은 리포트에, 생년월일은 <b>사주</b>에만 쓸게요.</figcaption>
+      </figure>
 
       <div class="eyebrow" id="todayLine"></div>
       <h1>먼저, 두 가지만 알려 주세요.</h1>
@@ -1305,7 +1335,8 @@ window.SOGEUMDANG_AI = Object.assign({
 
 <div class="loading" id="loading" hidden aria-live="polite" aria-busy="true">
   <div class="ld-wrap">
-    <span class="m ld-m"></span>
+    <img class="m ld-m" src="assets/sogeumdang/loading-saju.webp" width="640" height="640"
+         alt="붓을 들어 사주를 풀이하는 소금이">
     <p class="ld-title" id="loadTitle">소금이가 열심히 일하는 중이에요</p>
     <p class="ld-sub" id="loadSub">사주 여덟 글자를 세우고 있어요</p>
     <div class="ld-bar">
@@ -7499,6 +7530,21 @@ function init(){
   paintName(); paintRecents();
   history.replaceState({step:'s0'}, '', '#s0');
   go('s0', true);
+
+  /* 주소에 #s0 이 남아 있으면 WebKit 이 load 뒤에 그 위치로 스크롤을 옮겨 상단 로고가 잘립니다.
+     첫 화면은 늘 맨 위에서 시작하도록, load 직후 잠깐 동안(사용자가 손대기 전까지만) 맨 위로 다시 올립니다. */
+  const keepStep0Top = () => {
+    if(curStep() === 's0' && location.hash === '#s0' && window.scrollY) window.scrollTo(0, 0);
+  };
+  let touchedByUser = false;
+  const markTouched = () => { touchedByUser = true; };
+  ['touchstart','pointerdown','wheel','keydown'].forEach(ev =>
+    window.addEventListener(ev, markTouched, {once:true, passive:true}));
+  const keepTopAfterLoad = () => { if(!touchedByUser) keepStep0Top(); };
+  window.addEventListener('load', keepTopAfterLoad, {once:true});
+  window.addEventListener('scroll', keepTopAfterLoad, {passive:true});
+  setTimeout(() => window.removeEventListener('scroll', keepTopAfterLoad), 1800);
+  setTimeout(keepTopAfterLoad, 120);
 
   /* 오늘 뽑은 기록이 있으면 곧바로 오늘 결과로 — 재방문자가 바로 유료 심화메뉴로 이어집니다 */
   const savedToday = Daily.read();
