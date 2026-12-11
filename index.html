@@ -5429,7 +5429,11 @@ function restoreDaily(saved){
   state.picked = cards;
   PENDING_DEEP = saved;                 /* 열 장·남은 덱도 그날 그대로 */
   /* 오늘 해금해 둔 유료 풀이는 다시 들어와도 그대로 — 아직 문장이 없으면 아래에서 이어 읽습니다 */
-  const ukSaved = saved.uk || {};
+  const ukSaved = Object.assign({}, saved.uk || {});
+  const paidNow = paidRead();        /* 결제 직후라 일일 기록의 잠금 상태가 아직 묵었을 수 있어 함께 봅니다 */
+  if(paidNow && paidNow.birth === birthSig() && paidNow.uk){
+    ['saju','tarot','compat','mind'].forEach(k=>{ if(paidNow.uk[k]) ukSaved[k] = true; });
+  }
   state.unlocked = {saju:!!ukSaved.saju, tarot:!!ukSaved.tarot, compat:!!ukSaved.compat, mind:!!ukSaved.mind};
   /* 그날 고른 타로 10장 질문과 속마음 기준도 같이 되살립니다 */
   if(saved.tt) state.tTheme = saved.tt;
@@ -5629,6 +5633,7 @@ function startRedraw(){
   state.deep = [];
   state.t10Shuffled = false;
   state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
+  paidSave();               /* 새로 뽑기 — 오늘 결제해 둔 기록도 함께 비웁니다 */
   if(curStep() === 's3'){
     history.replaceState({step:'s2'}, '', '#s2');
     go('s2', true);
@@ -6053,6 +6058,7 @@ function buildReport(){
   const againBtn = $('#againBtn');
   if(againBtn) againBtn.addEventListener('click', ()=>{
     state.unlocked = {saju:false, tarot:false, compat:false, mind:false};
+    paidSave();
     go('s1');
     toast('같은 주제로 새로 뽑거나, 다른 큰 주제를 골라 보세요');
   });
