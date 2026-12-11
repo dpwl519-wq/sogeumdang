@@ -594,16 +594,23 @@
   .leapchk[hidden]{display:none}
   .leapchk input{width:15px;height:15px;accent-color:#1C1C1C}
   .hintline{font-size:10px;color:#A9A49C;margin:-6px 0 12px;line-height:1.7}
-  /* STEP 0 — 한 화면에 담기게 살짝 조입니다 (다른 화면 간격은 그대로) */
-  #s0 .hintline{margin:-6px 0 8px}
-  #s0 .intro{padding-top:10px}
-  #s0 .eyebrow{padding-top:14px;padding-bottom:6px}
-  #s0 h1{margin:2px 0 6px}
-  #s0 .form{margin-top:8px;padding:14px 15px 4px}
-  #s0 .row{margin-bottom:7px}
-  #s0 .fields{margin-bottom:11px}
-  #s0 .privacy{padding-top:7px}
-  #s0 .recent{margin:8px 0 2px;gap:5px}
+  /* STEP 0 — 아이폰 한 화면에 담기게 조입니다 (다른 화면 간격은 그대로).
+     입력칸 44px · 선택칸 42px, 토글은 원래 크기(23~28px) 그대로 둬 터치에 무리가 없게 했습니다. */
+  #s0 .intro{padding-top:5px}
+  #s0 .intro .m{width:60px;height:60px}
+  #s0 .bubble{padding:9px 12px;line-height:1.55;border-radius:17px 15px 17px 5px}
+  #s0 .eyebrow{padding-top:5px;padding-bottom:1px;font-size:9px}
+  #s0 h1{font-size:clamp(20px,6.5vw,26px);line-height:1.24;margin:1px 0 0}
+  #s0 .form{margin-top:11px;padding:12px 14px 2px}
+  #s0 .row{margin-bottom:6px}
+  #s0 .nameinput{height:44px;padding:0 12px}
+  #s0 .fields{margin-bottom:9px}
+  #s0 .sel select{height:42px;font-size:15px;padding:0 24px 0 11px}
+  #s0 .seg button{padding:4px 10px}
+  #s0 .check{padding:5px 10px}
+  #s0 .hintline{margin:-5px 0 6px;font-size:10px;line-height:1.6}
+  #s0 .privacy{padding-top:7px;font-size:10px}
+  #s0 .recent{margin:5px 0 0;gap:5px}
   #s0 .rec-body{padding:5px 2px 5px 9px}
   #s0 .rec-del{width:24px;height:24px;margin:0 1px 0 0}
   .hintline b{color:var(--taupe-d);font-weight:400}
@@ -1046,18 +1053,17 @@ window.SOGEUMDANG_AI = Object.assign({
     <section class="screen is-active" id="s0">
       <div class="intro">
         <span class="m mH"></span>
-        <div class="bubble">안녕하세요, <b>소금당</b>이에요 <svg class="paw-ic"><use href="#paw"/></svg><br>이름과 생년월일을 알려주시면 사주부터 먼저 맞춰 둘게요.</div>
+        <div class="bubble">안녕하세요, <b>소금당</b>이에요 <svg class="paw-ic"><use href="#paw"/></svg><br>이름은 리포트에, 생년월일은 <b>사주</b>에만 쓸게요.</div>
       </div>
 
       <div class="eyebrow" id="todayLine"></div>
       <h1>먼저, 두 가지만 알려 주세요.</h1>
-      <p class="sub one">이름은 리포트에, 생년월일은 <b>사주</b>에만 써요.</p>
 
       <div class="form">
         <div class="row">
           <span class="flabel">이름 또는 닉네임</span>
         </div>
-        <div style="margin-bottom:11px">
+        <div style="margin-bottom:9px">
           <input class="nameinput" id="userName" type="text" maxlength="12"
                  placeholder="이름 또는 닉네임 (비우면 김소금)" autocomplete="nickname" enterkeyhint="done">
         </div>
@@ -1084,12 +1090,12 @@ window.SOGEUMDANG_AI = Object.assign({
         <div class="fields">
           <div class="sel w-t"><select id="thour" aria-label="태어난 시간"></select></div>
         </div>
-        <p class="hintline">시간을 몰라도 괜찮아요 · 시주 없이 세 기둥으로 읽어요.<br>12시진 단위로 고르고, 밤 11시대생은 날짜를 다음 날로 넣어 주세요.</p>
+        <p class="hintline">시간을 몰라도 괜찮아요 · 밤 11시대생은 날짜를 다음 날로 넣어 주세요.</p>
       </div>
 
       <div class="privacy">
         <svg><use href="#shield"/></svg>
-        <span>입력한 정보는 기기에만 저장되며 서버로 전송되지 않아요.<br>사주·타로는 오락·참고용으로만 즐겨 주세요.</span>
+        <span>입력한 정보는 기기에만 저장 · 사주·타로는 오락·참고용</span>
       </div>
 
       <!-- 최근에 넣었던 이름·생년월일 — 누르면 그대로 다시 채워집니다 (이 기기에만 저장) -->
@@ -7389,9 +7395,9 @@ function syncDisclaimerPad(){
   const rep = $('#report');
   if(rep) rep.style.paddingBottom = (d && document.body.classList.contains('on-s3')) ? Math.round(d.offsetHeight + 10) + 'px' : '';
   /* STEP 0은 하단 공통 푸터를 숨긴 대신(#s0 안의 개인정보·오락 안내와 최근 입력 칩이 마지막),
-     화면 끝에 독 높이만큼 여백을 둬 마지막 줄이 '다음' 버튼 뒤로 가리지 않게 합니다 */
+     화면 끝에 독 높이만큼 여백을 둬 마지막 줄이 '다음' 버튼 뒤로 가리지 않게 합니다(첫 화면은 한 화면에 담기게 6px) */
   const s0 = $('#s0');
-  if(s0) s0.style.paddingBottom = (d && document.body.classList.contains('on-s0')) ? Math.round(d.offsetHeight + 16) + 'px' : '';
+  if(s0) s0.style.paddingBottom = (d && document.body.classList.contains('on-s0')) ? Math.round(d.offsetHeight + 6) + 'px' : '';
   const f = document.querySelector('footer.disclaimer'); if(!f) return;
   f.style.paddingBottom = d ? Math.round(d.offsetHeight + 8) + 'px' : '';
 }
