@@ -1898,6 +1898,32 @@ function dwTable(dw){
 }
 function elKrOf(el){ return EL_KR[el] || el; }
 
+/* 시안·프리뷰용 오늘의 사주 — 서버 없이 오늘 일진만 계산해 채운다 */
+const DEMO_DAY_SAY = {
+  same:'오늘은 내 기운이 두 번 겹치는 날이에요. 혼자 밀어붙이면 잘 풀리지만, 말이 앞서면 다툼이 됩니다.',
+  out:'오늘은 내가 쓰는 기운이 들어와요. 만들어 내고 보여 주는 일에 손이 잘 붙는 날입니다.',
+  in:'오늘은 나를 채우는 기운이 들어와요. 배우고 정리하는 쪽이 잘 풀립니다.',
+  give:'오늘은 내가 다스리는 기운이 들어와요. 새로 벌이기보다 미뤄 둔 것을 끝내는 쪽이 잘 풀립니다.',
+  press:'오늘은 나를 누르는 기운이 들어와요. 속도를 줄이고 확인하는 쪽이 안전합니다.'
+};
+function demoToday(elDay){
+  const t = new Date(Date.now() + 9*3600*1000);
+  const Y = t.getUTCFullYear(), Mo = t.getUTCMonth()+1, D = t.getUTCDate();
+  const jj = jdn(Y, Mo, D), gi = ((jj + 49) % 60 + 60) % 60, s = gi % 10, b = gi % 12;
+  const rel = elRel(elDay, GAN_EL[s]);
+  const fb = { same:70, out:74, in:78, give:64, press:60 };
+  const wd = '일월화수목금토'[new Date(Date.UTC(Y, Mo-1, D)).getUTCDay()];
+  const p2 = n => String(n).padStart(2,'0');
+  return {
+    stamp: '오늘 ' + Mo + '.' + D,
+    date: Y + '.' + p2(Mo) + '.' + p2(D) + ' ' + wd + ' · ' + GAN[s] + ZHI[b] + '(' + GAN_KR[s] + ZHI_KR[b] + ')일',
+    sub: GAN_KR[s] + ZHI_KR[b] + '일 · ' + (rel === 'give' ? '정리하는 날' : rel === 'in' ? '채우는 날' : rel === 'out' ? '펼치는 날' : rel === 'press' ? '버티는 날' : '중심 잡는 날'),
+    flow: fb[rel] || 68,
+    line: DEMO_DAY_SAY[rel],
+    rel
+  };
+}
+
 function renderReport(){
   const M = manse(state.y, state.m, state.d, state.noTime ? null : state.hour);
   const dayEl = GAN_EL[M.day.s];
@@ -1911,6 +1937,7 @@ function renderReport(){
   const empties = emptyTen(tc.c);
   const dw = daewoonClient(M, state.gender || 'f', new Date().getFullYear());
   const ganKr = GAN_KR[M.day.s];
+  const today = demoToday(dayEl);
 
   /* 시안·프리뷰용 기본 해설 (실제 모드에서는 AI 문장으로 바뀐다) */
   const summaryStatic = '일간 ' + GAN[M.day.s] + '(' + ganKr + ')에 ' + EL_KR[over] + '이 ' + M.count[over] + '개인 사주입니다.<br><u>2027년은 ' + SUMM_TAIL[d27] + '입니다.</u>';
@@ -2113,18 +2140,18 @@ function renderReport(){
   '<div class="sec">'+
     '<div class="sechead"><span class="st"><span class="no">9</span>첫 결제 회원 혜택</span><span class="sm">매일 0원</span></div>'+
     '<div class="benefit">'+
-      '<div class="bh"><span class="chip">첫 결제</span><span class="bt2">매일 0원으로 열려요</span><span class="today">오늘 12.14</span></div>'+
+      '<div class="bh"><span class="chip">첫 결제</span><span class="bt2">매일 0원으로 열려요</span><span class="today" id="todayStamp">'+today.stamp+'</span></div>'+
       '<p class="bs">한 번 결제하면, 그 계정으로 <b>오늘의 사주</b>와 <b>오늘의 타로</b>가 매일 열려요. 안 내는 사람에게는 열리지 않아요.</p>'+
 
       '<div class="acc" id="accSaju">'+
         '<button class="acc-h" data-acc="accSaju" aria-expanded="false">'+
           '<span class="ico"><img src="assets/sogeumdang/loading-saju.webp" alt=""></span>'+
-          '<span class="tx"><span class="t1">오늘의 사주</span><span class="t2" id="dailySajuSub">임술일 · 정리하는 날</span></span>'+
+          '<span class="tx"><span class="t1">오늘의 사주</span><span class="t2" id="dailySajuSub">'+today.sub+'</span></span>'+
           '<span class="free">0원</span><span class="cv"></span>'+
         '</button>'+
         '<div class="acc-b"><div class="acc-in">'+
-          '<div class="todayline"><b id="dailyDate">2026.12.14 월 · 壬戌(임술)일</b><span id="dailyFlow">흐름 68°</span></div>'+
-          '<p class="tline" id="dailyLine">오늘은 <b>내가 다스리는 기운</b>이 들어와요. 새로 벌이기보다 미뤄 둔 것을 끝내는 쪽이 잘 풀립니다.</p>'+
+          '<div class="todayline"><b id="dailyDate">'+today.date+'</b><span id="dailyFlow">흐름 '+today.flow+'°</span></div>'+
+          '<p class="tline" id="dailyLine">'+today.line+'</p>'+
           '<div class="tpoints">'+
             '<div class="tp"><span>행운 포인트</span><em id="dailyLucky">오전 11시 전, 미뤄 둔 연락 하나</em></div>'+
             '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem">베이지색 소품, 따뜻한 차 한 잔</em></div>'+
