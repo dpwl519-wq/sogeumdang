@@ -274,6 +274,11 @@
   .temp .bar{flex:1;height:6px;border-radius:99px;background:#F0EDE7;overflow:hidden}
   .temp .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--taupe),var(--peach))}
   .temp .val{flex:none;font-family:var(--hand);font-size:17px;font-weight:700}
+  /* 흐름 온도 5단계 */
+  .temp5{display:flex;gap:5px;margin-top:8px}
+  .temp5 span{flex:1;text-align:center;font-size:11px;line-height:1.3;padding:5px 2px;border-radius:8px;
+              background:#F4F1EC;color:#8A837B;letter-spacing:-.01em;border:1px solid transparent}
+  .temp5 span.on{background:#FDF6F0;color:var(--ink);font-weight:700;border-color:var(--peach)}
   .kw{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}
   .kw span{font-size:13px;color:var(--ink);background:var(--peach-l);border:1.1px solid var(--peach);border-radius:99px;padding:3px 10px}
   .y27body{margin-top:9px;font-size:15px;line-height:1.5;color:var(--ink2)}
@@ -554,6 +559,8 @@
   .lab3 .lc b i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--peach)}
   .lab3 .lc .one{display:block;margin-top:4px;font-size:13.5px;color:var(--taupe-d);letter-spacing:.01em;font-weight:700}
   .lab3 .lc p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink2)}
+  .lab3 .lc .tip{display:block;margin-top:6px;padding-top:6px;border-top:1px dotted #E3DCD2;
+                 font-size:13px;line-height:1.45;color:var(--taupe-d)}
 
   .dw{margin-top:11px;display:flex;flex-direction:column;gap:0;border-top:1px dashed #E3DCD2}
   .dw .dr{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dotted #EFEBE5;font-size:14px;line-height:1.45;color:var(--ink2)}
@@ -716,55 +723,55 @@
       <p class="sub">기본 리포트에 담기지 않은 것들만 모았어요.</p>
 
       <div class="menu-list" id="menuList">
-        <button class="mcard" data-item="다른 날짜 운세">
+        <button class="mcard" data-item="그날, 나한테 무슨 일이?">
           <span class="ico"><img src="assets/sogeumdang/bell-sogeum.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">01</span>다른 날짜 운세</span>
+            <span class="t1"><span class="nn">01</span>그날, 나한테 무슨 일이?</span>
             <span class="t2">소개팅·면접·이사, 그날만 콕 집어서</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard" data-item="심화 타로 10장">
+        <button class="mcard" data-item="지금 내 고민, 10장으로 끝장내기">
           <span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">02</span>심화 타로 10장</span>
+            <span class="t1"><span class="nn">02</span>지금 내 고민, 10장으로 끝장내기</span>
             <span class="t2">78장 중 열 장 · 연애·직장·금전·이직</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard" data-item="속마음 타로 10장">
+        <button class="mcard" data-item="그 사람, 나한테 진심일까?">
           <span class="ico"><img src="assets/sogeumdang/mind.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">03</span>속마음 타로 10장</span>
+            <span class="t1"><span class="nn">03</span>그 사람, 나한테 진심일까?</span>
             <span class="t2">그 사람이 나를 어떻게 보는지</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard" data-item="대운 보기">
+        <button class="mcard" data-item="내 인생 황금기는 언제 올까?">
           <span class="ico"><img src="assets/sogeumdang/saju.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">04</span>내 사주 대운 보기</span>
+            <span class="t1"><span class="nn">04</span>내 인생 황금기는 언제 올까?</span>
             <span class="t2">10년 단위로, 언제가 내 때인지</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard" data-item="2027 세운 월별">
+        <button class="mcard" data-item="2027 돈·연애 터지는 달은?">
           <span class="ico"><img src="assets/sogeumdang/newyear.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">05</span>2027 세운 월별 세부</span>
+            <span class="t1"><span class="nn">05</span>2027 돈·연애 터지는 달은?</span>
             <span class="t2">1월부터 12월까지 달마다</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard" data-item="둘이 보는 궁합">
+        <button class="mcard" data-item="우리 둘, 계속 만나도 될까?">
           <span class="ico"><img src="assets/sogeumdang/compat.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">06</span>둘이 보는 궁합</span>
+            <span class="t1"><span class="nn">06</span>우리 둘, 계속 만나도 될까?</span>
             <span class="t2">두 사람 사주로 보는 사이</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
@@ -918,6 +925,9 @@
    ========================================================= */
 window.SGD_CONFIG = Object.assign({
   DEMO_MODE: true,
+  /* PAY_BYPASS: true → 페이앱을 부르지 않고 바로 리포트를 연다(무료 테스트 모드).
+     페이앱 키를 넣고 실제 결제로 돌릴 때는 false 로 바꾸면 그대로 유료 결제가 된다. */
+  PAY_BYPASS: true,
   SUPABASE_URL: 'https://pyelrhjhsvltayheqgbj.supabase.co',
   SUPABASE_KEY: 'sb_publishable_vCXWj93Xtgs5POQB1hMSoA_GIy1smbp',
   FUNCTIONS_URL: 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1',
@@ -1042,89 +1052,132 @@ function elRel(a, b){
 }
 const REL_WORD = {same:'같은 기운', out:'내가 쓰는 기운', in:'나를 채우는 기운', give:'내가 다스리는 기운', press:'나를 누르는 기운'};
 const EL_OVER = {
-  木:'나무가 많은 사주예요. 밀고 나가는 힘은 좋지만, 휘어지지 않아 부딪히는 자리가 생깁니다.',
-  火:'불이 많은 사주예요. 빠르게 달아오르는 대신, 식는 속도도 빠릅니다.',
-  土:'흙이 많은 사주예요. 중심이 단단한 대신, 결정이 늦어 기회를 놓치기 쉽습니다.',
-  金:'쇠가 많은 사주예요. 기준이 또렷한 대신, 그 기준이 사람을 밀어내기도 합니다.',
-  水:'물이 많은 사주예요. 흐르는 대로 잘 가는 대신, 방향을 정하는 데 시간이 걸립니다.'
+  木:'나무가 많은 사주예요. 밀고 나가는 힘은 좋은데, 휘어지지 않아 부딪히는 자리가 생겨요.',
+  火:'불이 많은 사주예요. 빠르게 달아오르는 대신 식는 속도도 빨라요.',
+  土:'흙이 많은 사주예요. 중심이 단단한 대신 결정이 늦어 기회를 놓치기 쉬워요.',
+  金:'쇠가 많은 사주예요. 기준이 또렷한 대신 그 기준이 사람을 밀어내기도 해요.',
+  水:'물이 많은 사주예요. 흐르는 대로 잘 가는 대신 방향을 정하는 데 시간이 걸려요.'
 };
 const EL_NONE = {
   木:'나무가 비어 있어요. 시작하는 힘이 약하니, 첫 걸음을 남에게 미루지 마세요.',
   火:'불이 비어 있어요. 표현이 아쉬울 수 있으니, 마음은 말로 한 번 더 꺼내세요.',
-  土:'흙이 비어 있어요. 중심을 잡아 줄 루틴 하나를 정해 두면 흔들림이 줄어요.',
+  土:'흙이 비어 있어요. 중심을 잡아 줄 루틴 하나만 정해 두면 흔들림이 줄어요.',
   金:'쇠가 비어 있어요. 기준이 흐려지기 쉬우니, 결정 전에 조건을 적어 두세요.',
   水:'물이 비어 있어요. 유연함이 아쉬울 수 있으니, 계획에 여백을 남겨 두세요.'
 };
 const GAN_AN = {甲:'큰 나무', 乙:'풀', 丙:'해', 丁:'촛불', 戊:'큰 산', 己:'흙', 庚:'쇠', 辛:'보석', 壬:'큰 물', 癸:'이슬'};
 /* 기질 문장 — 열 간(10종)을 각각 다르게 */
 const GAN_TRAIT = {
-  甲:'곧게 자라는 큰 나무입니다. 시작이 빠르고 한번 정하면 물러서지 않아요.',
-  乙:'풑처럼 휘어도 꾶이지 않습니다. 사람 사이를 부드럽게 잇는 자리에 강해요.',
-  丙:'해처럼 밝고 먼저 나섭니다. 분위기를 만드는 자리에서 값이 납니다.',
-  丁:'촛불처럼 한곳을 밝힙니다. 좁지만 깊게 파고드는 쪽이 맞아요.',
-  戊:'큰 산처럼 쉽게 움직이지 않습니다. 한번 앉으면 그 자리를 지킵니다.',
-  己:'겉은 부드럽고 속은 계산이 빠릅니다. 말보다 결과로 보여 주는 쪽이에요.',
-  庚:'쇠처럼 결단이 빠릅니다. 자르고 정리하는 자리에서 강해요.',
-  辛:'보석처럼 결이 고운 사주입니다. 디테일과 막음에서 값을 냅니다.',
-  壬:'큰 물처럼 넓게 흘러갑니다. 판을 크게 보는 자리에서 강해요.',
-  癸:'이슬처럼 스며듭니다. 말없이 챙기는 자리에서 신뢰를 얻어요.'
+  甲:'곧게 자라는 큰 나무의 결이에요. 시작이 빠르고 한번 정하면 물러서지 않거든요.',
+  乙:'풀처럼 휘어도 꺾이지 않는 결이에요. 사람 사이를 부드럽게 잇는 자리에서 강해요.',
+  丙:'해처럼 밝고 먼저 나서는 결이에요. 분위기를 만드는 자리에서 값이 나요.',
+  丁:'촛불처럼 한곳을 밝히는 결이에요. 좁지만 깊게 파고드는 쪽이 맞아요.',
+  戊:'큰 산처럼 쉽게 움직이지 않는 결이에요. 한번 앉으면 그 자리를 지켜요.',
+  己:'겉은 부드럽고 속은 계산이 빠른 결이에요. 말보다 결과로 보여 주는 쪽이에요.',
+  庚:'쇠처럼 결단이 빠른 결이에요. 자르고 정리하는 자리에서 강해요.',
+  辛:'보석처럼 결이 고운 사주예요. 디테일과 마감에서 값을 내요.',
+  壬:'큰 물처럼 넓게 흘러가는 결이에요. 판을 크게 보는 자리에서 강해요.',
+  癸:'이슬처럼 스며드는 결이에요. 말없이 챙기는 자리에서 신뢰를 얻어요.'
 };
 
 /* 2027 세운 — 천간 丁(火)과 일간의 관계 5종 × 네 영역 = 20문장 */
+/* 2027 세운 — 천간 丁(火)과 일간의 관계 5종 × 네 영역. 한 칸에 결론 1 + 본문 3 + 행동 팁 1 */
 const SY_2027 = {
   work: {
-    in:  { one:'배운 것이 값이 되는 해', text:'배운 것이 값이 되는 해입니다. 새로 배우기보다 익힌 것을 제자리에 쓰는 쪽이 이깁니다. 상반기에 하던 일 하나를 매둑지어 두면 하반기가 훨씬 가벼워져요.' },
-    same:{ one:'내 방식이 그대로 통하는 해', text:'내 방식이 그대로 통하는 해입니다. 다만 혼자 다 하려는 마음이 일을 키우니 맡길 일 하나를 정해 두세요. 내가 비운 자리만큼 다음 자리가 들어옵니다.' },
-    out: { one:'만든 것을 밖으로 내놓는 해', text:'내가 만든 것을 밖으로 내놓는 해입니다. 말보다 결과물 하나를 먼저 꺼내세요. 이름을 걸고 발표할 일이 있다면 상반기로 당기는 편이 낫습니다.' },
-    give:{ one:'내가 기준을 쥐는 해', text:'내가 기준을 쥐는 해입니다. 정리하고 정산할 일이 잘 풀리니 미뤄 둔 것을 끝내세요. 대신 사람을 재단하는 말은 줄이는 게 좋아요.' },
-    press:{ one:'위에서 누르는 기운이 있는 해', text:'위에서 누르는 기운이 있는 해입니다. 규칙을 다투기보다 요령을 먼저 익히세요. 버티는 시간이 곱 실적이 되는 해라 중간에 관두면 손해입니다.' }
+    in:  { one:'배운 것이 값이 되는 해', text:'2027년 직장운은 배운 것이 값이 되는 쪽으로 기울어요. 새로 배우기보다 익힌 것을 제자리에 쓰는 해거든요. 상반기에 하던 일 하나를 매듭지어 두면 하반기가 훨씬 가벼워져요.', tip:'새 자격증을 또 시작하지 말고, 이미 아는 걸 정리해 한 번 발표해 보세요.' },
+    same:{ one:'내 방식이 그대로 통하는 해', text:'내 방식이 그대로 통하는 해예요. 회의에서 내 말이 예전보다 잘 먹히거든요. 다만 혼자 다 하려는 마음이 일을 키워요.', tip:'맡길 일 하나를 이번 주에 정해 넘기세요. 비운 자리만큼 다음 자리가 들어와요.' },
+    out: { one:'만든 것을 밖으로 내놓는 해', text:'내가 만든 것을 밖으로 내놓는 해예요. 준비만 하던 것에 이름을 붙여 꺼내면 값이 붙거든요. 발표나 지원이 있다면 상반기로 당기는 편이 유리해요.', tip:'완성 90%에서 한 번 내놓으세요. 나머지는 반응 보고 고치면 돼요.' },
+    give:{ one:'내가 기준을 쥐는 해', text:'내가 기준을 쥐는 해예요. 정리하고 정산하는 일이 잘 풀리거든요. 미뤄 둔 보고와 정산을 이때 끝내 두세요.', tip:'사람을 재단하는 말은 한 번만 참으세요. 기준은 문서로, 평가는 말로 하지 마세요.' },
+    press:{ one:'위에서 누르는 기운이 있는 해', text:'위에서 누르는 기운이 있는 해예요. 규칙이 갑자기 바뀌거나 보고선이 늘 수 있어요. 버티는 시간이 그대로 실적이 되는 해거든요.', tip:'규칙을 정면으로 다투지 말고 요령부터 익히세요. 중간에 관두면 쌓은 것도 같이 사라져요.' }
   },
   love: {
-    in:  { one:'사람에게 쓴 시간이 남는 해', text:'사람에게 쓴 시간이 그대로 남는 해입니다. 소개와 모임에서 인연이 붙으니 다가오는 사람은 한 번은 만나 보세요. 다만 급히 정하려는 마음은 한 박자 늦추세요.' },
-    same:{ one:'내 마음이 먼저 앞서는 해', text:'내 마음이 먼저 앞서는 해입니다. 좋아하는 마음을 한 박자 늦춰 보여 주세요. 같은 사람과 반복되는 다툼은 화제를 바꾸는 쪽이 낫습니다.' },
-    out: { one:'표현이 밖으로 나가는 해', text:'표현이 밖으로 나가는 해입니다. 말로 꺼낸 것이 그대로 이어지니 마음에 있는 것을 한 번은 소리 내 보세요. 대신 말이 앞서면 관계가 빠리 달아오릅니다.' },
-    give:{ one:'내가 고르는 자리에 서는 해', text:'내가 고르는 자리에 서는 해입니다. 조건을 적어 두면 흔들리지 않아요. 사람이 많아지는 해라 판단이 흐려질 수 있으니 결정은 하루 미루고 보세요.' },
-    press:{ one:'마음이 눌리는 자리가 생기는 해', text:'마음이 눌리는 자리가 생기는 해입니다. 급하게 정하지 말고 지켜보세요. 억지로 맞추는 관계는 이 해에 특히 오래 못 갑니다.' }
+    in:  { one:'사람에게 쓴 시간이 남는 해', text:'2027년 연애운은 사람에게 쓴 시간이 그대로 남는 쪽이에요. 소개와 모임에서 인연이 붙거든요. 다만 급히 정하려는 마음이 먼저 나오면 상대가 물러나요.', tip:'다가오는 사람은 한 번은 만나 보되, 확정은 세 번째 만남 뒤로 미루세요.' },
+    same:{ one:'내 마음이 먼저 앞서는 해', text:'내 마음이 먼저 앞서는 해예요. 좋아하는 마음이 티가 나서 시작은 빠르거든요. 그런데 같은 다툼이 반복되면 관계가 그 자리에서 멈춰요.', tip:'좋아한다는 말은 하루 뒤에, 서운한 말은 그 자리에서 한 문장만 하세요.' },
+    out: { one:'표현이 밖으로 나가는 해', text:'표현이 밖으로 나가는 해예요. 말로 꺼낸 것이 그대로 이어지거든요. 마음에 담아 둔 것을 한 번은 소리 내 보세요.', tip:'말이 앞서면 관계가 금방 달아올라요. 결론만 말하고 이유는 다음에 꺼내세요.' },
+    give:{ one:'내가 고르는 자리에 서는 해', text:'내가 고르는 자리에 서는 해예요. 조건을 적어 두면 흔들리지 않거든요. 사람이 많아지는 해라 눈이 더 흐려질 수 있어요.', tip:'조건 세 개만 적어 두고, 결정은 하루 미루고 보세요.' },
+    press:{ one:'마음이 눌리는 자리가 생기는 해', text:'마음이 눌리는 자리가 생기는 해예요. 상대의 사정이 내 속도보다 느릴 수 있거든요. 억지로 맞추는 관계는 이 해에 특히 오래 못 가요.', tip:'급하게 정하지 말고 두 달만 지켜보세요. 그사이의 태도가 그 사람의 답이에요.' }
   },
   money: {
-    in:  { one:'쓴 돈이 돌아오는 해', text:'사람과 배움에 쓴 돈이 돌아오는 해입니다. 다만 기대수익은 먼저 계산하고 들어가세요. 들어온 만큼 남기는 규칙 하나를 정해 두면 좋습니다.' },
-    same:{ one:'들어온 만큼 나가는 해', text:'들어온 만큼 나가는 해입니다. 떼어 두는 장치를 먼저 만드세요. 통장을 하나 더 만드는 것만으로도 남는 돈이 달라집니다.' },
-    out: { one:'버는 문이 열리는 해', text:'버는 문이 열리는 해입니다. 다만 벌인 만큼 지출도 커지니 비율을 정해 두세요. 새로 시작하는 일에는 초기 비용이 붙습니다.' },
-    give:{ one:'내가 관리하는 돈이 늘어나는 해', text:'내가 관리하는 돈이 늘어나는 해입니다. 정산과 정리가 이득이 됩니다. 남의 돈이 오가는 자리에는 보증을 서지 마세요.' },
-    press:{ one:'큰돈 결정은 미루는 해', text:'큰돈 결정은 미루는 게 좋습니다. 지출은 고정비부터 줄이세요. 이 해에 산 물건은 오래 쓰게 되니 하나를 제대로 고르는 편이 낫습니다.' }
+    in:  { one:'쓴 돈이 돌아오는 해', text:'2027년 재물운은 사람과 배움에 쓴 돈이 돌아오는 쪽이에요. 다만 기대수익은 늘 먼저 계산해야 하거든요. 들어온 만큼 남기는 규칙 하나를 정해 두면 좋아요.', tip:'새로 시작하는 일엔 초기 비용을 따로 적고, 그 돈은 잃어도 된다고 정하고 들어가세요.' },
+    same:{ one:'들어온 만큼 나가는 해', text:'들어온 만큼 나가는 해예요. 벌이가 늘면 지출도 같이 늘거든요. 그래서 남는 게 없다고 느끼기 쉬워요.', tip:'월급날 통장을 하나 더 만들어 10%를 먼저 옮기세요. 남는 돈을 세는 방식은 안 통해요.' },
+    out: { one:'버는 문이 열리는 해', text:'버는 문이 열리는 해예요. 부업이나 새 일이 실제 수입으로 이어지거든요. 다만 벌인 만큼 지출도 커져요.', tip:'수입이 늘면 지출 비율을 먼저 정해 두세요. 늘어난 돈부터 쓰면 남는 게 없어요.' },
+    give:{ one:'내가 관리하는 돈이 늘어나는 해', text:'내가 관리하는 돈이 늘어나는 해예요. 정산과 정리가 곧 이득이 되거든요. 남의 돈이 오가는 자리도 생겨요.', tip:'보증과 공동 지출은 이 해에 특히 조심하세요. 대신 내 고정비를 정리하면 효과가 커요.' },
+    press:{ one:'큰돈 결정은 미루는 해', text:'큰돈 결정은 미루는 해예요. 지출은 고정비부터 줄이는 쪽이 빨리 효과가 나거든요. 이 해에 산 물건은 오래 쓰게 돼요.', tip:'큰 지출은 3일 뒤에도 하고 싶으면 하세요. 그때도 원하면 진짜 필요한 거예요.' }
   },
   health: {
-    in:  { one:'큰 파도는 없고 얭은 쪽이 먼저 피곤', text:'큰 파도는 없지만 얭은 기운 쪽이 먼저 피곤으로 나타납니다. 앉아 있는 시간을 줄이는 것부터 시작하세요.' },
-    same:{ one:'기운이 두꺼워지는 해', text:'기운이 두꺼워지는 해입니다. 다만 버티는 방식이 몸에 쌓이니 쉬는 시간을 정해 두세요.' },
-    out: { one:'에너지를 밖으로 쓰는 해', text:'에너지를 밖으로 쓰는 해입니다. 쓰고 나서 회복하는 시간을 꼭 넣으세요. 일정 사이에 번 시간을 미리 비워 두면 훨씬 편합니다.' },
-    give:{ one:'몸을 다스리는 해', text:'몸을 다스리는 해입니다. 식사와 잠의 시간을 먼저 고정하세요. 미뤄 둔 검진이 있다면 이 해에 받아 두면 좋습니다.' },
-    press:{ one:'몸이 먼저 신호를 보내는 해', text:'몸이 먼저 신호를 보내는 해입니다. 잠을 줄이는 선택은 피하세요. 어깨와 목의 긴장이 굳기 전에 풀어 두면 낫습니다.' }
+    in:  { one:'큰 파도는 없고 얇은 쪽이 먼저 피곤', text:'큰 파도는 없는데 얇은 기운 쪽이 먼저 피곤으로 나타나요. 앉아 있는 시간이 길면 그게 그대로 굳거든요. 잠은 시간보다 규칙이 중요해요.', tip:'한 시간에 한 번 일어나 세 번 숨을 길게 쉬세요. 운동은 그다음에 붙이면 돼요.' },
+    same:{ one:'기운이 두꺼워지는 해', text:'기운이 두꺼워지는 해예요. 아픈 데는 없는데 버티는 방식이 몸에 쌓이거든요. 그래서 어느 날 갑자기 피곤이 몰려와요.', tip:'쉬는 시간을 일정에 먼저 넣으세요. 비워 두면 안 쉬고, 적어 두면 쉬어요.' },
+    out: { one:'에너지를 밖으로 쓰는 해', text:'에너지를 밖으로 쓰는 해예요. 일도 사람도 늘어나서 쓰는 양이 많거든요. 회복 시간을 안 넣으면 다음 주에 그대로 청구서가 와요.', tip:'약속 사이에 두 시간씩 빈칸을 두세요. 그 빈칸이 이 해의 체력이에요.' },
+    give:{ one:'몸을 다스리는 해', text:'몸을 다스리는 해예요. 식사와 잠의 시간을 고정하면 컨디션이 바로 잡히거든요. 미뤄 둔 검진을 하기에도 좋은 해예요.', tip:'이번 달 안에 검진 하나만 예약하세요. 미루면 내년으로 넘어가요.' },
+    press:{ one:'몸이 먼저 신호를 보내는 해', text:'몸이 먼저 신호를 보내는 해예요. 잠을 줄이는 선택이 제일 먼저 문제가 되거든요. 어깨와 목의 긴장이 굳기 전에 풀어야 해요.', tip:'잠은 30분만 더 자도 달라요. 밤 12시 전에 눕는 것부터 시작하세요.' }
   }
 };
 const TEMP2027 = { same:70, out:74, in:78, give:64, press:60 };
+/* 흐름 온도 5단계 — 1 버티기 · 2 정리 · 3 균형 · 4 확장 · 5 정점 */
+const TEMP_STEP = ['버티기','정리','균형','확장','정점'];
+function tempStep(v){
+  if(v >= 76) return 5;
+  if(v >= 70) return 4;
+  if(v >= 66) return 3;
+  if(v >= 62) return 2;
+  return 1;
+}
 const KW2027 = {
   same:['중심','나','반복'], out:['표현','결과','확장'], in:['채움','배움','자리'],
   give:['정리','기준','정산'], press:['요령','버팀','회복']
 };
 const SY_BODY = {
-  same:'내 힘이 한 번 더 두꺼워지는 해입니다. 이미 벌인 일이 그대로 커지니, 지킬 것과 접을 것을 먼저 나눠 두세요.',
-  out:'안에 있던 것을 밖으로 꺼내는 해입니다. 보여 주고 증명하는 쪽으로 힘이 붙으니, 준비된 것을 미루지 마세요.',
-  in:'밖으로 벌이기보다 안을 채우는 해입니다. 배운 것과 사람에게 쓴 시간이 값이 되니, 벌여 둔 일을 다져 남기는 쪽으로 힘이 붙습니다.',
-  give:'내가 다스리는 것을 정리하는 해입니다. 버는 힘보다 남기는 힘이 붙으니, 흩어진 돈과 일을 한곳에 모으세요.',
-  press:'나를 누르는 기운이 들어오는 해입니다. 속도를 줄이는 대신 자리를 단단히 잡는 쪽으로 힘이 붙습니다.'
+  same:'내 힘이 한 번 더 두꺼워지는 해예요. 이미 벌인 일이 그대로 커지니, 지킬 것과 접을 것을 먼저 나눠 두세요.',
+  out:'안에 있던 것을 밖으로 꺼내는 해예요. 보여 주고 증명하는 쪽으로 힘이 붙으니, 준비된 것을 미루지 마세요.',
+  in:'밖으로 벌이기보다 안을 채우는 해예요. 배운 것과 사람에게 쓴 시간이 값이 되니, 벌여 둔 일을 다져 남기는 쪽으로 힘이 붙어요.',
+  give:'내가 다스리는 것을 정리하는 해예요. 버는 힘보다 남기는 힘이 붙으니, 흩어진 돈과 일을 한곳에 모으세요.',
+  press:'나를 누르는 기운이 들어오는 해예요. 속도를 줄이는 대신 자리를 단단히 잡는 쪽으로 힘이 붙어요.'
 };
 const WEI_TAIL = {
-  same:'중심이 함께 두꺼워집니다', out:'표현할 곳이 하나 더 생깁니다', in:'채워지는 자리가 한 번 더 붙습니다',
-  give:'정리할 일이 함께 늘어납니다', press:'버텨야 할 자리가 하나 늘어납니다'
+  same:'중심이 함께 두꺼워져요', out:'표현할 곳이 하나 더 생겨요', in:'채워지는 자리가 한 번 더 붙어요',
+  give:'정리할 일이 함께 늘어나요', press:'버텨야 할 자리가 하나 늘어나요'
 };
 
-/* 얭은 오행이 몸에서 나타나는 곳 — 오행 5종 */
+/* ① 겉모습 vs 진짜 속마음 — 일간 오행 5종 × 4문장 (결론 → 덫 → 대처) */
+const SAY_APPEAR = {
+  木:'겉으로는 추진력 있어 보이는데, 속은 생각이 훨씬 많아요. 먼저 나서 놓고 혼자 되감으며 후회하는 편이거든요. 사람들 앞에서 "괜찮아요"를 먼저 말하는 습관이 진짜 속마음을 가려요. 결정을 미룰 때는 "이번 주 안에 답한다"처럼 기한을 붙여 두세요.',
+  火:'겉으로는 화통하고 시원해 보이는데, 속은 생각보다 여린 편이에요. 감정이 빨리 올라오는 만큼 상처도 빨리 남거든요. 그래서 웃고 넘긴 말을 밤에 혼자 곱씹어요. 화가 났을 때는 한 문장만 말하고, 정리는 다음 날 아침에 하세요.',
+  土:'겉으로는 무던하고 잘 버티는 것 같은데, 속은 계산이 아주 빨라요. 손해를 싫어하면서도 티를 안 내서 주변이 모르거든요. "됐어요"라고 넘긴 일이 쌓이면 어느 날 갑자기 선을 그어요. 그 전에 싫은 것을 한 번은 말로 꺼내세요.',
+  金:'겉으로는 차분하고 기준이 또렷해 보이는데, 속은 남의 눈치를 꽤 봐요. 맞는 말인데도 상대 기분이 걸려 한 박자 늦게 꺼내거든요. 그렇게 참은 기준이 쌓이면 어느 순간 툭 끊어 버려요. 판단과 서운함을 따로 적어 두고, 판단만 말하세요.',
+  水:'겉으로는 유연하고 어디든 잘 맞추는 것 같은데, 속은 자기 세계가 아주 뚜렷해요. 맞춰 주는 척하다가 혼자 정리하고 조용히 빠지는 편이거든요. 그 방식이 반복되면 상대는 영문을 모른 채 남아요. 빠지고 싶을 때는 이유를 한 줄만 남기세요.'
+};
+/* ① 돈이 붙는 방식 & 일의 판 — 일간 오행 5종 × 4문장 */
+const SAY_MONEY = {
+  木:'돈은 새로 벌이는 일에서 붙는 편이에요. 일단 하고 보자로 시작하는 힘이 세서 벌이는 빠르거든요. 그런데 끝을 늦게 보는 게 덫이라 남는 게 적어요. 벌인 일 중 하나는 마감을 정해 반드시 끝내세요.',
+  火:'돈은 사람을 통해 들어오는 쪽이에요. 소개와 말이 곧 매출이 되는 사주거든요. 다만 기분이 오르면 지출도 같이 올라서 벌어도 모이지 않아요. 기분 좋은 날 쓴 금액을 한 줄 적어 보세요.',
+  土:'돈은 오래 다닌 자리에서 붙어요. 한곳에서 쌓는 힘이 세서 이직보다 남는 쪽이 유리하거든요. 대신 결정이 느려 좋은 조건을 흘려보내기 쉬워요. 큰 지출과 제안은 3일 안에 답하는 규칙을 두세요.',
+  金:'돈은 정리와 기준에서 붙어요. 숫자를 다루고 조건을 맞추는 일이 본업처럼 맞거든요. 다만 기준이 세서 사람과의 거래에서 손해를 봐요. 조건은 문서로 남기고, 말은 한 번 부드럽게 하세요.',
+  水:'돈은 흐르는 곳을 아는 눈에서 붙어요. 여러 판을 훑어 기회를 잡는 감각이 있거든요. 대신 벌여 놓고 새는 곳을 안 봐서 남는 게 적어요. 통장을 나눠 고정비를 먼저 떼어 두세요.'
+};
+/* ① 연애·관계 패턴 & 빠지는 덫 — 일간 오행 5종 × 4문장 */
+const SAY_LOVE = {
+  木:'연애에서는 내가 먼저 다가가고 먼저 정리하는 쪽이에요. 상대가 따라오는 속도를 기다리지 못하는 게 덫이거든요. 시작은 빠른데 상대는 아직 준비가 안 돼 있어서 어긋나요. 마음이 커질수록 한 번은 "지금 어디까지 왔는지" 물어보세요.',
+  火:'연애에서는 표현이 확실해서 좋아하는 티가 바로 나요. 그만큼 서운함도 바로 나와서 말이 먼저 나가는 게 덫이거든요. 싸우면 이기는 말을 고르게 돼요. 결론만 말하고 이유는 하루 뒤에 꺼내세요.',
+  土:'연애에서는 한번 정하면 오래 가는 편이에요. 대신 참고 견디다 결정적인 순간에 정리하는 게 덫이거든요. 상대는 그때 처음 알게 돼요. 서운한 게 세 번 쌓이면 그 자리에서 한 번 말하세요.',
+  金:'연애에서는 상대를 정확히 보려는 편이에요. 그래서 조건이 안 맞으면 빨리 접는데, 그 판단이 너무 이른 게 덫이거든요. 사람은 몇 번 봐야 나와요. 마음이 접히기 전에 한 번 더 만나 보세요.',
+  水:'연애에서는 상대에게 잘 맞춰 주는 편이에요. 그런데 맞춰 주다가 지치면 조용히 멀어지는 게 덫이거든요. 상대는 이유를 모른 채 남아요. 힘들 때 "지금 좀 버거워요"를 먼저 말하세요.'
+};
+/* ② 올해 총평 & 기회 — 2027 천간 관계 5종 × 5문장 */
+const SAY_YEAR = {
+  same:'2027년은 내 힘이 두 배로 두꺼워지는 해예요. 하던 일이 그대로 커지고, 사람도 그대로 남거든요. 기회는 새로 벌이는 데가 아니라 이미 시작한 것에서 와요. 새로 벌이면 힘이 나뉘어 다 못 잡아요. 올해는 벌인 것 중 하나를 골라 확실히 끝내는 쪽이 이겨요.',
+  out:'2027년은 안에 있던 것이 밖으로 나오는 해예요. 만들기만 하고 안 보여 줬던 것이 값이 되는 때거든요. 기회는 발표·지원·소개 자리에서 와요. 준비가 90%라도 먼저 꺼내세요. 보여 준 다음에 고치는 쪽이 훨씬 빨라요.',
+  in:'2027년은 안을 채우는 해예요. 밖으로 벌이기보다 배우고 정리하는 쪽에 힘이 붙거든요. 기회는 자격·공부·사람에서 와요. 지금 배우는 것이 내년의 값이 되니 한 가지를 골라 끝까지 들어 두세요. 벌여 둔 일은 접는 것도 성과예요.',
+  give:'2027년은 내가 다스리는 것을 정리하는 해예요. 버는 힘보다 남기는 힘이 붙거든요. 기회는 정산·정리·관리에서 와요. 흩어진 돈과 일을 한곳에 모으면 그게 그대로 남아요. 대신 크게 새로 벌이는 해가 아니라 무리한 투자는 미루세요.',
+  press:'2027년은 나를 누르는 기운이 들어오는 해예요. 속도는 줄지만 자리는 단단해지거든요. 기회는 버틴 자리에서 와요. 규칙과 상사를 정면으로 다투면 힘만 빠지니 요령을 먼저 익히세요. 중간에 관두면 그동안 쌓은 것도 같이 사라져요.'
+};
+
+/* 얇은 오행이 몸에서 나타나는 곳 — 오행 5종 */
 const TEN_BODY = {
-  木:'나무 기운이 얭아 목·어깨가 먼저 굳기 쉬워요. 한 시간에 한 번 일어나 어깨를 펴는 것만으로도 달라집니다.',
-  火:'불 기운이 얭아 손발이 차고 의욕이 늦게 붙기 쉬워요. 아침에 몸을 따뜻하게 떼우고 시작하면 달라집니다.',
-  土:'흙 기운이 얭아 배와 소화가 먼저 신호를 보내요. 끼니 시간을 고정하는 것만으로도 컨디션이 잡힙니다.',
-  金:'쇠 기운이 얭아 피부와 호흡기가 먼저 건조해져요. 물을 자주 마시고 실내 습도를 챙기면 덜해집니다.',
-  水:'물 기운이 얭아 잠과 수분이 먼저 부족해져요. 자기 전 물 한 잔과 취침 시간 고정이 제일 잘 듣습니다.'
+  木:'나무 기운이 얇아 목·어깨가 먼저 굳기 쉬워요. 오래 앉아 있으면 그게 그대로 굳어서 두통으로 이어지거든요. 한 시간에 한 번 일어나 어깨를 펴는 것만으로도 달라져요.',
+  火:'불 기운이 얇아 손발이 차고 의욕이 늦게 붙기 쉬워요. 아침에 몸이 덜 데워지는 편이라 시작이 느리게 느껴질 거예요. 따뜻한 물 한 잔과 가벼운 스트레칭으로 몸을 먼저 깨우세요.',
+  土:'흙 기운이 얇아 배와 소화가 먼저 신호를 보내요. 급할 때 끼니를 거르는 습관이 그대로 굳거든요. 끼니 시간을 고정하는 것만으로도 컨디션이 잡혀요.',
+  金:'쇠 기운이 얇아 피부와 호흡기가 먼저 건조해져요. 환절기에 목이 먼저 칼칼해지거든요. 물을 자주 마시고 실내 습도를 챙기면 훨씬 덜해져요.',
+  水:'물 기운이 얇아 잠과 수분이 먼저 부족해져요. 바쁜 주에 잠부터 줄이는 습관이 독이 되거든요. 자기 전 물 한 잔과 취침 시간 고정이 제일 잘 들어요.'
 };
 
 /* 십성 — 서버와 같은 규칙(지는 본기 한 자) */
@@ -1156,32 +1209,18 @@ function emptyTen(c){ return TEN_ORDER.filter(k => (c[k] || 0) === 0); }
 
 /* 십성 갈래 별 — 무기와 빈 곳 */
 const TEN_WEAPON = {
-  bijup:'비겁이 무기입니다. 내 몸으로 밀어붙이는 힘이라, 남에게 기대지 않고 끝내는 일에서 강합니다.',
-  siksang:'식상이 무기입니다. 만들어 내고 표현하는 힘이라, 말과 결과물로 사람을 움직이는 자리에서 강합니다.',
-  jaeseong:'재성이 무기입니다. 숫자와 거래를 다루는 감각이 있어, 벌고 남기는 계산이 빠릅니다.',
-  gwansung:'관성이 무기입니다. 규칙과 책임을 견디는 힘이라, 조직 안에서 자리를 잡는 쪽이 빠릅니다.',
-  insung:'인성이 무기입니다. 배우고 정리해 남기는 힘이라, 새로 시작하는 일에서 오래 갑니다.'
+  bijup:'비겁이 무기예요. 내 몸으로 밀어붙이는 힘이라 남에게 기대지 않고 끝내는 일에서 강해요.',
+  siksang:'식상이 무기예요. 만들어 내고 표현하는 힘이라 말과 결과물로 사람을 움직이는 자리에서 강해요.',
+  jaeseong:'재성이 무기예요. 숫자와 거래를 다루는 감각이 있어서 벌고 남기는 계산이 빨라요.',
+  gwansung:'관성이 무기예요. 규칙과 책임을 견디는 힘이라 조직 안에서 자리를 잡는 쪽이 빨라요.',
+  insung:'인성이 무기예요. 배우고 정리해 남기는 힘이라 새로 시작하는 일에서 오래가요.'
 };
 const TEN_EMPTY = {
-  bijup:'비겁이 비어 있어, 내 힘으로 끝까지 미는 자리가 약합니다. 혼자 감당하기 전에 한 번 나눠 맡기세요.',
-  siksang:'식상이 비어 있어 표현이 늦습니다. 생각을 말로 꺼내는 연습이 이 사주에는 특히 값이 큽니다.',
-  jaeseong:'재성이 비어 있어 돈이 들어와도 남기기 어렵습니다. 들어온 날 떼어 두는 장치를 꼭 두세요.',
-  gwansung:'관성이 비어 있어, 정해진 규칙이 나를 묶는 자리에서 빠리 지칩니다. 자율이 있는 자리가 맞습니다.',
-  insung:'인성이 비어 있어 혼자 배우는 데 시간이 걸립니다. 사람에게 물어 배우는 쪽이 훨씬 빠릅니다.'
-};
-const WORK_SAY = {
-  bijup:'일은 맡은 것을 조용히 끝내는 방식이 맞습니다. 말로 앞서기보다 결과로 보여 줄 때 신뢰가 붙고, 그 신뢰가 다음 자리를 더려옵니다. 혼자 다 하려는 습관만 덜어 내면 속도가 붙습니다.',
-  siksang:'일은 만들어 내는 쪽이 맞습니다. 시키는 일을 처리하는 자리보다 없던 것을 꺼내 보이는 자리에서 값이 납니다. 다만 마무리가 약하니 끝내는 시간을 일정에 먼저 넣어 두세요.',
-  jaeseong:'일은 숫자로 확인되는 자리가 맞습니다. 성과가 눈에 보이는 일에서 오래 갑니다. 사람을 챙기는 일은 잘하지만, 그 시간이 평가로 이어지지 않으면 먼저 지칩니다.',
-  gwansung:'일은 규칙이 있는 자리에서 강합니다. 맡은 범위가 분명할 때 힘을 제대로 씁니다. 반대로 기준이 자주 바뀌는 자리에서는 확인하는 데 힘을 다 써 바립니다.',
-  insung:'일은 배우고 정리하는 쪽이 맞습니다. 새로 익힌 것을 문서로 남기면 그게 곱 실적이 됩니다. 결정을 미루는 습관만 줄이면 신뢰가 빠리 붙습니다.'
-};
-const MONEY_SAY = {
-  bijup:'돈은 버는 힘보다 새는 곳을 막는 게 먼저입니다. 사람과의 약속에 쓰는 돈이 많은 사주라, 한 달에 쓸 금액을 미리 정해 두면 남습니다. 떼어 두는 통장 하나를 오늘 만들면 그걸로 절반은 됩니다.',
-  siksang:'돈은 만든 것으로 버는 쪽입니다. 부업이든 물건이든 하나를 꺼내 보이면 그게 수입이 됩니다. 다만 시작할 때 쓰는 돈이 커지니 첫 지출은 작게 잡으세요.',
-  jaeseong:'돈은 들어오는 문이 넓은 편입니다. 대신 나가는 문도 함께 넓어서 남기는 장치가 관건입니다. 들어온 날 바로 한 몫을 떼어 두는 규칙이 이 사주에 가장 잘 듣습니다.',
-  gwansung:'돈은 자리가 안정될 때 늘어납니다. 급하게 크게 벌기보다 고정 수입을 두껍게 만드는 쪽이 맞습니다. 남의 돈이 오가는 자리에는 이름을 올리지 마세요.',
-  insung:'돈은 배운 것이 값이 될 때 들어옵니다. 지금은 벌기보다 준비에 쓰는 시기라, 새는 돈을 줄이는 데 집중하세요. 큰 지출은 한 번 더 미루면 대개 필요 없어집니다.'
+  bijup:'비겁이 비어 있어서 내 힘으로 끝까지 미는 자리가 약해요. 혼자 감당하기 전에 한 번 나눠 맡기세요.',
+  siksang:'식상이 비어 있어서 표현이 늦어요. 생각을 말로 꺼내는 연습이 이 사주에는 특히 값이 커요.',
+  jaeseong:'재성이 비어 있어서 돈이 들어와도 남기기 어려워요. 들어온 날 떼어 두는 장치를 꼭 두세요.',
+  gwansung:'관성이 비어 있어서 정해진 규칙이 나를 묶는 자리에서 빨리 지쳐요. 자율이 있는 자리가 맞아요.',
+  insung:'인성이 비어 있어서 혼자 배우는 데 시간이 걸려요. 사람에게 물어 배우는 쪽이 훨씬 빨라요.'
 };
 const SUMM_TAIL = {
   same:'이미 가진 힘이 한 번 더 두꺼워지는 해', out:'안에 있던 것을 밖으로 꺼내 보이는 해',
@@ -1190,10 +1229,10 @@ const SUMM_TAIL = {
 };
 /* 기둥 한 줄 해설 — 포지션 × 관계 */
 const PILLAR_POS = {
-  year: { where:'집안과 어른의 자리', tail:'어릴 때 배운 태도가 오래 갑니다' },
-  month:{ where:'배우고 버티는 자리', tail:'20~30대에 힘을 쓰는 자리가 여기입니다' },
-  day:  { where:'나와 가까운 사람의 자리', tail:'가까운 사람에게 이 결이 그대로 나옵니다' },
-  hour: { where:'나이 들며 채워지는 자리', tail:'뒷사람과 뒷시간이 이 자리에서 두터워집니다' }
+  year: { where:'집안과 어른의 자리', tail:'어릴 때 배운 태도가 오래가요' },
+  month:{ where:'배우고 버티는 자리', tail:'20~30대에 힘을 쓰는 자리가 여기예요' },
+  day:  { where:'나와 가까운 사람의 자리', tail:'가까운 사람에게 이 결이 그대로 나와요' },
+  hour: { where:'나이 들며 채워지는 자리', tail:'뒷사람과 뒷시간이 이 자리에서 두터워져요' }
 };
 const REL_TAIL = {
   same:'내 기운이 한 번 더 겹치는 자리', out:'내가 쓰는 기운이 붙는 자리',
@@ -1204,11 +1243,10 @@ function pillarLine(pos, gi, bi, dayEl){
   const rel = elRel(dayEl, ZHI_EL[bi]);
   const zk = EL_KR[ZHI_EL[bi]];
   const josa = ((zk.charCodeAt(zk.length-1) - 0xAC00) % 28) ? '이라서' : '라서';
-  return GAN[gi] + ZHI[bi] + '(' + GAN_KR[gi] + ZHI_KR[bi] + ') — ' + p.where + '. '
-    + EL_KR[GAN_EL[gi]] + ' 위의 ' + zk + josa + ' ' + REL_TAIL[rel] + ', ' + p.tail + '.';
+  return GAN[gi] + ZHI[bi] + '(' + GAN_KR[gi] + ZHI_KR[bi] + ') — ' + p.where + '예요. '
+    + EL_KR[GAN_EL[gi]] + ' 위의 ' + zk + josa + ' ' + REL_TAIL[rel] + '이고, ' + p.tail + '.';
 }
 
-/* 대운 — 서버(sogeumdang-reading)와 같은 규칙 */
 function ganzhi60(s, b){ for(let i=0;i<60;i++) if(i%10===s && i%12===b) return i; return 0; }
 function termNearClient(ms, forward){
   const y = new Date(ms).getUTCFullYear();
@@ -1252,19 +1290,19 @@ function josa(word, a, b){
 
 const SHORT27 = { same:'같은 해', out:'내보내는 해', in:'채우는 해', give:'정리하는 해', press:'버티는 해' };
 function daewoonStatic(dw, d27){
-  if(!dw) return '대운은 성별을 알면 나이 구간까지 계산됩니다. 지금은 여덟 글자와 2027 세운만으로 결을 봅니다.';
+  if(!dw) return '대운은 성별을 알면 나이 구간까지 계산돼요. 지금은 여덟 글자와 2027 세운만으로 결을 봐요. 그래도 지금 흐름은 충분히 읽혀요.';
   const cur = dw.current, nxt = dw.next;
   const el = x => josa(EL_KR[x.ganEl], '과', '와') + ' ' + EL_KR[x.zhiEl];
   let s = '';
   if(cur){
-    s += '지금은 ' + cur.ganzi + '(' + cur.kr + ') 대운 ' + cur.from + '~' + cur.to + '세입니다. ' + el(cur) + '이 함께 오는 10년이라 그 두 기운이 다루는 일에서 먼저 성과가 납니다. ';
+    s += '지금은 ' + cur.ganzi + '(' + cur.kr + ') 대운 ' + cur.from + '~' + cur.to + '세예요. ' + el(cur) + '이 함께 오는 10년이라 그 두 기운이 다루는 일에서 먼저 성과가 나요. ';
   } else {
-    s += '첫 대운이 ' + dw.list[0].from + '세에 시작됩니다. 그 전까지는 여덟 글자의 결이 그대로 드러납니다. ';
+    s += '첫 대운이 ' + dw.list[0].from + '세에 시작돼요. 그 전까지는 여덟 글자의 결이 그대로 드러나요. ';
   }
   if(nxt){
-    s += nxt.from + '세에 ' + nxt.ganzi + '(' + nxt.kr + ') 대운으로 넘어갑니다. 새 대운의 첫 3년이 그 뒤 10년을 정하니 ' + nxt.from + '~' + (nxt.from + 2) + '세에 자리를 잡아 두면 편합니다. ';
+    s += nxt.from + '세에 ' + nxt.ganzi + '(' + nxt.kr + ') 대운으로 넘어가요. 새 대운의 첫 3년이 그 뒤 10년을 정하니 ' + nxt.from + '~' + (nxt.from + 2) + '세에 자리를 잡아 두면 편해요. ';
   }
-  s += '2027년은 ' + (d27 === 'press' ? '버티는 해' : '다지는 해') + '라, 대운이 바뀌는 시점과 겹치면 속도를 줄이는 쪽이 안전합니다.';
+  s += '2027년은 ' + (d27 === 'press' ? '버티는 해' : '다지는 해') + '라, 대운이 바뀌는 시점과 겹치면 속도를 줄이는 쪽이 안전해요.';
   return s;
 }
 
@@ -1287,14 +1325,16 @@ const state = { cal:'solar', noTime:false, hour:8, y:1991, m:5, d:19, name:'', g
    실제 연동 — Supabase Auth · DB · PayApp · Edge Functions
    DEMO_MODE=true 이면 이 블록은 네트워크를 한 번도 부르지 않는다.
    ========================================================= */
-const CFG = Object.assign({ DEMO_MODE:true }, window.SGD_CONFIG || {});
+const CFG = Object.assign({ DEMO_MODE:true, PAY_BYPASS:false }, window.SGD_CONFIG || {});
+/* 무료 테스트 모드 — 시안(DEMO)이 아닌 실제 모드에서만 동작한다 */
+function payBypassOn(){ return !!(CFG.PAY_BYPASS && !CFG.DEMO_MODE); }
 const ITEM_CODE = {
-  '다른 날짜 운세':'date_reading',
-  '심화 타로 10장':'tarot10',
-  '속마음 타로 10장':'mind10',
-  '대운 보기':'daewoon',
-  '2027 세운 월별':'sewoon_month',
-  '둘이 보는 궁합':'compat'
+  '그날, 나한테 무슨 일이?':'date_reading',
+  '지금 내 고민, 10장으로 끝장내기':'tarot10',
+  '그 사람, 나한테 진심일까?':'mind10',
+  '내 인생 황금기는 언제 올까?':'daewoon',
+  '2027 돈·연애 터지는 달은?':'sewoon_month',
+  '우리 둘, 계속 만나도 될까?':'compat'
 };
 function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1533,21 +1573,21 @@ function aiPut(id, text){
 }
 function applyBaseAI(rep){
   aiPut('aiSummary', rep.summary);
-  aiPut('aiTrait', rep.topicAnswer);
-  aiPut('aiSipseong', rep.sipseongNote);
-  const w = aiPut('aiWork', rep.workNote);
-  const m = aiPut('aiMoney', rep.moneyNote);
-  const h = aiPut('aiHealth', rep.healthNote);
-  /* 옛 캐시(workMoneyHealth 하나)는 3번 섹션 안 한 덩어리로 */
-  const oldBox = document.getElementById('aiWorkMoneyOld');
-  const oldTxt = document.getElementById('aiWorkMoneyOldTxt');
+  const a = aiPut('aiAppearance', rep.appearanceNote);
+  const mw = aiPut('aiMoneyWork', rep.moneyWorkNote);
+  const lv = aiPut('aiLovePattern', rep.lovePatternNote);
+  aiPut('aiYear', rep.yearNote || rep.sewoonNote);   /* 옛 캐시는 sewoonNote 로 대신 */
+  aiPut('aiDaewoon', rep.daewoonNote);
+  /* 옛 캐시(옛 1~3번 섹션 문장)는 한 덩어리로 접어서 보여 준다 */
+  const oldBox = document.getElementById('aiOldNote');
+  const oldTxt = document.getElementById('aiOldNoteTxt');
   if(oldBox && oldTxt){
-    if(!(w || m || h) && rep.workMoneyHealth){ oldTxt.textContent = rep.workMoneyHealth; oldBox.hidden = false; }
+    const old = [rep.topicAnswer, rep.sipseongNote, rep.workMoneyHealth, rep.workNote, rep.moneyNote, rep.healthNote]
+      .filter(x => x && String(x).trim()).join('\n\n');
+    if(!(a || mw || lv) && old){ oldTxt.textContent = old; oldBox.hidden = false; }
     else oldBox.hidden = true;
   }
-  aiPut('aiSewoon', rep.sewoonNote);
-  aiPut('aiDaewoon', rep.daewoonNote);
-  /* '이번 주에 바로 하는 세 가지' 섹션은 뺐다. 옛 캐시의 morning·day·evening·routineNote 는
+  /* '이번 주에 바로 하는 세 가지'는 뺐다. 옛 캐시의 morning·day·evening·routineNote 는
      화면에 쓰지 않고 그대로 흘려보낸다(에러 없이 무시). */
   const y = rep.y2027 || {};
   [['health','aiY27health'],['work','aiY27work'],['love','aiY27love'],['money','aiY27money']]
@@ -1588,12 +1628,12 @@ const SPREAD = {
   mind10: ['그 사람이 나를 처음 볼 때','지금 마음','말하지 않는 것','주변의 시선','나와 있을 때','반복하는 습관','원하는 것','두 사람 사이의 오해','앞으로 3개월','내가 다가갈 방법']
 };
 const ITEM_TAG = {
-  date_reading: '그날 하루를 시간대까지',
-  tarot10: '10자리 스프레드로 한 편의 이야기',
-  mind10: '그 사람 마음 10자리 + 다가갈 방법',
-  daewoon: '대운 8구간 표 + 지금 10년의 문',
-  sewoon_month: '12개월 전부 + 가장 좋은 달',
-  compat: '궁합 온도 + 부딪히는 점까지'
+  date_reading: '특정 날짜 D-Day 운세',
+  tarot10: '심화 타로 10장',
+  mind10: '속마음 타로 10장',
+  daewoon: '평생 80년 대운',
+  sewoon_month: '1~12월 월별 세운',
+  compat: '소금당 궁합'
 };
 function dwTablePayload(dw){
   if(!dw || !dw.list) return '';
@@ -1641,7 +1681,6 @@ function renderItemReport(code, data){
     sec('총평', rep.overview);
     (rep.slots || []).forEach(s => sec(SPREAD.tarot10[s.slot-1] || (s.slot + '번 자리'), s.text));
     listSec('지금 할 일', rep.do);
-    listSec('하지 말 것', rep.dont);
     sec('마무리', rep.advice);      /* 옛 캐시 */
   }else if(code === 'mind10'){
     sec('한 줄 결론', rep.verdict);
@@ -1691,6 +1730,9 @@ function renderItemReport(code, data){
   }else{
     sec('풀이', rep.topicAnswer || rep.overview || rep.summary || '');
   }
+  /* 심화 6종 공통 — 할 일 2개 / 피할 것 2개 */
+  if(code !== 'date_reading') listSec('지금 할 일', rep.do);
+  listSec('피할 것', rep.dont);
   parts.push('<p class="foot" style="margin-top:16px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>');
   return parts.join('');
 }
@@ -1698,7 +1740,7 @@ function renderItemReport(code, data){
 async function openItemReport(label){
   const code = ITEM_CODE[label] || 'base_2027';
   $('#itemTitle').textContent = label;
-  $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + '결제 완료 · 다시 열어도 돈을 또 받지 않아요.';
+  $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + (payBypassOn() ? '무료 테스트로 열었어요 · 다시 열어도 그대로예요.' : '결제 완료 · 다시 열어도 돈을 또 받지 않아요.');
   show('sItem');
   const body = $('#itemBody');
   body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">불러오는 중이에요…</p>';
@@ -1892,13 +1934,86 @@ function dwTable(dw){
 }
 function elKrOf(el){ return EL_KR[el] || el; }
 
-/* 시안·프리뷰용 오늘의 사주 — 서버 없이 오늘 일진만 계산해 채운다 */
-const DEMO_DAY_SAY = {
-  same:'오늘은 내 기운이 두 번 겹치는 날이에요. 혼자 밀어붙이면 잘 풀리지만, 말이 앞서면 다툼이 됩니다.',
-  out:'오늘은 내가 쓰는 기운이 들어와요. 만들어 내고 보여 주는 일에 손이 잘 붙는 날입니다.',
-  in:'오늘은 나를 채우는 기운이 들어와요. 배우고 정리하는 쪽이 잘 풀립니다.',
-  give:'오늘은 내가 다스리는 기운이 들어와요. 새로 벌이기보다 미뤄 둔 것을 끝내는 쪽이 잘 풀립니다.',
-  press:'오늘은 나를 누르는 기운이 들어와요. 속도를 줄이고 확인하는 쪽이 안전합니다.'
+/* 시안·프리뷰용 오늘의 사주 — 서버 없이 오늘 일진만 계산해 채운다.
+   문장은 '오늘 일진과 내 일간의 관계 5종' × 시간대·행운, '내 일간 오행 5종' × 네 영역으로 만든다. */
+const DEMO_DAY = {
+  same:{
+    head:'내 기운이 두 번 겹치는 날',
+    line:'오늘은 내 기운이 두 번 겹쳐서 밀어붙이는 힘이 세요. 그래서 미뤄 둔 일을 끝내기에 가장 좋은 날이에요. 다만 말이 앞서면 작은 일이 다툼으로 커지거든요. 결정은 오전에, 연락은 오후에 하세요. 밤에는 오늘 한 일 중 하나만 적어 두면 돼요.',
+    am:'아침엔 어제 미뤄 둔 일 하나를 먼저 끝내 두면 하루 전체가 가벼워져요.',
+    pm:'낮에는 사람을 새로 만나기보다 혼자 정리하는 쪽이 잘 풀려요.',
+    ev:'저녁엔 오늘 잘된 일 하나를 적어 두세요. 그 한 줄이 내일의 기준이 돼요.',
+    lucky:'오전 11시 전, 미뤄 둔 연락 하나',
+    item:'검정 볼펜과 얇은 수첩',
+    caution:'저녁 약속에서 말이 앞서는 순간이에요. 한 박자 쉬고 말하세요.'
+  },
+  out:{
+    head:'만든 걸 꺼내 보이기 좋은 날',
+    line:'오늘은 내가 쓰는 기운이 들어와서 만든 것이 밖으로 나가기 좋아요. 준비만 하던 것을 꺼내 보이면 반응이 바로 오거든요. 다만 기대를 크게 걸면 작은 반응에 쉽게 지쳐요. 오늘은 한 사람에게만 보여 주세요. 그 한 사람의 반응이 다음 방향을 정해 줘요.',
+    am:'아침엔 보여 줄 것을 한 개만 고르세요. 고르는 데 10분이면 충분해요.',
+    pm:'낮에는 발표·메시지·지원처럼 사람에게 닿는 일을 먼저 하세요.',
+    ev:'저녁엔 받은 반응 중 한 가지만 적어 두세요. 나머지는 내일 봐도 돼요.',
+    lucky:'오후 2시 전, 한 사람에게 먼저 보내기',
+    item:'밝은 색 상의, 손에 쥐는 펜',
+    caution:'반응이 없다고 바로 접지 마세요. 하루는 원래 조용해요.'
+  },
+  in:{
+    head:'배우고 정리하기 좋은 날',
+    line:'오늘은 나를 채우는 기운이 들어와서 배우는 쪽이 잘 풀려요. 새로 시작하기보다 하던 공부를 한 칸 더 들어가기 좋은 날이거든요. 다만 끝없이 준비만 하면 하루가 그냥 지나가요. 오늘은 배운 것 중 하나를 한 문장으로 적어 두세요. 그 문장이 내일 말할 때 그대로 나와요.',
+    am:'아침엔 어제 배운 것을 한 번만 다시 읽으세요. 그게 제일 남아요.',
+    pm:'낮에는 검색과 정리에 시간을 쓰세요. 결정은 오늘 안 해도 돼요.',
+    ev:'저녁엔 배운 것을 세 줄로 정리하세요. 세 줄이면 충분해요.',
+    lucky:'오전 10시 전, 조용한 자리 20분',
+    item:'따뜻한 차 한 잔, 얇은 노트',
+    caution:'준비만 하다 하루를 다 쓰는 순간이에요. 한 번은 밖으로 꺼내세요.'
+  },
+  give:{
+    head:'정산하고 마무리하기 좋은 날',
+    line:'오늘은 내가 다스리는 기운이 들어와서 정리하는 일이 잘 풀려요. 미뤄 둔 정산과 마무리가 오늘 손에 잡히거든요. 다만 사람을 재단하는 말이 나오기 쉬운 날이라 관계가 상할 수 있어요. 정리는 문서로, 말은 짧게 하세요. 끝낸 일 하나가 다음 주를 가볍게 만들어요.',
+    am:'아침엔 미뤄 둔 정산 목록을 세 개만 적으세요. 세 개부터예요.',
+    pm:'낮에는 돈과 서류를 정리하세요. 사람과의 대화는 짧게 끊으세요.',
+    ev:'저녁엔 오늘 끝낸 일 하나를 지우고, 남은 건 내일로 넘기세요.',
+    lucky:'오후 1시 전, 서류 하나 끝내기',
+    item:'가계부와 영수증 봉투',
+    caution:'사람을 평가하는 말이 나오기 쉬워요. 기준은 문서로만 남기세요.'
+  },
+  press:{
+    head:'속도를 줄여야 이기는 날',
+    line:'오늘은 나를 누르는 기운이 들어와서 뭐든 한 박자 늦게 풀려요. 그래서 급하게 밀면 오히려 일이 커지거든요. 오늘은 새로 벌이지 말고 하던 것만 하세요. 확인이 두 번 필요한 날이라고 생각하면 편해요. 버틴 하루가 내일의 여유로 돌아와요.',
+    am:'아침엔 오늘 할 일을 세 개로 줄이세요. 세 개도 많으면 두 개예요.',
+    pm:'낮에는 새 제안을 바로 답하지 말고 하루 미루세요.',
+    ev:'저녁엔 몸을 먼저 쉬게 하세요. 오늘은 일찍 눕는 게 제일 좋아요.',
+    lucky:'오후 4시 이후, 짧은 산책',
+    item:'편한 신발, 물병',
+    caution:'급하게 결정한 일이 오래 남아요. 오늘의 결정은 내일로 미루세요.'
+  }
+};
+const DEMO_AREA = {
+  木:{ love:'연애운은 먼저 말 거는 쪽이 유리해요. 다만 오늘은 결론을 재촉하지 마세요.',
+       work:'직장에서는 새 일보다 정리된 일을 마무리하는 쪽이 인정받아요.',
+       money:'돈은 작은 지출이 새기 쉬운 날이에요. 커피값처럼 반복되는 것만 봐도 달라져요.',
+       health:'목과 어깨가 먼저 굳어요. 한 시간에 한 번 일어나는 것만으로 충분해요.' },
+  火:{ love:'감정이 빨리 올라오는 날이라 좋아하는 마음도 바로 티가 나요. 오늘은 그게 무기가 돼요.',
+       work:'발표나 메시지처럼 사람에게 보이는 일이 잘 풀려요. 먼저 말을 꺼내 보세요.',
+       money:'기분이 오르면 지출도 같이 올라요. 오늘은 큰 결제를 미루는 게 좋아요.',
+       health:'손발이 차고 입이 마를 수 있어요. 따뜻한 물을 자주 드세요.' },
+  土:{ love:'편안한 쪽으로 마음이 가는 날이에요. 오래 아는 사람과의 연락이 도움이 돼요.',
+       work:'확인하고 정리하는 일이 잘 풀려요. 새로 벌이기보다 마무리하세요.',
+       money:'고정비를 점검하기 좋은 날이에요. 구독 하나만 정리해도 남아요.',
+       health:'소화가 먼저 신호를 보내요. 끼니 시간을 지키는 것부터예요.' },
+  金:{ love:'기준이 또렷해지는 날이라 상대의 말이 정확히 들려요. 다만 재단하는 말은 참으세요.',
+       work:'결정하고 자르는 일이 잘 풀려요. 미뤄 둔 답장을 오늘 보내세요.',
+       money:'조건을 비교하기 좋은 날이에요. 큰 지출은 견적 두 개를 나란히 놓으세요.',
+       health:'피부와 목이 건조해져요. 물과 실내 습도를 챙기세요.' },
+  水:{ love:'마음이 깊어지는 날이라 오래 생각한 것을 꺼내기 좋아요. 짧게 말해도 통해요.',
+       work:'흐름을 읽는 감각이 좋아요. 회의에서는 순서를 정리하는 역할이 잘 맞아요.',
+       money:'새는 돈을 찾기 좋은 날이에요. 결제 내역을 한 번 훑어보세요.',
+       health:'잠이 부족하면 하루가 무너져요. 오늘은 일찍 눕는 게 제일이에요.' }
+};
+const DEMO_TAROT = {
+  name:'완드 3', kw:'확장과 시야',
+  reading:'지금은 눈앞의 일보다 조금 멀리 보는 게 유리해요. 좁은 자리에서 잘하는 것보다 넓은 판을 짜는 쪽이 값이 되거든요. 이번 주에 한 번, 하던 일을 다른 각도에서 보세요. 답이 안 보이던 곳에서 길이 보여요.',
+  act:'카드가 가리킨 곳에 짧게 연락해 보세요.'
 };
 function demoToday(elDay){
   const t = new Date(Date.now() + 9*3600*1000);
@@ -1908,14 +2023,43 @@ function demoToday(elDay){
   const fb = { same:70, out:74, in:78, give:64, press:60 };
   const wd = '일월화수목금토'[new Date(Date.UTC(Y, Mo-1, D)).getUTCDay()];
   const p2 = n => String(n).padStart(2,'0');
+  const d = DEMO_DAY[rel] || DEMO_DAY.same;
+  const ar = DEMO_AREA[elDay] || DEMO_AREA['土'];
   return {
     stamp: '오늘 ' + Mo + '.' + D,
     date: Y + '.' + p2(Mo) + '.' + p2(D) + ' ' + wd + ' · ' + GAN[s] + ZHI[b] + '(' + GAN_KR[s] + ZHI_KR[b] + ')일',
-    sub: GAN_KR[s] + ZHI_KR[b] + '일 · ' + (rel === 'give' ? '정리하는 날' : rel === 'in' ? '채우는 날' : rel === 'out' ? '펼치는 날' : rel === 'press' ? '버티는 날' : '중심 잡는 날'),
+    sub: GAN_KR[s] + ZHI_KR[b] + '일 · ' + d.head,
     flow: fb[rel] || 68,
-    line: DEMO_DAY_SAY[rel],
+    prev: (fb[rel] || 68) - 3,
+    line: d.line,
+    am: d.am, pm: d.pm, ev: d.ev,
+    love: ar.love, work: ar.work, money: ar.money, health: ar.health,
+    lucky: d.lucky, item: d.item, caution: d.caution,
     rel
   };
+}
+/* DEMO 모드에서 오늘의 사주·타로 카드 자리를 실제 문장으로 채운다 */
+function fillDemoDaily(today){
+  const set = (id, v) => { const el = document.getElementById(id); if(el && v) el.textContent = v; };
+  set('dailyDate', today.date);
+  set('dailyFlow', '어제 ' + today.prev + '° → 오늘 ' + today.flow + '°');
+  set('dailyLine', today.line);
+  set('dailyLucky', today.lucky);
+  set('dailyLuckyItem', today.item);
+  set('dailyCaution', today.caution);
+  set('dailySajuSub', today.sub);
+  const box = document.getElementById('dailyExtra');
+  if(box){
+    box.innerHTML = [['아침', today.am], ['낮', today.pm], ['저녁', today.ev],
+                     ['연애', today.love], ['직장', today.work], ['돈', today.money], ['몸', today.health]]
+      .map(([l, v]) => '<div class="tp2"><span>' + l + '</span><em>' + esc(v) + '</em></div>').join('');
+    box.hidden = false;
+  }
+  set('dailyCardName', DEMO_TAROT.name);
+  set('dailyCardKw', DEMO_TAROT.kw + ' · 정방향');
+  set('dailyCardText', DEMO_TAROT.reading);
+  set('dailyTarotSub', DEMO_TAROT.name + ' · ' + DEMO_TAROT.kw);
+  set('dailyAct', DEMO_TAROT.act);
 }
 
 function renderReport(){
@@ -1934,24 +2078,16 @@ function renderReport(){
   const today = demoToday(dayEl);
 
   /* 시안·프리뷰용 기본 해설 (실제 모드에서는 AI 문장으로 바뀐다) */
-  const summaryStatic = '일간 ' + GAN[M.day.s] + '(' + ganKr + ')에 ' + EL_KR[over] + '이 ' + M.count[over] + '개인 사주입니다.<br><u>2027년은 ' + SUMM_TAIL[d27] + '입니다.</u>';
-  const DAYBR_TAIL = {
-    same:'한 번 정한 것을 쉽게 바꾸지 않습니다', out:'생각이 밖으로 잘 나가 밖에서 답을 찾습니다',
-    in:'안으로 채우는 힘이 오래갑니다', give:'맡은 것을 끝까지 챙기는 쪽입니다', press:'버티는 힘이 강해 쉽게 무너지지 않습니다'
-  };
-  const traitStatic = '일간은 ' + GAN[M.day.s] + '(' + ganKr + ') — ' + GAN_AN[GAN[M.day.s]] + '의 결입니다. ' + GAN_TRAIT[GAN[M.day.s]]
-    + ' 일지 ' + ZHI[M.day.b] + '(' + ZHI_KR[M.day.b] + ')의 ' + EL_KR[ZHI_EL[M.day.b]] + '이 받쳐 주어 '
-    + DAYBR_TAIL[elRel(dayEl, ZHI_EL[M.day.b])] + '. 결정할 때는 혼자 정리한 뒤에 말하는 쪽이 이 사주에 맞습니다.';
-  const weaponStatic = '이 사주에서 가장 두꺼운 갈래입니다. ' + TEN_WEAPON[top] + ' 이 힘을 아껴 두지 말고 일에서 먼저 쓰세요.';
+  const summaryStatic = '일간 ' + GAN[M.day.s] + '(' + ganKr + ')에 ' + EL_KR[over] + '이 ' + M.count[over] + '개인 사주예요.<br><u>2027년은 ' + SUMM_TAIL[d27] + '예요.</u>';
+  const appearStatic = SAY_APPEAR[dayEl];
+  const moneyWorkStatic = SAY_MONEY[dayEl];
+  const loveStatic = SAY_LOVE[dayEl];
+  const yearStatic = SAY_YEAR[d27];
+  const weaponStatic = '이 사주에서 가장 두꺼운 갈래예요. ' + TEN_WEAPON[top] + ' 이 힘을 아껴 두지 말고 일에서 먼저 쓰세요.';
   const emptyStatic = empties.length
     ? empties.map(k=>TEN_EMPTY[k]).join(' ')
-    : '다섯 갈래가 모두 채워져 있어 한쪽으로 치우치는 자리가 없습니다. 대신 무기가 하나로 모이지 않으니, 한 가지를 골라 깊게 파는 쪽이 좋습니다.';
-  const sipStatic = '무기가 두꺼운 쪽으로 사람이 움직이는 사주입니다. '
-    + (empties.length ? TEN_KR[empties[0]] + '이 비어 있는 자리는 혼자 메우기보다 사람에게 채우는 쪽이 훨씬 빠릅니다.' : '어느 갈래도 막히지 않아 골고루 쓸 수 있습니다.')
-    + ' 벌이는 힘보다 지키는 힘이 세니, 시작만 붙이면 오래 갑니다.';
-  const sewoonStatic = '2027년은 ' + SUMM_TAIL[d27] + '입니다. 무엇을 당길지는 '
-    + (d27 === 'press' ? '지킬 것 하나를 정하고 나머지를 접는 쪽' : '이미 벌여 둔 일 중 하나를 골라 끝내는 쪽') + '이 맞습니다. '
-    + '연간 흐름이 ' + TEMP2027[d27] + '도인 해라, 새로 벌이기보다 이미 잡은 것을 다지는 편이 낫습니다.';
+    : '다섯 갈래가 모두 채워져 있어서 한쪽으로 치우치는 자리가 없어요. 대신 무기가 하나로 모이지 않으니, 한 가지를 골라 깊게 파는 쪽이 좋아요.';
+  const step5 = tempStep(TEMP2027[d27]);
   const dwStatic = daewoonStatic(dw, d27);
 
   const html =
@@ -1967,9 +2103,9 @@ function renderReport(){
     '</div>'+
   '</div>'+
 
-  /* 1 · 만세력 */
+  /* 1 · 타고난 내 사주 뜯어보기 (기본 펼침) */
   '<div class="sec">'+
-    '<div class="sechead"><span class="st"><span class="no">1</span>내 만세력과 여덟 글자</span><span class="sm">기본 1,000원</span></div>'+
+    '<div class="sechead"><span class="st"><span class="no">1</span>타고난 내 사주 뜯어보기</span><span class="sm">여덟 글자</span></div>'+
     '<div class="card ink">'+
       '<div class="pilgrid">'+
         pilCell('시주', M.hour, false, !M.hasHour)+
@@ -1994,50 +2130,29 @@ function renderReport(){
         '<div class="r"><span>월주</span><div>'+pillarLine('month', M.month.s, M.month.b, dayEl)+'</div></div>'+
         '<div class="r"><span>일주</span><div>'+pillarLine('day', M.day.s, M.day.b, dayEl)+'</div></div>'+
           (M.hour ? '<div class="r"><span>시주</span><div>'+pillarLine('hour', M.hour.s, M.hour.b, dayEl)+'</div></div>'
-                  : '<div class="r"><span>시주</span><div>시간을 몰라 비웠어요. 세 기둥만으로도 결은 충분히 보입니다.</div></div>')+
+                  : '<div class="r"><span>시주</span><div>시간을 몰라 비웠어요. 세 기둥만으로도 결은 충분히 보여요.</div></div>')+
       '</div>'+
     '</div>'+
-  '</div>'+
-
-  /* 2 · 십성 (기본 접힘) */
-  '<details class="sec fold">'+
-    '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">2</span>십성으로 본 무기와 빈 곳</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
-      '<p class="teaser">'+TEN_KR[top]+' '+(tc.c[top]||0)+' · '+(empties.length ? TEN_KR[empties[0]]+' 0' : '빈 갈래 없음')+' — 무엇이 무기이고 어디가 비었는지</p>'+
-    '</summary>'+
-    '<div class="foldbody">'+
     '<div class="card">'+
-      '<div class="minit">십성 분포 <span>지는 본기 한 자로 셈</span></div>'+
+      '<div class="minit">십성 분포 <span>보조 표 · 지지는 본기 한 자로 셈</span></div>'+
       tenBars(tc)+
       '<div class="aitem"><h5>무기<em>'+TEN_KR[top]+' '+(tc.c[top]||0)+'</em></h5><p id="aiWeapon">'+weaponStatic+'</p></div>'+
       '<div class="aitem"><h5>빈 곳<em>'+(empties.length ? empties.map(k=>TEN_KR[k]).join('·') : '없음')+'</em></h5><p id="aiEmpty">'+emptyStatic+'</p></div>'+
-      '<div class="aitem"><h5>소금이의 해설<em>이 사람의 결</em></h5><p id="aiTrait">'+traitStatic+'</p></div>'+
-      '<div class="aitem"><h5>해설<em>무기와 빈 곳을 합쳐서</em></h5><p id="aiSipseong">'+sipStatic+'</p></div>'+
     '</div>'+
-    '</div>'+
-  '</details>'+
-
-  /* 3 · 일 · 돈 · 몸 (기본 접힘) */
-  '<details class="sec fold">'+
-    '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">3</span>일 · 돈 · 몸</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
-      '<p class="teaser">일하는 방식 · 돈이 새는 자리 · 몸이 먼저 지치는 곳</p>'+
-    '</summary>'+
-    '<div class="foldbody">'+
     '<div class="card">'+
-      '<div class="lab3">'+
-        '<div class="lc"><b><i></i>일하는 방식</b><p id="aiWork">'+WORK_SAY[top]+'</p></div>'+
-        '<div class="lc"><b><i></i>돈</b><p id="aiMoney">'+MONEY_SAY[top]+'</p></div>'+
-        '<div class="lc"><b><i></i>몸</b><span class="one">얇은 기운 · '+EL_KR[thin]+' '+M.count[thin]+'개</span><p id="aiHealth">'+TEN_BODY[thin]+'</p></div>'+
-      '</div>'+
-      '<div class="aitem" id="aiWorkMoneyOld" hidden><h5>해설</h5><p id="aiWorkMoneyOldTxt"></p></div>'+
+      '<div class="aitem" style="margin-top:2px;padding-top:0;border-top:0"><h5>겉모습 vs 진짜 속마음<em>남들이 보는 나, 실제의 나</em></h5>'+
+        '<p id="aiAppearance">'+appearStatic+'</p></div>'+
+      '<div class="aitem"><h5>돈이 붙는 방식 &amp; 일의 판<em>어디서 벌고 어디서 새는지</em></h5>'+
+        '<p id="aiMoneyWork">'+moneyWorkStatic+'</p></div>'+
+      '<div class="aitem"><h5>연애·관계 패턴 &amp; 빠지는 덫<em>반복되는 선택의 이유</em></h5>'+
+        '<p id="aiLovePattern">'+loveStatic+'</p></div>'+
+      '<div class="aitem" id="aiOldNote" hidden><h5>해설<em>옛 리포트</em></h5><p id="aiOldNoteTxt"></p></div>'+
     '</div>'+
-    '</div>'+
-  '</details>'+
+  '</div>'+
 
-  /* 4 · 2027 큰 흐름 */
+  /* 2 · 2027 정미년, 내 한 해는? (기본 펼침) */
   '<div class="sec">'+
-    '<div class="sechead"><span class="st"><span class="no">4</span>2027 정미년 큰 흐름</span><span class="sm">한 번에 크게</span></div>'+
+    '<div class="sechead"><span class="st"><span class="no">2</span>2027년 정미년, 내 한 해는?</span><span class="sm">한 번에 크게</span></div>'+
     '<div class="card dashed">'+
       '<div class="y27head">'+
         '<div class="txt">'+
@@ -2047,74 +2162,72 @@ function renderReport(){
         '<img src="assets/sogeumdang/newyear.webp" width="578" height="510" alt="">'+
       '</div>'+
       '<div class="temp"><span class="tl">흐름 온도</span><span class="bar"><i style="width:'+TEMP2027[d27]+'%"></i></span><span class="val">'+TEMP2027[d27]+'°</span></div>'+
+      '<div class="temp5">'+TEMP_STEP.map((lab, i)=> '<span class="'+(i+1===step5?'on':'')+'">'+(i+1)+' '+lab+'</span>').join('')+'</div>'+
       '<div class="kw">'+KW2027[d27].map(k=>'<span>'+k+'</span>').join('')+'</div>'+
       '<p class="y27body">2027 정미년 — 천간 <b>丁</b>은 내 일간 '+GAN[M.day.s]+'('+ganKr+') 기준으로 <b>'+REL_WORD[d27]+'</b>이에요. '+
         SY_BODY[d27]+' 지지 <b>未</b>는 내 '+josa(EL_KR[dayEl], '과', '와')+' '+REL_WORD[b27]+'이라 '+WEI_TAIL[b27]+'.</p>'+
       '<div class="aitem" style="border-top:1px dotted #E3DCD2">'+
-        '<h5>소금이의 해설<em>2027년을 어떻게 쓸까</em></h5>'+
-        '<p id="aiSewoon">'+sewoonStatic+'</p>'+
+        '<h5>올해 총평 &amp; 기회<em>2027년을 어떻게 쓸까</em></h5>'+
+        '<p id="aiYear">'+yearStatic+'</p>'+
       '</div>'+
-      '<div class="y27note"><svg><use href="#i-info"/></svg>1월~12월 타이밍은 <b style="font-weight:400">2027 세운 월별</b>에서 따로 봐요</div>'+
     '</div>'+
-  '</div>'+
-
-  /* 5 · 2027 네 영역 */
-  '<div class="sec">'+
-    '<div class="sechead"><span class="st"><span class="no">5</span>2027년 네 영역</span><span class="sm">직장 · 연애 · 재물 · 건강</span></div>'+
     '<div class="card">'+
+      '<div class="minit">2027년 네 영역 <span>현실에서 달라지는 것</span></div>'+
       '<div class="lab3">'+
-        '<div class="lc"><b><i></i>직장</b><span class="one">'+SY_2027.work[d27].one+'</span><p id="aiY27work">'+SY_2027.work[d27].text+'</p></div>'+
-        '<div class="lc"><b><i></i>연애</b><span class="one">'+SY_2027.love[d27].one+'</span><p id="aiY27love">'+SY_2027.love[d27].text+'</p></div>'+
-        '<div class="lc"><b><i></i>재물</b><span class="one">'+SY_2027.money[d27].one+'</span><p id="aiY27money">'+SY_2027.money[d27].text+'</p></div>'+
-        '<div class="lc"><b><i></i>건강</b><span class="one">'+SY_2027.health[d27].one+'</span><p id="aiY27health">'+SY_2027.health[d27].text+'</p></div>'+
+        '<div class="lc"><b><i></i>직장 · 커리어</b><span class="one">'+SY_2027.work[d27].one+'</span><p id="aiY27work">'+SY_2027.work[d27].text+'</p><span class="tip">'+SY_2027.work[d27].tip+'</span></div>'+
+        '<div class="lc"><b><i></i>연애 · 인연</b><span class="one">'+SY_2027.love[d27].one+'</span><p id="aiY27love">'+SY_2027.love[d27].text+'</p><span class="tip">'+SY_2027.love[d27].tip+'</span></div>'+
+        '<div class="lc"><b><i></i>재물 · 지출</b><span class="one">'+SY_2027.money[d27].one+'</span><p id="aiY27money">'+SY_2027.money[d27].text+'</p><span class="tip">'+SY_2027.money[d27].tip+'</span></div>'+
+        '<div class="lc"><b><i></i>건강 · 멘탈</b><span class="one">'+SY_2027.health[d27].one+'</span><p id="aiY27health">'+SY_2027.health[d27].text+'</p><span class="tip">'+SY_2027.health[d27].tip+'</span></div>'+
       '</div>'+
+      '<div class="y27note" style="margin-top:12px"><svg><use href="#i-info"/></svg>1월~12월 타이밍은 <b style="font-weight:400">2027 돈·연애 터지는 달은?</b>에서 따로 봐요</div>'+
     '</div>'+
   '</div>'+
 
-  /* 6 · 대운 (기본 접힘) */
+  /* 3 · 평생 대운의 큰 물줄기 (기본 접힘) */
   '<details class="sec fold">'+
     '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">6</span>지금의 10년, 앞으로의 10년</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
-      '<p class="teaser">대운 8구간 표와 지금 10년, 2027년의 대운 전환</p>'+
+      '<div class="sechead"><span class="st"><span class="no">3</span>평생 대운의 큰 물줄기</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
+      '<p class="teaser">대운 8구간 표와 2027년의 대운 전환</p>'+
     '</summary>'+
     '<div class="foldbody">'+
     '<div class="card">'+
       (dw
         ? '<div class="minit">대운 8구간 <span>'+(dw.forward?'순행':'역행')+' · 대운수 '+dw.start+'</span></div>'+ dwTable(dw)
-        : '<p class="irep-note" style="font-size:13px;line-height:1.5;color:var(--muted)">성별을 고르면 대운수와 나이 구간까지 나옵니다.</p>')+
+        : '<p class="irep-note" style="font-size:14px;line-height:1.5;color:var(--muted)">성별을 고르면 대운수와 나이 구간까지 나와요.</p>')+
       '<div class="aitem"><h5>소금이의 해설<em>지금 10년과 다음 10년</em></h5><p id="aiDaewoon">'+dwStatic+'</p></div>'+
     '</div>'+
     '</div>'+
   '</details>'+
 
-  /* 7 · 담긴 것 (기본 접힘) */
+  /* 4 · 이 리포트에 담긴 것 (기본 접힘) */
   '<details class="sec fold">'+
     '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">7</span>이 리포트에 담긴 것</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
-      '<p class="teaser">이 리포트에 들어간 11가지 목록</p>'+
+      '<div class="sechead"><span class="st"><span class="no">4</span>이 리포트에 담긴 것</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
+      '<p class="teaser">이 리포트에 들어간 12가지 목록</p>'+
     '</summary>'+
     '<div class="foldbody">'+
     '<div class="card dashed">'+
       '<div class="chk">'+
         '<div class="c"><svg><use href="#i-check"/></svg>만세력 여덟 글자</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>오행 다섯 기운의 무게</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>십성 다섯 갈래</div>'+
         '<div class="c"><svg><use href="#i-check"/></svg>기둥마다 한 줄 해설</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>무기와 빈 곳</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>일 · 돈 · 몸</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>2027 흐름 온도</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>2027 네 영역</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>지금의 10년</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>대운 8구간</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>오행 다섯 기운의 균형</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>십성 보조 표 · 무기와 빈 곳</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>겉모습 vs 진짜 속마음</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>돈이 붙는 방식 &amp; 일의 판</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>연애·관계 패턴 &amp; 빠지는 덫</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>2027 흐름 온도 5단계</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>2027 올해 총평 &amp; 기회</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>2027 네 영역 · 행동 팁</div>'+
+        '<div class="c"><svg><use href="#i-check"/></svg>대운 8구간 · 10년 해설</div>'+
         '<div class="c"><svg><use href="#i-check"/></svg>매일 오늘의 사주 · 타로 0원</div>'+
       '</div>'+
     '</div>'+
     '</div>'+
   '</details>'+
 
-  /* 8 · 첫 결제 혜택 */
+  /* 5 · 첫 결제 회원 매일 0원 혜택 */
   '<div class="sec">'+
-    '<div class="sechead"><span class="st"><span class="no">8</span>첫 결제 회원 혜택</span><span class="sm">매일 0원</span></div>'+
+    '<div class="sechead"><span class="st"><span class="no">5</span>첫 결제 회원 매일 0원 혜택</span><span class="sm">매일 0원</span></div>'+
     '<div class="benefit">'+
       '<div class="bh"><span class="chip">첫 결제</span><span class="bt2">매일 0원으로 열려요</span><span class="today" id="todayStamp">'+today.stamp+'</span></div>'+
       '<p class="bs">한 번 결제하면, 그 계정으로 <b>오늘의 사주</b>와 <b>오늘의 타로</b>가 매일 열려요. 안 내는 사람에게는 열리지 않아요.</p>'+
@@ -2161,7 +2274,7 @@ function renderReport(){
   /* 더 깊이 */
   '<div class="more">'+
     '<div class="mt"><svg><use href="#i-sparkle"/></svg><b>필요한 것만 더 볼까요</b></div>'+
-    '<p>대운 · 월별 세운 · 타로 10장 · 궁합까지 각 1,000원</p>'+
+    '<p>그날 운세 · 타로 10장 · 속마음 · 대운 · 월별 세운 · 궁합까지 각 1,000원</p>'+
     '<button class="btn" id="moreMenus"><span>추가 유료 6종 보기</span><span class="bp">각 1,000원</span></button>'+
   '</div>'+
   '<p class="foot" style="margin-top:12px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>';
@@ -2176,6 +2289,8 @@ function renderReport(){
   });
   const mm = $('#moreMenus');
   if(mm) mm.addEventListener('click', ()=> show('s2'));
+  /* 시안·프리뷰에서는 오늘의 사주·타로도 실제 문장으로 채운다(실제 모드는 서버 응답이 덮어씀) */
+  if(CFG.DEMO_MODE) fillDemoDaily(today);
 }
 
 /* =========================================================
@@ -2212,6 +2327,12 @@ function step(name){
 $('#goPay').addEventListener('click', ()=> {
   readForm();
   if(!(state.y && state.m && state.d)) { toast('생년월일을 먼저 골라 주세요'); return; }
+  if(payBypassOn() && SGD.on && SGD.user){
+    /* 무료 테스트 — 페이앱은 부르지 않는다. 한 번 연 계정이면 바로 리포트로. */
+    if(sessionStorage.getItem('sgd_unlocked') || (SGD.profile && SGD.profile.has_paid_base)){ goReport(); return; }
+    openFlow(null, 'pay');
+    return;
+  }
   if(SGD.on && SGD.user && SGD.profile && SGD.profile.has_paid_base){
     goReport();
     toast('저장된 리포트를 열었어요');
@@ -2221,7 +2342,7 @@ $('#goPay').addEventListener('click', ()=> {
 });
 $('#topLogin').addEventListener('click', ()=>{
   if(SGD.on && SGD.user){
-    if(SGD.profile && SGD.profile.has_paid_base){ goReport(); return; }
+    if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ goReport(); return; }
     openFlow(null, 'pay'); return;
   }
   openFlow(null, 'header');
@@ -2305,6 +2426,13 @@ $$('#xGender button').forEach(b=>{
 $('#btnPay').addEventListener('click', async ()=>{
   const b = $('#btnPay');
   if(b.disabled) return;
+  if(payBypassOn()){   /* 무료 테스트 — 페이앱을 부르지 않는다 */
+    b.disabled = true;
+    try{ await SGD.saveProfile(); }catch(_e){}
+    b.disabled = false;
+    finishPay();
+    return;
+  }
   if(SGD.on){
     const lbl = b.querySelector('span');
     const orig = lbl.textContent;
@@ -2342,7 +2470,20 @@ $('#btnPay').addEventListener('click', async ()=>{
 });
 $('#qaDone').addEventListener('click', finishPay);
 
+/* 무료 테스트 모드 문구 — 결제가 없는데 '결제 완료'로 보이지 않게 */
+function applyBypassCopy(){
+  if(!payBypassOn()) return;
+  const g = $('#goPay span'); if(g) g.textContent = '무료 테스트로 사주 보기';
+  const gp = $('#goPay .bp'); if(gp) gp.textContent = '테스트';
+  const bp = $('#btnPay span'); if(bp) bp.textContent = '무료 테스트로 열기';
+  const who = $('#doneWho'); if(who) who.textContent = '무료 테스트 · 결제 없이 열림';
+  const dh = document.querySelector('#sDone .done h3'); if(dh) dh.textContent = '무료 테스트로 열렸어요.';
+  const rs = document.querySelector('#s1 .report-sub'); if(rs) rs.textContent = '기본 리포트 · 무료 테스트로 열림';
+  const foot = $('#s0 .foot'); if(foot) foot.textContent = '입력한 정보는 리포트에만 저장 · 지금은 결제 없이 무료 테스트로 열려요';
+  const iw = document.querySelector('#sItem .who'); if(iw) iw.textContent = '무료 테스트';
+}
 function finishPay(){
+  if(payBypassOn()) sessionStorage.setItem('sgd_unlocked', '1');
   $('#doneName').textContent = dispName();
   step('done');
   if(state.item){
@@ -2416,12 +2557,13 @@ function toast(msg){
   const pw = $('#emailPw');
   if(pw) pw.placeholder = '비밀번호 (6자 이상)';
   const foot = $('#s0 .foot');
-  if(foot) foot.textContent = '입력한 정보는 리포트에만 저장 · 결제는 페이앱에서 처리돼요';
+  if(foot && !payBypassOn()) foot.textContent = '입력한 정보는 리포트에만 저장 · 결제는 페이앱에서 처리돼요';
 
+  applyBypassCopy();
   /* 카카오가 아직 꺼져 있으면 CTA 가 카카오를 약속하지 않게 */
   if(!SGD.kakao){
     const cta = $('#goPay span');
-    if(cta) cta.textContent = '로그인하고 사주 보기';
+    if(cta) cta.textContent = payBypassOn() ? '무료 테스트로 사주 보기' : '로그인하고 사주 보기';
   }
 
   if(SGD.user){
