@@ -1188,29 +1188,6 @@ const SUMM_TAIL = {
   in:'벌여 둔 것이 값으로 바뀌는 해', give:'흩어진 것을 정리해 남기는 해',
   press:'속도를 줄이고 자리를 단단히 잡는 해'
 };
-/* 이번 주 세 가지 — 얭은 오행을 하루에서 채우는 방법 */
-const WEEK_AM = {
-  木:'아침에 창을 열고 10분만 서 있어 보세요. 시작하는 힘을 하루 앞쪽에 두면 판단이 덜 흔들립니다.',
-  火:'아침에 따뜻한 물 한 잔으로 몸을 깨우세요. 표현하는 힘이 붙으면 그날 말이 부드러워집니다.',
-  土:'아침 식사를 정해진 시간에 먹어 보세요. 중심을 잡아 주는 루틴 하나가 하루 전체를 고정합니다.',
-  金:'아침에 할 일을 셋만 적어 두세요. 기준이 서면 남는 시간이 생깁니다.',
-  水:'아침에 미리 물을 채워 두세요. 물 기운을 우선 챙기는 것만으로 하루가 덜 마릅니다.'
-};
-const WEEK_DY = {
-  木:'낮에는 한 시간에 한 번 일어나 어깨를 펴세요. 얭은 나무 기운은 목과 어깨에서 먼저 신호를 보냅니다.',
-  火:'낮에는 사람을 한 명 만나 짧게 이야기하세요. 불 기운은 말할 때 채워집니다.',
-  土:'낮에는 끼니를 거르지 마세요. 흙 기운은 배에서 먼저 비워집니다.',
-  金:'낮에는 결정할 일 하나를 끝내세요. 정리하는 감각이 살아나는 시간대입니다.',
-  水:'낮에는 쉬는 시간에 물을 한 잔 더 마시세요. 급할수록 물을 잊는 게 이 사주의 습관입니다.'
-};
-const WEEK_EV = {
-  木:'저녁에는 내일 할 일 하나만 종이에 적어 두세요. 머리에 담아 두면 밤에 계속 돕니다.',
-  火:'저녁에는 화면을 조금 일찍 끄세요. 남는 시간에 마음이 돌아가는 걸 막아 줍니다.',
-  土:'저녁에는 잠드는 시간을 정해 두고 지키세요. 흙 기운은 규칙에서 채워집니다.',
-  金:'저녁에는 내일 쓸 것을 미리 준비해 두세요. 아침의 결단이 빨라집니다.',
-  水:'저녁에는 자기 전에 물 한 모금과 함께 숨을 길게 쉬어 보세요. 잠이 먼저 채워집니다.'
-};
-
 /* 기둥 한 줄 해설 — 포지션 × 관계 */
 const PILLAR_POS = {
   year: { where:'집안과 어른의 자리', tail:'어릴 때 배운 태도가 오래 갑니다' },
@@ -1570,10 +1547,8 @@ function applyBaseAI(rep){
   }
   aiPut('aiSewoon', rep.sewoonNote);
   aiPut('aiDaewoon', rep.daewoonNote);
-  aiPut('aiMorning', rep.morning);
-  aiPut('aiDay', rep.day);
-  aiPut('aiEvening', rep.evening);
-  if(!rep.morning && rep.routineNote) aiPut('aiMorning', rep.routineNote);  /* 옛 캐시 */
+  /* '이번 주에 바로 하는 세 가지' 섹션은 뺐다. 옛 캐시의 morning·day·evening·routineNote 는
+     화면에 쓰지 않고 그대로 흘려보낸다(에러 없이 무시). */
   const y = rep.y2027 || {};
   [['health','aiY27health'],['work','aiY27work'],['love','aiY27love'],['money','aiY27money']]
     .forEach(([k,id]) => { if(y[k]) aiPut(id, y[k]); });
@@ -2112,28 +2087,11 @@ function renderReport(){
     '</div>'+
   '</details>'+
 
-  /* 7 · 이번 주 (기본 접힘) */
+  /* 7 · 담긴 것 (기본 접힘) */
   '<details class="sec fold">'+
     '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">7</span>이번 주에 바로 하는 세 가지</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
-      '<p class="teaser">아침 · 낮 · 저녁에 하나씩, 이번 주에 바로</p>'+
-    '</summary>'+
-    '<div class="foldbody">'+
-    '<div class="card">'+
-      '<div class="lab3">'+
-        '<div class="lc"><b><i></i>아침</b><p id="aiMorning">'+WEEK_AM[thin]+'</p></div>'+
-        '<div class="lc"><b><i></i>낮</b><p id="aiDay">'+WEEK_DY[thin]+'</p></div>'+
-        '<div class="lc"><b><i></i>저녁</b><p id="aiEvening">'+WEEK_EV[thin]+'</p></div>'+
-      '</div>'+
-    '</div>'+
-    '</div>'+
-  '</details>'+
-
-  /* 8 · 담긴 것 (기본 접힘) */
-  '<details class="sec fold">'+
-    '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">8</span>이 리포트에 담긴 것</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
-      '<p class="teaser">이 리포트에 들어간 12가지 목록</p>'+
+      '<div class="sechead"><span class="st"><span class="no">7</span>이 리포트에 담긴 것</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
+      '<p class="teaser">이 리포트에 들어간 11가지 목록</p>'+
     '</summary>'+
     '<div class="foldbody">'+
     '<div class="card dashed">'+
@@ -2148,16 +2106,15 @@ function renderReport(){
         '<div class="c"><svg><use href="#i-check"/></svg>2027 네 영역</div>'+
         '<div class="c"><svg><use href="#i-check"/></svg>지금의 10년</div>'+
         '<div class="c"><svg><use href="#i-check"/></svg>대운 8구간</div>'+
-        '<div class="c"><svg><use href="#i-check"/></svg>이번 주 세 가지</div>'+
         '<div class="c"><svg><use href="#i-check"/></svg>매일 오늘의 사주 · 타로 0원</div>'+
       '</div>'+
     '</div>'+
     '</div>'+
   '</details>'+
 
-  /* 9 · 첫 결제 혜택 */
+  /* 8 · 첫 결제 혜택 */
   '<div class="sec">'+
-    '<div class="sechead"><span class="st"><span class="no">9</span>첫 결제 회원 혜택</span><span class="sm">매일 0원</span></div>'+
+    '<div class="sechead"><span class="st"><span class="no">8</span>첫 결제 회원 혜택</span><span class="sm">매일 0원</span></div>'+
     '<div class="benefit">'+
       '<div class="bh"><span class="chip">첫 결제</span><span class="bt2">매일 0원으로 열려요</span><span class="today" id="todayStamp">'+today.stamp+'</span></div>'+
       '<p class="bs">한 번 결제하면, 그 계정으로 <b>오늘의 사주</b>와 <b>오늘의 타로</b>가 매일 열려요. 안 내는 사람에게는 열리지 않아요.</p>'+
