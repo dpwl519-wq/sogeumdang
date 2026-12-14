@@ -1254,11 +1254,20 @@ function daewoonClient(M, gender, year){
   const idx = age >= start ? Math.min(list.length-1, Math.floor((age - start)/10)) : -1;
   return { forward, start, age, current: idx >= 0 ? list[idx] : null, next: idx+1 < list.length ? list[idx+1] : null, list };
 }
+/* 받침에 맞춰 조사 고르기 (나무와 / 흙과) */
+function josa(word, a, b){
+  const w = String(word || '');
+  if(!w) return a;
+  const c = w.charCodeAt(w.length-1) - 0xAC00;
+  const hasBatchim = c >= 0 && c <= 11171 && (c % 28) !== 0;
+  return w + (hasBatchim ? a : b);
+}
+
 const SHORT27 = { same:'같은 해', out:'내보내는 해', in:'채우는 해', give:'정리하는 해', press:'버티는 해' };
 function daewoonStatic(dw, d27){
   if(!dw) return '대운은 성별을 알면 나이 구간까지 계산됩니다. 지금은 여덟 글자와 2027 세운만으로 결을 봅니다.';
   const cur = dw.current, nxt = dw.next;
-  const el = x => EL_KR[x.ganEl] + '과 ' + EL_KR[x.zhiEl];
+  const el = x => josa(EL_KR[x.ganEl], '과', '와') + ' ' + EL_KR[x.zhiEl];
   let s = '';
   if(cur){
     s += '지금은 ' + cur.ganzi + '(' + cur.kr + ') 대운 ' + cur.from + '~' + cur.to + '세입니다. ' + el(cur) + '이 함께 오는 10년이라 그 두 기운이 다루는 일에서 먼저 성과가 납니다. ';
@@ -2055,7 +2064,7 @@ function renderReport(){
       '<div class="temp"><span class="tl">흐름 온도</span><span class="bar"><i style="width:'+TEMP2027[d27]+'%"></i></span><span class="val">'+TEMP2027[d27]+'°</span></div>'+
       '<div class="kw">'+KW2027[d27].map(k=>'<span>'+k+'</span>').join('')+'</div>'+
       '<p class="y27body">2027 정미년 — 천간 <b>丁</b>은 내 일간 '+GAN[M.day.s]+'('+ganKr+') 기준으로 <b>'+REL_WORD[d27]+'</b>이에요. '+
-        SY_BODY[d27]+' 지지 <b>未</b>는 내 '+EL_KR[dayEl]+'과 '+REL_WORD[b27]+'이라 '+WEI_TAIL[b27]+'.</p>'+
+        SY_BODY[d27]+' 지지 <b>未</b>는 내 '+josa(EL_KR[dayEl], '과', '와')+' '+REL_WORD[b27]+'이라 '+WEI_TAIL[b27]+'.</p>'+
       '<div class="aitem" style="border-top:1px dotted #E3DCD2">'+
         '<h5>소금이의 해설<em>2027년을 어떻게 쓸까</em></h5>'+
         '<p id="aiSewoon">'+sewoonStatic+'</p>'+
