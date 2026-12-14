@@ -276,8 +276,8 @@
   .temp .val{flex:none;font-family:var(--hand);font-size:17px;font-weight:700}
   /* 흐름 온도 5단계 */
   .temp5{display:flex;gap:5px;margin-top:8px}
-  .temp5 span{flex:1;text-align:center;font-size:11px;line-height:1.3;padding:5px 2px;border-radius:8px;
-              background:#F4F1EC;color:#8A837B;letter-spacing:-.01em;border:1px solid transparent}
+  .temp5 span{flex:1;text-align:center;font-size:11px;line-height:1.3;padding:5px 1px;border-radius:8px;
+              background:#F4F1EC;color:#8A837B;letter-spacing:-.02em;border:1px solid transparent;white-space:nowrap}
   .temp5 span.on{background:#FDF6F0;color:var(--ink);font-weight:700;border-color:var(--peach)}
   .kw{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}
   .kw span{font-size:13px;color:var(--ink);background:var(--peach-l);border:1.1px solid var(--peach);border-radius:99px;padding:3px 10px}
@@ -287,7 +287,9 @@
   .areas .ar{display:flex;gap:8px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
   .areas .ar b{flex:none;width:38px;color:var(--taupe-d);font-size:13px;font-weight:700}
   .y27note{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:12px;color:#6E6760;line-height:1.45}
-  .y27note svg{width:10px;height:10px;flex:none;color:var(--taupe)}
+  .y27note svg{width:10px;height:10px;flex:none;color:var(--taupe);margin-top:2px}
+  .y27note span{flex:1;min-width:0}
+  .y27note b{font-weight:400;color:var(--ink)}
 
   /* 첫 결제 혜택 */
   .benefit{
@@ -357,7 +359,7 @@
   .menu-h{font-family:var(--hand);font-size:24px;font-weight:700;line-height:1.28;margin-top:10px}
   .menu-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
   .mcard{
-    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
     padding:12px;border:1.3px solid var(--line);border-radius:15px 13px 15px 14px;
     background:var(--white);transition:transform .14s, box-shadow .14s;
     box-shadow:2px 2px 0 rgba(28,28,28,.04);
@@ -366,8 +368,10 @@
   .mcard .ico{flex:none;width:50px;height:50px;border-radius:13px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
   .mcard .ico img{width:46px;height:46px;object-fit:contain}
   .mcard .tx{flex:1;min-width:0}
-  .mcard .t1{display:flex;align-items:center;gap:5px;font-size:15px;color:var(--ink);line-height:1.35;font-weight:700}
-  .mcard .t1 .nn{font-size:11px;color:#8A837B;letter-spacing:.04em}
+  .mcard .t1{display:flex;align-items:baseline;gap:5px;font-size:14.5px;color:var(--ink);line-height:1.4;font-weight:700;
+             letter-spacing:-.01em;word-break:keep-all}
+  .mcard .t1 .nn{flex:none;font-size:11px;color:#8A837B;letter-spacing:.04em}
+  .mcard .pr{align-self:flex-start;padding-top:2px}
   .mcard .t2{font-size:12.5px;line-height:1.6;color:#6E6760;margin-top:3px}
   .mcard .pr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
   .mcard .pr b{font-family:var(--hand);font-size:13.5px;font-weight:700}
@@ -727,7 +731,7 @@
           <span class="ico"><img src="assets/sogeumdang/bell-sogeum.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">01</span>그날, 나한테 무슨 일이?</span>
-            <span class="t2">소개팅·면접·이사, 그날만 콕 집어서</span>
+            <span class="t2">소개팅·면접·이사, 그날만 콕</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -736,7 +740,7 @@
           <span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">02</span>지금 내 고민, 10장으로 끝장내기</span>
-            <span class="t2">78장 중 열 장 · 연애·직장·금전·이직</span>
+            <span class="t2">78장 중 열 장, 한 편의 이야기</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -745,7 +749,7 @@
           <span class="ico"><img src="assets/sogeumdang/mind.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">03</span>그 사람, 나한테 진심일까?</span>
-            <span class="t2">그 사람이 나를 어떻게 보는지</span>
+            <span class="t2">그 사람이 나를 보는 마음</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -763,7 +767,7 @@
           <span class="ico"><img src="assets/sogeumdang/newyear.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">05</span>2027 돈·연애 터지는 달은?</span>
-            <span class="t2">1월부터 12월까지 달마다</span>
+            <span class="t2">1월부터 12월, 가장 좋은 달</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -2179,7 +2183,7 @@ function renderReport(){
         '<div class="lc"><b><i></i>재물 · 지출</b><span class="one">'+SY_2027.money[d27].one+'</span><p id="aiY27money">'+SY_2027.money[d27].text+'</p><span class="tip">'+SY_2027.money[d27].tip+'</span></div>'+
         '<div class="lc"><b><i></i>건강 · 멘탈</b><span class="one">'+SY_2027.health[d27].one+'</span><p id="aiY27health">'+SY_2027.health[d27].text+'</p><span class="tip">'+SY_2027.health[d27].tip+'</span></div>'+
       '</div>'+
-      '<div class="y27note" style="margin-top:12px"><svg><use href="#i-info"/></svg>1월~12월 타이밍은 <b style="font-weight:400">2027 돈·연애 터지는 달은?</b>에서 따로 봐요</div>'+
+      '<div class="y27note" style="margin-top:12px"><svg><use href="#i-info"/></svg><span>1월~12월 타이밍은 <b style="font-weight:400">2027 돈·연애 터지는 달은?</b>에서 따로 봐요</span></div>'+
     '</div>'+
   '</div>'+
 
