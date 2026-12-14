@@ -406,6 +406,12 @@
   .login svg{width:18px;height:18px;flex:none}
   .login.kakao{background:#FEE500;border-color:#FEE500;color:#191600;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.10)}
   .login .sub2{font-size:12px;color:#635C55;margin-left:2px}
+  .login.guest{background:var(--ink);border-color:var(--ink);color:#FFF9F3;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.18)}
+  .login.guest svg{width:17px;height:17px}
+  .login.guest .sub2{color:#D8CFC4;margin-left:4px}
+  .login.guest[disabled]{opacity:.5}
+  .orline{display:flex;align-items:center;gap:9px;margin:1px 0;font-size:11.5px;letter-spacing:.04em;color:#9C958D}
+  .orline:before,.orline:after{content:"";flex:1;height:1px;background:#E7E0D6}
 
   .emailform{margin-top:12px;display:none;flex-direction:column;gap:7px}
   .emailform.on{display:flex}
@@ -803,6 +809,8 @@
         <h3>결제 전에, 딱 하나만.</h3>
         <p class="ssub" id="loginSub">리포트는 <b>결제한 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.</p>
         <div class="logins">
+          <button class="login guest" id="btnGuest" hidden><svg><use href="#i-paw"/></svg>로그인 없이 바로 보기<i class="sub2">가입 없이</i></button>
+          <div class="orline" id="loginOr" hidden><span>또는</span></div>
           <button class="login kakao" id="btnKakao"><svg><use href="#i-kakao"/></svg>카카오 로그인</button>
           <button class="login" id="btnEmail"><svg style="color:var(--taupe-d)"><use href="#i-mail"/></svg>이메일로 로그인</button>
         </div>
@@ -812,7 +820,7 @@
           <button class="btn" id="btnEmailGo"><span>이메일로 계속</span><svg class="arw" style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
-      <p class="legal">처음이면 자동으로 가입돼요 · 광고 메일은 보내지 않아요<br><b>결제하지 않으면 아무것도 저장되지 않아요</b></p>
+      <p class="legal">처음이면 자동으로 가입돼요 · 광고 메일은 보내지 않아요<br><b>결제하지 않으면 아무것도 저장되지 않아요</b><span id="guestNote" hidden><br>로그인 없이 보면 리포트가 <b>이 브라우저에만</b> 남아요</span></p>
     </div>
   </section>
 
@@ -1401,7 +1409,7 @@ function fillPartnerSelects(){
 }
 
 const SGD = {
-  on:false, sb:null, user:null, profile:null, kakao:false,
+  on:false, sb:null, user:null, profile:null, kakao:false, anon:false,
   async init(){
     if(CFG.DEMO_MODE) return;
     if(!window.supabase || !window.supabase.createClient){ console.warn('supabase-js 를 찾지 못했어요'); return; }
@@ -1412,10 +1420,10 @@ const SGD = {
       this.on = true;
       const { data } = await this.sb.auth.getSession();
       if(data && data.session){ this.user = data.session.user; await this.loadProfile(); }
-      /* 카카오 provider 가 아직 꺼져 있으면, 누르자마자 오류 페이지로 가지 않게 먼저 확인한다 */
+      /* 로그인 제공자 상태 — 카카오/익명 로그인이 꺼져 있으면 그 버튼을 내보이지 않는다 */
       try{
         const r = await fetch(CFG.SUPABASE_URL + '/auth/v1/settings', { headers:{ apikey:CFG.SUPABASE_KEY } });
-        if(r.ok){ const j = await r.json(); this.kakao = !!(j.external && j.external.kakao); }
+        if(r.ok){ const j = await r.json(); this.kakao = !!(j.external && j.external.kakao); this.anon = !!(j.external && j.external.anonymous_users); }
       }catch(_e){}
     }catch(e){ console.warn('SGD init', e); this.on = false; }
   },
@@ -1447,10 +1455,37 @@ const SGD = {
     }
     return this.profile;
   },
+  isGuest(){
+    if(!this.user) return false;
+    const meta = this.user.app_metadata || {};
+    return !!(this.user.is_anonymous || meta.provider === 'anonymous' || (meta.providers || []).indexOf('anonymous') >= 0);
+  },
   accountLabel(){
     const nick = (this.profile && this.profile.nickname) || dispName();
+    if(this.isGuest()) return '게스트 · ' + nick + '님';
     const provider = this.user && this.user.app_metadata && this.user.app_metadata.provider;
     return (provider === 'kakao' ? '카카오' : '이메일') + ' 계정 · ' + nick + '님';
+  },
+  accountIcon(){
+    if(this.isGuest()) return 'i-paw';
+    const provider = this.user && this.user.app_metadata && this.user.app_metadata.provider;
+    return provider === 'kakao' ? 'i-kakao' : 'i-mail';
+  },
+  /* 로그인 없이 바로 보기 — Supabase 익명 계정을 만든다(기기 브라우저에 세션이 남는다) */
+  async signInGuest(){
+    if(!this.sb) throw new Error('잠시 뒤에 다시 시도해 주세요.');
+    const { data, error } = await this.sb.auth.signInAnonymously();
+    if(error){
+      if(/anonymous/i.test(error.message || '') || error.code === 'anonymous_provider_disabled'){
+        showGuestButton(false);
+        throw new Error('로그인 없이 보기는 지금 준비 중이에요. 카카오나 이메일로 로그인해 주세요.');
+      }
+      throw new Error(error.message || '게스트로 열지 못했어요.');
+    }
+    this.user = (data && data.session && data.session.user) || (data && data.user) || null;
+    if(!this.user) throw new Error('게스트 세션을 만들지 못했어요.');
+    await this.loadProfile();
+    return this.user;
   },
   async token(){
     if(!this.sb) return null;
@@ -2365,28 +2400,43 @@ document.addEventListener('keydown', (e)=>{
   else show(flowFrom);
 });
 
-function afterLogin(){
+function afterLogin(opts){
+  const guest = !!(opts && opts.guest);
   if(SGD.on){
     state.account = SGD.accountLabel();
-    $('#whoChip').innerHTML = '<svg><use href="#i-kakao"/></svg>' + state.account;
+    $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
     $('#topLogin').textContent = '내 사주';
-    if(flowEntry === 'header'){
+    if(flowEntry === 'header' && !guest){
       if(SGD.profile && SGD.profile.has_paid_base){ goReport(); toast('로그인했어요 · 저장된 리포트를 열었어요'); }
       else { toast('로그인했어요 · 아직 결제한 리포트가 없어요'); show('s0'); }
       return;
     }
-    flowViaLogin = true;
+    flowViaLogin = !guest;
     step('pay');
     return;
   }
-  if(flowEntry === 'header'){
+  if(flowEntry === 'header' && !guest){
     goReport();
     toast('로그인했어요 · 저장된 리포트를 열었어요');
     return;
   }
-  flowViaLogin = true;
+  flowViaLogin = !guest;
   step('pay');
 }
+$('#btnGuest').addEventListener('click', async ()=>{
+  const b = $('#btnGuest');
+  if(b.disabled) return;
+  if(SGD.on){
+    b.disabled = true;
+    try{ await SGD.signInGuest(); afterLogin({ guest:true }); }
+    catch(e){ toast(e.message || '로그인 없이 열지 못했어요'); }
+    finally{ b.disabled = false; }
+    return;
+  }
+  state.account = '게스트 · ' + dispName() + '님';
+  $('#whoChip').innerHTML = '<svg><use href="#i-paw"/></svg>' + state.account;
+  afterLogin({ guest:true });
+});
 $('#btnKakao').addEventListener('click', async ()=>{
   if(SGD.on){
     try{ await SGD.signInKakao(); }
@@ -2413,7 +2463,7 @@ $('#btnEmailGo').addEventListener('click', async ()=>{
     return;
   }
   state.account = '이메일 · ' + em;
-  $('#whoChip').innerHTML = '<svg><use href="#i-mail" style="width:10px;height:10px"/></svg>' + state.account;
+  $('#whoChip').innerHTML = '<svg><use href="#i-mail"/></svg>' + state.account;
   afterLogin();
 });
 
@@ -2475,6 +2525,12 @@ $('#btnPay').addEventListener('click', async ()=>{
 $('#qaDone').addEventListener('click', finishPay);
 
 /* 무료 테스트 모드 문구 — 결제가 없는데 '결제 완료'로 보이지 않게 */
+function showGuestButton(on){
+  ['#btnGuest','#loginOr','#guestNote'].forEach(sel => {
+    const el = $(sel);
+    if(el) el.hidden = !on;
+  });
+}
 function applyBypassCopy(){
   if(!payBypassOn()) return;
   const g = $('#goPay span'); if(g) g.textContent = '무료 테스트로 사주 보기';
@@ -2489,6 +2545,8 @@ function applyBypassCopy(){
 function finishPay(){
   if(payBypassOn()) sessionStorage.setItem('sgd_unlocked', '1');
   $('#doneName').textContent = dispName();
+  const who = $('#doneWho');
+  if(who && payBypassOn()) who.textContent = (SGD.on && SGD.isGuest()) ? '게스트 · 결제 없이 열림' : '무료 테스트 · 결제 없이 열림';
   step('done');
   if(state.item){
     $('#btnOpenReport').querySelector('span').textContent = (SGD.on ? '리포트 보기' : '메뉴로 돌아가기');
@@ -2499,7 +2557,7 @@ function finishPay(){
 $('#btnOpenReport').addEventListener('click', ()=>{
   if(SGD.on){
     if(state.item){ openItemReport(state.item); }
-    else { goReport(); toast('결제 완료 · 리포트를 열었어요'); }
+    else { goReport(); toast(payBypassOn() ? '리포트를 열었어요' : '결제 완료 · 리포트를 열었어요'); }
     return;
   }
   if(state.item){
@@ -2554,6 +2612,8 @@ function toast(msg){
 /* 실제 모드 준비 — 시안(DEMO_MODE=true)이면 아무 것도 하지 않는다 */
 (async function boot(){
   await SGD.init();
+  /* 로그인 없이 바로 보기 — 서버에 익명 로그인이 켜져 있을 때만 내보인다(시안은 항상) */
+  showGuestButton(CFG.DEMO_MODE || SGD.anon);
   if(!SGD.on) return;
 
   /* 시안용 출구(결제 없이 완료 보기)는 실제 모드에서 숨긴다 */
@@ -2572,7 +2632,7 @@ function toast(msg){
 
   if(SGD.user){
     state.account = SGD.accountLabel();
-    $('#whoChip').innerHTML = '<svg><use href="#i-kakao"/></svg>' + state.account;
+    $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
     $('#topLogin').textContent = '내 사주';
     readForm();
   }
