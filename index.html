@@ -200,7 +200,7 @@
   .report-h b{color:var(--taupe-d);font-weight:700}
   .report-sub{font-size:13px;line-height:1.4;color:var(--muted);margin-top:1px}
 
-  .sec{margin-top:16px}
+  .sec{margin-top:26px}
   .sechead{display:flex;align-items:flex-end;justify-content:space-between;margin:0 2px 8px}
   .sechead .st{display:flex;align-items:center;gap:7px;font-family:var(--hand);font-size:17.5px;font-weight:700}
   .sechead .st .no{
@@ -213,6 +213,7 @@
     background:var(--white);border:1.4px solid var(--line);border-radius:17px 15px 17px 16px;
     padding:12px;
   }
+  .card + .card{margin-top:28px}
   .card.dashed{border:1.4px dashed #D8D3CA}
   .card.ink{border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(28,28,28,.06)}
 
@@ -563,10 +564,12 @@
   .aitem p{font-size:15px;line-height:1.5;color:var(--ink2)}
   .aitem p + p{margin-top:8px}
 
-  .lab3{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .lab3{margin-top:10px;display:flex;flex-direction:column;gap:10px}
   .lab3 .lc{border-radius:13px;background:var(--paper);border:1px solid var(--line2);padding:10px 11px}
   .lab3 .lc b{display:flex;align-items:center;gap:5px;font-family:var(--hand);font-size:15px;font-weight:700;color:var(--ink)}
   .lab3 .lc b i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--peach)}
+  .lab3 .lc.empty{background:#FBFAF7}
+  .lab3 .lc.empty b i{background:transparent;border:1.3px solid var(--taupe)}
   .lab3 .lc .one{display:block;margin-top:4px;font-size:13.5px;color:var(--taupe-d);letter-spacing:.01em;font-weight:700}
   .lab3 .lc p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink2)}
   .lab3 .lc .tip{display:block;margin-top:6px;padding-top:6px;border-top:1px dotted #E3DCD2;
@@ -2123,7 +2126,7 @@ function renderReport(){
   const moneyWorkStatic = SAY_MONEY[dayEl];
   const loveStatic = SAY_LOVE[dayEl];
   const yearStatic = SAY_YEAR[d27];
-  const weaponStatic = '이 사주에서 가장 두꺼운 갈래예요. ' + TEN_WEAPON[top] + ' 이 힘을 아껴 두지 말고 일에서 먼저 쓰세요.';
+  const weaponStatic = TEN_WEAPON[top] + ' 이 힘을 아껴 두지 말고 일에서 먼저 쓰세요.';
   const emptyStatic = empties.length
     ? empties.map(k=>TEN_EMPTY[k]).join(' ')
     : '다섯 갈래가 모두 채워져 있어서 한쪽으로 치우치는 자리가 없어요. 대신 무기가 하나로 모이지 않으니, 한 가지를 골라 깊게 파는 쪽이 좋아요.';
@@ -2147,6 +2150,7 @@ function renderReport(){
   '<div class="sec">'+
     '<div class="sechead"><span class="st"><span class="no">1</span>타고난 내 사주 뜯어보기</span><span class="sm">여덟 글자</span></div>'+
     '<div class="card ink">'+
+      '<div class="minit">사주 원국 <span>태어난 네 기둥</span></div>'+
       '<div class="pilgrid">'+
         pilCell('시주', M.hour, false, !M.hasHour)+
         pilCell('일주', M.day, true)+
@@ -2161,10 +2165,6 @@ function renderReport(){
             ? '<div class="mrow"><span>시주</span><b>'+GAN[M.hour.s]+ZHI[M.hour.b]+'시</b> · '+jisin.n+'('+jisin.r+')</div>'
             : '<div class="mrow"><span>시주</span>시간을 몰라 비웠어요 · 세 기둥으로 봐요</div>')+
       '</div>'+
-      '<div class="rule"></div>'+
-      '<div class="minit">오행의 무게 <span>다섯 기운의 균형</span></div>'+
-      elBars(M)+
-      '<div class="traits">'+traitsHTML(M)+'</div>'+
       '<div class="read">'+
         '<div class="r"><span>연주</span><div>'+pillarLine('year', M.year.s, M.year.b, dayEl)+'</div></div>'+
         '<div class="r"><span>월주</span><div>'+pillarLine('month', M.month.s, M.month.b, dayEl)+'</div></div>'+
@@ -2174,18 +2174,24 @@ function renderReport(){
       '</div>'+
     '</div>'+
     '<div class="card">'+
+      '<div class="minit">오행의 무게 <span>다섯 기운의 균형</span></div>'+
+      elBars(M)+
+      '<div class="traits">'+traitsHTML(M)+'</div>'+
+      '<div class="rule"></div>'+
       '<div class="minit">십성 분포 <span>보조 표 · 지지는 본기 한 자로 셈</span></div>'+
       tenBars(tc)+
-      '<div class="aitem"><h5>무기<em>'+TEN_KR[top]+' '+(tc.c[top]||0)+'</em></h5><p id="aiWeapon">'+weaponStatic+'</p></div>'+
-      '<div class="aitem"><h5>빈 곳<em>'+(empties.length ? empties.map(k=>TEN_KR[k]).join('·') : '없음')+'</em></h5><p id="aiEmpty">'+emptyStatic+'</p></div>'+
+      '<div class="lab3" style="margin-top:4px">'+
+        '<div class="lc"><b><i></i>무기</b><span class="one">'+TEN_KR[top]+' '+(tc.c[top]||0)+' · 가장 두꺼운 갈래</span><p id="aiWeapon">'+weaponStatic+'</p></div>'+
+        '<div class="lc empty"><b><i></i>빈 곳</b><span class="one">'+(empties.length ? empties.map(k=>TEN_KR[k]).join('·')+' 0 · 비어 있는 자리' : '없음 · 다섯 갈래 모두 채움')+'</span><p id="aiEmpty">'+emptyStatic+'</p></div>'+
+      '</div>'+
     '</div>'+
     '<div class="card">'+
-      '<div class="aitem" style="margin-top:2px;padding-top:0;border-top:0"><h5>겉모습 vs 진짜 속마음<em>남들이 보는 나, 실제의 나</em></h5>'+
-        '<p id="aiAppearance">'+appearStatic+'</p></div>'+
-      '<div class="aitem"><h5>돈이 붙는 방식 &amp; 일의 판<em>어디서 벌고 어디서 새는지</em></h5>'+
-        '<p id="aiMoneyWork">'+moneyWorkStatic+'</p></div>'+
-      '<div class="aitem"><h5>연애·관계 패턴 &amp; 빠지는 덫<em>반복되는 선택의 이유</em></h5>'+
-        '<p id="aiLovePattern">'+loveStatic+'</p></div>'+
+      '<div class="minit">타고난 결 3가지 <span>겉과 속 · 돈 · 연애</span></div>'+
+      '<div class="lab3">'+
+        '<div class="lc"><b><i></i>겉모습 vs 진짜 속마음</b><span class="one">남들이 보는 나, 실제의 나</span><p id="aiAppearance">'+appearStatic+'</p></div>'+
+        '<div class="lc"><b><i></i>돈이 붙는 방식 &amp; 일의 판</b><span class="one">어디서 벌고 어디서 새는지</span><p id="aiMoneyWork">'+moneyWorkStatic+'</p></div>'+
+        '<div class="lc"><b><i></i>연애·관계 패턴 &amp; 빠지는 덫</b><span class="one">반복되는 선택의 이유</span><p id="aiLovePattern">'+loveStatic+'</p></div>'+
+      '</div>'+
       '<div class="aitem" id="aiOldNote" hidden><h5>해설<em>옛 리포트</em></h5><p id="aiOldNoteTxt"></p></div>'+
     '</div>'+
   '</div>'+
