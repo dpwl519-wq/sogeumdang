@@ -478,6 +478,44 @@
   .done .btn{height:50px;margin-top:16px;font-size:15px}
   .done .qanote{margin-top:9px}
 
+  /* ---------- 생성 대기 화면 · '나가서 기다리기' ---------- */
+  .screen.ld{display:none;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+  .screen.ld.is-active{display:flex;flex-direction:column;min-height:calc(100dvh - 62px)}
+  .ld-pane{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0}
+  .ld-art{width:150px;height:150px;border-radius:24px 22px 24px 23px;overflow:hidden;border:1.4px solid var(--ink);
+          background:#F7F1EB;box-shadow:3px 3px 0 rgba(28,28,28,.07);margin-bottom:16px}
+  .ld-art img{display:block;width:100%;height:100%;object-fit:cover}
+  .ld-pane h3{font-family:var(--hand);font-size:21px;font-weight:700;line-height:1.35}
+  .ld-pane .ld-sub{margin-top:7px;font-size:13.5px;line-height:1.6;color:var(--muted);min-height:2.9em}
+  .ld-bar{position:relative;width:100%;max-width:300px;height:7px;margin-top:18px;border-radius:99px;background:#F1EEE9;overflow:hidden}
+  .ld-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#F6D9D2,#DCC5B0 62%,#B89C87);transition:width .45s ease}
+  .ld-meta{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:300px;margin-top:8px;
+           font-size:11px;letter-spacing:.12em;color:#B0ABA3}
+  .ld-meta b{font-weight:400;letter-spacing:.06em;color:var(--taupe-d)}
+  .ld-go{display:inline-flex;align-items:center;justify-content:center;height:44px;margin-top:22px;padding:0 20px;
+         border-radius:14px;border:1.4px solid var(--ink);background:var(--white);font-family:var(--hand);
+         font-size:14px;color:var(--ink);box-shadow:2.5px 2.5px 0 rgba(28,28,28,.08);transition:transform .14s}
+  .ld-go:active{transform:translateY(1px);box-shadow:1.5px 1.5px 0 rgba(28,28,28,.08)}
+  .ld-note{margin-top:10px;font-size:12px;line-height:1.6;color:#7A726B}
+  .ld-note b{color:var(--taupe-d);font-weight:400}
+
+  /* ---------- 홈 · 진행 중 / 완성 배너 ---------- */
+  .waitbar{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:10px 12px;text-align:left;
+           border:1.3px solid var(--line);border-radius:14px;background:var(--paper);
+           box-shadow:2px 2px 0 rgba(28,28,28,.04)}
+  .waitbar[hidden]{display:none!important}
+  .waitbar .wb-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--peach);animation:wbPulse 1.4s ease-in-out infinite}
+  .waitbar .wb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .waitbar .wb-tx b{font-family:var(--hand);font-size:14px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .waitbar .wb-tx i{font-style:normal;font-size:12px;line-height:1.4;color:#7A726B;letter-spacing:.01em}
+  .waitbar .wb-go{flex:none;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 10px;border-radius:99px;
+                  border:1.1px solid var(--line);background:var(--white);font-size:12px;color:var(--ink2)}
+  .waitbar.is-done{border-color:var(--ink);background:linear-gradient(180deg,#FFFDFB 0%,#FDF4EE 100%)}
+  .waitbar.is-done .wb-dot{background:var(--taupe-d);animation:none}
+  .waitbar.is-done .wb-go{border-color:var(--ink);background:var(--ink);color:#fff}
+  @keyframes wbPulse{0%,100%{opacity:.34;transform:scale(.86)}50%{opacity:1;transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.waitbar .wb-dot{animation:none}}
+
   /* toast */
   .toast{
     position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
@@ -695,6 +733,12 @@
 
       <h1>내 사주로, 2027년까지.</h1>
       <p class="sub">만세력 팔자와 내년 큰 흐름을 <b>1,000원</b>에 한 번에 봐요.</p>
+
+      <button type="button" class="waitbar" id="waitBar" hidden>
+        <span class="wb-dot" aria-hidden="true"></span>
+        <span class="wb-tx"><b id="wbTitle">소금이가 사주를 풀고 있어요</b><i id="wbSub">진행 중 · 나가도 이어서 볼 수 있어요</i></span>
+        <span class="wb-go" id="wbGo">이어 보기</span>
+      </button>
 
       <div class="form">
         <div class="frow"><span class="flabel">이름 또는 닉네임</span></div>
@@ -949,6 +993,19 @@
       <h3 id="itemTitle">심화 타로 10장</h3>
       <p class="ssub" id="itemSub">결제한 계정에 남아 있어요. 다시 열어도 돈을 또 받지 않아요.</p>
       <div id="itemBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ 사주 쓰는 중 — 나가서 기다리기 ============ -->
+  <section class="screen ld" id="sLoad" aria-live="polite">
+    <div class="ld-pane">
+      <div class="ld-art"><img src="assets/sogeumdang/loading-saju.webp" width="640" height="640" alt="붓을 들어 사주를 풀이하는 소금이"></div>
+      <h3 id="ldTitle">소금이가 사주를 풀고 있어요</h3>
+      <p class="ld-sub" id="ldSub">생년월일 여덟 글자를 세우고 있어요</p>
+      <div class="ld-bar"><span class="ld-fill" id="ldFill"></span></div>
+      <div class="ld-meta"><b>리포트 쓰는 중</b><span id="ldPct">0%</span></div>
+      <button type="button" class="ld-go" id="ldGo">나가서 기다리기</button>
+      <p class="ld-note">나가도 소금이는 <b>계속 써요</b> · 끝나면 첫 화면에서 알려 드릴게요</p>
     </div>
   </section>
 
@@ -1675,6 +1732,14 @@ function syncFormToBirth(b){
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
 }
+/* 매일 0원(오늘의 사주·타로) — 메인 리포트를 연 뒤 뒤에서 같이 채운다 */
+async function sgdDaily(birth){
+  const b = birth || birthInput();
+  try{
+    const d = await SGD.reading('daily_free', b);
+    if(d && d.daily) applyDaily(d.daily);
+  }catch(e){ console.warn('daily', e.message); }
+}
 async function fillBaseReport(birth){
   const b = birth || birthInput();
   try{
@@ -1683,10 +1748,7 @@ async function fillBaseReport(birth){
     if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
     if(j && j.report) applyBaseAI(j.report);
   }catch(e){ console.warn('base report', e.message); }
-  try{
-    const d = await SGD.reading('daily_free', b);
-    if(d && d.daily) applyDaily(d.daily);
-  }catch(e){ console.warn('daily', e.message); }
+  sgdDaily(b);
 }
 function aiPut(id, text){
   const el = document.getElementById(id);
@@ -1861,25 +1923,41 @@ function renderItemReport(code, data){
   return parts.join('');
 }
 
-async function openItemReport(label){
+async function openItemReport(label, opts){
+  const o = opts || {};
   const code = ITEM_CODE[label] || 'base_2027';
   $('#itemTitle').textContent = label;
   $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + (payBypassOn() ? '무료 테스트로 열었어요 · 다시 열어도 그대로예요.' : '결제 완료 · 다시 열어도 돈을 또 받지 않아요.');
-  show('sItem');
   const body = $('#itemBody');
-  body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">불러오는 중이에요…</p>';
-  try{
-    /* 결제할 때 쓴 입력(날짜·질문·상대)으로 열어야 다시 열어도 같은 리포트가 나온다 */
-    const bought = await SGD.paidInput(code);
-    const j = await SGD.reading(code, bought || productInput(code));
-    if(!j){
-      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">이 상품을 먼저 결제해 주세요.</p>';
-      return;
-    }
-    body.innerHTML = renderItemReport(code, j);
-  }catch(e){
-    body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + esc(e.message || '리포트를 열지 못했어요.') + '</p>';
+  const waitLine = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">불러오는 중이에요…</p>';
+  body.innerHTML = waitLine;
+  if(o.instant) show('sItem');
+  let input = o.input || null;
+  if(!input){
+    try{
+      /* 결제할 때 쓴 입력(날짜·질문·상대)으로 열어야 다시 열어도 같은 리포트가 나온다 */
+      input = (await SGD.paidInput(code)) || productInput(code);
+    }catch(_e){ input = productInput(code); }
   }
+  if(!SGD.on && CFG.DEMO_MODE){     /* 시안 — 서버가 없으니 예전처럼 화면만 보여 준다 */
+    show('sItem');
+    try{
+      const j = await SGD.reading(code, input);
+      body.innerHTML = renderItemReport(code, j);
+    }catch(e){
+      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + esc(e.message || '리포트를 열지 못했어요.') + '</p>';
+    }
+    return;
+  }
+  sgdWaitReading({
+    kind:'item', code:code, item:label, input:input, instant:!!o.instant, fake:false,
+    onDone:(j)=>{ body.innerHTML = renderItemReport(code, j); show('sItem'); },
+    onFail:(err, j)=>{
+      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">'
+        + (j === null ? '이 상품을 먼저 결제해 주세요.' : esc((err && err.message) || '리포트를 열지 못했어요.')) + '</p>';
+      show('sItem');
+    }
+  });
 }
 
 /* ---------- 결제하고 돌아왔을 때 ---------- */
@@ -2052,14 +2130,15 @@ async function openMySaju(hello){
 /* ---------- 화면 이동 ---------- */
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
-  $('#topLogin').hidden = (id === 'sLogin' || id === 'sPay' || id === 'sDone' || id === 'sItem');
+  $('#topLogin').hidden = (id === 'sLogin' || id === 'sPay' || id === 'sDone' || id === 'sItem' || id === 'sLoad');
   window.scrollTo(0,0);
 }
 function applyGender(g){
   if(g !== 'f' && g !== 'm') return;
   $$('#xGender button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g)));
 }
-function goReport(birth, gender){
+function goReport(birth, gender, opts){
+  const o = opts || {};
   if(birth){
     const f = birthToForm(birth);
     if(f.y && f.m && f.d) syncFormToBirth(f);
@@ -2070,9 +2149,269 @@ function goReport(birth, gender){
   renderReport();
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
-  show('s1');
-  if(SGD.on) fillBaseReport(state.baseBirth);
+  /* 같은 건을 배너에서 직접 열었으면 진행 중 상태를 정리한다 */
+  if(WAIT.p && WAIT.p.kind === 'base' && WAIT.p.birth && birthKeyOf(WAIT.p.birth) === birthKeyOf(state.baseBirth)){
+    waitClear(); WAIT.p = null; WAIT.state = 'idle'; waitRender();
+  }
+  if(o.instant) show('s1');
+  sgdWaitReading({
+    kind:'base', code:'base_2027', item:null, input:state.baseBirth,
+    instant:!!o.instant, fake:!SGD.on && !!CFG.DEMO_MODE,
+    onDone:(j)=>{
+      if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
+      if(j && j.report) applyBaseAI(j.report);
+      show('s1');
+      if(SGD.on) sgdDaily(state.baseBirth);
+    },
+    onFail:()=>{ show('s1'); }   /* 문장을 못 받아도 표는 보여 준다 */
+  });
 }
+
+/* =========================================================
+   '나가서 기다리기' — 생성 대기 · 나갔다 와도 이어 보기
+   ========================================================= */
+const WAIT_KEY = 'sgd_wait_1';
+const WAIT_TTL = 180 * 1000;        /* 진행 중 건은 3분까지만 유효 */
+const WAIT_POLL_MS = 3000;
+const WAIT_POLL_MAX = 40000;
+
+const WAIT = {
+  p:null,          /* 지금 진행·완료된 건 */
+  state:'idle',    /* idle · running · done */
+  live:false,      /* 이 화면에서 요청이 도는 중인지 */
+  away:false,      /* '나가서 기다리기'로 로딩 화면을 닫았는지 */
+  t0:0, tickT:null, pollT:null
+};
+
+function isActive(id){
+  const cur = document.querySelector('.screen.is-active');
+  return !!(cur && cur.id === id);
+}
+/* 서버(sogeumdang-reading)의 canonicalInput 과 같은 모양·순서로 맞춰 해시를 둔다 */
+function sgdNormBirth(b){
+  b = b || {};
+  const y = +(b.year != null ? b.year : b.y), m = +(b.month != null ? b.month : b.m), d = +(b.day != null ? b.day : b.d);
+  const rawH = (b.hour !== undefined && b.hour !== null) ? b.hour : b.h;
+  const h = (rawH === null || rawH === undefined || rawH === '') ? null : +rawH;
+  return { y:y, m:m, d:d, h:h, cal:(b.calendar || b.cal) === 'lunar' ? 'lunar' : 'solar' };
+}
+function sgdStr(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
+function sgdCanonical(code, input){
+  input = input || {};
+  const c = { v:1, product:code, birth:sgdNormBirth(input.birth || input) };
+  if(code === 'date_reading') c.date = sgdStr(input.date, 10);
+  if(code === 'tarot10' || code === 'mind10'){ c.category = sgdStr(input.category, 40); c.question = sgdStr(input.question, 200); }
+  if(code === 'compat'){ c.partner = input.partner ? sgdNormBirth(input.partner) : null; c.mode = input.partner ? 'saju' : 'tarot'; }
+  if(code === 'sewoon_month') c.year = 2027;
+  if(code === 'daewoon' || code === 'base_2027'){
+    const g = sgdStr(input.gender, 1).toLowerCase();
+    c.gender = (g === 'm' || g === 'f') ? g : null;
+  }
+  return c;
+}
+async function sgdInputHash(code, input){
+  try{
+    if(!(window.isSecureContext && window.crypto && crypto.subtle)) return null;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(sgdCanonical(code, input))));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }catch(_e){ return null; }
+}
+
+function waitSave(p){ try{ localStorage.setItem(WAIT_KEY, JSON.stringify(p)); }catch(_e){} }
+function waitRead(){
+  let p = null;
+  try{ p = JSON.parse(localStorage.getItem(WAIT_KEY) || 'null'); }catch(_e){ p = null; }
+  if(!p || typeof p !== 'object') return null;
+  const t = +(p.started_at || 0);
+  if(!t || Date.now() - t > WAIT_TTL){ waitClear(); return null; }
+  return p;
+}
+function waitClear(){ try{ localStorage.removeItem(WAIT_KEY); }catch(_e){} }
+
+/* 로딩 화면 진행바·문구 */
+const LD_STEPS = ['생년월일 여덟 글자를 세우고 있어요', '오행과 십성을 읽고 있어요', '2027 정미년 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'];
+function ldOpen(kind){
+  if(!WAIT.t0) WAIT.t0 = Date.now();
+  $('#ldTitle').textContent = kind === 'item' ? '소금이가 이 리포트를 쓰고 있어요' : '소금이가 사주를 풀고 있어요';
+  $('#ldSub').textContent = LD_STEPS[0];
+  $('#ldFill').style.width = '6%';
+  $('#ldPct').textContent = '6%';
+  show('sLoad');
+  clearInterval(WAIT.tickT);
+  WAIT.tickT = setInterval(ldTick, 400);
+  ldTick();
+}
+function ldTick(){
+  const el = Math.max(0, Date.now() - WAIT.t0);
+  const pct = Math.min(93, Math.round(6 + 88 * (1 - Math.exp(-el / 12000))));
+  $('#ldFill').style.width = pct + '%';
+  $('#ldPct').textContent = pct + '%';
+  $('#ldSub').textContent = LD_STEPS[el < 6000 ? 0 : el < 14000 ? 1 : el < 21000 ? 2 : 3];
+}
+function ldFinish(){
+  clearInterval(WAIT.tickT); WAIT.tickT = null;
+  WAIT.t0 = 0;
+  $('#ldFill').style.width = '100%';
+  $('#ldPct').textContent = '100%';
+  $('#ldSub').textContent = '리포트를 다 썼어요';
+}
+function ldStop(){ clearInterval(WAIT.tickT); WAIT.tickT = null; WAIT.t0 = 0; }
+
+/* 홈 배너 — 진행 중 / 완성 */
+function waitRender(){
+  const el = $('#waitBar');
+  if(!el) return;
+  const p = WAIT.p;
+  const mine = p && (SGD.user ? p.user_id === SGD.user.id : !SGD.on);
+  if(!p || !mine || WAIT.state === 'idle'){ el.hidden = true; return; }
+  const done = WAIT.state === 'done';
+  const item = p.kind === 'item';
+  $('#wbTitle').textContent = done
+    ? (item ? '리포트가 완성됐어요' : '사주가 완성됐어요')
+    : (item ? '소금이가 이 리포트를 쓰고 있어요' : '소금이가 사주를 풀고 있어요');
+  $('#wbSub').textContent = done
+    ? ((item && p.item) ? p.item : (p.birth ? birthLabel(p.birth) + (p.gender ? ' · ' + genderLabel(p.gender) : '') : '바로 볼 수 있어요'))
+    : '진행 중 · 나가도 이어서 볼 수 있어요';
+  $('#wbGo').textContent = done ? '바로 보기' : '이어 보기';
+  el.classList.toggle('is-done', done);
+  el.hidden = false;
+}
+
+/* 서버에 이미 내 리포트가 있는지 */
+async function waitExists(p){
+  if(!(SGD.on && SGD.sb && SGD.user)) return false;
+  try{
+    if(p.input_hash){
+      const { data, error } = await SGD.sb.from('sgd_reports').select('id')
+        .eq('user_id', SGD.user.id).eq('product_code', p.product_code)
+        .eq('input_hash', p.input_hash).limit(1);
+      if(error) return false;
+      return !!(data && data.length);
+    }
+    /* 해시를 못 만들었을 때 — 생년월일시로 대신 확인(기본 사주) */
+    if(p.product_code === 'base_2027' && p.birth){
+      const hist = await SGD.baseHistory();
+      return hist.some(x => birthKeyOf(x.birth) === birthKeyOf(p.birth));
+    }
+  }catch(_e){}
+  return false;
+}
+function stopPoll(){ if(WAIT.pollT){ clearTimeout(WAIT.pollT); WAIT.pollT = null; } }
+function waitDoneState(p){
+  p.done = true;
+  if(SGD.on) waitSave(p);
+  WAIT.p = p; WAIT.state = 'done'; WAIT.live = false; WAIT.away = false;
+  waitRender();
+}
+
+/* 생성 시작 — 성공하면 onDone, 실패하면 onFail. 나가 있으면 홈 배너로 알린다 */
+async function sgdWaitReading(spec){
+  if(WAIT.live){
+    /* 이미 도는 요청이 있으면 새로 쏘지 않고 대기 화면만 다시 연다 */
+    if(!spec.instant){ WAIT.away = false; ldOpen(spec.kind); }
+    return;
+  }
+  WAIT.live = true; WAIT.away = false; WAIT.t0 = 0;
+  const hash = spec.fake ? null : await sgdInputHash(spec.code, spec.input);
+  const p = {
+    v:1, user_id:(SGD.user && SGD.user.id) || null, kind:spec.kind, product_code:spec.code,
+    item:spec.item || null, input:spec.input, input_hash:hash,
+    birth:(spec.input && spec.input.birth) || null, gender:(spec.input && spec.input.gender) || null,
+    started_at:Date.now(), done:false
+  };
+  if(!spec.fake) waitSave(p);
+  WAIT.p = p; WAIT.state = 'running';
+  if(!spec.instant) ldOpen(spec.kind);
+  waitRender();
+
+  let j = null, err = null;
+  const fake = !!spec.fake;
+  try{
+    if(fake){ await new Promise(r => setTimeout(r, 3400)); j = { demo:true }; }   /* 시안 — 서버 대신 */
+    else j = await SGD.reading(spec.code, spec.input);
+  }catch(e){ err = e; }
+
+  const away = WAIT.away;
+  WAIT.live = false;
+
+  if(err || !j){                       /* 저장 전에 멈춤 — 이어서 다시 시도할 수 있게 */
+    ldStop();
+    if(!spec.fake) waitClear();
+    WAIT.p = null; WAIT.state = 'idle'; WAIT.away = false;
+    waitRender();
+    if(away){ toast(err ? '소금이가 문장을 다 쓰지 못했어요 · 다시 열면 이어서 써요' : '이 리포트는 먼저 결제해야 열려요'); return; }
+    if(spec.onFail) spec.onFail(err, j);
+    return;
+  }
+  if(away){                            /* 나가 있는 사이에 완성 — 홈 배너로 */
+    p.done = true;
+    if(!spec.fake) waitSave(p);
+    WAIT.p = p; WAIT.state = 'done';
+    waitRender();
+    if(!isActive('s0')) toast('사주가 완성됐어요 · 첫 화면에서 바로 볼 수 있어요');
+    return;
+  }
+  ldFinish();
+  if(!spec.instant) await new Promise(r => setTimeout(r, 260));
+  if(!spec.fake) waitClear();
+  WAIT.p = null; WAIT.state = 'idle'; WAIT.away = false;
+  waitRender();
+  spec.onDone(j);
+}
+
+/* 배너에서 '바로 보기' — 저장된 리포트를 0원으로 연다 */
+async function openWaitDone(){
+  const p = WAIT.p;
+  if(!p) return;
+  const item = p.item, birth = p.birth, gender = p.gender, input = p.input;
+  waitClear();
+  WAIT.p = null; WAIT.state = 'idle';
+  waitRender();
+  if(p.kind === 'item' && item){ openItemReport(item, { instant:true, input:input }); return; }
+  if(birth) goReport(birthToForm(birth), gender, { instant:true });
+  else show('s0');
+}
+/* 배너에서 '이어 보기' — 서버가 안 끝났으면 같은 입력으로 다시 이어 쓴다 */
+function resumeWait(){
+  const p = WAIT.p;
+  if(!p) return;
+  stopPoll();
+  if(p.kind === 'item' && p.item){ openItemReport(p.item, { input:p.input }); return; }
+  if(p.birth) goReport(birthToForm(p.birth), p.gender);
+  else show('s0');
+}
+/* 새로고침·재접속 — 남아 있는 건이 이미 완성됐는지 확인(최대 40초 폴링) */
+async function waitRestore(){
+  if(!(SGD.on && SGD.user) || WAIT.live) return;
+  const p = waitRead();
+  if(!p) return;
+  if(!p.user_id || p.user_id !== SGD.user.id){ waitClear(); return; }
+  WAIT.p = p; WAIT.state = 'running'; WAIT.live = false; WAIT.away = true;
+  waitRender();
+  if(await waitExists(p)){ waitDoneState(p); return; }
+  const until = Date.now() + WAIT_POLL_MAX;
+  const tick = async () => {
+    WAIT.pollT = null;
+    if(!WAIT.p || WAIT.p !== p || WAIT.live || WAIT.state !== 'running') return;
+    if(await waitExists(p)){ waitDoneState(p); return; }
+    if(Date.now() >= until) return;
+    WAIT.pollT = setTimeout(tick, WAIT_POLL_MS);
+  };
+  WAIT.pollT = setTimeout(tick, WAIT_POLL_MS);
+}
+
+$('#ldGo').addEventListener('click', ()=>{
+  ldStop();
+  WAIT.away = true;
+  if(WAIT.p && WAIT.state === 'running') WAIT.state = 'running';
+  show('s0');
+  waitRender();
+});
+$('#waitBar').addEventListener('click', ()=>{
+  if(WAIT.state === 'done'){ openWaitDone(); return; }
+  if(WAIT.live){ WAIT.away = false; ldOpen(WAIT.p ? WAIT.p.kind : 'base'); return; }
+  resumeWait();
+});
 $('#brandHome').addEventListener('click', ()=> show('s0'));
 $('#backHome').addEventListener('click', ()=> show('s0'));
 $('#backReport').addEventListener('click', ()=> show('s1'));
@@ -2827,7 +3166,10 @@ function toast(msg){
   }
 
   /* 페이앱에서 결제하고 돌아온 경우 — 같은 탭이면 sessionStorage 에 주문이 남아 있다 */
-  if(SGD.user && sessionStorage.getItem('sgd_pending_order')) handlePaymentReturn();
+  const pendingOrder = sessionStorage.getItem('sgd_pending_order');
+  if(SGD.user && pendingOrder) handlePaymentReturn();
+  /* 나갔다 온 사이에 끝난 리포트가 있으면 홈에 알려 준다 */
+  if(SGD.user && !pendingOrder) waitRestore();
 })();
 </script>
 </body>
