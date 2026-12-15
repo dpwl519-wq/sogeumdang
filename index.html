@@ -330,6 +330,12 @@
   .tpoints .tp{display:flex;gap:7px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
   .tpoints .tp span{flex:none;width:66px;font-size:12.5px;color:#6E6760;padding-top:2px}
   .tpoints .tp em{font-style:normal;flex:1}
+  /* 오늘의 사주 — 3개 박스(시간대 · 분야 · 챙길 포인트) */
+  .dbox{margin-top:10px;padding:11px 12px 12px;border:1px solid #EFE9E1;border-radius:13px;background:#FBFAF7}
+  .dbox+.dbox{margin-top:8px}
+  .dbox.point{background:var(--taupe-l);border-color:#EADFD3}
+  .dbox .dbh{font-family:var(--hand);font-size:13px;font-weight:700;color:var(--taupe-d);margin-bottom:7px;letter-spacing:.02em}
+  .dbox .tpoints{margin-top:0;gap:8px}
 
   .tarotrow{display:flex;gap:11px;align-items:flex-start}
   .tcard{
@@ -1779,6 +1785,19 @@ function applyBaseAI(rep){
   [['health','aiY27health'],['work','aiY27work'],['love','aiY27love'],['money','aiY27money']]
     .forEach(([k,id]) => { if(y[k]) aiPut(id, y[k]); });
 }
+/* 오늘의 사주 — 시간대(3)·분야(4)를 각각 작은 박스로 채운다. 옛 캐시에서 값이 비어 있으면 박스째 숨김 */
+const DAILY_TIME = [['morning','아침'],['afternoon','낮'],['evening','저녁']];
+const DAILY_AREA = [['love','연애'],['work','직장'],['money','돈'],['health','몸']];
+function fillDailyBoxes(s){
+  s = s || {};
+  [['dTimeBox','dTimeRows', DAILY_TIME], ['dAreaBox','dAreaRows', DAILY_AREA]].forEach(([boxId, rowsId, keys]) => {
+    const box = document.getElementById(boxId), rows = document.getElementById(rowsId);
+    if(!box || !rows) return;
+    const pairs = keys.filter(([k]) => s[k] && String(s[k]).trim());
+    rows.innerHTML = pairs.map(([k, label]) => '<div class="tp2"><span>' + label + '</span><em>' + esc(s[k]) + '</em></div>').join('');
+    box.hidden = !pairs.length;
+  });
+}
 function applyDaily(d){
   const s = d.saju_result || {}, t = d.tarot_result || {};
   if(s.date) $('#dailyDate').textContent = s.date.replace(/-/g,'.') + ' · ' + (s.ganzi || '') + '(' + (s.ganziKr || '') + ')일';
@@ -1790,13 +1809,8 @@ function applyDaily(d){
   if(s.luckyItem && $('#dailyLuckyItem')) $('#dailyLuckyItem').textContent = s.luckyItem;
   if(s.caution) $('#dailyCaution').textContent = s.caution;
   if(s.headline) $('#dailySajuSub').textContent = (s.ganziKr || '') + '일 · ' + s.headline;
-  /* 시간대 3 + 영역 4 — 값이 있을 때만 줄을 만든다(옛 캐시 호환) */
-  const rows = [['morning','아침'],['afternoon','낮'],['evening','저녁'],['love','연애'],['work','직장'],['money','돈'],['health','몸']].filter(([k]) => s[k]);
-  const box = $('#dailyExtra');
-  if(box){
-    box.innerHTML = rows.map(([k,label]) => '<div class="tp2"><span>' + label + '</span><em>' + esc(s[k]) + '</em></div>').join('');
-    box.hidden = !rows.length;
-  }
+  /* 시간대 3 + 분야 4 — 값이 있을 때만 박스가 열린다(옛 캐시 호환) */
+  fillDailyBoxes(s);
   if(t.name){
     $('#dailyCardName').textContent = t.name;
     $('#dailyCardKw').textContent = (t.kw || '') + (t.orientation ? ' · ' + t.orientation : '');
@@ -2632,13 +2646,8 @@ function fillDemoDaily(today){
   set('dailyLuckyItem', today.item);
   set('dailyCaution', today.caution);
   set('dailySajuSub', today.sub);
-  const box = document.getElementById('dailyExtra');
-  if(box){
-    box.innerHTML = [['아침', today.am], ['낮', today.pm], ['저녁', today.ev],
-                     ['연애', today.love], ['직장', today.work], ['돈', today.money], ['몸', today.health]]
-      .map(([l, v]) => '<div class="tp2"><span>' + l + '</span><em>' + esc(v) + '</em></div>').join('');
-    box.hidden = false;
-  }
+  fillDailyBoxes({ morning: today.am, afternoon: today.pm, evening: today.ev,
+                   love: today.love, work: today.work, money: today.money, health: today.health });
   set('dailyCardName', DEMO_TAROT.name);
   set('dailyCardKw', DEMO_TAROT.kw + ' · 정방향');
   set('dailyCardText', DEMO_TAROT.reading);
@@ -2802,12 +2811,22 @@ function renderReport(){
         '<div class="acc-b"><div class="acc-in">'+
           '<div class="todayline"><b id="dailyDate">'+today.date+'</b><span id="dailyFlow">흐름 '+today.flow+'°</span></div>'+
           '<p class="tline" id="dailyLine">'+today.line+'</p>'+
-          '<div class="tpoints">'+
-            '<div class="tp"><span>행운 포인트</span><em id="dailyLucky">오전 11시 전, 미뤄 둔 연락 하나</em></div>'+
-            '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem">베이지색 소품, 따뜻한 차 한 잔</em></div>'+
-            '<div class="tp"><span>조심할 것</span><em id="dailyCaution">저녁 약속에서 말이 앞서는 순간</em></div>'+
+          '<div class="dbox" id="dTimeBox" hidden>'+
+            '<div class="dbh">시간대별 흐름</div>'+
+            '<div class="tpoints" id="dTimeRows"></div>'+
           '</div>'+
-          '<div id="dailyExtra" hidden></div>'+
+          '<div class="dbox" id="dAreaBox" hidden>'+
+            '<div class="dbh">오늘의 분야별 운</div>'+
+            '<div class="tpoints" id="dAreaRows"></div>'+
+          '</div>'+
+          '<div class="dbox point" id="dPointBox">'+
+            '<div class="dbh">오늘 챙길 포인트</div>'+
+            '<div class="tpoints">'+
+              '<div class="tp"><span>행운 포인트</span><em id="dailyLucky">오전 11시 전, 미뤄 둔 연락 하나</em></div>'+
+              '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem">베이지색 소품, 따뜻한 차 한 잔</em></div>'+
+              '<div class="tp"><span>조심할 것</span><em id="dailyCaution">저녁 약속에서 말이 앞서는 순간</em></div>'+
+            '</div>'+
+          '</div>'+
         '</div></div>'+
       '</div>'+
 
