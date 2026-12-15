@@ -2105,7 +2105,7 @@ async function startBase(){
   const same = hist.find(x => birthKeyOf(x.birth) === birthKeyOf(cur.birth)
     && (!x.gender || !cur.gender || x.gender === cur.gender));
   if(same){
-    goReport(birthToForm(same.birth), same.gender);
+    goReport(birthToForm(same.birth), same.gender, { saved:true });
     toast('저장된 사주를 열었어요');
     return;
   }
@@ -2119,7 +2119,7 @@ async function openMySaju(hello){
   let hist = [];
   try{ hist = await SGD.baseHistory(); }catch(_e){ hist = []; }
   if(hist.length){
-    goReport(birthToForm(hist[0].birth), hist[0].gender);
+    goReport(birthToForm(hist[0].birth), hist[0].gender, { saved:true });
     toast(hello ? '로그인했어요 · 저장된 사주를 열었어요' : '저장된 사주를 열었어요');
     return;
   }
@@ -2156,7 +2156,7 @@ function goReport(birth, gender, opts){
   if(o.instant) show('s1');
   sgdWaitReading({
     kind:'base', code:'base_2027', item:null, input:state.baseBirth,
-    instant:!!o.instant, fake:!SGD.on && !!CFG.DEMO_MODE,
+    instant:!!o.instant, saved:!!o.saved, fake:!SGD.on && !!CFG.DEMO_MODE,
     onDone:(j)=>{
       if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
       if(j && j.report) applyBaseAI(j.report);
@@ -2180,6 +2180,7 @@ const WAIT = {
   state:'idle',    /* idle · running · done */
   live:false,      /* 이 화면에서 요청이 도는 중인지 */
   away:false,      /* '나가서 기다리기'로 로딩 화면을 닫았는지 */
+  kind:'base', saved:false,
   t0:0, tickT:null, pollT:null
 };
 
@@ -2230,10 +2231,10 @@ function waitClear(){ try{ localStorage.removeItem(WAIT_KEY); }catch(_e){} }
 
 /* 로딩 화면 진행바·문구 */
 const LD_STEPS = ['생년월일 여덟 글자를 세우고 있어요', '오행과 십성을 읽고 있어요', '2027 정미년 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'];
-function ldOpen(kind){
+function ldOpen(kind, saved){
   if(!WAIT.t0) WAIT.t0 = Date.now();
-  $('#ldTitle').textContent = kind === 'item' ? '소금이가 이 리포트를 쓰고 있어요' : '소금이가 사주를 풀고 있어요';
-  $('#ldSub').textContent = LD_STEPS[0];
+  WAIT.kind = kind; WAIT.saved = !!saved;
+  ldSkin();
   $('#ldFill').style.width = '6%';
   $('#ldPct').textContent = '6%';
   show('sLoad');
@@ -2241,12 +2242,21 @@ function ldOpen(kind){
   WAIT.tickT = setInterval(ldTick, 400);
   ldTick();
 }
+/* 저장본을 다시 여는 중이면 '꺼내고 있어요', 실제로 새로 쓰는 중이면 '풀고 있어요' */
+function ldSkin(){
+  const item = WAIT.kind === 'item';
+  $('#ldTitle').textContent = WAIT.saved
+    ? (item ? '저장한 리포트를 꺼내고 있어요' : '저장한 사주를 꺼내고 있어요')
+    : (item ? '소금이가 이 리포트를 쓰고 있어요' : '소금이가 사주를 풀고 있어요');
+  $('#ldSub').textContent = WAIT.saved ? '한 번 본 리포트는 그대로 다시 열려요' : LD_STEPS[0];
+}
 function ldTick(){
   const el = Math.max(0, Date.now() - WAIT.t0);
+  if(WAIT.saved && el > 1500){ WAIT.saved = false; ldSkin(); }   /* 캐시가 없어 오래 걸리면 새로 쓰는 중으로 */
   const pct = Math.min(93, Math.round(6 + 88 * (1 - Math.exp(-el / 12000))));
   $('#ldFill').style.width = pct + '%';
   $('#ldPct').textContent = pct + '%';
-  $('#ldSub').textContent = LD_STEPS[el < 6000 ? 0 : el < 14000 ? 1 : el < 21000 ? 2 : 3];
+  if(!WAIT.saved) $('#ldSub').textContent = LD_STEPS[el < 6000 ? 0 : el < 14000 ? 1 : el < 21000 ? 2 : 3];
 }
 function ldFinish(){
   clearInterval(WAIT.tickT); WAIT.tickT = null;
@@ -2308,7 +2318,7 @@ function waitDoneState(p){
 async function sgdWaitReading(spec){
   if(WAIT.live){
     /* 이미 도는 요청이 있으면 새로 쏘지 않고 대기 화면만 다시 연다 */
-    if(!spec.instant){ WAIT.away = false; ldOpen(spec.kind); }
+    if(!spec.instant){ WAIT.away = false; ldOpen(spec.kind, spec.saved); }
     return;
   }
   WAIT.live = true; WAIT.away = false; WAIT.t0 = 0;
@@ -2321,7 +2331,7 @@ async function sgdWaitReading(spec){
   };
   if(!spec.fake) waitSave(p);
   WAIT.p = p; WAIT.state = 'running';
-  if(!spec.instant) ldOpen(spec.kind);
+  if(!spec.instant) ldOpen(spec.kind, spec.saved);
   waitRender();
 
   let j = null, err = null;
@@ -3021,7 +3031,7 @@ $('#bmPrevBtn').addEventListener('click', ()=>{
   birthModalCtx = null;
   closeBirthModal();
   if(!c) return;
-  goReport(birthToForm(c.saved.birth), c.saved.gender);
+  goReport(birthToForm(c.saved.birth), c.saved.gender, { saved:true });
   toast('기존 사주를 열었어요');
 });
 $('#bmNewBtn').addEventListener('click', ()=>{
