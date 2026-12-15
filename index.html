@@ -2412,7 +2412,11 @@ $('#waitBar').addEventListener('click', ()=>{
   if(WAIT.live){ WAIT.away = false; ldOpen(WAIT.p ? WAIT.p.kind : 'base'); return; }
   resumeWait();
 });
-$('#brandHome').addEventListener('click', ()=> show('s0'));
+$('#brandHome').addEventListener('click', ()=>{
+  /* 대기 화면에서 로고를 눌러 나가도 '나가서 기다리기'와 같게 — 홈에 진행 중 배너를 남긴다 */
+  if(isActive('sLoad') && WAIT.live){ ldStop(); WAIT.away = true; waitRender(); }
+  show('s0');
+});
 $('#backHome').addEventListener('click', ()=> show('s0'));
 $('#backReport').addEventListener('click', ()=> show('s1'));
 
