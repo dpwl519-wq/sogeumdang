@@ -89,7 +89,7 @@
 
   /* ---------- home · hero ---------- */
   .hero{position:relative;margin:0 -20px 0;padding:0 0 8px}
-  .hero .frame{position:relative;height:168px;overflow:hidden;border-radius:0 0 22px 22px;background:#F3EDE6}
+  .hero .frame{position:relative;height:230px;overflow:hidden;border-radius:0 0 22px 22px;background:#F3EDE6}
   .hero .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
   .hero .tag{
     position:absolute;left:20px;top:12px;display:inline-flex;align-items:center;gap:5px;
@@ -487,15 +487,39 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ---------- 확인 팝업(가운데 모달) ---------- */
+  .modal{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:0 24px}
+  .modal[hidden]{display:none!important}
+  .modal-ov{position:absolute;inset:0;background:rgba(28,28,28,.34);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .18s}
+  .modal-box{
+    position:relative;width:100%;max-width:330px;background:var(--white);border:1.4px solid var(--ink);
+    border-radius:22px;padding:20px 20px 18px;box-shadow:4px 4px 0 rgba(28,28,28,.1);
+    transform:translateY(10px) scale(.985);opacity:0;transition:transform .18s,opacity .18s;
+  }
+  .modal.on .modal-ov{opacity:1}
+  .modal.on .modal-box{transform:none;opacity:1}
+  .modal-mk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--peach-l);color:var(--peach);margin-bottom:10px}
+  .modal-mk svg{width:15px;height:15px}
+  .modal-box h3{font-family:var(--hand);font-size:19px;line-height:1.35;letter-spacing:.005em;color:var(--ink)}
+  .modal-box p{margin-top:8px;font-size:13.5px;line-height:1.62;color:var(--muted)}
+  .modal-box p b{color:var(--ink2);box-shadow:inset 0 -5px 0 var(--peach-l)}
+  .modal-note{margin-top:11px!important;padding:8px 11px;border-radius:12px;background:var(--taupe-l);color:var(--taupe-d)!important;font-size:12.5px!important;line-height:1.5!important}
+  .modal-btns{display:flex;gap:8px;margin-top:16px}
+  .modal-btns .mb{flex:1;height:44px;border-radius:14px;font-size:13.5px;letter-spacing:.01em;transition:transform .12s}
+  .modal-btns .mb:active{transform:scale(.98)}
+  .modal-btns .ghost{border:1.4px solid var(--line);background:var(--paper);color:var(--ink2)}
+  .modal-btns .main{background:var(--ink);color:#fff}
+  body.modal-open{overflow:hidden}
+
   @media (max-width:389px){
-    .hero .frame{height:154px}
+    .hero .frame{height:210px}
     .hero{padding-bottom:12px}
     h1{font-size:24px}
     .hero .bubble{font-size:14.5px}
     .report-h{font-size:22px}
   }
   @media (max-width:359px){
-    .hero .frame{height:164px}
+    .hero .frame{height:200px}
     h1{font-size:23px}
     .report-h{font-size:21px}
     .pil .gan,.pil .ji{font-size:21px}
@@ -929,6 +953,21 @@
   </section>
 
   <div class="toast" id="toast"></div>
+
+  <!-- ============ 확인 팝업 · 다른 생년월일시 ============ -->
+  <div class="modal" id="birthModal" role="dialog" aria-modal="true" aria-labelledby="bmTitle" aria-describedby="bmLead" hidden>
+    <div class="modal-ov" data-bm-close></div>
+    <div class="modal-box">
+      <span class="modal-mk"><svg><use href="#i-sparkle"/></svg></span>
+      <h3 id="bmTitle">새로운 생년월일시로 볼까요?</h3>
+      <p class="modal-lead" id="bmLead"></p>
+      <p class="modal-note" id="bmNote"></p>
+      <div class="modal-btns">
+        <button type="button" class="mb ghost" id="bmPrevBtn">기존 사주 보기</button>
+        <button type="button" class="mb main" id="bmNewBtn">새 생년월일로 보기</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="assets/supabase.js"></script>
@@ -1335,7 +1374,7 @@ const JISIN = [
   {v:16, n:'신시', r:'15:00~16:59'}, {v:18, n:'유시', r:'17:00~18:59'},
   {v:20, n:'술시', r:'19:00~20:59'}, {v:22, n:'해시', r:'21:00~22:59'}
 ];
-const state = { cal:'solar', noTime:false, hour:8, y:1991, m:5, d:19, name:'', gender:'f', item:null, itemCode:null, account:null };
+const state = { cal:'solar', noTime:false, hour:8, y:1991, m:5, d:19, name:'', gender:'f', item:null, itemCode:null, account:null, baseBirth:null };
 
 /* =========================================================
    실제 연동 — Supabase Auth · DB · PayApp · Edge Functions
@@ -1570,17 +1609,58 @@ const SGD = {
       .order('created_at', { ascending:false }).limit(1);
     if(error || !data || !data.length) return null;
     return data[0].input_data || null;
+  },
+  /* 이미 본 기본 사주(base_2027)의 생년월일시 — 최근 것이 앞.
+     리포트가 있으면 그 리포트의 사주로, 아직 없으면 결제한 입력으로 본다. */
+  async baseHistory(){
+    if(!this.on || !this.user) return [];
+    const seen = {};
+    const out = [];
+    const push = (b, gender, at) => {
+      if(!b) return;
+      const k = birthKeyOf(b);
+      if(!k || seen[k]) return;
+      seen[k] = 1;
+      out.push({ birth:b, gender:gender || null, at:at || null });
+    };
+    try{
+      const { data } = await this.sb.from('sgd_reports')
+        .select('input_hash,saju_data,created_at')
+        .eq('user_id', this.user.id).eq('product_code', 'base_2027')
+        .order('created_at', { ascending:false }).limit(12);
+      (data || []).forEach(r => {
+        const sd = r.saju_data || {};
+        push(sd.birth, sd.gender, r.created_at);
+      });
+    }catch(_e){ /* 이력은 없으면 없는 대로 */ }
+    if(out.length) return out;
+    try{
+      const { data } = await this.sb.from('sgd_orders')
+        .select('input_data,created_at')
+        .eq('user_id', this.user.id).eq('product_code', 'base_2027').eq('status', 'paid')
+        .order('created_at', { ascending:false }).limit(12);
+      (data || []).forEach(o => {
+        const d = o.input_data || {};
+        push(d.birth, d.gender, o.created_at);
+      });
+    }catch(_e){ /* 위와 같음 */ }
+    return out;
   }
 };
 
 /* ---------- 실제 모드에서 리포트에 AI 풀이를 붙인다 ---------- */
 function syncFormToBirth(b){
-  if(!b) return;
-  $('#by').value = String(b.y);
-  $('#bm').value = String(b.m);
+  const f = birthToForm(b);            /* {y,m,d,h} · {year,month,day} 둘 다 받는다 */
+  if(!f || !f.y || !f.m || !f.d) return;
+  if(f.cal && f.cal !== state.cal){
+    state.cal = f.cal;
+    $$('#calSeg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cal === f.cal)));
+  }
+  $('#by').value = String(f.y);
+  $('#bm').value = String(f.m);
   fillDays();
-  $('#bd').value = String(b.d);
-  if(b.h === null || b.h === undefined){
+  $('#bd').value = String(f.d);
+  if(f.h === null || f.h === undefined){
     state.noTime = true;
     $('#noTime').setAttribute('aria-pressed','true');
     $('#thour').disabled = true;
@@ -1588,22 +1668,23 @@ function syncFormToBirth(b){
     state.noTime = false;
     $('#noTime').setAttribute('aria-pressed','false');
     $('#thour').disabled = false;
-    $('#thour').value = String(b.h);
+    $('#thour').value = String(f.h);
   }
   readForm();
   renderReport();
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
 }
-async function fillBaseReport(){
+async function fillBaseReport(birth){
+  const b = birth || birthInput();
   try{
-    const j = await SGD.reading('base_2027', birthInput());
-    /* 기본 리포트는 처음 결제할 때의 생년월일로 만든다. 화면 표도 그 값으로 맞춘다. */
+    const j = await SGD.reading('base_2027', b);
+    /* 열린 리포트의 생년월일시로 화면 표도 맞춘다(같은 생일이면 캐시가 그대로 온다). */
     if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
     if(j && j.report) applyBaseAI(j.report);
   }catch(e){ console.warn('base report', e.message); }
   try{
-    const d = await SGD.reading('daily_free', birthInput());
+    const d = await SGD.reading('daily_free', b);
     if(d && d.daily) applyDaily(d.daily);
   }catch(e){ console.warn('daily', e.message); }
 }
@@ -1872,19 +1953,125 @@ function whoText(){
   return state.name + ' · ' + state.y + '.' + String(state.m).padStart(2,'0') + '.' + String(state.d).padStart(2,'0') + (h ? ' · ' + h : '');
 }
 
+/* ---------- 생년월일시 표기·비교 (기본 사주) ---------- */
+function birthKeyOf(b){
+  if(!b) return '';
+  const y = b.y != null ? b.y : b.year;
+  const m = b.m != null ? b.m : b.month;
+  const d = b.d != null ? b.d : b.day;
+  const rawH = (b.h !== undefined) ? b.h : b.hour;
+  const h = (rawH === null || rawH === undefined || rawH === '') ? 'x' : rawH;
+  const cal = b.cal || b.calendar || 'solar';
+  if(!y || !m || !d) return '';
+  return [y, m, d, h, cal].join('-');
+}
+function jisinName(h){
+  if(h === null || h === undefined || h === '') return '시간 모름';
+  const j = JISIN.find(x => x.v === +h);
+  return j ? j.n : (+h) + '시';
+}
+function birthLabel(b){
+  if(!b) return '';
+  const p = n => String(n).padStart(2,'0');
+  const y = b.y != null ? b.y : b.year, m = b.m != null ? b.m : b.month, d = b.d != null ? b.d : b.day;
+  const rawH = (b.h !== undefined) ? b.h : b.hour;
+  return y + '.' + p(m) + '.' + p(d) + ' · ' + jisinName(rawH);
+}
+function birthToForm(b){
+  if(!b) return null;
+  const rawH = (b.h !== undefined) ? b.h : b.hour;
+  return {
+    y:+(b.y != null ? b.y : b.year), m:+(b.m != null ? b.m : b.month), d:+(b.d != null ? b.d : b.day),
+    h:(rawH === null || rawH === undefined || rawH === '') ? null : +rawH,
+    cal:b.cal || b.calendar || 'solar'
+  };
+}
+function genderLabel(g){ return g === 'm' ? '남성' : g === 'f' ? '여성' : ''; }
+
+/* ---------- 기본 사주 확인 팝업(가운데 모달) ---------- */
+let birthModalCtx = null;
+function openBirthModal(saved, cur){
+  birthModalCtx = { saved:saved, cur:cur };
+  const savedB = saved.birth, curB = cur.birth;
+  const sameBirth = birthKeyOf(savedB) === birthKeyOf(curB);
+  const gText = genderLabel(cur.gender);
+  $('#bmLead').innerHTML = sameBirth
+    ? '이미 본 사주는 <b>' + birthLabel(savedB) + '</b>예요. 지금 넣은 값은 <b>성별' + (gText ? '·' + gText : '') + '</b>이 달라서 대운 방향이 바뀌어요.'
+    : '이미 본 사주는 <b>' + birthLabel(savedB) + '</b>예요. 지금 넣은 <b>' + birthLabel(curB) + '</b>는 다른 생년월일시라 사주를 새로 만들어요.';
+  $('#bmNote').textContent = payBypassOn()
+    ? '지금은 무료 테스트라 결제 없이 새로 열려요 · 한 계정에 생년월일시마다 한 칸씩 저장돼요.'
+    : '새로 보면 1,000원이에요. 한 번 본 생년월일시는 다시 볼 때 0원이에요.';
+  const m = $('#birthModal');
+  m.hidden = false;
+  document.body.classList.add('modal-open');
+  requestAnimationFrame(()=> m.classList.add('on'));
+  const btn = $('#bmPrevBtn');
+  if(btn){ try{ btn.focus({ preventScroll:true }); }catch(_e){} }
+}
+function closeBirthModal(){
+  const m = $('#birthModal');
+  if(!m || m.hidden) return;
+  m.classList.remove('on');
+  document.body.classList.remove('modal-open');
+  setTimeout(()=>{ if(!m.classList.contains('on')) m.hidden = true; }, 180);
+}
+
+/* 홈의 '사주 보기' — 같은 생년월일시는 저장본, 다른 값은 팝업을 거쳐 새로 */
+async function startBase(){
+  readForm();
+  if(!(state.y && state.m && state.d)){ toast('생년월일을 먼저 골라 주세요'); return; }
+  if(!(SGD.on && SGD.user)){ openFlow(null, 'pay'); return; }
+  const cur = productInput('base_2027');
+  let hist = [];
+  try{ hist = await SGD.baseHistory(); }catch(_e){ hist = []; }
+  const same = hist.find(x => birthKeyOf(x.birth) === birthKeyOf(cur.birth)
+    && (!x.gender || !cur.gender || x.gender === cur.gender));
+  if(same){
+    goReport(birthToForm(same.birth), same.gender);
+    toast('저장된 사주를 열었어요');
+    return;
+  }
+  if(hist.length){ openBirthModal(hist[0], cur); return; }
+  openFlow(null, 'pay');
+}
+
+/* 로그인한 계정의 사주 열기(상단 '내 사주') */
+async function openMySaju(hello){
+  if(!(SGD.on && SGD.user)){ openFlow(null, 'header'); return; }
+  let hist = [];
+  try{ hist = await SGD.baseHistory(); }catch(_e){ hist = []; }
+  if(hist.length){
+    goReport(birthToForm(hist[0].birth), hist[0].gender);
+    toast(hello ? '로그인했어요 · 저장된 사주를 열었어요' : '저장된 사주를 열었어요');
+    return;
+  }
+  if(payBypassOn()){ goReport(); return; }
+  openFlow(null, 'pay');
+}
+
 /* ---------- 화면 이동 ---------- */
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
   $('#topLogin').hidden = (id === 'sLogin' || id === 'sPay' || id === 'sDone' || id === 'sItem');
   window.scrollTo(0,0);
 }
-function goReport(){
+function applyGender(g){
+  if(g !== 'f' && g !== 'm') return;
+  $$('#xGender button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g)));
+}
+function goReport(birth, gender){
+  if(birth){
+    const f = birthToForm(birth);
+    if(f.y && f.m && f.d) syncFormToBirth(f);
+  }
+  if(gender) applyGender(gender);
   readForm();
+  state.baseBirth = birthInput();
   renderReport();
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
   show('s1');
-  if(SGD.on) fillBaseReport();
+  if(SGD.on) fillBaseReport(state.baseBirth);
 }
 $('#brandHome').addEventListener('click', ()=> show('s0'));
 $('#backHome').addEventListener('click', ()=> show('s0'));
@@ -2344,27 +2531,9 @@ function step(name){
   show(name === 'login' ? 'sLogin' : name === 'pay' ? 'sPay' : 'sDone');
 }
 
-$('#goPay').addEventListener('click', ()=> {
-  readForm();
-  if(!(state.y && state.m && state.d)) { toast('생년월일을 먼저 골라 주세요'); return; }
-  if(payBypassOn() && SGD.on && SGD.user){
-    /* 무료 테스트 — 페이앱은 부르지 않는다. 한 번 연 계정이면 바로 리포트로. */
-    if(sessionStorage.getItem('sgd_unlocked') || (SGD.profile && SGD.profile.has_paid_base)){ goReport(); return; }
-    openFlow(null, 'pay');
-    return;
-  }
-  if(SGD.on && SGD.user && SGD.profile && SGD.profile.has_paid_base){
-    goReport();
-    toast('저장된 리포트를 열었어요');
-    return;
-  }
-  openFlow(null, 'pay');
-});
+$('#goPay').addEventListener('click', ()=> { startBase(); });
 $('#topLogin').addEventListener('click', ()=>{
-  if(SGD.on && SGD.user){
-    if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ goReport(); return; }
-    openFlow(null, 'pay'); return;
-  }
+  if(SGD.on && SGD.user){ openMySaju(); return; }
   openFlow(null, 'header');
 });
 $('#loginBack').addEventListener('click', ()=> show(flowFrom));
@@ -2388,7 +2557,7 @@ function afterLogin(opts){
     $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
     $('#topLogin').textContent = '내 사주';
     if(flowEntry === 'header' && !guest){
-      if(SGD.profile && SGD.profile.has_paid_base){ goReport(); toast('로그인했어요 · 저장된 리포트를 열었어요'); }
+      if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ openMySaju(true); }
       else { toast('로그인했어요 · 아직 결제한 리포트가 없어요'); show('s0'); }
       return;
     }
@@ -2502,6 +2671,28 @@ $('#btnPay').addEventListener('click', async ()=>{
     b.querySelector('span').textContent = '1,000원 결제하기';
     finishPay();
   }, 1000);
+});
+/* 확인 팝업 — 기존 사주 보기 / 새 생년월일로 보기 */
+$('#bmPrevBtn').addEventListener('click', ()=>{
+  const c = birthModalCtx;
+  birthModalCtx = null;
+  closeBirthModal();
+  if(!c) return;
+  goReport(birthToForm(c.saved.birth), c.saved.gender);
+  toast('기존 사주를 열었어요');
+});
+$('#bmNewBtn').addEventListener('click', ()=>{
+  const c = birthModalCtx;
+  birthModalCtx = null;
+  closeBirthModal();
+  if(!c) return;
+  openFlow(null, 'pay');   /* 이 생년월일시로 결제(무료 테스트면 그대로 열기) */
+});
+$$('[data-bm-close]').forEach(el => el.addEventListener('click', closeBirthModal));
+document.addEventListener('keydown', (e)=>{
+  if(e.key !== 'Escape') return;
+  const m = $('#birthModal');
+  if(m && !m.hidden) closeBirthModal();
 });
 $('#qaDone').addEventListener('click', finishPay);
 
@@ -2627,7 +2818,7 @@ function toast(msg){
     if(r.item) state.item = r.item;
     if(r.from) flowFrom = r.from;
     if(r.entry === 'header'){
-      if(SGD.profile && SGD.profile.has_paid_base) goReport();
+      if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)) openMySaju(true);
       else show('s0');
     }else{
       openFlow(r.item || null, 'pay');
