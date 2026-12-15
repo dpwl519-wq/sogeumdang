@@ -1003,7 +1003,7 @@
       <h3 id="ldTitle">소금이가 사주를 풀고 있어요</h3>
       <p class="ld-sub" id="ldSub">생년월일 여덟 글자를 세우고 있어요</p>
       <div class="ld-bar"><span class="ld-fill" id="ldFill"></span></div>
-      <div class="ld-meta"><b>리포트 쓰는 중</b><span id="ldPct">0%</span></div>
+      <div class="ld-meta"><b id="ldMeta">리포트 쓰는 중</b><span id="ldPct">0%</span></div>
       <button type="button" class="ld-go" id="ldGo">나가서 기다리기</button>
       <p class="ld-note">나가도 소금이는 <b>계속 써요</b> · 끝나면 첫 화면에서 알려 드릴게요</p>
     </div>
@@ -2249,6 +2249,7 @@ function ldSkin(){
     ? (item ? '저장한 리포트를 꺼내고 있어요' : '저장한 사주를 꺼내고 있어요')
     : (item ? '소금이가 이 리포트를 쓰고 있어요' : '소금이가 사주를 풀고 있어요');
   $('#ldSub').textContent = WAIT.saved ? '한 번 본 리포트는 그대로 다시 열려요' : LD_STEPS[0];
+  $('#ldMeta').textContent = WAIT.saved ? '리포트 꺼내는 중' : '리포트 쓰는 중';
 }
 function ldTick(){
   const el = Math.max(0, Date.now() - WAIT.t0);
