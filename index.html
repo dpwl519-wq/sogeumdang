@@ -209,6 +209,26 @@
   .tp-pil .ji{color:var(--ink2)}
   .tp-pil .kr{font-size:10px;line-height:1.3;letter-spacing:.02em;color:var(--muted)}
   .tp-pil.day{background:var(--peach-l);border-color:var(--peach)}
+  /* 맛보기 기둥도 같은 오행 파스텔 */
+  .tp-pil{--gl:#FCFAF7;--gb:#F2F0EB}
+  .tp-pil[data-el="木"]{--gl:#EDF6E4;--gb:#D3E5C3}
+  .tp-pil[data-el="木"][data-yy="yin"]{--gl:#E9F3EA;--gb:#CFE3D1}
+  .tp-pil[data-el="火"]{--gl:#FDEDE8;--gb:#F6CCC3}
+  .tp-pil[data-el="火"][data-yy="yin"]{--gl:#FBEAEE;--gb:#F3C9D4}
+  .tp-pil[data-el="土"]{--gl:#FCF3D9;--gb:#EBD5A1}
+  .tp-pil[data-el="土"][data-yy="yin"]{--gl:#F9F0E0;--gb:#E6D6B6}
+  .tp-pil[data-el="金"]{--gl:#F5F3EE;--gb:#DFD9CE}
+  .tp-pil[data-el="金"][data-yy="yin"]{--gl:#F1EFEA;--gb:#DCD6CB}
+  .tp-pil[data-el="水"]{--gl:#E9F2F9;--gb:#C7DAEA}
+  .tp-pil[data-el="水"][data-yy="yin"]{--gl:#E8EFF8;--gb:#C7D6E8}
+  .tp-pil[data-el]{background:var(--gl);border-color:var(--gb)}
+  .tp-pil .ji{width:100%;border-radius:6px;background:var(--jl);box-shadow:inset 0 0 0 1px var(--jb)}
+  .tp-pil[data-elj="木"]{--jl:#E2EFD8;--jb:#C9DFB8}
+  .tp-pil[data-elj="火"]{--jl:#FBDDD5;--jb:#F2C4B9}
+  .tp-pil[data-elj="土"]{--jl:#F7E7C0;--jb:#EAD096}
+  .tp-pil[data-elj="金"]{--jl:#EBE8E0;--jb:#D8D2C5}
+  .tp-pil[data-elj="水"]{--jl:#DFEDF7;--jb:#C3D7E8}
+  .tp-pil.day{border-width:1.6px;border-color:#E3BDB4;box-shadow:2px 2px 0 rgba(28,28,28,.05)}
   .tp-pil .pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:0 6px;border-radius:99px;background:var(--ink);color:#fff;font-size:9.5px;line-height:1.35;letter-spacing:.04em;white-space:nowrap}
   .tp-el{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
   .tp-sub{display:flex;align-items:baseline;gap:5px;font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.03em;color:var(--ink)}
@@ -307,6 +327,33 @@
   }
   .pil.none{border-style:dashed;background:var(--white)}
   .pil.none .gan,.pil.none .ji{color:#D5D0C8;font-size:19px;line-height:1.7}
+
+  /* 4기둥 — 오행 파스텔(레퍼런스 반영)
+     천간 = 카드 배경·테두리(양간/음간 톤 차이), 지지 = 카드 안쪽 오행 띠 */
+  .pil{--gl:#FCFAF7;--gb:#F2F0EB;--gb2:#E3DDD3}
+  .pil[data-el="木"]{--gl:#EDF6E4;--gb:#D3E5C3;--gb2:#BAD5A7}
+  .pil[data-el="木"][data-yy="yin"]{--gl:#E9F3EA;--gb:#CFE3D1;--gb2:#B7D3BB}
+  .pil[data-el="火"]{--gl:#FDEDE8;--gb:#F6CCC3;--gb2:#F0B4A8}
+  .pil[data-el="火"][data-yy="yin"]{--gl:#FBEAEE;--gb:#F3C9D4;--gb2:#ECB5C4}
+  .pil[data-el="土"]{--gl:#FCF3D9;--gb:#EBD5A1;--gb2:#DEBF7C}
+  .pil[data-el="土"][data-yy="yin"]{--gl:#F9F0E0;--gb:#E6D6B6;--gb2:#D8C398}
+  .pil[data-el="金"]{--gl:#F5F3EE;--gb:#DFD9CE;--gb2:#CCC5B7}
+  .pil[data-el="金"][data-yy="yin"]{--gl:#F1EFEA;--gb:#DCD6CB;--gb2:#C9C2B4}
+  .pil[data-el="水"]{--gl:#E9F2F9;--gb:#C7DAEA;--gb2:#AEC9DE}
+  .pil[data-el="水"][data-yy="yin"]{--gl:#E8EFF8;--gb:#C7D6E8;--gb2:#AEC3DB}
+  .pil[data-el]{background:var(--gl);border-color:var(--gb)}
+  .pil .ji{
+    display:flex;align-items:center;justify-content:center;width:100%;height:32px;margin-top:1px;
+    border-radius:9px;background:var(--jl);box-shadow:inset 0 0 0 1px var(--jb);
+    font-size:23px;line-height:1;
+  }
+  .pil[data-elj="木"]{--jl:#E2EFD8;--jb:#C9DFB8}
+  .pil[data-elj="火"]{--jl:#FBDDD5;--jb:#F2C4B9}
+  .pil[data-elj="土"]{--jl:#F7E7C0;--jb:#EAD096}
+  .pil[data-elj="金"]{--jl:#EBE8E0;--jb:#D8D2C5}
+  .pil[data-elj="水"]{--jl:#DFEDF7;--jb:#C3D7E8}
+  .pil.none[data-el],.pil.none{background:var(--white);border-color:var(--line2)}
+  .pil.none .ji{background:transparent;box-shadow:none}
 
   .metalist{margin-top:10px;display:flex;flex-direction:column;gap:6px}
   .metalist .mrow{display:flex;gap:8px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
@@ -783,6 +830,240 @@
     .brand b{font-size:17.5px}
     .brand .bs{font-size:9px;letter-spacing:.12em}
   }
+
+  /* =========================================================
+     리포트 색감 시안 — 섹션·카드별 컬러 포인트 (따뜻한 종이 무드 유지)
+     ========================================================= */
+  :root{
+    --coral:#D2705A;  --coral-d:#A84E3A;  --coral-l:#FBEAE4;  --coral-b:#F0D3C9;
+    --gold:#C08F35;   --gold-d:#8E6417;   --gold-l:#FBF2DA;   --gold-b:#EEDFB8;
+    --sage:#6B9081;   --sage-d:#44684F;   --sage-l:#EAF2EC;   --sage-b:#D3E5DA;
+    --sky:#6F92AC;    --sky-d:#4C7089;    --sky-l:#EEF4F9;    --sky-b:#D6E4EE;
+    --rose:#C07380;   --rose-d:#9C5361;   --rose-l:#FBEDEF;   --rose-b:#F0D5DA;
+    --amber:#C67C3E;  --amber-d:#94571F;  --amber-l:#FBF0E2;  --amber-b:#F0DDC6;
+    --mauve:#A2769A;  --mauve-d:#7A5172;  --mauve-l:#F7EEF4;  --mauve-b:#E8D6E1;
+    --emerald:#4E9376;--emerald-d:#37664F;--emerald-l:#E9F3EE;--emerald-b:#CFE4D8;
+    --slate:#8CA6BA;  --slate-d:#5C7484;  --slate-l:#EFF4F8;  --slate-b:#D8E3EB;
+  }
+
+  /* 섹션별 포인트 컬러 (1 코랄 · 2 골드 · 3 세이지) */
+  .sec{--ac:var(--taupe);--ac-d:var(--taupe-d);--ac-l:var(--taupe-l);--ac-b:#EDE4DA;--ac-bd:var(--taupe-d)}
+  .sec.s1{--ac:var(--coral);--ac-d:var(--coral-d);--ac-l:var(--coral-l);--ac-b:var(--coral-b);--ac-bd:#B45540}
+  .sec.s2{--ac:var(--gold); --ac-d:var(--gold-d); --ac-l:var(--gold-l); --ac-b:var(--gold-b); --ac-bd:#9C7018}
+  .sec.s3{--ac:var(--sage); --ac-d:var(--sage-d); --ac-l:var(--sage-l); --ac-b:var(--sage-b); --ac-bd:#55786A}
+
+  .sec .card{border-color:var(--ac-b)}
+  .sec .card.ink{border-color:var(--ink)}
+
+  /* 섹션 번호 뱃지 · 섹션 칩 */
+  .sechead{align-items:center}
+  .sec .sechead .st .no{background:var(--ac-bd);color:#fff;font-weight:700;box-shadow:0 1.5px 0 rgba(28,28,28,.12)}
+  .sec .sechead .sm{
+    padding:3px 8px;border-radius:99px;background:var(--ac-l);border:1px solid var(--ac-b);
+    color:var(--ac-d);font-size:11.5px;letter-spacing:.05em;font-weight:700;
+  }
+
+  /* 카드 안 작은 소제목 · 세부 포인트 */
+  .sec .minit span{color:var(--ac-d)}
+  .sec .traits p::before{background:var(--ac)}
+  .sec .traits p b{box-shadow:inset 0 -6px 0 var(--ac-l)}
+  .sec .read .r span{color:var(--ac-d)}
+  .sec .aitem h5 em{color:var(--ac-d)}
+
+  /* 1 · 사주 원국 — 일간 기둥 */
+  /* 1 · 사주 원국 — 일간 기둥: 오행 색은 그대로 두고 테두리·뱃지로만 또렷하게 */
+  .sec.s1 .pil.day{border-width:1.7px;border-color:var(--gb2);box-shadow:2px 2px 0 rgba(28,28,28,.06)}
+  .sec.s1 .pil .pin{background:var(--coral-d)}
+
+  /* 십성 분포 — 갈래별 막대 색 */
+  .tn-row.t-bijup .tr i{background:#5E9C7E}
+  .tn-row.t-siksang .tr i{background:#D98A6E}
+  .tn-row.t-jaeseong .tr i{background:#C9963F}
+  .tn-row.t-gwansung .tr i{background:#7C93A8}
+  .tn-row.t-insung .tr i{background:#A87F98}
+
+  /* 카드 포인트(.lc) — 항목별 컬러 점·밑줄·상단 틴트 */
+  .lab3 .lc{--ac:var(--peach);--ac-d:var(--taupe-d);--ac-l:var(--peach-l);--ac-b:#F2DDD6}
+  .lab3 .lc,.lab3 .lc.empty{
+    background:var(--ac-l);
+    border-color:var(--ac-b);
+    box-shadow:inset 3px 0 0 var(--ac);
+  }
+  .lab3 .lc b i{background:var(--ac)}
+  .lab3 .lc.empty b i{background:transparent;border:1.3px solid var(--ac)}
+  .lab3 .lc .one{color:var(--ac-d);box-shadow:inset 0 -5px 0 var(--ac-b)}
+  .lab3 .lc p b{box-shadow:inset 0 -5px 0 var(--ac-l)}
+  .lab3 .lc .tip{color:var(--ac-d);border-top-color:var(--ac-b)}
+
+  .lc.weapon{--ac:var(--emerald);--ac-d:var(--emerald-d);--ac-l:var(--emerald-l);--ac-b:var(--emerald-b)}
+  .lc.empty{--ac:var(--slate);--ac-d:var(--slate-d);--ac-l:var(--slate-l);--ac-b:var(--slate-b)}
+  .lc.p-app{--ac:var(--rose);--ac-d:var(--rose-d);--ac-l:var(--rose-l);--ac-b:var(--rose-b)}
+  .lc.p-money{--ac:var(--gold);--ac-d:var(--gold-d);--ac-l:var(--gold-l);--ac-b:var(--gold-b)}
+  .lc.p-love{--ac:var(--coral);--ac-d:var(--coral-d);--ac-l:var(--coral-l);--ac-b:var(--coral-b)}
+  .lc.a-work{--ac:var(--sky);--ac-d:var(--sky-d);--ac-l:var(--sky-l);--ac-b:var(--sky-b)}
+  .lc.a-love{--ac:var(--rose);--ac-d:var(--rose-d);--ac-l:var(--rose-l);--ac-b:var(--rose-b)}
+  .lc.a-money{--ac:var(--gold);--ac-d:var(--gold-d);--ac-l:var(--gold-l);--ac-b:var(--gold-b)}
+  .lc.a-health{--ac:var(--sage);--ac-d:var(--sage-d);--ac-l:var(--sage-l);--ac-b:var(--sage-b)}
+
+  /* 2 · 2027 정미년 — 골드·선셋 */
+  .sec.s2 .y27head .gz27{color:#B4502E}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .sec.s2 .y27head .gz27{
+      background:linear-gradient(100deg,#B4502E 0%,#C08F35 100%);
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    }
+  }
+  .sec.s2 .y27s{color:var(--gold-d)}
+  .sec.s2 .temp .tl{color:var(--gold-d)}
+  .sec.s2 .temp .bar{background:#F6F0E2}
+  .sec.s2 .temp .bar i{background:linear-gradient(90deg,#E4B663,#C9603F)}
+  .sec.s2 .temp .val{color:var(--gold-d)}
+  .sec.s2 .temp5 span.on{background:var(--gold-l);border-color:#E3C883;color:var(--gold-d)}
+  .sec.s2 .kw span{background:var(--gold-l);border-color:#E7CE93;color:#7A5410}
+  .sec.s2 .y27body b{box-shadow:inset 0 -6px 0 var(--gold-l)}
+  .sec.s2 .y27note svg{color:var(--gold)}
+  .sec.s2 .y27note b{color:var(--gold-d)}
+
+  /* 3 · 평생 대운 — 세이지 */
+  .sec.s3 > summary{background:linear-gradient(180deg,#FBFEFC 0%,#FFFFFF 72%);border-color:var(--sage-b);box-shadow:2px 2px 0 rgba(68,104,79,.10)}
+  .sec.s3 > summary .sm-fold{background:var(--sage-l);border-color:#BFD8C9;color:var(--sage-d)}
+  .sec.s3 > summary .cv{border-color:var(--sage-d)}
+  .sec.s3 > summary:focus-visible{outline-color:rgba(107,144,129,.55)}
+  .sec.s3 .dw{border-top-color:var(--sage-b)}
+  .sec.s3 .dw .dr{border-bottom-color:#EDF3EF}
+  .dw .dr.hd{background:var(--sage-l);border-bottom:0;border-radius:7px;padding:5px 2px;font-size:11.5px;letter-spacing:.06em;color:var(--sage-d)}
+  .dw .dr.hd .gz{color:var(--sage-d);font-family:var(--sans);font-weight:700;font-size:11.5px}
+  .sec.s3 .dw .dr.now{background:#F2F8F4;box-shadow:inset 0 0 0 1px var(--sage)}
+  .sec.s3 .dw .dr.now .gz{color:var(--sage-d)}
+  .sec.s3 .dw .dr .mk{background:var(--sage-d)}
+
+  /* 결론 요약 — 항목 칩 4색 */
+  .summ .chs span.c1{background:var(--coral-l);border-color:var(--coral-b);color:var(--coral-d)}
+  .summ .chs span.c2{background:var(--emerald-l);border-color:var(--emerald-b);color:var(--emerald-d)}
+  .summ .chs span.c3{background:var(--slate-l);border-color:var(--slate-b);color:var(--slate-d)}
+  .summ .chs span.c4{background:var(--gold-l);border-color:var(--gold-b);color:var(--gold-d)}
+  .summ .chs span b{color:var(--ink)}
+
+  /* 맨 위 오늘의 사주 · 오늘의 타로 — 사주는 앰버, 타로는 모브로즈 */
+  .todayfree .benefit{padding:8px 10px;border-color:#EFE7DF}
+  .todayfree .acc{--ac:var(--taupe);--ac-d:var(--taupe-d);--ac-l:var(--taupe-l);--ac-b:#EFE4D9}
+  .todayfree .acc.saju{--ac:var(--amber);--ac-d:var(--amber-d);--ac-l:var(--amber-l);--ac-b:var(--amber-b)}
+  .todayfree .acc.tarot{--ac:var(--mauve);--ac-d:var(--mauve-d);--ac-l:var(--mauve-l);--ac-b:var(--mauve-b)}
+  .todayfree .acc + .acc{border-top:0;margin-top:6px}
+  .todayfree .acc-h{
+    padding:9px;border-radius:12px;
+    background:linear-gradient(180deg,var(--ac-l) 0%,#FFFDFB 94%);
+  }
+  .todayfree .acc.open .acc-h{padding-bottom:5px;border-radius:12px 12px 0 0;background:var(--ac-l)}
+  .todayfree .acc-h .ico{background:#fff;border-color:var(--ac-b);box-shadow:0 1px 2px rgba(28,28,28,.04)}
+  .todayfree .acc-h .t2{color:var(--ac-d)}
+  .todayfree .acc-h .free{background:#fff;border-color:var(--ac-b);color:var(--ac-d)}
+  .todayfree .acc-h .cv{border-color:var(--ac)}
+  .todayfree .todayline b{color:var(--ac-d)}
+  .todayfree .todayline span{color:var(--muted)}
+  .todayfree .tline b{box-shadow:inset 0 -6px 0 var(--ac-l)}
+  .todayfree .tpoints .tp span{color:var(--ac-d)}
+  .todayfree .dbox{background:#FDFBF8;border-color:#F1EAE2}
+  .todayfree .acc.saju .dbox{background:#FDF8F1;border-color:#F3E6D5}
+  .todayfree .acc.saju .dbox.point{background:var(--amber-l);border-color:var(--amber-b)}
+  .todayfree .dbox .dbh{color:var(--ac-d)}
+  .todayfree .acc.tarot .tcard{background:linear-gradient(180deg,#FCF6FA,#F1E5EC);border-color:#B08FA6}
+  .todayfree .acc.tarot .tcard svg{color:#8A6784}
+  .todayfree .acc.tarot .tcard .tk{color:var(--mauve-d)}
+  .todayfree .acc.tarot .tcard::after{border-color:rgba(138,103,132,.35)}
+  .todayfree .acc.tarot .tarottx .tt{color:var(--mauve-d)}
+  .todayfree .acc.tarot .tarottx .tk2{color:var(--mauve-d)}
+
+  /* ---------- 필요한 것만 더 볼까요 — 열린 항목(실선) · 잠긴 항목(점선 + 파스텔 알약) ---------- */
+  .upsell{margin-top:16px}
+  .us-head{display:flex;align-items:baseline;gap:7px;margin:0 2px 8px}
+  .us-head b{font-family:var(--hand);font-size:15.5px;font-weight:700}
+  .us-head span{margin-left:auto;font-size:11.5px;letter-spacing:.02em;color:#8A837B}
+  .us-list{display:flex;flex-direction:column;gap:7px}
+  .us-card{
+    display:block;width:100%;padding:0;text-align:left;border-radius:14px;
+    border:1.2px solid var(--line);background:#FBF7F1;overflow:hidden;
+  }
+  .us-card.lock{border:1.3px dashed #DED8CF;background:var(--white)}
+  .us-row{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 13px}
+  summary.us-row{list-style:none;cursor:pointer}
+  summary.us-row::-webkit-details-marker{display:none}
+  .us-row .t{flex:1;min-width:0;font-size:14.5px;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:var(--tc,#2B231C);word-break:keep-all}
+  .us-card.lock .us-row .t{font-weight:400;color:#ADA69E}
+  .us-row .m{flex:none;display:flex;align-items:center;gap:5px;font-size:12px;color:#9A938B;letter-spacing:.01em}
+  .us-row .cv{flex:none;width:6px;height:6px;border-right:1.2px solid #CFC9C1;border-top:1.2px solid #CFC9C1;transform:rotate(135deg);transition:transform .18s}
+  details.us-card[open] > .us-row .cv{transform:rotate(-45deg)}
+  .us-body{padding:0 13px 11px;font-size:12.5px;line-height:1.6;color:#6E6760}
+  .us-body b{color:var(--tc);font-weight:700}
+  .us-open{
+    display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:9px;height:38px;
+    border-radius:11px;border:1px solid var(--tc,#B89C87);background:#fff;color:var(--tc,#7C5F4B);
+    font-family:var(--hand);font-size:13px;font-weight:700;letter-spacing:.01em;
+  }
+  .us-open svg{width:14px;height:14px;flex:none}
+  .us-open:active{transform:translateY(1px)}
+  .us-pill{
+    flex:none;display:inline-flex;align-items:center;height:29px;padding:0 12px;border-radius:99px;
+    background:var(--pl,#FDE7E4);color:var(--pt,#B25F55);font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .us-note{margin:9px 2px 0;font-size:11.5px;line-height:1.5;color:#8A837B;letter-spacing:.01em}
+
+  /* ---------- 내 일주 캐릭터 카드 (시안 B · 미니 세로 260px) ---------- */
+  .stageB{margin-top:12px;display:flex;justify-content:center}
+  .ilju-card{
+    width:260px;max-width:100%;background:#fff;border:1.4px solid #E8E5DF;
+    border-radius:18px 15px 18px 16px;padding:10px 12px 11px;text-align:center;
+    box-shadow:3px 3px 0 rgba(68,104,79,.07), 0 12px 24px -18px rgba(43,35,28,.45);
+  }
+  .ilju-card[data-el="木"]{--el:#5C8F4A;--el-d:#3F6B32;--el-l:#EDF6E4;--el-b:#D3E5C3;--el-s:#5C8F4A;--el-sh:#3F6B32}
+  .ilju-card[data-el="火"]{--el:#D2705A;--el-d:#A84E3A;--el-l:#FDEDE8;--el-b:#F6CCC3;--el-s:#C4675C;--el-sh:#9A4B40}
+  .ilju-card[data-el="土"]{--el:#C08F35;--el-d:#8E6417;--el-l:#FCF3D9;--el-b:#EBD5A1;--el-s:#B8862F;--el-sh:#8E6417}
+  .ilju-card[data-el="金"]{--el:#8C8578;--el-d:#5F5A50;--el-l:#F5F3EE;--el-b:#DFD9CE;--el-s:#8A8377;--el-sh:#666055}
+  .ilju-card[data-el="水"]{--el:#5E88AC;--el-d:#4C7089;--el-l:#E9F2F9;--el-b:#C7DAEA;--el-s:#5E88AC;--el-sh:#456780}
+  .ilju-card[data-el]{border-color:var(--el-b)}
+  .ilju-card .b-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+  .ilju-card .b-who{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .ilju-card .elchip{
+    display:inline-flex;align-items:center;gap:3px;padding:2px 7px 3px;border-radius:99px;
+    border:1px solid var(--el-b,#D3E5DA);background:var(--el-l,#EAF2EC);color:var(--el-d,#44684F);
+    font-size:10px;letter-spacing:.03em;line-height:1.2;flex:0 0 auto;
+  }
+  .ilju-card .elchip b{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-weight:400;font-size:10.5px;letter-spacing:.02em}
+  .ilju-card .b-pic{
+    width:130px;height:130px;margin:0 auto;border-radius:16px;overflow:hidden;
+    border:1.2px solid var(--el-b,#E0E5DA);background:var(--el-l,#F3F7F0);position:relative;
+    box-shadow:inset 0 0 0 3px #fff;
+  }
+  .ilju-card .b-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+  .ilju-card .b-name{margin-top:8px;display:flex;align-items:baseline;justify-content:center;gap:5px}
+  .ilju-card .b-name h2{margin:0;font-family:var(--hand);font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+  .ilju-card .b-name .hz{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-size:13px;color:var(--taupe-d);letter-spacing:.05em}
+  .ilju-card .b-sub{margin-top:2px;font-size:12px;line-height:1.3;color:var(--el-d,#44684F)}
+  .ilju-card .b-line{margin-top:3px;font-size:11px;line-height:1.4;color:#6B645D}
+  .ilju-card .hashtags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+  .ilju-card .hashtags span{
+    padding:2px 6px 3px;border-radius:7px;background:#FBF9F4;border:1px solid var(--line);
+    font-size:10.5px;color:#6E6760;letter-spacing:.01em;line-height:1.3;white-space:nowrap;
+  }
+  .ilju-card .b-foot{
+    margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .ilju-card .mark{display:flex;align-items:center;gap:5px}
+  .ilju-card .mark .seal{
+    width:19px;height:19px;border-radius:5px;background:#B45540;color:#FFF6F1;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-size:9.5px;line-height:1;
+  }
+  .ilju-card .mark .mt{font-size:10.5px;color:var(--muted);line-height:1.2;text-align:left}
+  .ilju-card .mark .mt b{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;color:var(--taupe-d);letter-spacing:.06em;font-weight:400;margin-right:3px}
+  .ilju-card .save{
+    display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 7px;border-radius:8px;
+    background:var(--el-s,#6B9081);color:#fff;font-size:10.5px;letter-spacing:.01em;line-height:1.2;
+    box-shadow:0 1.5px 0 var(--el-sh,#55786A);
+  }
+  .ilju-card .save:active{transform:translateY(1px);box-shadow:none}
+  .ilju-card .save svg{width:12px;height:12px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -871,14 +1152,6 @@
         <div class="note">첫 결제면 <b>오늘의 사주·타로</b>가 매일 0원</div>
       </div>
 
-      <a class="heuks" href="https://dpwl519-wq.github.io/heukdangkwan/" target="_blank" rel="noopener">
-        <span class="hs-mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 3.6a8.4 8.4 0 100 16.8 9.6 9.6 0 01-4.8-8.4 9.6 9.6 0 014.8-8.4z"/><path d="M18.6 5.2v2.7M17.3 6.6h2.7"/></svg></span>
-        <span class="hs-tx">
-          <span class="hs-tag"><span style="letter-spacing:.1em">黑堂館</span> · 태국 점성술</span>
-          <b>흑당이의 태국 별자리 &amp; 탁사 보기 →</b>
-        </span>
-      </a>
-
       <!-- ============ 결제 전 맛보기 ============ -->
       <section class="tprev" id="tastePrev" aria-labelledby="tasteTitle">
         <div class="tprev-head">
@@ -890,10 +1163,10 @@
           <span class="tp-ribbon"><b>샘플</b>예디 · 1991.05.19 · 진시</span>
 
           <div class="tp-pils" aria-label="만세력 네 기둥 샘플">
-            <div class="tp-pil"><span class="pl">시주</span><span class="gan">戊</span><span class="ji">辰</span><span class="kr">무진</span></div>
-            <div class="tp-pil day"><span class="pin">일간</span><span class="pl">일주</span><span class="gan">己</span><span class="ji">丑</span><span class="kr">기축</span></div>
-            <div class="tp-pil"><span class="pl">월주</span><span class="gan">癸</span><span class="ji">巳</span><span class="kr">계사</span></div>
-            <div class="tp-pil"><span class="pl">연주</span><span class="gan">辛</span><span class="ji">未</span><span class="kr">신미</span></div>
+            <div class="tp-pil" data-el="土" data-yy="yang" data-elj="土"><span class="pl">시주</span><span class="gan">戊</span><span class="ji">辰</span><span class="kr">무진</span></div>
+            <div class="tp-pil day" data-el="土" data-yy="yin" data-elj="土"><span class="pin">일간</span><span class="pl">일주</span><span class="gan">己</span><span class="ji">丑</span><span class="kr">기축</span></div>
+            <div class="tp-pil" data-el="水" data-yy="yin" data-elj="火"><span class="pl">월주</span><span class="gan">癸</span><span class="ji">巳</span><span class="kr">계사</span></div>
+            <div class="tp-pil" data-el="金" data-yy="yin" data-elj="土"><span class="pl">연주</span><span class="gan">辛</span><span class="ji">未</span><span class="kr">신미</span></div>
           </div>
 
           <div class="tp-el">
@@ -1580,7 +1853,7 @@ const JISIN = [
   {v:16, n:'신시', r:'15:00~16:59'}, {v:18, n:'유시', r:'17:00~18:59'},
   {v:20, n:'술시', r:'19:00~20:59'}, {v:22, n:'해시', r:'21:00~22:59'}
 ];
-const state = { cal:'solar', noTime:false, hour:8, y:1991, m:5, d:19, name:'', gender:'f', item:null, itemCode:null, account:null, baseBirth:null };
+const state = { cal:'solar', noTime:false, hour:8, y:1991, m:5, d:19, name:'', gender:'f', item:null, itemCode:null, account:null, baseBirth:null, paidCodes:{} };
 
 /* =========================================================
    실제 연동 — Supabase Auth · DB · PayApp · Edge Functions
@@ -1815,6 +2088,18 @@ const SGD = {
       .order('created_at', { ascending:false }).limit(1);
     if(error || !data || !data.length) return null;
     return data[0].input_data || null;
+  },
+  /* 결제한 상품 코드 목록 — 리포트 아래 '열어 둔 것' 표시에 쓴다 */
+  async paidCodes(){
+    if(!this.on || !this.user) return [];
+    try{
+      const { data, error } = await this.sb.from('sgd_orders')
+        .select('product_code').eq('user_id', this.user.id).eq('status', 'paid');
+      if(error || !data) return [];
+      const out = [];
+      data.forEach(o => { if(o.product_code && out.indexOf(o.product_code) < 0) out.push(o.product_code); });
+      return out;
+    }catch(_e){ return []; }
   },
   /* 이미 본 기본 사주(base_2027)의 생년월일시 — 최근 것이 앞.
      리포트가 있으면 그 리포트의 사주로, 아직 없으면 결제한 입력으로 본다. */
@@ -2101,6 +2386,7 @@ async function openItemReport(label, opts){
     try{
       const j = await SGD.reading(code, input);
       body.innerHTML = renderItemReport(code, j);
+      markItemSeen(code); refreshUpsell();
     }catch(e){
       body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + esc(e.message || '리포트를 열지 못했어요.') + '</p>';
     }
@@ -2108,7 +2394,7 @@ async function openItemReport(label, opts){
   }
   sgdWaitReading({
     kind:'item', code:code, item:label, input:input, instant:!!o.instant, fake:false,
-    onDone:(j)=>{ body.innerHTML = renderItemReport(code, j); show('sItem'); },
+    onDone:(j)=>{ body.innerHTML = renderItemReport(code, j); show('sItem'); markItemSeen(code); refreshUpsell(); },
     onFail:(err, j)=>{
       body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">'
         + (j === null ? '이 상품을 먼저 결제해 주세요.' : esc((err && err.message) || '리포트를 열지 못했어요.')) + '</p>';
@@ -2132,6 +2418,7 @@ async function handlePaymentReturn(){
       sessionStorage.removeItem('sgd_pending_product');
       sessionStorage.removeItem('sgd_pending_item');
       finishPay();
+      loadPaidCodes();
       if(item) openItemReport(item);
       else { goReport(); toast('결제가 끝났어요 · 리포트를 열었어요'); }
       return;
@@ -2287,6 +2574,7 @@ async function openMySaju(hello){
 /* ---------- 화면 이동 ---------- */
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
+  if(id === 's1') refreshUpsell();
   $('#topLogin').hidden = (id === 'sLogin' || id === 'sPay' || id === 'sDone' || id === 'sItem' || id === 'sLoad');
   window.scrollTo(0,0);
 }
@@ -2617,7 +2905,8 @@ function pilCell(label, p, isDay, empty){
   if(empty){
     return '<div class="pil none"><span class="pl">'+label+'</span><span class="gan">—</span><span class="ji">—</span><span class="kr">비움</span></div>';
   }
-  return '<div class="pil'+(isDay?' day':'')+'">'+(isDay?'<span class="pin">일간</span>':'')+
+  const ge = GAN_EL[p.s], je = ZHI_EL[p.b], yy = (p.s % 2 === 0) ? 'yang' : 'yin';
+  return '<div class="pil'+(isDay?' day':'')+'" data-el="'+ge+'" data-elj="'+je+'" data-yy="'+yy+'">'+(isDay?'<span class="pin">일간</span>':'')+
     '<span class="pl">'+label+'</span>'+
     '<span class="gan">'+GAN[p.s]+'</span>'+
     '<span class="ji">'+ZHI[p.b]+'</span>'+
@@ -2653,7 +2942,7 @@ function tenBars(tc){
     const n = tc.c[k] || 0;
     const names = Object.keys(tc.names).filter(nm=>tenOfName(nm) === k);
     const detail = names.length ? names.map(nm=>nm+' '+tc.names[nm]).join(' · ') : '비어 있음';
-    return '<div class="tn-row'+(n===0?' zero':'')+'"><span class="nn">'+TEN_KR[k]+'</span>'
+    return '<div class="tn-row t-'+k+(n===0?' zero':'')+'"><span class="nn">'+TEN_KR[k]+'</span>'
       + '<span class="tr"><i style="width:'+Math.round(n/max*100)+'%"></i></span>'
       + '<span class="vv">'+n+'</span></div>'
       + '<p class="tennames" style="margin:-2px 0 4px 55px">'+detail+'</p>';
@@ -2666,7 +2955,9 @@ function tenOfName(nm){ return TEN_NAME_TO_KEY[nm] || ''; }
 
 function dwTable(dw){
   if(!dw || !dw.list) return '';
-  return '<div class="dw">' + dw.list.map(x=>{
+  return '<div class="dw">'
+    + '<div class="dr hd"><span class="ag">나이</span><span class="gz">간지</span><span class="el">기운</span></div>'
+    + dw.list.map(x=>{
     const now = dw.current && dw.current.n === x.n;
     return '<div class="dr'+(now?' now':'')+'"><span class="ag">'+x.from+'~'+x.to+'세</span>'
       + '<span class="gz">'+x.ganzi+'</span><span class="el">'+x.ganEl+' · '+x.zhiEl+'</span>'
@@ -2798,6 +3089,319 @@ function fillDemoDaily(today){
   set('dailyAct', DEMO_TAROT.act);
 }
 
+/* =========================================================
+   내 일주 캐릭터 카드 · 필요한 것만 더 보기
+   ========================================================= */
+const ILJU_PREFIX = { 木:'wood', 火:'fire', 土:'earth', 金:'metal', 水:'water' };
+const ILJU_COLOR = { 木:'푸른', 火:'붉은', 土:'노란', 金:'흰', 水:'짙푸른' };
+const ILJU_KI = { 木:'생기', 火:'열기', 土:'포용', 金:'단단함', 水:'지혜' };
+const ILJU_THEME = {
+  木:{ l:'#EDF6E4', b:'#D3E5C3', d:'#3F6B32', s:'#5C8F4A', sh:'#3F6B32' },
+  火:{ l:'#FDEDE8', b:'#F6CCC3', d:'#A84E3A', s:'#C4675C', sh:'#9A4B40' },
+  土:{ l:'#FCF3D9', b:'#EBD5A1', d:'#8E6417', s:'#B8862F', sh:'#8E6417' },
+  金:{ l:'#F5F3EE', b:'#DFD9CE', d:'#5F5A50', s:'#8A8377', sh:'#666055' },
+  水:{ l:'#E9F2F9', b:'#C7DAEA', d:'#4C7089', s:'#5E88AC', sh:'#456780' }
+};
+const ILJU_HAND = '"Gowun Dodum","Apple SD Gothic Neo",sans-serif';
+const ILJU_HANJA = '"Sogeumdang Hanja","Gowun Dodum",serif';
+let LAST_ILJU = null;
+
+function iljuCardData(M){
+  const s = M.day.s, b = M.day.b;
+  const el = GAN_EL[s];
+  const gan = GAN[s], zhi = ZHI[b], ganKr = GAN_KR[s], zhiKr = ZHI_KR[b];
+  const rawTrait = GAN_TRAIT[gan] || '';
+  const cut = rawTrait.indexOf('. ');
+  const trait = cut >= 0 ? rawTrait.slice(0, cut + 1) : rawTrait;
+  const ganAn = GAN_AN[gan].replace(/\s+/g, '');
+  return {
+    name: (state.name || dispName() || '예디').trim(),
+    el: el, elKr: EL_KR[el], gan: gan, zhi: zhi, ganKr: ganKr, zhiKr: zhiKr,
+    title: ganKr + zhiKr + '일주',
+    sub: ILJU_COLOR[el] + ' ' + ZHI_AN[b] + '의 ' + ILJU_KI[el],
+    line: trait,
+    tags: ['#' + EL_KR[el] + '(' + el + ')', '#' + ZHI_AN[b] + '띠', '#' + ganAn + '기운'],
+    img: 'assets/ilju/' + ILJU_PREFIX[el] + '-' + String(b + 1).padStart(2, '0') + '.png',
+    animal: ZHI_AN[b]
+  };
+}
+
+function iljuCardHTML(M){
+  const d = iljuCardData(M);
+  return '<div class="stageB">'+
+    '<section class="ilju-card" data-el="'+d.el+'" aria-label="'+esc(d.title+' '+d.animal+' 캐릭터 카드')+'">'+
+      '<div class="b-head">'+
+        '<span class="b-who">'+esc(d.name)+'님의 일주 카드</span>'+
+        '<span class="elchip"><b>'+d.el+'</b>'+d.elKr+'의 기운</span>'+
+      '</div>'+
+      '<div class="b-pic"><img src="'+d.img+'" width="280" height="280" alt="'+esc(d.title+' '+d.animal+' 캐릭터')+'" decoding="async"></div>'+
+      '<div class="b-name"><h2>'+d.title+'</h2><span class="hz">'+d.gan+d.zhi+'</span></div>'+
+      '<div class="b-sub">'+esc(d.sub)+'</div>'+
+      '<p class="b-line">'+esc(d.line)+'</p>'+
+      '<div class="hashtags">'+d.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
+      '<div class="b-foot">'+
+        '<div class="mark"><span class="seal">素</span><span class="mt"><b>素金堂</b>소금당 사주</span></div>'+
+        '<button type="button" class="save" id="iljuSave">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20h15"/></svg>저장'+
+        '</button>'+
+      '</div>'+
+    '</section>'+
+  '</div>';
+}
+
+function iljuRoundRect(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr, y);
+  ctx.arcTo(x+w, y, x+w, y+h, rr);
+  ctx.arcTo(x+w, y+h, x, y+h, rr);
+  ctx.arcTo(x, y+h, x, y, rr);
+  ctx.arcTo(x, y, x+w, y, rr);
+  ctx.closePath();
+}
+function iljuWrap(ctx, text, maxW){
+  const words = String(text || '').split(' ');
+  const lines = [];
+  let cur = '';
+  words.forEach(w=>{
+    const next = cur ? cur + ' ' + w : w;
+    if(!cur || ctx.measureText(next).width <= maxW) cur = next;
+    else { lines.push(cur); cur = w; }
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+function drawIljuCard(d, img){
+  const W = 260, PAD = 12, S = 3;
+  const th = ILJU_THEME[d.el] || ILJU_THEME['土'];
+  const f = (px, wt, fam) => (wt || 400) + ' ' + px + 'px ' + (fam || ILJU_HAND);
+  const meas = document.createElement('canvas').getContext('2d');
+  meas.font = f(11);
+  const lineLines = iljuWrap(meas, d.line, W - PAD * 2 - 4);
+  const lineH = 15.4;
+
+  /* CSS 카드(.ilju-card)와 같은 순서·간격으로 배치 */
+  const headerTop = 10, headerH = 18;
+  const picTop = headerTop + headerH + 7, picS = 130;
+  const nameTop = picTop + picS + 8;
+  const subTop = nameTop + 22 + 2;
+  const lineTop = subTop + 16 + 3;
+  const tagTop = lineTop + lineLines.length * lineH + 6;
+  const footLineY = tagTop + 20 + 8;
+  const footTop = footLineY + 7;
+  const H = footTop + 24 + 11;
+
+  const c = document.createElement('canvas');
+  c.width = Math.round(W * S); c.height = Math.round(H * S);
+  const x = c.getContext('2d');
+  x.scale(S, S);
+  x.textBaseline = 'alphabetic';
+
+  /* 카드 바탕 */
+  iljuRoundRect(x, 0.8, 0.8, W - 1.6, H - 1.6, 17);
+  x.fillStyle = '#FFFFFF'; x.fill();
+  x.lineWidth = 1.4; x.strokeStyle = th.b; x.stroke();
+
+  /* 머리 — 이름 · 오행 칩 */
+  x.textAlign = 'left'; x.font = f(10.5); x.fillStyle = '#6B645D';
+  x.fillText(d.name + '님의 일주 카드', PAD, headerTop + 13);
+  const chipTxt = d.elKr + '의 기운';
+  x.font = f(10.5, 700, ILJU_HANJA); const hw = x.measureText(d.el).width;
+  x.font = f(10.5); const kw = x.measureText(chipTxt).width;
+  const cw = 7 + hw + 3 + kw + 8, chH = 19, cx0 = W - PAD - cw, cy0 = headerTop - 1;
+  iljuRoundRect(x, cx0, cy0, cw, chH, 9.5);
+  x.fillStyle = th.l; x.fill(); x.lineWidth = 1; x.strokeStyle = th.b; x.stroke();
+  x.fillStyle = th.d; x.textAlign = 'left';
+  x.font = f(10.5, 700, ILJU_HANJA); x.fillText(d.el, cx0 + 7, cy0 + 13);
+  x.font = f(10.5); x.fillText(chipTxt, cx0 + 7 + hw + 3, cy0 + 13);
+
+  /* 일주 그림 */
+  const px0 = (W - picS) / 2;
+  x.save();
+  iljuRoundRect(x, px0, picTop, picS, picS, 16); x.clip();
+  if(img && img.naturalWidth) x.drawImage(img, px0, picTop, picS, picS);
+  else { x.fillStyle = th.l; x.fillRect(px0, picTop, picS, picS); }
+  x.restore();
+  iljuRoundRect(x, px0 + 2.5, picTop + 2.5, picS - 5, picS - 5, 14);
+  x.lineWidth = 3; x.strokeStyle = '#FFFFFF'; x.stroke();
+  iljuRoundRect(x, px0 + 0.6, picTop + 0.6, picS - 1.2, picS - 1.2, 15.4);
+  x.lineWidth = 1.2; x.strokeStyle = th.b; x.stroke();
+
+  /* 이름 · 한자 */
+  const nameBase = nameTop + 17;
+  x.textAlign = 'left';
+  x.font = f(19, 700); const tw = x.measureText(d.title).width;
+  x.font = f(13, 400, ILJU_HANJA); const hw2 = x.measureText(d.gan + d.zhi).width;
+  const nx = (W - (tw + 5 + hw2)) / 2;
+  x.font = f(19, 700); x.fillStyle = '#1C1C1C'; x.fillText(d.title, nx, nameBase);
+  x.font = f(13, 400, ILJU_HANJA); x.fillStyle = '#7C5F4B'; x.fillText(d.gan + d.zhi, nx + tw + 5, nameBase);
+
+  /* 한 줄 소개 */
+  x.textAlign = 'center';
+  x.font = f(12); x.fillStyle = th.d; x.fillText(d.sub, W / 2, subTop + 12);
+  x.font = f(11); x.fillStyle = '#6B645D';
+  lineLines.forEach((ln, i)=> x.fillText(ln, W / 2, lineTop + 11 + i * lineH));
+
+  /* 해시태그 */
+  const tFont = f(10.5);
+  x.font = tFont;
+  const gaps = 4, padT = 6, tagH = 18;
+  const widths = d.tags.map(t => Math.ceil(x.measureText(t).width) + padT * 2);
+  const totalW = widths.reduce((a, b) => a + b, 0) + gaps * (d.tags.length - 1);
+  let tx = (W - totalW) / 2;
+  d.tags.forEach((t, i)=>{
+    iljuRoundRect(x, tx, tagTop, widths[i], tagH, 7);
+    x.fillStyle = '#FBF9F4'; x.fill(); x.lineWidth = 1; x.strokeStyle = '#E8E5DF'; x.stroke();
+    x.fillStyle = '#6E6760'; x.textAlign = 'center'; x.font = tFont;
+    x.fillText(t, tx + widths[i] / 2, tagTop + 12.5);
+    tx += widths[i] + gaps;
+  });
+
+  /* 점선 · 브랜드 */
+  x.setLineDash([3, 3]); x.beginPath(); x.moveTo(PAD, footLineY); x.lineTo(W - PAD, footLineY);
+  x.lineWidth = 1; x.strokeStyle = '#E8E5DF'; x.stroke(); x.setLineDash([]);
+  iljuRoundRect(x, PAD, footTop + 2, 19, 19, 5); x.fillStyle = '#B45540'; x.fill();
+  x.fillStyle = '#FFF6F1'; x.textAlign = 'center'; x.font = f(9.5, 400, ILJU_HANJA);
+  x.fillText('素', PAD + 9.5, footTop + 15);
+  const bx = PAD + 19 + 5;
+  x.textAlign = 'left'; x.fillStyle = '#7C5F4B'; x.font = f(10.5, 400, ILJU_HANJA);
+  x.fillText('素金堂', bx, footTop + 12);
+  const bh = x.measureText('素金堂').width;
+  x.fillStyle = '#6B645D'; x.font = f(10.5);
+  x.fillText('소금당 사주', bx + bh + 3, footTop + 12);
+  const rw = 54, rh = 20, rx0 = W - PAD - rw, ry0 = footTop + 1;
+  iljuRoundRect(x, rx0, ry0, rw, rh, 10); x.fillStyle = th.l; x.fill();
+  x.fillStyle = th.d; x.font = f(10, 700); x.textAlign = 'center';
+  x.fillText('일주 카드', rx0 + rw / 2, ry0 + 13.5);
+
+  return c;
+}
+async function saveIljuCard(d){
+  if(!d) return;
+  let img = null;
+  try{
+    img = new Image();
+    img.decoding = 'async';
+    img.src = d.img;
+    if(img.decode) await img.decode();
+    else await new Promise((res, rej)=>{ img.onload = res; img.onerror = rej; });
+  }catch(_e){ img = null; }
+  if(!img || !img.naturalWidth){ toast('일주 그림을 불러오지 못했어요'); return; }
+  const c = drawIljuCard(d, img);
+  c.toBlob(async function(blob){
+    if(!blob){ toast('카드를 만들지 못했어요'); return; }
+    const fname = '소금당_일주카드_' + d.ganKr + d.zhiKr + '일주.png';
+    let file = null;
+    try{ file = new File([blob], fname, { type:'image/png' }); }catch(_e){ file = null; }
+    if(file && navigator.share && navigator.canShare){
+      let can = false;
+      try{ can = navigator.canShare({ files:[file] }); }catch(_e){ can = false; }
+      if(can){
+        try{ await navigator.share({ files:[file], title:'소금당 · ' + d.title + ' 카드' }); return; }
+        catch(e){ if(e && e.name === 'AbortError') return; }
+      }
+    }
+    try{
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fname; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(_e){} }, 4000);
+      toast('일주 카드 이미지를 저장했어요');
+    }catch(_e){ toast('카드를 저장하지 못했어요'); }
+  }, 'image/png');
+}
+
+/* ---------- 필요한 것만 더 볼까요 — 열어 둔 것 / 아직 안 연 것 ---------- */
+const UPSELL_ITEMS = [
+  { code:'sewoon_month', label:'2027 돈·연애 터지는 달은?', t:'2027 월별 세운', tc:'#C4675C',
+    pl:'#FDE7E4', pt:'#B25F55',
+    desc:'1월부터 12월까지 — 돈이 붙는 달, 사람이 붙는 달, <b>한 번 쉬어 갈 달</b>을 세 줄로 뽑아 드려요.' },
+  { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 선택', tc:'#C4675C',
+    pl:'#FDE7E4', pt:'#B25F55',
+    desc:'소개팅·면접·계약·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
+  { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', tc:'#5E8A4E',
+    pl:'#EAF3DC', pt:'#6B8C4C',
+    desc:'78장 중 열 장을 뽑아 지금 고민을 <b>한 편의 이야기</b>로 풀어 드려요.' },
+  { code:'daewoon', label:'내 인생 황금기는 언제 올까?', t:'평생 대운', tc:'#5C82A6',
+    pl:'#E3EEF8', pt:'#4C7089',
+    desc:'여덟 구간 중 지금 10년과 다음 10년, <b>흐름이 바뀌는 해</b>를 짚어 드려요.' },
+  { code:'mind10', label:'그 사람, 나한테 진심일까?', t:'상대 속마음', tc:'#A8793E',
+    pl:'#FBEBD8', pt:'#A8793E',
+    desc:'그 사람이 나를 보는 마음이 <b>지금 어디쯤</b>인지 읽어 드려요.' },
+  { code:'compat', label:'우리 둘, 계속 만나도 될까?', t:'우리 둘 궁합', tc:'#7B6BA8',
+    pl:'#EDE7F6', pt:'#7B6BA8',
+    desc:'두 사람의 기질과 부딪히는 자리, <b>조율하는 법</b>까지 짚어 드려요.' }
+];
+const SEEN_KEY = 'sgd_opened_items';
+function seenItems(){
+  try{
+    const v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
+    return new Set(Array.isArray(v) ? v : []);
+  }catch(_e){ return new Set(); }
+}
+function markItemSeen(code){
+  if(!code) return;
+  try{
+    const s = seenItems(); s.add(code);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(s)));
+  }catch(_e){}
+}
+function isItemUnlocked(code){
+  if(state.paidCodes && state.paidCodes[code]) return true;
+  return seenItems().has(code);
+}
+function upsellHTML(){
+  const list = UPSELL_ITEMS.map(it=>{
+    const on = isItemUnlocked(it.code);
+    if(on){
+      return '<details class="us-card" style="--tc:'+it.tc+'">'+
+        '<summary class="us-row"><span class="t">'+it.t+'</span><span class="m">열기<span class="cv"></span></span></summary>'+
+        '<div class="us-body">'+it.desc+
+          '<button type="button" class="us-open" data-us-open="'+esc(it.label)+'"><span>열어 둔 리포트 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
+        '</div>'+
+      '</details>';
+    }
+    return '<button type="button" class="us-card lock" data-us-lock="'+esc(it.label)+'" style="--pl:'+it.pl+';--pt:'+it.pt+'">'+
+      '<span class="us-row"><span class="t">'+it.t+'</span><span class="us-pill">+ 소금 1알</span></span>'+
+    '</button>';
+  }).join('');
+  return '<div class="upsell" id="upsellBox">'+
+    '<div class="us-head"><b>필요한 것만 더 볼까요</b><span>한 알 = 1,000원</span></div>'+
+    '<div class="us-list">'+list+'</div>'+
+    '<p class="us-note">결제한 계정에 남아요 · 다시 열어도 또 받지 않아요</p>'+
+  '</div>';
+}
+function refreshUpsell(){
+  const box = document.getElementById('upsellBox');
+  if(box) box.outerHTML = upsellHTML();
+}
+function openLockedItem(label){
+  if(SGD.on){
+    try{
+      const code = ITEM_CODE[label];
+      if(code){
+        SGD.paidInput(code).then(function(bought){
+          if(bought) openItemReport(label);
+          else openFlow(label, 'pay');
+        }).catch(function(){ openFlow(label, 'pay'); });
+        return;
+      }
+    }catch(_e){}
+  }
+  openFlow(label, 'pay');
+}
+async function loadPaidCodes(){
+  if(!SGD.on || !SGD.user) return;
+  try{
+    const codes = await SGD.paidCodes();
+    const map = {};
+    (codes || []).forEach(c => { map[c] = true; });
+    state.paidCodes = map;
+    refreshUpsell();
+  }catch(_e){}
+}
+
 function renderReport(){
   const M = manse(state.y, state.m, state.d, state.noTime ? null : state.hour);
   const dayEl = GAN_EL[M.day.s];
@@ -2830,7 +3434,7 @@ function renderReport(){
   /* 오늘의 사주 · 오늘의 타로 (리포트 제목 바로 아래) */
   '<div class="todayfree">'+
     '<div class="benefit">'+
-      '<div class="acc" id="accSaju">'+
+      '<div class="acc saju" id="accSaju">'+
         '<button class="acc-h" data-acc="accSaju" aria-expanded="false">'+
           '<span class="ico"><img src="assets/sogeumdang/loading-saju.webp" alt=""></span>'+
           '<span class="tx"><span class="t1">오늘의 사주</span><span class="t2" id="dailySajuSub">'+today.sub+'</span></span>'+
@@ -2858,7 +3462,7 @@ function renderReport(){
         '</div></div>'+
       '</div>'+
 
-      '<div class="acc" id="accTarot">'+
+      '<div class="acc tarot" id="accTarot">'+
         '<button class="acc-h" data-acc="accTarot" aria-expanded="false">'+
           '<span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>'+
           '<span class="tx"><span class="t1">오늘의 타로 1장</span><span class="t2" id="dailyTarotSub">완드 3 · 확장과 시야</span></span>'+
@@ -2884,15 +3488,15 @@ function renderReport(){
     '<span class="lab">이 리포트의 결론</span>'+
     '<div class="big" id="aiSummary">' + summaryStatic + '</div>'+
     '<div class="chs">'+
-      '<span>'+EL_KR[over]+' <b>'+M.count[over]+'</b>개</span>'+
-      '<span>'+TEN_KR[top]+' <b>'+(tc.c[top]||0)+'</b></span>'+
-      '<span>'+(empties.length ? TEN_KR[empties[0]]+' <b>0</b>' : '다섯 갈래 <b>채움</b>')+'</span>'+
-      '<span>2027 <b>'+SHORT27[d27]+'</b></span>'+
+      '<span class="c1">'+EL_KR[over]+' <b>'+M.count[over]+'</b>개</span>'+
+      '<span class="c2">'+TEN_KR[top]+' <b>'+(tc.c[top]||0)+'</b></span>'+
+      '<span class="c3">'+(empties.length ? TEN_KR[empties[0]]+' <b>0</b>' : '다섯 갈래 <b>채움</b>')+'</span>'+
+      '<span class="c4">2027 <b>'+SHORT27[d27]+'</b></span>'+
     '</div>'+
   '</div>'+
 
   /* 1 · 타고난 내 사주 뜯어보기 (기본 펼침) */
-  '<div class="sec">'+
+  '<div class="sec s1">'+
     '<div class="sechead"><span class="st"><span class="no">1</span>타고난 내 사주 뜯어보기</span><span class="sm">여덟 글자</span></div>'+
     '<div class="card ink">'+
       '<div class="minit">사주 원국 <span>태어난 네 기둥</span></div>'+
@@ -2918,6 +3522,7 @@ function renderReport(){
                   : '<div class="r"><span>시주</span><div>시간을 몰라 비웠어요. 세 기둥만으로도 결은 충분히 보여요.</div></div>')+
       '</div>'+
     '</div>'+
+    iljuCardHTML(M)+
     '<div class="card">'+
       '<div class="minit">오행의 무게 <span>다섯 기운의 균형</span></div>'+
       elBars(M)+
@@ -2926,28 +3531,28 @@ function renderReport(){
       '<div class="minit">십성 분포 <span>보조 표 · 지지는 본기 한 자로 셈</span></div>'+
       tenBars(tc)+
       '<div class="lab3" style="margin-top:4px">'+
-        '<div class="lc"><b><i></i>무기</b><span class="one">'+TEN_KR[top]+' '+(tc.c[top]||0)+' · 가장 두꺼운 갈래</span><p id="aiWeapon">'+weaponStatic+'</p></div>'+
+        '<div class="lc weapon"><b><i></i>무기</b><span class="one">'+TEN_KR[top]+' '+(tc.c[top]||0)+' · 가장 두꺼운 갈래</span><p id="aiWeapon">'+weaponStatic+'</p></div>'+
         '<div class="lc empty"><b><i></i>빈 곳</b><span class="one">'+(empties.length ? empties.map(k=>TEN_KR[k]).join('·')+' 0 · 비어 있는 자리' : '없음 · 다섯 갈래 모두 채움')+'</span><p id="aiEmpty">'+emptyStatic+'</p></div>'+
       '</div>'+
     '</div>'+
     '<div class="card">'+
       '<div class="minit">타고난 결 3가지 <span>겉과 속 · 돈 · 연애</span></div>'+
       '<div class="lab3">'+
-        '<div class="lc"><b><i></i>겉모습 vs 진짜 속마음</b><span class="one">남들이 보는 나, 실제의 나</span><p id="aiAppearance">'+appearStatic+'</p></div>'+
-        '<div class="lc"><b><i></i>돈이 붙는 방식 &amp; 일의 판</b><span class="one">어디서 벌고 어디서 새는지</span><p id="aiMoneyWork">'+moneyWorkStatic+'</p></div>'+
-        '<div class="lc"><b><i></i>연애·관계 패턴 &amp; 빠지는 덫</b><span class="one">반복되는 선택의 이유</span><p id="aiLovePattern">'+loveStatic+'</p></div>'+
+        '<div class="lc p-app"><b><i></i>겉모습 vs 진짜 속마음</b><span class="one">남들이 보는 나, 실제의 나</span><p id="aiAppearance">'+appearStatic+'</p></div>'+
+        '<div class="lc p-money"><b><i></i>돈이 붙는 방식 &amp; 일의 판</b><span class="one">어디서 벌고 어디서 새는지</span><p id="aiMoneyWork">'+moneyWorkStatic+'</p></div>'+
+        '<div class="lc p-love"><b><i></i>연애·관계 패턴 &amp; 빠지는 덫</b><span class="one">반복되는 선택의 이유</span><p id="aiLovePattern">'+loveStatic+'</p></div>'+
       '</div>'+
       '<div class="aitem" id="aiOldNote" hidden><h5>해설<em>옛 리포트</em></h5><p id="aiOldNoteTxt"></p></div>'+
     '</div>'+
   '</div>'+
 
   /* 2 · 2027 정미년, 내 한 해는? (기본 펼침) */
-  '<div class="sec">'+
+  '<div class="sec s2">'+
     '<div class="sechead"><span class="st"><span class="no">2</span>2027년 정미년, 내 한 해는?</span><span class="sm">한 번에 크게</span></div>'+
     '<div class="card">'+
       '<div class="y27head">'+
         '<div class="txt">'+
-          '<div class="y27t">丁未 · 붉은 양</div>'+
+          '<div class="y27t"><span class="gz27">丁未</span> · 붉은 양</div>'+
           '<div class="y27s">내 일간 '+GAN[M.day.s]+'('+ganKr+') 기준</div>' +
         '</div>'+
         '<img src="assets/sogeumdang/newyear.webp" width="578" height="510" alt="">'+
@@ -2965,17 +3570,17 @@ function renderReport(){
     '<div class="card">'+
       '<div class="minit">2027년 네 영역 <span>현실에서 달라지는 것</span></div>'+
       '<div class="lab3">'+
-        '<div class="lc"><b><i></i>직장 · 커리어</b><span class="one">'+SY_2027.work[d27].one+'</span><p id="aiY27work">'+SY_2027.work[d27].text+'</p><span class="tip">'+SY_2027.work[d27].tip+'</span></div>'+
-        '<div class="lc"><b><i></i>연애 · 인연</b><span class="one">'+SY_2027.love[d27].one+'</span><p id="aiY27love">'+SY_2027.love[d27].text+'</p><span class="tip">'+SY_2027.love[d27].tip+'</span></div>'+
-        '<div class="lc"><b><i></i>재물 · 지출</b><span class="one">'+SY_2027.money[d27].one+'</span><p id="aiY27money">'+SY_2027.money[d27].text+'</p><span class="tip">'+SY_2027.money[d27].tip+'</span></div>'+
-        '<div class="lc"><b><i></i>건강 · 멘탈</b><span class="one">'+SY_2027.health[d27].one+'</span><p id="aiY27health">'+SY_2027.health[d27].text+'</p><span class="tip">'+SY_2027.health[d27].tip+'</span></div>'+
+        '<div class="lc a-work"><b><i></i>직장 · 커리어</b><span class="one">'+SY_2027.work[d27].one+'</span><p id="aiY27work">'+SY_2027.work[d27].text+'</p><span class="tip">'+SY_2027.work[d27].tip+'</span></div>'+
+        '<div class="lc a-love"><b><i></i>연애 · 인연</b><span class="one">'+SY_2027.love[d27].one+'</span><p id="aiY27love">'+SY_2027.love[d27].text+'</p><span class="tip">'+SY_2027.love[d27].tip+'</span></div>'+
+        '<div class="lc a-money"><b><i></i>재물 · 지출</b><span class="one">'+SY_2027.money[d27].one+'</span><p id="aiY27money">'+SY_2027.money[d27].text+'</p><span class="tip">'+SY_2027.money[d27].tip+'</span></div>'+
+        '<div class="lc a-health"><b><i></i>건강 · 멘탈</b><span class="one">'+SY_2027.health[d27].one+'</span><p id="aiY27health">'+SY_2027.health[d27].text+'</p><span class="tip">'+SY_2027.health[d27].tip+'</span></div>'+
       '</div>'+
       '<div class="y27note" style="margin-top:12px"><svg><use href="#i-info"/></svg><span>1월~12월 타이밍은 <b style="font-weight:400">2027 돈·연애 터지는 달은?</b>에서 따로 봐요</span></div>'+
     '</div>'+
   '</div>'+
 
   /* 3 · 평생 대운의 큰 물줄기 (기본 접힘 · 카드형 요약) */
-  '<details class="sec fold">'+
+  '<details class="sec fold s3">'+
     '<summary>'+
       '<div class="sechead"><span class="st"><span class="no">3</span>평생 대운의 큰 물줄기</span><span class="sm-fold"><span class="cl">펼치기</span><span class="op">접기</span><span class="cv"></span></span></div>'+
       '<p class="teaser">대운 8구간 표와 2027년의 대운 전환</p>'+
@@ -2990,14 +3595,11 @@ function renderReport(){
     '</div>'+
   '</details>'+
 
-  /* 더 깊이 */
-  '<div class="more">'+
-    '<div class="mt"><svg><use href="#i-sparkle"/></svg><b>필요한 것만 더 볼까요</b></div>'+
-    '<p>그날 운세 · 타로 10장 · 속마음 · 대운 · 월별 세운 · 궁합까지 각 소금 1알</p>'+
-    '<button class="btn" id="moreMenus"><span>추가 유료 6종 보기</span><span class="bp">각 소금 1알</span></button>'+
-  '</div>'+
+  /* 더 깊이 — 열어 둔 것 / 아직 안 연 것 */
+  upsellHTML()+
   '<p class="foot" style="margin-top:12px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>';
 
+  LAST_ILJU = iljuCardData(M);
   $('#reportBody').innerHTML = html;
   $$('[data-acc]').forEach(b=>{
     b.addEventListener('click', ()=>{
@@ -3006,8 +3608,17 @@ function renderReport(){
       b.setAttribute('aria-expanded', String(on));
     });
   });
-  const mm = $('#moreMenus');
-  if(mm) mm.addEventListener('click', ()=> show('s2'));
+  const iljuSave = $('#iljuSave');
+  if(iljuSave) iljuSave.addEventListener('click', ()=> saveIljuCard(LAST_ILJU));
+  const rb = $('#reportBody');
+  rb.onclick = (e)=>{
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const op = t.closest('[data-us-open]');
+    if(op){ openItemReport(op.dataset.usOpen); return; }
+    const lk = t.closest('[data-us-lock]');
+    if(lk){ openLockedItem(lk.dataset.usLock); }
+  };
   /* 시안·프리뷰에서는 오늘의 사주·타로도 실제 문장으로 채운다(실제 모드는 서버 응답이 덮어씀) */
   if(CFG.DEMO_MODE) fillDemoDaily(today);
 }
@@ -3068,6 +3679,7 @@ function afterLogin(opts){
     state.account = SGD.accountLabel();
     $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
     $('#topLogin').textContent = '내 사주';
+    loadPaidCodes();
     if(flowEntry === 'header' && !guest){
       if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ openMySaju(true); }
       else { toast('로그인했어요 · 아직 결제한 리포트가 없어요'); show('s0'); }
@@ -3228,6 +3840,7 @@ function applyBypassCopy(){
 }
 function finishPay(){
   if(payBypassOn()) sessionStorage.setItem('sgd_unlocked', '1');
+  markItemSeen(currentProductCode()); refreshUpsell();
   $('#doneName').textContent = dispName();
   const who = $('#doneWho');
   if(who && payBypassOn()) who.textContent = (SGD.on && SGD.isGuest()) ? '게스트 · 결제 없이 열림' : '무료 테스트 · 결제 없이 열림';
@@ -3336,6 +3949,7 @@ function toast(msg){
     $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
     $('#topLogin').textContent = '내 사주';
     readForm();
+    loadPaidCodes();
   }
 
   /* 카카오 로그인에서 돌아온 경우 — 하던 결제로 이어 준다 */
