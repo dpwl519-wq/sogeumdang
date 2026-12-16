@@ -62,14 +62,7 @@
   .brand b{font-family:var(--hand);font-size:18.5px;font-weight:700;letter-spacing:.01em}
   .brand b em{font-family:var(--sans);font-style:normal;font-weight:400;font-size:11.5px;letter-spacing:.06em;color:var(--taupe-d);margin-left:2px}
   .brand .bs{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:4px}
-  .pricechip{
-    flex:none;display:flex;align-items:center;gap:3px;height:28px;padding:0 7px;
-    border:1.2px solid var(--ink);border-radius:99px;font-size:12px;letter-spacing:.02em;
-    box-shadow:2px 2px 0 rgba(28,28,28,.08);background:var(--white);
-  }
-  .pricechip b{font-family:var(--hand);font-size:13px;font-weight:700}
-  .pricechip i{font-style:normal;color:var(--muted);font-size:11px}
-  .topright{display:flex;align-items:center;gap:3px;flex:none}
+  .topright{display:flex;align-items:center;gap:6px;flex:none}
   .toplogin{
     flex:none;height:28px;padding:0 7px;border:1.2px solid var(--line);border-radius:99px;
     background:var(--white);font-size:12.5px;letter-spacing:.02em;color:var(--ink2);
@@ -82,7 +75,7 @@
     font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
   }
   .topdanji:active{background:#F6E9C9}
-  /* 320px 처럼 좁은 폭에서 헤더 네 요소(브랜드·소금단지·소금 1알·로그인)가 한 줄에 들어가게 */
+  /* 320px 처럼 좁은 폭에서 헤더 두 버튼(브랜드·소금단지·로그인)이 한 줄에 들어가게 */
   @media (max-width:340px){
     .top{padding-left:10px;padding-right:10px;gap:4px;padding:8px 10px 7px}
     .brand{gap:4px}
@@ -90,9 +83,6 @@
     .brand b{font-size:15px}
     .brand b em{font-size:9px;margin-left:1px}
     .brand .bs{font-size:8px;letter-spacing:.1em;margin-top:3px}
-    .pricechip{padding:0 6px;gap:2px}
-    .pricechip i{display:none}
-    .pricechip b{font-size:12px}
     .topdanji{padding:0 7px;font-size:10.5px}
     .toplogin{padding:0 7px;font-size:11px}
   }
@@ -759,11 +749,8 @@
   .tp2 span{flex:none;width:44px;font-size:12.5px;color:#6E6760;padding-top:2px}
   .tp2 em{font-style:normal;flex:1}
 
-  /* ---------- 좁은 폭 — 헤더 칩이 한 줄에 들어가게 ---------- */
+  /* ---------- 좁은 폭 — 헤더 버튼이 한 줄에 들어가게 ---------- */
   @media (max-width:340px){
-    .pricechip{padding:0 8px;font-size:11px}
-    .pricechip b{font-size:12.5px}
-    .pricechip i{font-size:10.5px}
     .toplogin{padding:0 9px;font-size:11.5px}
     .brand b{font-size:17.5px}
     .brand .bs{font-size:9px;letter-spacing:.12em}
@@ -1151,6 +1138,17 @@
   }
   #sDanji .djgo svg{width:12px;height:12px}
   #sDanji .djmnone{margin:0;padding:14px;text-align:center;font-size:12.5px;line-height:1.45;color:#9A928A}
+  #sDanji .djacct{
+    margin:14px 16px 0;display:flex;flex-direction:column;align-items:center;
+    gap:2px;min-height:18px;
+  }
+  #sDanji .djacctwho{font-size:10.5px;line-height:1.4;color:#A79E94;letter-spacing:.01em}
+  #sDanji .djacctwho:empty{display:none}
+  #sDanji .djacctbtn{
+    padding:1px 1px;font-size:11px;line-height:1.5;letter-spacing:.02em;color:#8A7462;
+    text-decoration:underline;text-underline-offset:2px;text-decoration-color:#DCD3C8;
+  }
+  #sDanji .djacctbtn:active{color:var(--ink)}
   #sDanji .djfoot{
     margin:10px 16px calc(12px + env(safe-area-inset-bottom));
     text-align:center;font-size:11px;line-height:1.5;color:#9A928A;letter-spacing:.01em;
@@ -1163,7 +1161,7 @@
     #sDanji .djboard{gap:6px;margin-left:12px;margin-right:12px}
     #sDanji .djcell{padding:8px 8px;min-height:104px}
     #sDanji .djcell.done .djttl{font-size:13px}
-    #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djfoot,#sDanji .djempty{margin-left:12px;margin-right:12px}
+    #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty{margin-left:12px;margin-right:12px}
     #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
   }
 </style>
@@ -1197,8 +1195,7 @@
       </span>
     </button>
     <span class="topright">
-      <button type="button" class="topdanji" id="topDanji" aria-label="소금단지 보관함 열기">소금단지</button>
-      <span class="pricechip"><i>전부</i> <b>소금 1알</b></span>
+      <button type="button" class="topdanji" id="topDanji" aria-label="내 소금단지 보관함 열기">내 소금단지</button>
       <button type="button" class="toplogin" id="topLogin">로그인</button>
     </span>
   </header>
@@ -1373,6 +1370,10 @@
         </div>
         <div class="djmlist" id="djMineList"></div>
       </section>
+      <div class="djacct">
+        <span class="djacctwho" id="djAcctWho"></span>
+        <button type="button" class="djacctbtn" id="djLogout">계정 전환 · 로그아웃</button>
+      </div>
       <p class="djfoot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>
     </section>
   </main>
@@ -2655,7 +2656,7 @@ async function startBase(){
   openFlow(null, 'pay');
 }
 
-/* 로그인한 계정의 사주 열기(상단 '내 사주') */
+/* 로그인한 계정의 사주 열기(헤더 [소금단지] 로 들어간 소금단지 안에서) */
 async function openMySaju(hello){
   if(!(SGD.on && SGD.user)){ openFlow(null, 'header'); return; }
   let hist = [];
@@ -2725,6 +2726,7 @@ async function resetReportTest(){
       state.account = SGD.accountLabel();
       const chip = $('#whoChip');
       if(chip) chip.innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
+      syncHeader();
       try{ await SGD.saveProfile(); }catch(_e){}
       loadPaidCodes();
     }
@@ -2740,11 +2742,27 @@ async function resetReportTest(){
 }
 
 /* ---------- 화면 이동 ---------- */
+/* 헤더 오른쪽 — 로그인 전 [소금단지][로그인] · 로그인 후(카카오/이메일/게스트) [소금단지] 하나 */
+function headerSignedIn(){ return !!((SGD.on && SGD.user) || state.account); }
+function syncDanjiAccount(){
+  const btn = $('#djLogout');
+  if(!btn) return;
+  const on = headerSignedIn();
+  btn.textContent = on ? '계정 전환 · 로그아웃' : '로그인';
+  const who = $('#djAcctWho');
+  if(who) who.textContent = on ? (state.account || (SGD.on && SGD.user ? SGD.accountLabel() : '')) : '';
+}
+function syncHeader(activeId){
+  const cur = activeId || (document.querySelector('.screen.is-active') || {}).id;
+  const login = $('#topLogin');
+  if(login) login.hidden = headerSignedIn() || (cur === 'sLogin' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
+  syncDanjiAccount();
+}
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
   if(id === 's1'){ refreshUpsell(); syncResetBtn(); }
   if(id === 'sDanji'){ openDanji(); }
-  $('#topLogin').hidden = (id === 'sLogin' || id === 'sPay' || id === 'sDone' || id === 'sItem' || id === 'sLoad');
+  syncHeader(id);
   window.scrollTo(0,0);
 }
 function applyGender(g){
@@ -4157,6 +4175,25 @@ $('#djMineList').addEventListener('click', function(e){
   const c = t.closest('[data-dj-cell]');
   if(c) danjiCellClick(c.getAttribute('data-dj-cell'));
 });
+/* 소금단지 안 — 계정 전환 · 로그아웃 (로그인 전에는 로그인 버튼으로) */
+$('#djLogout').addEventListener('click', function(){ danjiAccountSwitch(); });
+async function danjiAccountSwitch(){
+  const b = $('#djLogout');
+  if(b && b.disabled) return;
+  if(!headerSignedIn()){ openFlow(null, 'header'); return; }
+  if(b) b.disabled = true;
+  try{
+    if(SGD.on && SGD.sb){ try{ await SGD.sb.auth.signOut(); }catch(_e){} }
+    try{ localStorage.removeItem('sgd.auth'); }catch(_e){}
+    SGD.user = null; SGD.profile = null;
+    state.account = null;
+    state.paidCodes = {};
+    DANJI.model = null; DANJI.userId = null; DANJI.active = null;
+    const who = $('#whoChip'); if(who) who.innerHTML = '';
+    openFlow(null, 'header');
+    toast('로그아웃했어요 · 다른 계정으로 들어와 주세요');
+  }finally{ if(b) b.disabled = false; }
+}
 
 /* =========================================================
    로그인 · 결제 (풀페이지)
@@ -4213,7 +4250,7 @@ function afterLogin(opts){
   if(SGD.on){
     state.account = SGD.accountLabel();
     $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
-    $('#topLogin').textContent = '내 사주';
+    syncHeader();
     loadPaidCodes();
     if(flowEntry === 'header' && !guest){
       if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ openMySaju(true); }
@@ -4467,7 +4504,7 @@ function toast(msg){
   if(SGD.user){
     state.account = SGD.accountLabel();
     $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
-    $('#topLogin').textContent = '내 사주';
+    syncHeader();
     readForm();
     loadPaidCodes();
   }
