@@ -940,11 +940,11 @@
     border-radius:18px 15px 18px 16px;padding:10px 12px 11px;text-align:center;
     box-shadow:3px 3px 0 rgba(68,104,79,.07), 0 12px 24px -18px rgba(43,35,28,.45);
   }
-  .ilju-card[data-el="木"]{--el:#5C8F4A;--el-d:#3F6B32;--el-l:#EDF6E4;--el-b:#D3E5C3;--el-s:#5C8F4A;--el-sh:#3F6B32}
-  .ilju-card[data-el="火"]{--el:#D2705A;--el-d:#A84E3A;--el-l:#FDEDE8;--el-b:#F6CCC3;--el-s:#C4675C;--el-sh:#9A4B40}
-  .ilju-card[data-el="土"]{--el:#C08F35;--el-d:#8E6417;--el-l:#FCF3D9;--el-b:#EBD5A1;--el-s:#B8862F;--el-sh:#8E6417}
-  .ilju-card[data-el="金"]{--el:#8C8578;--el-d:#5F5A50;--el-l:#F5F3EE;--el-b:#DFD9CE;--el-s:#8A8377;--el-sh:#666055}
-  .ilju-card[data-el="水"]{--el:#5E88AC;--el-d:#4C7089;--el-l:#E9F2F9;--el-b:#C7DAEA;--el-s:#5E88AC;--el-sh:#456780}
+  .ilju-card[data-el="木"], #sDanji .djilju[data-el="木"]{--el:#5C8F4A;--el-d:#3F6B32;--el-l:#EDF6E4;--el-b:#D3E5C3;--el-s:#5C8F4A;--el-sh:#3F6B32}
+  .ilju-card[data-el="火"], #sDanji .djilju[data-el="火"]{--el:#D2705A;--el-d:#A84E3A;--el-l:#FDEDE8;--el-b:#F6CCC3;--el-s:#C4675C;--el-sh:#9A4B40}
+  .ilju-card[data-el="土"], #sDanji .djilju[data-el="土"]{--el:#C08F35;--el-d:#8E6417;--el-l:#FCF3D9;--el-b:#EBD5A1;--el-s:#B8862F;--el-sh:#8E6417}
+  .ilju-card[data-el="金"], #sDanji .djilju[data-el="金"]{--el:#8C8578;--el-d:#5F5A50;--el-l:#F5F3EE;--el-b:#DFD9CE;--el-s:#8A8377;--el-sh:#666055}
+  .ilju-card[data-el="水"], #sDanji .djilju[data-el="水"]{--el:#5E88AC;--el-d:#4C7089;--el-l:#E9F2F9;--el-b:#C7DAEA;--el-s:#5E88AC;--el-sh:#456780}
   .ilju-card[data-el]{border-color:var(--el-b)}
   .ilju-card .b-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
   .ilju-card .b-who{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
@@ -1045,6 +1045,41 @@
   #sDanji .djpchip.on .pd{width:6px;height:6px;border-radius:50%;background:#E8B4A8}
   #sDanji .djpchip.add{border:1px dashed #D3CCC2;background:transparent;color:#7E6A58;padding:0 12px}
   #sDanji .djpchip.add .plus{font-size:15px;line-height:1;margin-top:-1px}
+  /* ---------- 소금단지 메인 · 선택한 사람의 일주 캐릭터 카드 (단색 파스텔 · 풀폭) ---------- */
+  #sDanji .djilju{
+    margin:10px 16px 0;padding:12px;border-radius:18px;
+    background:var(--el-l,#FCF3D9);border:1px solid var(--el-b,#EBD5A1);
+  }
+  #sDanji .djilju-main{display:flex;align-items:center;gap:12px}
+  #sDanji .djilju-pic{
+    flex:none;width:112px;height:112px;border-radius:15px;overflow:hidden;
+    background:#fff;border:1.2px solid var(--el-b,#EBD5A1);
+  }
+  #sDanji .djilju-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+  #sDanji .djilju-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  #sDanji .djilju-badge{
+    display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;
+    background:#fff;border:1px solid var(--el-b,#EBD5A1);color:var(--el-d,#8E6417);
+    font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap;
+  }
+  #sDanji .djilju-name{
+    margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;
+    font-family:var(--hand);font-size:18px;font-weight:700;line-height:1.2;
+    letter-spacing:-.01em;color:var(--ink);
+  }
+  #sDanji .djilju-name .hz{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-weight:400;font-size:15px;letter-spacing:.04em;color:var(--taupe-d)}
+  #sDanji .djilju-name .dot{font-size:11px;color:var(--el-d,#8E6417)}
+  #sDanji .djilju-line{margin:0;font-size:12px;line-height:1.45;color:#5F574F;letter-spacing:-.005em;word-break:keep-all}
+  #sDanji .djilju-act{display:flex;gap:8px;margin-top:11px}
+  #sDanji .djilju-save,#sDanji .djilju-base{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    height:38px;padding:0 8px;border-radius:11px;font-family:var(--hand);
+    font-size:13px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  }
+  #sDanji .djilju-save{background:#fff;border:1px solid var(--el-b,#EBD5A1);color:var(--el-d,#8E6417)}
+  #sDanji .djilju-base{background:var(--el-d,#8E6417);border:1px solid var(--el-d,#8E6417);color:#fff}
+  #sDanji .djilju-save svg,#sDanji .djilju-base svg{width:14px;height:14px;flex:none}
+  #sDanji .djilju-save:active,#sDanji .djilju-base:active{transform:translateY(1px)}
   #sDanji .djempty{
     margin:9px 16px 0;padding:8px 12px;border-radius:12px;
     border:1px solid var(--gold-bd);background:var(--gold-bg);color:var(--gold-tx);
@@ -1076,10 +1111,6 @@
   }
   #sDanji .djcell.done .djlab::before{
     content:"";width:5px;height:5px;border-radius:50%;background:var(--dot);
-  }
-  #sDanji .djcell.done .djill{
-    flex:none;width:30px;height:30px;border-radius:10px;object-fit:cover;
-    border:1.5px solid #fff;
   }
   #sDanji .djcell.done .djttl{
     margin-top:5px;font-size:14.5px;font-weight:700;line-height:1.3;
@@ -1163,6 +1194,12 @@
     #sDanji .djcell.done .djttl{font-size:13px}
     #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty{margin-left:12px;margin-right:12px}
     #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
+    #sDanji .djilju{margin-left:12px;margin-right:12px;padding:11px 10px}
+    #sDanji .djilju-main{gap:10px}
+    #sDanji .djilju-pic{width:108px;height:108px}
+    #sDanji .djilju-name{font-size:17px}
+    #sDanji .djilju-act{gap:6px}
+    #sDanji .djilju-save,#sDanji .djilju-base{font-size:12.5px;padding:0 6px}
   }
 </style>
 </head>
@@ -1352,6 +1389,7 @@
       </div>
       <p class="djlead">열어 본 리포트가 <b>소금알</b>이 되어 차곡차곡 쌓여요.</p>
       <div class="djpeople" id="djPeople" role="tablist" aria-label="사람별 보관함"></div>
+      <section class="djilju" id="djIlju" aria-label="일주 캐릭터 카드" hidden></section>
       <p class="djempty" id="djEmptyNote" hidden>아직 이 사람으로 열어 본 리포트가 없어요. <b>기본 사주</b>부터 열면 소금알이 하나씩 쌓여요.</p>
       <section class="djprog" aria-label="빙고 진행 상황">
         <p class="djptxt" id="djPtxt"></p>
@@ -3297,7 +3335,7 @@ const ILJU_HAND = '"Gowun Dodum","Apple SD Gothic Neo",sans-serif';
 const ILJU_HANJA = '"Sogeumdang Hanja","Gowun Dodum",serif';
 let LAST_ILJU = null;
 
-function iljuCardData(M){
+function iljuCardData(M, nameOverride){
   const s = M.day.s, b = M.day.b;
   const el = GAN_EL[s];
   const gan = GAN[s], zhi = ZHI[b], ganKr = GAN_KR[s], zhiKr = ZHI_KR[b];
@@ -3306,7 +3344,7 @@ function iljuCardData(M){
   const trait = cut >= 0 ? rawTrait.slice(0, cut + 1) : rawTrait;
   const ganAn = GAN_AN[gan].replace(/\s+/g, '');
   return {
-    name: (state.name || dispName() || '예디').trim(),
+    name: String(nameOverride || state.name || dispName() || '예디').trim(),
     el: el, elKr: EL_KR[el], gan: gan, zhi: zhi, ganKr: ganKr, zhiKr: zhiKr,
     title: ganKr + zhiKr + '일주',
     sub: ILJU_COLOR[el] + ' ' + ZHI_AN[b] + '의 ' + ILJU_KI[el],
@@ -3838,6 +3876,39 @@ const DANJI_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,
 const DANJI_CODES = ['base_2027','date_reading','tarot10','mind10','daewoon','sewoon_month','compat'];
 const DANJI_NAMES_KEY = 'sgd_danji_names';
 const DANJI = { model:null, userId:null, active:null, seq:0 };
+const EL_SOUND = { 木:'목', 火:'화', 土:'토', 金:'금', 水:'수' };
+let LAST_DANJI_ILJU = null;
+function danjiIljuRender(p){
+  const box = $('#djIlju');
+  if(!box) return;
+  if(!p || !p.birth){ box.hidden = true; box.innerHTML = ''; LAST_DANJI_ILJU = null; return; }
+  let d = null;
+  try{
+    const M = manse(p.birth.y, p.birth.m, p.birth.d, p.birth.h);
+    d = iljuCardData(M, danjiNameOf(p));
+  }catch(_e){ d = null; }
+  if(!d){ box.hidden = true; box.innerHTML = ''; LAST_DANJI_ILJU = null; return; }
+  const baseOpen = !!(p.unlocked && p.unlocked.base);
+  LAST_DANJI_ILJU = d;
+  box.hidden = false;
+  box.dataset.el = d.el;
+  box.setAttribute('aria-label', d.name + '님의 ' + d.title + ' ' + d.animal + ' 캐릭터 카드');
+  box.innerHTML =
+    '<div class="djilju-main">' +
+      '<div class="djilju-pic"><img src="' + d.img + '" width="112" height="112" alt="' + esc(d.title + ' ' + d.animal + ' 캐릭터') + '" decoding="async"></div>' +
+      '<div class="djilju-tx">' +
+        '<span class="djilju-badge">' + esc((EL_SOUND[d.el] || d.elKr) + ' · ' + d.animal + '띠') + '</span>' +
+        '<h2 class="djilju-name"><span class="hz">' + d.gan + d.zhi + '</span><span class="dot" aria-hidden="true">·</span><span class="kr">' + esc(d.title) + '</span></h2>' +
+        '<p class="djilju-line">' + esc(d.line) + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="djilju-act">' +
+      '<button type="button" class="djilju-save" data-dj-ilju="save" aria-label="' + esc(d.title) + ' 일주 카드 저장">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20h15"/></svg>카드 저장</button>' +
+      '<button type="button" class="djilju-base" data-dj-ilju="base">' + (baseOpen ? '기본 사주 보기' : '기본 사주 열기') +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+    '</div>';
+}
 
 function danjiBirthOf(b){
   if(!b) return null;
@@ -4030,7 +4101,8 @@ function renderDanji(){
       (on ? '<span class="pd" aria-hidden="true"></span>' : '') +
       '<b>' + esc(nm) + '</b>' + (on ? '<span class="dt">' + esc(dt) + '</span>' : '') + '</button>';
   }).join('') + '<button type="button" class="djpchip add" id="djAdd" role="tab" aria-selected="false"><span class="plus" aria-hidden="true">+</span>새 사람</button>';
-  if(!p) return;
+  if(!p){ danjiIljuRender(null); return; }
+  danjiIljuRender(p);
   const u = p.unlocked || {};
   const filledCells = DANJI_CELLS.filter(c => u[c.id]);
   const filled = filledCells.length;
@@ -4039,17 +4111,8 @@ function renderDanji(){
     const on = !!u[cell.id];
     const pal = DANJI_PAL[cell.pal];
     if(on){
-      let ill = '';
-      if(cell.id === 'base'){
-        try{
-          const M = manse(p.birth.y, p.birth.m, p.birth.d, p.birth.h);
-          const el = GAN_EL[M.day.s];
-          const src = 'assets/ilju/' + ILJU_PREFIX[el] + '-' + String(M.day.b + 1).padStart(2, '0') + '.png';
-          ill = '<img class="djill" src="' + src + '" width="30" height="30" alt="' + esc(danjiNameOf(p)) + ' 일주 ' + EL_KR[el] + ' 소금이">';
-        }catch(_e){}
-      }
       return '<button type="button" class="djcell done" data-dj-cell="' + cell.id + '" style="--bg:' + pal.bg + ';--bd:' + pal.bd + ';--ac:' + pal.ac + ';--dot:' + pal.dot + '" aria-label="' + esc(cell.title) + ', 열람완료">' +
-        '<span class="djctop"><span class="djlab">' + esc(cell.lab) + '</span>' + ill + '</span>' +
+        '<span class="djctop"><span class="djlab">' + esc(cell.lab) + '</span></span>' +
         '<span class="djttl">' + esc(cell.title) + '</span>' +
         '<span class="djstate"><svg><use href="#i-check"/></svg>열람완료</span>' +
         '</button>';
@@ -4169,6 +4232,13 @@ $('#djBoard').addEventListener('click', function(e){
   const t = e.target; if(!t || !t.closest) return;
   const c = t.closest('[data-dj-cell]');
   if(c) danjiCellClick(c.getAttribute('data-dj-cell'));
+});
+$('#djIlju').addEventListener('click', function(e){
+  const t = e.target; if(!t || !t.closest) return;
+  const b = t.closest('[data-dj-ilju]'); if(!b) return;
+  const act = b.getAttribute('data-dj-ilju');
+  if(act === 'save'){ if(LAST_DANJI_ILJU) saveIljuCard(LAST_DANJI_ILJU); return; }
+  if(act === 'base'){ danjiCellClick('base'); }
 });
 $('#djMineList').addEventListener('click', function(e){
   const t = e.target; if(!t || !t.closest) return;
