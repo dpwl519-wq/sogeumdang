@@ -382,7 +382,7 @@
   .tarotrow{display:flex;gap:11px;align-items:flex-start}
   .tcard{
     flex:none;width:70px;height:104px;border-radius:9px;border:1.3px solid var(--ink);
-    background:linear-gradient(180deg,#FFF8F1,#F7E9DC);position:relative;overflow:hidden;
+    background:#FBF2E8;position:relative;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     box-shadow:2px 2px 0 rgba(28,28,28,.08);
   }
@@ -642,7 +642,7 @@
 
   /* ---------- v4 보강 시안에서 새로 붙는 조각 ---------- */
   .summ{border:1.6px solid var(--ink);border-radius:19px 17px 19px 18px;padding:12px;
-        background:linear-gradient(180deg,#FFFDFB 0%,#FDF6F0 100%);box-shadow:3px 3px 0 rgba(28,28,28,.06)}
+        background:#FEF9F4;box-shadow:3px 3px 0 rgba(28,28,28,.06)}
   .summ .lab{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;
              background:var(--ink);color:#fff;font-size:12px;letter-spacing:.04em}
   .summ .big{margin-top:8px;font-family:var(--hand);font-size:18px;font-weight:700;line-height:1.5}
@@ -847,7 +847,7 @@
   .sec.s2 .y27note b{color:var(--gold-d)}
 
   /* 3 · 평생 대운 — 세이지 */
-  .sec.s3 > summary{background:linear-gradient(180deg,#FBFEFC 0%,#FFFFFF 72%);border-color:var(--sage-b);box-shadow:2px 2px 0 rgba(68,104,79,.10)}
+  .sec.s3 > summary{background:#FBFEFC;border-color:var(--sage-b);box-shadow:2px 2px 0 rgba(68,104,79,.10)}
   .sec.s3 > summary .sm-fold{background:var(--sage-l);border-color:#BFD8C9;color:var(--sage-d)}
   .sec.s3 > summary .cv{border-color:var(--sage-d)}
   .sec.s3 > summary:focus-visible{outline-color:rgba(107,144,129,.55)}
@@ -866,17 +866,16 @@
   .summ .chs span.c4{background:var(--gold-l);border-color:var(--gold-b);color:var(--gold-d)}
   .summ .chs span b{color:var(--ink)}
 
-  /* 맨 위 오늘의 사주 · 오늘의 타로 — 사주는 앰버, 타로는 모브로즈 */
-  .todayfree .benefit{padding:8px 10px;border-color:#EFE7DF}
-  .todayfree .acc{--ac:var(--taupe);--ac-d:var(--taupe-d);--ac-l:var(--taupe-l);--ac-b:#EFE4D9}
-  .todayfree .acc.saju{--ac:var(--amber);--ac-d:var(--amber-d);--ac-l:var(--amber-l);--ac-b:var(--amber-b)}
-  .todayfree .acc.tarot{--ac:var(--mauve);--ac-d:var(--mauve-d);--ac-l:var(--mauve-l);--ac-b:var(--mauve-b)}
-  .todayfree .acc + .acc{border-top:0;margin-top:6px}
-  .todayfree .acc-h{
-    padding:9px;border-radius:12px;
-    background:linear-gradient(180deg,var(--ac-l) 0%,#FFFDFB 94%);
-  }
-  .todayfree .acc.open .acc-h{padding-bottom:5px;border-radius:12px 12px 0 0;background:var(--ac-l)}
+  /* 맨 위 오늘의 사주 · 오늘의 타로 — 화면 좌우 끝까지 풀블리드, 단색 파스텔(사주 앰버 · 타로 모브로즈) */
+  .todayfree{margin-left:-20px;margin-right:-20px}
+  .todayfree .benefit{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .todayfree .acc{--ac:var(--taupe);--ac-d:var(--taupe-d);--ac-l:var(--taupe-l);--ac-b:#EFE4D9;--ac-bg:#F7F1EB;background:var(--ac-bg)}
+  .todayfree .acc.saju{--ac:var(--amber);--ac-d:var(--amber-d);--ac-l:var(--amber-l);--ac-b:var(--amber-b);--ac-bg:#FDF4E7}
+  .todayfree .acc.tarot{--ac:var(--mauve);--ac-d:var(--mauve-d);--ac-l:var(--mauve-l);--ac-b:var(--mauve-b);--ac-bg:#F9EFF4}
+  .todayfree .acc + .acc{border-top:1px solid rgba(255,255,255,.8);margin-top:0}
+  .todayfree .acc-h{padding:12px 20px;border-radius:0;background:var(--ac-bg)}
+  .todayfree .acc.open .acc-h{padding-bottom:5px;border-radius:0;background:var(--ac-bg)}
+  .todayfree .acc-in{padding:8px 20px 14px}
   .todayfree .acc-h .ico{background:#fff;border-color:var(--ac-b);box-shadow:0 1px 2px rgba(28,28,28,.04)}
   .todayfree .acc-h .t2{color:var(--ac-d)}
   .todayfree .acc-h .free{background:#fff;border-color:var(--ac-b);color:var(--ac-d)}
@@ -885,11 +884,12 @@
   .todayfree .todayline span{color:var(--muted)}
   .todayfree .tline b{box-shadow:inset 0 -6px 0 var(--ac-l)}
   .todayfree .tpoints .tp span{color:var(--ac-d)}
-  .todayfree .dbox{background:#FDFBF8;border-color:#F1EAE2}
-  .todayfree .acc.saju .dbox{background:#FDF8F1;border-color:#F3E6D5}
-  .todayfree .acc.saju .dbox.point{background:var(--amber-l);border-color:var(--amber-b)}
+  .todayfree .dbox{background:#FFFDFB;border-color:#F1E7DB}
+  .todayfree .acc.saju .dbox{background:#FFFCF7;border-color:#F3E3CF}
+  .todayfree .acc.saju .dbox.point{background:#FBF0E2;border-color:var(--amber-b)}
+  .todayfree .acc.tarot .dbox{background:#FFFCFD;border-color:#EEDDE8}
   .todayfree .dbox .dbh{color:var(--ac-d)}
-  .todayfree .acc.tarot .tcard{background:linear-gradient(180deg,#FCF6FA,#F1E5EC);border-color:#B08FA6}
+  .todayfree .acc.tarot .tcard{background:#F8EEF4;border-color:#B08FA6}
   .todayfree .acc.tarot .tcard svg{color:#8A6784}
   .todayfree .acc.tarot .tcard .tk{color:var(--mauve-d)}
   .todayfree .acc.tarot .tcard::after{border-color:rgba(138,103,132,.35)}
@@ -3267,7 +3267,7 @@ const UPSELL_ITEMS = [
   { code:'sewoon_month', label:'2027 돈·연애 터지는 달은?', t:'2027 월별 세운', tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
     desc:'1월부터 12월까지 — 돈이 붙는 달, 사람이 붙는 달, <b>한 번 쉬어 갈 달</b>을 세 줄로 뽑아 드려요.' },
-  { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 선택', tc:'#C4675C',
+  { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 운세', tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
     desc:'소개팅·면접·계약·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
   { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', tc:'#5E8A4E',
