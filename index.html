@@ -50,35 +50,51 @@
   /* ---------- header ---------- */
   .top{
     position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-    gap:10px;padding:8px 20px 7px;
+    gap:8px;padding:8px 16px 7px;
     background:rgba(255,255,255,.94);
     -webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);
     border-bottom:1px solid var(--line2);
   }
-  .brand{display:flex;align-items:center;gap:8px;padding:0;text-align:left;border-radius:12px;transition:opacity .15s}
+  .brand{display:flex;align-items:center;gap:5px;padding:0;text-align:left;border-radius:12px;transition:opacity .15s;flex:none}
   .brand:active{opacity:.7}
-  .brand .m{width:44px;height:44px;flex:none;background:url("assets/sogeumdang/bell-sogeum.webp") center/contain no-repeat}
-  .brand .bt{display:flex;flex-direction:column;line-height:1.02}
+  .brand .m{width:40px;height:40px;flex:none;background:url("assets/sogeumdang/bell-sogeum.webp") center/contain no-repeat}
+  .brand .bt{display:flex;flex-direction:column;line-height:1.02;white-space:nowrap}
   .brand b{font-family:var(--hand);font-size:18.5px;font-weight:700;letter-spacing:.01em}
   .brand b em{font-family:var(--sans);font-style:normal;font-weight:400;font-size:11.5px;letter-spacing:.06em;color:var(--taupe-d);margin-left:2px}
   .brand .bs{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:4px}
   .pricechip{
-    flex:none;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;
+    flex:none;display:flex;align-items:center;gap:3px;height:28px;padding:0 7px;
     border:1.2px solid var(--ink);border-radius:99px;font-size:12px;letter-spacing:.02em;
     box-shadow:2px 2px 0 rgba(28,28,28,.08);background:var(--white);
   }
-  .pricechip b{font-family:var(--hand);font-size:13.5px;font-weight:700}
+  .pricechip b{font-family:var(--hand);font-size:13px;font-weight:700}
   .pricechip i{font-style:normal;color:var(--muted);font-size:11px}
-  .topright{display:flex;align-items:center;gap:6px;flex:none}
+  .topright{display:flex;align-items:center;gap:3px;flex:none}
   .toplogin{
-    flex:none;height:28px;padding:0 11px;border:1.2px solid var(--line);border-radius:99px;
+    flex:none;height:28px;padding:0 7px;border:1.2px solid var(--line);border-radius:99px;
     background:var(--white);font-size:12.5px;letter-spacing:.02em;color:var(--ink2);
   }
   .toplogin:active{background:var(--paper)}
-  /* 320px 처럼 좁은 폭에서 '소금 1알' 칩 때문에 브랜드가 두 줄로 접히지 않게 */
+  /* 소금단지 입구 — 단색 파스텔(금) 알약 */
+  .topdanji{
+    flex:none;display:inline-flex;align-items:center;height:28px;padding:0 8px;
+    border:1px solid #EBD9B0;border-radius:99px;background:#FBF2DD;color:#8A6214;
+    font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  }
+  .topdanji:active{background:#F6E9C9}
+  /* 320px 처럼 좁은 폭에서 헤더 네 요소(브랜드·소금단지·소금 1알·로그인)가 한 줄에 들어가게 */
   @media (max-width:340px){
-    .top{padding-left:12px;padding-right:12px;gap:6px;padding:8px 12px 7px}
-    .pricechip{padding:0 8px}
+    .top{padding-left:10px;padding-right:10px;gap:4px;padding:8px 10px 7px}
+    .brand{gap:4px}
+    .brand .m{width:32px;height:32px}
+    .brand b{font-size:15px}
+    .brand b em{font-size:9px;margin-left:1px}
+    .brand .bs{font-size:8px;letter-spacing:.1em;margin-top:3px}
+    .pricechip{padding:0 6px;gap:2px}
+    .pricechip i{display:none}
+    .pricechip b{font-size:12px}
+    .topdanji{padding:0 7px;font-size:10.5px}
+    .toplogin{padding:0 7px;font-size:11px}
   }
 
   /* ---------- screens ---------- */
@@ -986,6 +1002,170 @@
   }
   .ilju-card .save:active{transform:translateY(1px);box-shadow:none}
   .ilju-card .save svg{width:12px;height:12px;flex:0 0 auto}
+  /* ---------- 소금단지 (단색 파스텔 3×3 소금 빙고) ---------- */
+  #sDanji{
+    --gold-bg:#FBF2DD;  --gold-bd:#EBD9B0;  --gold-tx:#8A6214;  --gold-dot:#C4923B;
+    --coral-bg:#FBEBE6; --coral-bd:#EFCFC5; --coral-tx:#A44E3B; --coral-dot:#D2705A;
+    --mauve-bg:#F7EEF4; --mauve-bd:#E3CDDC; --mauve-tx:#775070; --mauve-dot:#A2769A;
+    --sky-bg:#EFF4F9;   --sky-bd:#CCDCE9;   --sky-tx:#446982;   --sky-dot:#6F92AC;
+    --pill-bg:#F3EEE7;  --pill-tx:#7C6B58;
+    padding:0 0 calc(14px + env(safe-area-inset-bottom));
+    background:var(--paper);
+  }
+  #sDanji .djhead{
+    display:flex;align-items:center;gap:8px;padding:10px 16px 9px;
+    background:var(--paper);border-bottom:1px solid #F1EDE7;
+  }
+  #sDanji .djback{
+    flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px 0 8px;
+    border:1px solid #EAE6E0;border-radius:99px;background:#fff;
+    font-size:12.5px;letter-spacing:.01em;color:var(--ink2);
+  }
+  #sDanji .djback svg{width:12px;height:12px;color:#8A7462}
+  #sDanji .djback:active{background:#F7F4EF}
+  #sDanji .djtitle{
+    flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;margin:0;
+    font-family:var(--hand);font-size:18.5px;font-weight:700;line-height:1.2;
+    letter-spacing:.005em;white-space:nowrap;color:var(--ink);
+  }
+  #sDanji .djtitle em{
+    font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-style:normal;font-weight:400;
+    font-size:10.5px;letter-spacing:.08em;color:#8E7A68;
+  }
+  #sDanji .djcnt{
+    flex:none;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 10px;
+    border-radius:99px;background:var(--gold-bg);border:1px solid var(--gold-bd);
+    color:var(--gold-tx);font-size:11px;letter-spacing:.01em;white-space:nowrap;
+  }
+  #sDanji .djcnt i{font-style:normal;font-size:10.5px;letter-spacing:.02em;margin-right:2px}
+  #sDanji .djcnt b{font-family:var(--hand);font-size:14px;font-weight:700;color:var(--ink);line-height:1}
+  #sDanji .djlead{margin:9px 18px 0;font-size:12.5px;line-height:1.5;color:var(--muted);letter-spacing:.005em}
+  #sDanji .djlead b{color:var(--ink2);font-weight:700}
+  #sDanji .djpeople{
+    display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:10px 16px 2px;margin:0;
+  }
+  #sDanji .djpeople::-webkit-scrollbar{display:none}
+  #sDanji .djpchip{
+    flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;
+    border-radius:99px;border:1px solid #EAE6E0;background:#fff;
+    font-size:12.5px;letter-spacing:.005em;color:var(--ink2);white-space:nowrap;
+  }
+  #sDanji .djpchip b{font-weight:700}
+  #sDanji .djpchip .dt{font-size:11px;color:#9A928A;letter-spacing:.01em}
+  #sDanji .djpchip.on{background:var(--ink2);border-color:var(--ink2);color:#fff}
+  #sDanji .djpchip.on .dt{color:rgba(255,255,255,.64)}
+  #sDanji .djpchip.on .pd{width:6px;height:6px;border-radius:50%;background:#E8B4A8}
+  #sDanji .djpchip.add{border:1px dashed #D3CCC2;background:transparent;color:#7E6A58;padding:0 12px}
+  #sDanji .djpchip.add .plus{font-size:15px;line-height:1;margin-top:-1px}
+  #sDanji .djempty{
+    margin:9px 16px 0;padding:8px 12px;border-radius:12px;
+    border:1px solid var(--gold-bd);background:var(--gold-bg);color:var(--gold-tx);
+    font-size:12px;line-height:1.45;letter-spacing:-.005em;
+  }
+  #sDanji .djempty b{color:var(--ink);font-weight:700}
+  #sDanji .djprog{margin:10px 16px 0}
+  #sDanji .djptxt{
+    display:flex;align-items:center;gap:6px;
+    font-size:13px;line-height:1.45;color:var(--ink2);letter-spacing:-.005em;
+  }
+  #sDanji .djptxt b{font-weight:700;color:var(--ink)}
+  #sDanji .djpbar{height:6px;margin-top:7px;border-radius:99px;background:#EFE9E1;overflow:hidden}
+  #sDanji .djpbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--coral-dot);transition:width .25s ease}
+  #sDanji .djboard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 16px 0}
+  #sDanji .djcell{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;
+    min-height:111px;padding:10px 11px 10px;border-radius:14px;
+    text-align:left;overflow:hidden;
+  }
+  #sDanji .djcell:active{transform:translateY(1px)}
+  #sDanji .djcell.done{background:var(--bg);border:1px solid var(--bd)}
+  #sDanji .djcell.done .djctop{
+    display:flex;width:100%;height:30px;align-items:center;justify-content:space-between;gap:4px;
+  }
+  #sDanji .djcell.done .djlab{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;font-weight:700;letter-spacing:.015em;color:var(--ac);
+  }
+  #sDanji .djcell.done .djlab::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:var(--dot);
+  }
+  #sDanji .djcell.done .djill{
+    flex:none;width:30px;height:30px;border-radius:10px;object-fit:cover;
+    border:1.5px solid #fff;
+  }
+  #sDanji .djcell.done .djttl{
+    margin-top:5px;font-size:14.5px;font-weight:700;line-height:1.3;
+    letter-spacing:-.015em;color:var(--ink);word-break:keep-all;
+  }
+  #sDanji .djcell.done .djstate{
+    margin-top:auto;display:inline-flex;align-items:center;gap:3px;
+    font-size:11px;font-weight:700;letter-spacing:.005em;color:var(--ac);
+  }
+  #sDanji .djcell.done .djstate svg{flex:none;width:10px;height:10px}
+  #sDanji .djcell.empty{
+    align-items:center;justify-content:center;text-align:center;gap:8px;
+    border:1px dashed #DDD6CD;background:#fff;
+  }
+  #sDanji .djcell.empty .djttl{
+    font-size:13.5px;font-weight:400;line-height:1.3;letter-spacing:-.01em;
+    color:#8A8177;word-break:keep-all;
+  }
+  #sDanji .djcell.empty .djpill{
+    display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;
+    background:var(--pill-bg);color:var(--pill-tx);
+    font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  }
+  #sDanji .djreward{
+    display:flex;align-items:center;gap:8px;margin:9px 16px 0;padding:8px 12px 8px 10px;
+    border-radius:12px;border:1px solid #EAE6E0;background:#fff;
+  }
+  #sDanji .djgift{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold-bg);
+    display:grid;place-items:center;color:var(--gold-tx);
+  }
+  #sDanji .djgift svg{width:13px;height:13px}
+  #sDanji .djreward p{flex:1;min-width:0;font-size:12px;line-height:1.4;color:var(--ink2);letter-spacing:-.005em}
+  #sDanji .djreward p b{color:var(--ink);font-weight:700}
+  #sDanji .djsoon{flex:none;font-size:11px;color:#9A928A;letter-spacing:.01em;white-space:nowrap}
+  #sDanji .djmine{margin:12px 16px 0}
+  #sDanji .djmhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+  #sDanji .djmhead h2{font-family:var(--hand);font-size:16.5px;font-weight:700;line-height:1.3;letter-spacing:.005em;color:var(--ink)}
+  #sDanji .djmhead span{font-size:11.5px;color:#9A928A;letter-spacing:.01em}
+  #sDanji .djmlist{background:#fff;border:1px solid #EAE6E0;border-radius:14px;overflow:hidden}
+  #sDanji .djrcard{
+    display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:0 14px;
+    background:#fff;text-align:left;
+  }
+  #sDanji .djrcard + .djrcard{border-top:1px solid #F1EDE7}
+  #sDanji .djrcard:active{background:#FAF8F5}
+  #sDanji .djdot{flex:none;width:7px;height:7px;border-radius:50%}
+  #sDanji .djrt{
+    flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #sDanji .djrt i{font-style:normal;font-weight:400;font-size:11.5px;color:#9A928A;margin-left:5px;letter-spacing:0}
+  #sDanji .djgo{
+    flex:none;display:inline-flex;align-items:center;gap:3px;
+    font-size:11.5px;color:#8A7462;letter-spacing:.01em;
+  }
+  #sDanji .djgo svg{width:12px;height:12px}
+  #sDanji .djmnone{margin:0;padding:14px;text-align:center;font-size:12.5px;line-height:1.45;color:#9A928A}
+  #sDanji .djfoot{
+    margin:10px 16px calc(12px + env(safe-area-inset-bottom));
+    text-align:center;font-size:11px;line-height:1.5;color:#9A928A;letter-spacing:.01em;
+  }
+  @media (max-width:340px){
+    #sDanji .djhead{padding-left:12px;padding-right:12px;gap:5px}
+    #sDanji .djtitle{font-size:17px}
+    #sDanji .djcnt{padding:0 8px}
+    #sDanji .djcnt i{display:none}
+    #sDanji .djboard{gap:6px;margin-left:12px;margin-right:12px}
+    #sDanji .djcell{padding:8px 8px;min-height:104px}
+    #sDanji .djcell.done .djttl{font-size:13px}
+    #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djfoot,#sDanji .djempty{margin-left:12px;margin-right:12px}
+    #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
+  }
 </style>
 </head>
 <body>
@@ -1017,6 +1197,7 @@
       </span>
     </button>
     <span class="topright">
+      <button type="button" class="topdanji" id="topDanji" aria-label="소금단지 보관함 열기">소금단지</button>
       <span class="pricechip"><i>전부</i> <b>소금 1알</b></span>
       <button type="button" class="toplogin" id="topLogin">로그인</button>
     </span>
@@ -1163,6 +1344,36 @@
       </div>
 
       <div class="foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</div>
+    </section>
+
+    <!-- ============ 소금단지 (3×3 소금 빙고) ============ -->
+    <section class="screen" id="sDanji" aria-label="소금단지">
+      <div class="djhead">
+        <button type="button" class="djback" id="djBack" aria-label="첫 화면으로"><svg><use href="#i-back"/></svg>첫 화면</button>
+        <h1 class="djtitle">소금단지 <em>素金壺</em></h1>
+        <span class="djcnt" id="djCnt" aria-label="9칸 중 0칸 채움"><i>채운 칸</i><b id="djCntNum">0</b><span>/ 9칸</span></span>
+      </div>
+      <p class="djlead">열어 본 리포트가 <b>소금알</b>이 되어 차곡차곡 쌓여요.</p>
+      <div class="djpeople" id="djPeople" role="tablist" aria-label="사람별 보관함"></div>
+      <p class="djempty" id="djEmptyNote" hidden>아직 이 사람으로 열어 본 리포트가 없어요. <b>기본 사주</b>부터 열면 소금알이 하나씩 쌓여요.</p>
+      <section class="djprog" aria-label="빙고 진행 상황">
+        <p class="djptxt" id="djPtxt"></p>
+        <div class="djpbar" id="djpbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="9칸 중 0칸 채움"><i id="djPfill"></i></div>
+      </section>
+      <div class="djboard" id="djBoard" role="group" aria-label="3×3 소금 빙고"></div>
+      <div class="djreward">
+        <span class="djgift" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+        <p>1줄 빙고를 완성하면 <b>소금 1알 보너스!</b></p>
+        <span class="djsoon">곧 적용</span>
+      </div>
+      <section class="djmine" aria-label="내가 열어 둔 리포트">
+        <div class="djmhead">
+          <h2>내가 열어 둔 리포트</h2>
+          <span id="djMineMeta">0개 · 다시 봐도 0원</span>
+        </div>
+        <div class="djmlist" id="djMineList"></div>
+      </section>
+      <p class="djfoot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>
     </section>
   </main>
 
@@ -1342,6 +1553,9 @@ window.SGD_CONFIG = Object.assign({
      라이브는 익명·로그인 롤에 DELETE 권한이 없어(401 · 42501 permission denied) 기본은 끔.
      나중에 삭제 정책을 열면 true 로 바꾸면 그때는 실제로 지운다. */
   RESET_DELETE: false,
+  /* ENTITLEMENTS: 라이브 Supabase에는 아직 sgd_entitlements 테이블이 없다(PostgREST 404).
+     나중에 테이블을 만들면 true 로 켜서 사람별 이용권 행까지 읽는다. */
+  ENTITLEMENTS: false,
   SUPABASE_URL: 'https://pyelrhjhsvltayheqgbj.supabase.co',
   SUPABASE_KEY: 'sb_publishable_vCXWj93Xtgs5POQB1hMSoA_GIy1smbp',
   FUNCTIONS_URL: 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1',
@@ -2131,6 +2345,7 @@ function applyDaily(d){
 }
 
 /* ---------- 메뉴 상품 리포트 ---------- */
+let itemBackTo = 's2';
 const SPREAD = {
   tarot10: ['지금의 나','지나온 길','지금 마주한 것','걸림돌','숨은 힘','주변의 시선','내가 할 수 있는 일','지켜야 할 것','흘러가는 방향','다음 행동'],
   mind10: ['그 사람이 나를 처음 볼 때','지금 마음','말하지 않는 것','주변의 시선','나와 있을 때','반복하는 습관','원하는 것','두 사람 사이의 오해','앞으로 3개월','내가 다가갈 방법']
@@ -2247,6 +2462,9 @@ function renderItemReport(code, data){
 
 async function openItemReport(label, opts){
   const o = opts || {};
+  itemBackTo = o.backTo || 's2';
+  const ib = $('#itemBack');
+  if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>' + (itemBackTo === 'sDanji' ? '소금단지' : '메뉴');
   const code = ITEM_CODE[label] || 'base_2027';
   $('#itemTitle').textContent = label;
   $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + (payBypassOn() ? '무료 테스트로 열었어요 · 다시 열어도 그대로예요.' : '결제 완료 · 다시 열어도 돈을 또 받지 않아요.');
@@ -2525,6 +2743,7 @@ async function resetReportTest(){
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
   if(id === 's1'){ refreshUpsell(); syncResetBtn(); }
+  if(id === 'sDanji'){ openDanji(); }
   $('#topLogin').hidden = (id === 'sLogin' || id === 'sPay' || id === 'sDone' || id === 'sItem' || id === 'sLoad');
   window.scrollTo(0,0);
 }
@@ -2541,6 +2760,9 @@ function goReport(birth, gender, opts){
   if(gender) applyGender(gender);
   readForm();
   state.baseBirth = birthInput();
+  const gv = genderValue();
+  if(gv) state.baseBirth.gender = gv;   /* 기본 사주 해시에는 성별이 들어간다(대운 방향) — 결제 때와 같은 입력으로 열기 */
+  danjiRememberCurrentName(state.baseBirth.birth);
   renderReport();
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
@@ -2556,9 +2778,10 @@ function goReport(birth, gender, opts){
       if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
       if(j && j.report) applyBaseAI(j.report);
       show('s1');
+      if(o.openAcc) danjiOpenAcc(o.openAcc);
       if(SGD.on) sgdDaily(state.baseBirth);
     },
-    onFail:()=>{ show('s1'); }   /* 문장을 못 받아도 표는 보여 준다 */
+    onFail:()=>{ show('s1'); if(o.openAcc) danjiOpenAcc(o.openAcc); }   /* 문장을 못 받아도 표는 보여 준다 */
   });
 }
 
@@ -3574,13 +3797,375 @@ function renderReport(){
 }
 
 /* =========================================================
+   소금단지 — 사람별 3×3 소금 빙고 (Supabase + 로컬 기록)
+   ========================================================= */
+const DANJI_CELLS = [
+  { id:'base',       code:'base_2027',    title:'기본 사주',      lab:'기본',     pal:'gold',  kind:'base' },
+  { id:'daily_saju', code:'daily_saju',   title:'오늘의 사주',    lab:'매일 0원', pal:'coral', kind:'daily', acc:'accSaju' },
+  { id:'date',       code:'date_reading', title:'그날의 운세',    lab:'날짜별',   pal:'mauve', kind:'item', label:'그날, 나한테 무슨 일이?' },
+  { id:'daily_tarot',code:'daily_tarot',  title:'오늘의 타로',    lab:'매일 0원', pal:'mauve', kind:'daily', acc:'accTarot' },
+  { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item', label:'지금 내 고민, 10장으로 끝장내기' },
+  { id:'sewoon',     code:'sewoon_month', title:'2027 월별 세운', lab:'심화',     pal:'sky',   kind:'item', label:'2027 돈·연애 터지는 달은?' },
+  { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item', label:'내 인생 황금기는 언제 올까?' },
+  { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item', label:'그 사람, 나한테 진심일까?' },
+  { id:'compat',     code:'compat',       title:'우리 둘 궁합',   lab:'심화',     pal:'gold',  kind:'item', label:'우리 둘, 계속 만나도 될까?' }
+];
+const DANJI_PAL = {
+  gold:  { bg:'var(--gold-bg)',  bd:'var(--gold-bd)',  ac:'var(--gold-tx)',  dot:'var(--gold-dot)' },
+  coral: { bg:'var(--coral-bg)', bd:'var(--coral-bd)', ac:'var(--coral-tx)', dot:'var(--coral-dot)' },
+  mauve: { bg:'var(--mauve-bg)', bd:'var(--mauve-bd)', ac:'var(--mauve-tx)', dot:'var(--mauve-dot)' },
+  sky:   { bg:'var(--sky-bg)',   bd:'var(--sky-bd)',   ac:'var(--sky-tx)',   dot:'var(--sky-dot)' }
+};
+const DANJI_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const DANJI_CODES = ['base_2027','date_reading','tarot10','mind10','daewoon','sewoon_month','compat'];
+const DANJI_NAMES_KEY = 'sgd_danji_names';
+const DANJI = { model:null, userId:null, active:null, seq:0 };
+
+function danjiBirthOf(b){
+  if(!b) return null;
+  const y = +(b.year != null ? b.year : b.y), m = +(b.month != null ? b.month : b.m), d = +(b.day != null ? b.day : b.d);
+  if(!y || !m || !d) return null;
+  const rawH = (b.hour !== undefined) ? b.hour : b.h;
+  const h = (rawH === null || rawH === undefined || rawH === '') ? null : +rawH;
+  const cal = (b.calendar || b.cal) === 'lunar' ? 'lunar' : 'solar';
+  return { y:y, m:m, d:d, h:h, cal:cal };
+}
+function danjiDateText(b){ const p = n => String(n).padStart(2,'0'); return b.y + '.' + p(b.m) + '.' + p(b.d); }
+function danjiNames(){
+  try{ const v = JSON.parse(localStorage.getItem(DANJI_NAMES_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }
+  catch(_e){ return {}; }
+}
+function danjiRememberName(birth, name){
+  const b = danjiBirthOf(birth); const nm = String(name == null ? '' : name).trim();
+  if(!b || !nm) return;
+  const k = birthKeyOf(b);
+  try{ const m = danjiNames(); if(m[k] !== nm){ m[k] = nm; localStorage.setItem(DANJI_NAMES_KEY, JSON.stringify(m)); } }catch(_e){}
+}
+function danjiProfileBirth(){
+  const pr = SGD.profile;
+  if(!pr || !pr.birth_year || !pr.birth_month || !pr.birth_day) return null;
+  return danjiBirthOf({ y:pr.birth_year, m:pr.birth_month, d:pr.birth_day,
+    h:(pr.birth_hour === null || pr.birth_hour === undefined ? null : pr.birth_hour), cal:pr.calendar_type });
+}
+function danjiProfileName(){ return (SGD.profile && SGD.profile.nickname) ? String(SGD.profile.nickname) : ''; }
+function danjiRememberCurrentName(birth){
+  const b = danjiBirthOf(birth); if(!b) return;
+  const typed = ($('#userName').value || '').trim();
+  if(typed){ danjiRememberName(b, typed); return; }
+  const pb = danjiProfileBirth();
+  if(pb && birthKeyOf(pb) === birthKeyOf(b)) danjiRememberName(b, danjiProfileName());
+}
+function danjiCurrentBirth(){
+  readForm();
+  return danjiBirthOf({ y:state.y, m:state.m, d:state.d, h:(state.noTime ? null : state.hour), cal:state.cal });
+}
+function danjiNameOf(p){
+  if(!p) return '';
+  if(p.self){
+    const typed = ($('#userName').value || '').trim();
+    if(typed) return typed;
+    const pb = danjiProfileBirth();
+    if(pb && birthKeyOf(pb) === p.key && danjiProfileName()) return danjiProfileName();
+    return (p.name && p.hasName) ? p.name : '예디';
+  }
+  return p.hasName ? p.name : danjiDateText(p.birth);
+}
+function danjiNewPerson(map, birth){
+  const b = danjiBirthOf(birth); if(!b) return null;
+  const k = birthKeyOf(b); if(!k) return null;
+  if(!map[k]) map[k] = { key:k, birth:b, name:'', hasName:false, self:false, gender:null,
+    reports:{}, orders:{}, ent:{}, activity:0, have:{}, unlocked:{} };
+  return map[k];
+}
+function danjiBaseMap(formBirth, selfKey){
+  const map = {};
+  const me = danjiNewPerson(map, formBirth);
+  if(me) me.self = true;
+  const pb = danjiProfileBirth();
+  if(pb) danjiNewPerson(map, pb);
+  const names = danjiNames();
+  Object.keys(map).forEach(k => { const p = map[k]; if(names[k]){ p.name = names[k]; p.hasName = true; } });
+  const pbKey = pb ? birthKeyOf(pb) : '';
+  if(pbKey && map[pbKey] && !map[pbKey].hasName && danjiProfileName()){ map[pbKey].name = danjiProfileName(); map[pbKey].hasName = true; }
+  if(me){
+    const typed = ($('#userName').value || '').trim();
+    if(typed){ me.name = typed; me.hasName = true; }
+    else if(pbKey === selfKey && danjiProfileName()){ me.name = danjiProfileName(); me.hasName = true; }
+  }
+  return map;
+}
+function danjiFinalize(map, selfKey, ctx){
+  const paidCodes = state.paidCodes || {};
+  const seen = seenItems();
+  const attributed = {};
+  Object.keys(map).forEach(k => { const p = map[k]; DANJI_CODES.forEach(c => { if(p.reports[c] || p.orders[c]) attributed[c] = true; }); });
+  (ctx.ents || []).forEach(e => {
+    if(!e || typeof e !== 'object') return;
+    if(e.revoked === true || e.active === false || e.revoked_at || e.status === 'revoked') return;
+    const code = e.product_code || e.code || e.product;
+    if(DANJI_CODES.indexOf(code) < 0) return;
+    const b = danjiBirthOf(e.birth || (e.input_data && e.input_data.birth) || (e.saju_data && e.saju_data.birth));
+    const p = (b && map[birthKeyOf(b)]) || map[selfKey];
+    if(p) p.ent[code] = e;
+  });
+  const localMode = !ctx.dbOk;
+  const list = Object.keys(map).map(k => {
+    const p = map[k];
+    DANJI_CODES.forEach(c => { p.have[c] = !!(p.reports[c] || p.orders[c] || p.ent[c]); });
+    if(localMode){ DANJI_CODES.forEach(c => { if(seen.has(c)) p.have[c] = true; }); }
+    /* state.paidCodes 는 계정 단위 목록 — 어느 사람의 주문에도 안 붙는 옛/합산 코드만 '나'에게 붙인다 */
+    DANJI_CODES.forEach(c => { if(paidCodes[c] && !attributed[c] && p.self) p.have[c] = true; });
+    const base = !!p.have['base_2027'];
+    p.unlocked = {
+      base:base, daily_saju:base, daily_tarot:base,
+      date:!!p.have.date_reading, tarot10:!!p.have.tarot10, sewoon:!!p.have.sewoon_month,
+      daewoon:!!p.have.daewoon, mind10:!!p.have.mind10, compat:!!p.have.compat
+    };
+    p.self = (k === selfKey);
+    return p;
+  });
+  list.sort((a, b) => (b.self ? 1 : 0) - (a.self ? 1 : 0) || (b.activity - a.activity) || (a.key < b.key ? -1 : 1));
+  return list;
+}
+function openDanji(){
+  const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
+  if(DANJI.userId !== uid){ DANJI.model = null; DANJI.active = null; }
+  if(DANJI.model) renderDanji();
+  refreshDanji();
+}
+async function refreshDanji(){
+  const seq = ++DANJI.seq;
+  const sec = $('#sDanji'); if(sec) sec.dataset.ready = '0';
+  const formBirth = danjiCurrentBirth();
+  const selfKey = birthKeyOf(formBirth);
+  const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
+  const seeded = danjiBaseMap(formBirth, selfKey);
+  if((!DANJI.model || DANJI.userId !== uid) && selfKey){
+    DANJI.model = danjiFinalize(seeded, selfKey, { dbOk:false, ents:[] });
+    DANJI.userId = uid;
+    if(!DANJI.active || !DANJI.model.some(p => p.key === DANJI.active)) DANJI.active = selfKey;
+    renderDanji();
+  }
+  let reports = [], orders = [], ents = [], dbOk = false;
+  if(uid && SGD.sb){
+    try{
+      const r = await SGD.sb.from('sgd_reports').select('product_code,input_hash,saju_data,created_at')
+        .eq('user_id', uid).order('created_at', { ascending:false }).limit(300);
+      if(!r.error){ reports = r.data || []; dbOk = true; }
+    }catch(_e){}
+    try{
+      const r = await SGD.sb.from('sgd_orders').select('product_code,status,input_data,input_hash,created_at')
+        .eq('user_id', uid).eq('status', 'paid').order('created_at', { ascending:false }).limit(300);
+      if(!r.error){ orders = r.data || []; dbOk = true; }
+    }catch(_e){}
+    if(window.SGD_CONFIG && window.SGD_CONFIG.ENTITLEMENTS){
+      try{
+        const r = await SGD.sb.from('sgd_entitlements').select('*').eq('user_id', uid).limit(300);
+        if(!r.error && r.data) ents = r.data;
+      }catch(_e){}
+    }
+  }
+  if(seq !== DANJI.seq) return;
+  const map = seeded;
+  reports.forEach(r => {
+    const sd = r.saju_data || {};
+    const p = danjiNewPerson(map, sd.birth); if(!p) return;
+    const code = r.product_code; if(!code) return;
+    const prev = p.reports[code];
+    if(!prev || String(r.created_at || '') > String(prev.created_at || '')) p.reports[code] = r;
+    if(sd.gender && !p.gender) p.gender = sd.gender;
+    p.activity = Math.max(p.activity, Date.parse(r.created_at || '') || 0);
+  });
+  orders.forEach(o => {
+    const inp = o.input_data || {};
+    const p = danjiNewPerson(map, inp.birth); if(!p) return;
+    const code = o.product_code; if(!code) return;
+    const prev = p.orders[code];
+    if(!prev || String(o.created_at || '') > String(prev.created_at || '')) p.orders[code] = o;
+    if(inp.gender && !p.gender) p.gender = inp.gender;
+    p.activity = Math.max(p.activity, Date.parse(o.created_at || '') || 0);
+  });
+  const names = danjiNames();
+  Object.keys(map).forEach(k => { const p = map[k]; if(!p.hasName && names[k]){ p.name = names[k]; p.hasName = true; } });
+  DANJI.model = danjiFinalize(map, selfKey, { dbOk:dbOk, ents:ents });
+  DANJI.userId = uid;
+  if(!DANJI.active || !DANJI.model.some(p => p.key === DANJI.active)) DANJI.active = selfKey;
+  renderDanji();
+  if(sec) sec.dataset.ready = '1';
+}
+function danjiActivePerson(){
+  const list = DANJI.model || [];
+  let p = list.find(x => x.key === DANJI.active);
+  if(!p) p = list.find(x => x.self) || list[0] || null;
+  return p;
+}
+function renderDanji(){
+  const list = DANJI.model || [];
+  const p = danjiActivePerson();
+  const people = $('#djPeople');
+  if(!people) return;
+  people.innerHTML = list.map(x => {
+    const on = !!(p && x.key === p.key);
+    const nm = danjiNameOf(x) + (x.self ? '(나)' : '');
+    const dt = (x.self || x.hasName) ? ('· ' + danjiDateText(x.birth)) : ('· ' + jisinName(x.birth.h));
+    return '<button type="button" class="djpchip' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-dj-person="' + esc(x.key) + '">' +
+      (on ? '<span class="pd" aria-hidden="true"></span>' : '') +
+      '<b>' + esc(nm) + '</b>' + (on ? '<span class="dt">' + esc(dt) + '</span>' : '') + '</button>';
+  }).join('') + '<button type="button" class="djpchip add" id="djAdd" role="tab" aria-selected="false"><span class="plus" aria-hidden="true">+</span>새 사람</button>';
+  if(!p) return;
+  const u = p.unlocked || {};
+  const filledCells = DANJI_CELLS.filter(c => u[c.id]);
+  const filled = filledCells.length;
+  /* 3×3 빙고판 */
+  $('#djBoard').innerHTML = DANJI_CELLS.map(cell => {
+    const on = !!u[cell.id];
+    const pal = DANJI_PAL[cell.pal];
+    if(on){
+      let ill = '';
+      if(cell.id === 'base'){
+        try{
+          const M = manse(p.birth.y, p.birth.m, p.birth.d, p.birth.h);
+          const el = GAN_EL[M.day.s];
+          const src = 'assets/ilju/' + ILJU_PREFIX[el] + '-' + String(M.day.b + 1).padStart(2, '0') + '.png';
+          ill = '<img class="djill" src="' + src + '" width="30" height="30" alt="' + esc(danjiNameOf(p)) + ' 일주 ' + EL_KR[el] + ' 소금이">';
+        }catch(_e){}
+      }
+      return '<button type="button" class="djcell done" data-dj-cell="' + cell.id + '" style="--bg:' + pal.bg + ';--bd:' + pal.bd + ';--ac:' + pal.ac + ';--dot:' + pal.dot + '" aria-label="' + esc(cell.title) + ', 열람완료">' +
+        '<span class="djctop"><span class="djlab">' + esc(cell.lab) + '</span>' + ill + '</span>' +
+        '<span class="djttl">' + esc(cell.title) + '</span>' +
+        '<span class="djstate"><svg><use href="#i-check"/></svg>열람완료</span>' +
+        '</button>';
+    }
+    return '<button type="button" class="djcell empty" data-dj-cell="' + cell.id + '" aria-label="' + esc(cell.title) + ', 소금 1알">' +
+      '<span class="djttl">' + esc(cell.title) + '</span><span class="djpill">+ 소금 1알</span></button>';
+  }).join('');
+  /* 진행 문구 · 진행 바 · 머리 카운트 */
+  const lines = DANJI_LINES.filter(ln => ln.every(i => u[DANJI_CELLS[i].id]));
+  let ptxt;
+  if(filled >= 9) ptxt = '<b>9칸 모두 채웠어요!</b>';
+  else if(lines.length) ptxt = '<b>' + lines.length + '줄 빙고 완성!</b>';
+  else {
+    let maxIn = 0;
+    DANJI_LINES.forEach(ln => { const n = ln.filter(i => u[DANJI_CELLS[i].id]).length; if(n > maxIn) maxIn = n; });
+    ptxt = '한 줄 빙고 완성까지 <b>' + (3 - maxIn) + '칸 남았어요!</b>';
+  }
+  $('#djPtxt').innerHTML = '<span>' + ptxt + '</span>';
+  const pbar = $('#djpbar');
+  pbar.setAttribute('aria-valuenow', String(filled));
+  pbar.setAttribute('aria-label', '9칸 중 ' + filled + '칸 채움');
+  $('#djPfill').style.width = (filled / 9 * 100) + '%';
+  $('#djCnt').setAttribute('aria-label', '9칸 중 ' + filled + '칸 채움');
+  $('#djCntNum').textContent = String(filled);
+  $('#djEmptyNote').hidden = filled !== 0;
+  $('#djMineMeta').textContent = filled + '개 · 다시 봐도 0원';
+  const ml = $('#djMineList');
+  if(!filled){ ml.innerHTML = '<p class="djmnone">아직 열어 둔 리포트가 없어요</p>'; }
+  else {
+    ml.innerHTML = filledCells.map(cell => {
+      const pal = DANJI_PAL[cell.pal];
+      let extra = '';
+      if(cell.id === 'base') extra = '· 2027';
+      else if(cell.id === 'date'){
+        const sd = (p.reports.date_reading || {}).saju_data || {};
+        const td = sd.target_date || (((p.orders.date_reading || {}).input_data || {}).date);
+        if(td) extra = '· ' + String(td).replace(/-/g, '.');
+      }
+      return '<button type="button" class="djrcard" data-dj-cell="' + cell.id + '" aria-label="' + esc(cell.title) + ' 다시 보기">' +
+        '<span class="djdot" style="background:' + pal.dot + '" aria-hidden="true"></span>' +
+        '<span class="djrt">' + esc(cell.title) + (extra ? '<i>' + esc(extra) + '</i>' : '') + '</span>' +
+        '<span class="djgo">다시 보기<svg><use href="#i-arrow"/></svg></span></button>';
+    }).join('');
+  }
+  const sec = $('#sDanji');
+  if(sec) sec.dataset.filled = String(filled);
+}
+function danjiPrepForm(p){
+  if(!p) return;
+  if(!p.self){
+    const el = $('#userName');
+    if(el) el.value = p.hasName ? p.name : '';
+  }
+  const bf = birthToForm(p.birth);
+  if(bf && bf.y && bf.m && bf.d && danjiCurrentKey() !== p.key) syncFormToBirth(bf);
+  readForm();
+}
+function danjiCurrentKey(){
+  readForm();
+  return birthKeyOf({ y:state.y, m:state.m, d:state.d, h:(state.noTime ? null : state.hour), cal:state.cal });
+}
+function danjiInputFor(p, cell){
+  const code = cell.code;
+  const ord = p.orders && p.orders[code];
+  if(ord && ord.input_data && ord.input_data.birth) return ord.input_data;
+  const sd = ((p.reports && p.reports[code]) || {}).saju_data || {};
+  const birth = { year:p.birth.y, month:p.birth.m, day:p.birth.d, hour:p.birth.h, calendar:p.birth.cal };
+  const input = { birth:birth };
+  if(code === 'date_reading') input.date = sd.target_date || kstTomorrow();
+  if(code === 'tarot10' || code === 'mind10'){ input.category = sd.category || ''; input.question = sd.question || ''; }
+  if(code === 'daewoon') input.gender = sd.gender || p.gender || null;
+  if(code === 'compat') input.partner = (sd.partner && sd.partner.birth) ? sd.partner.birth : null;
+  if(code === 'base_2027') input.gender = p.gender || null;
+  return input;
+}
+function danjiOpenAcc(accId){
+  setTimeout(()=>{
+    const box = document.getElementById(accId);
+    if(!box) return;
+    box.classList.add('open');
+    const btn = box.querySelector('[data-acc]');
+    if(btn) btn.setAttribute('aria-expanded', 'true');
+    try{ box.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(_e){ try{ box.scrollIntoView(); }catch(_e2){} }
+  }, 90);
+}
+function danjiStartLocked(cell, p){
+  danjiPrepForm(p);
+  if(cell.kind === 'base' || cell.kind === 'daily'){ openFlow(null, 'pay'); return; }
+  openFlow(cell.label, 'pay');
+}
+function danjiCellClick(id){
+  const cell = DANJI_CELLS.find(c => c.id === id);
+  const p = danjiActivePerson();
+  if(!cell || !p) return;
+  if(!(p.unlocked && p.unlocked[id])){ danjiStartLocked(cell, p); return; }
+  if(cell.kind === 'base'){
+    danjiPrepForm(p);
+    goReport(p.birth, p.gender || undefined, { saved:true, instant:true });
+    return;
+  }
+  if(cell.kind === 'daily'){
+    danjiPrepForm(p);
+    goReport(p.birth, p.gender || undefined, { saved:true, instant:true, openAcc: cell.acc });
+    return;
+  }
+  openItemReport(cell.label, { input: danjiInputFor(p, cell), instant:true, backTo:'sDanji' });
+}
+$('#topDanji').addEventListener('click', ()=> show('sDanji'));
+$('#djBack').addEventListener('click', ()=> show('s0'));
+$('#djPeople').addEventListener('click', function(e){
+  const t = e.target; if(!t || !t.closest) return;
+  if(t.closest('#djAdd')){ show('s0'); toast('새 사람의 생년월일을 넣어 주세요'); return; }
+  const chip = t.closest('[data-dj-person]');
+  if(chip){ DANJI.active = chip.getAttribute('data-dj-person'); renderDanji(); }
+});
+$('#djBoard').addEventListener('click', function(e){
+  const t = e.target; if(!t || !t.closest) return;
+  const c = t.closest('[data-dj-cell]');
+  if(c) danjiCellClick(c.getAttribute('data-dj-cell'));
+});
+$('#djMineList').addEventListener('click', function(e){
+  const t = e.target; if(!t || !t.closest) return;
+  const c = t.closest('[data-dj-cell]');
+  if(c) danjiCellClick(c.getAttribute('data-dj-cell'));
+});
+
+/* =========================================================
    로그인 · 결제 (풀페이지)
    ========================================================= */
 let flowFrom = 's0';      /* 돌아갈 화면 */
 let flowViaLogin = false; /* 결제 화면에 로그인 단계를 거쳐 왔는지 */
 let flowEntry = 'pay';    /* pay: 결제하러 온 사람 / header: 재방문 로그인 */
 
-function flowBackLabel(){ return flowFrom === 's2' ? '메뉴' : '첫 화면'; }
+function flowBackLabel(){ return flowFrom === 's2' ? '메뉴' : flowFrom === 'sDanji' ? '소금단지' : '첫 화면'; }
 
 function openFlow(item, entry){
   const cur = document.querySelector('.screen.is-active');
@@ -3618,7 +4203,7 @@ document.addEventListener('keydown', (e)=>{
   if(e.key !== 'Escape') return;
   const cur = document.querySelector('.screen.is-active');
   if(!cur || !cur.classList.contains('flow')) return;
-  if(cur.id === 'sItem'){ show('s2'); return; }
+  if(cur.id === 'sItem'){ show(itemBackTo); return; }
   if(cur.id === 'sPay' && flowViaLogin){ flowViaLogin = false; step('login'); }
   else show(flowFrom);
 });
@@ -3792,6 +4377,7 @@ function applyBypassCopy(){
 function finishPay(){
   if(payBypassOn()) sessionStorage.setItem('sgd_unlocked', '1');
   markItemSeen(currentProductCode()); refreshUpsell();
+  danjiRememberCurrentName(birthInput().birth);
   $('#doneName').textContent = dispName();
   const who = $('#doneWho');
   if(who && payBypassOn()) who.textContent = (SGD.on && SGD.isGuest()) ? '게스트 · 결제 없이 열림' : '무료 테스트 · 결제 없이 열림';
@@ -3804,7 +4390,7 @@ function finishPay(){
 }
 $('#btnOpenReport').addEventListener('click', ()=>{
   if(SGD.on){
-    if(state.item){ openItemReport(state.item); }
+    if(state.item){ openItemReport(state.item, flowFrom === 'sDanji' ? { backTo:'sDanji' } : undefined); }
     else { goReport(); toast(payBypassOn() ? '리포트를 열었어요' : '결제 완료 · 리포트를 열었어요'); }
     return;
   }
@@ -3816,7 +4402,7 @@ $('#btnOpenReport').addEventListener('click', ()=>{
     toast('결제 완료 · 리포트를 열었어요');
   }
 });
-$('#itemBack').addEventListener('click', ()=> show('s2'));
+$('#itemBack').addEventListener('click', ()=> show(itemBackTo));
 
 /* 메뉴 카드 → 그 항목 결제 */
 $$('#menuList .mcard').forEach(b=>{
