@@ -187,6 +187,78 @@
 
   .foot{margin-top:4px;text-align:center;font-size:12.5px;line-height:1.45;color:#6E6760}
 
+  /* ---------- 결제 전 맛보기 (홈 하단) ---------- */
+  .tprev{margin-top:16px}
+  .tprev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+  .tprev-head h2{font-family:var(--hand);font-size:15.5px;font-weight:700;line-height:1.35;letter-spacing:.005em}
+  .tprev-chip{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.06em}
+  .tprev-card{
+    position:relative;padding:14px 12px 10px;background:var(--white);
+    border:1.4px solid var(--ink);border-radius:18px 16px 18px 17px;
+    box-shadow:3px 3px 0 rgba(28,28,28,.06);
+  }
+  .tp-ribbon{
+    position:absolute;top:-9px;left:11px;display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 8px 0 3px;
+    border-radius:99px;background:var(--white);border:1px solid #D8D3CA;font-size:10.5px;line-height:1;letter-spacing:.02em;color:#7A726B;white-space:nowrap;
+  }
+  .tp-ribbon b{display:inline-flex;align-items:center;height:13px;padding:0 5px;border-radius:99px;background:var(--peach-l);border:1px solid var(--peach);font-weight:400;font-size:9.5px;letter-spacing:.04em;color:var(--taupe-d)}
+  .tp-pils{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+  .tp-pil{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 3px;border-radius:10px;background:var(--paper);border:1px solid var(--line2)}
+  .tp-pil .pl{font-size:10px;line-height:1.3;letter-spacing:.05em;color:#6E6760}
+  .tp-pil .gan,.tp-pil .ji{font-size:18.5px;line-height:1.13;color:var(--ink)}
+  .tp-pil .ji{color:var(--ink2)}
+  .tp-pil .kr{font-size:10px;line-height:1.3;letter-spacing:.02em;color:var(--muted)}
+  .tp-pil.day{background:var(--peach-l);border-color:var(--peach)}
+  .tp-pil .pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:0 6px;border-radius:99px;background:var(--ink);color:#fff;font-size:9.5px;line-height:1.35;letter-spacing:.04em;white-space:nowrap}
+  .tp-el{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+  .tp-sub{display:flex;align-items:baseline;gap:5px;font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.03em;color:var(--ink)}
+  .tp-sub span{font-weight:400;font-size:10.5px;letter-spacing:.04em;color:#8A837B}
+  .elbars.tp-elbars{margin-top:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:13px;row-gap:3px}
+  .tp-elbars .elrow{gap:4px}
+  .tp-elbars .elrow .en{width:40px;font-size:10.5px;line-height:1.3;white-space:nowrap}
+  .tp-elbars .elrow .en i{font-size:9.5px;margin-left:1px}
+  .tp-elbars .elrow .cells{gap:2px}
+  .tp-elbars .elrow .cells i{height:7px;border-radius:2px}
+  .tp-elbars .elrow .cnt{width:12px;font-size:11px;line-height:1.3}
+  .tp-flow{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+  .tp-flow-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tp-flow-h .ttl{font-family:var(--hand);font-size:13.5px;font-weight:700;letter-spacing:.01em}
+  .tp-flow-h .temp{flex:none;display:flex;align-items:center;gap:5px}
+  .tp-flow-h .temp .tl{font-size:10.5px;letter-spacing:.04em;color:#7A726B}
+  .tp-flow-h .temp .bar{width:48px;height:5px;border-radius:99px;background:#F0EDE7;overflow:hidden}
+  .tp-flow-h .temp .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--taupe),var(--peach))}
+  .tp-flow-h .temp b{font-family:var(--hand);font-size:12.5px;font-weight:700}
+  .tp-flow-txt{margin-top:4px;max-height:58px;overflow:hidden;font-size:12.5px;line-height:1.54;color:var(--ink2);
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.14) 100%);
+    mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.14) 100%)}
+  .tp-flow-txt b{color:var(--ink);box-shadow:inset 0 -5px 0 var(--peach-l)}
+  .tp-more{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:5px 9px;border-radius:11px;background:var(--paper);border:1.1px dashed #D8D3CA}
+  .tp-more .ml{display:flex;align-items:center;gap:4px;min-width:0;font-size:11px;line-height:1.35;color:#5F5851}
+  .tp-more .ml svg{flex:none;width:11px;height:11px;color:var(--taupe-d)}
+  .tp-more .mr{flex:none;font-family:var(--hand);font-size:12px;font-weight:700;color:var(--taupe-d)}
+  .tp-perk{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:7px 10px;border-radius:12px 11px 13px 11px;background:#FBF7F2;border:1px solid #F0E7DC}
+  .tp-perk .pk-ic{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--white);border:1px solid var(--peach);display:grid;place-items:center;color:var(--taupe-d)}
+  .tp-perk .pk-ic svg{width:12px;height:12px}
+  .tp-perk p{flex:1;min-width:0;font-size:11.5px;line-height:1.55;color:#5F5851}
+  .tp-perk p b{font-weight:400;color:var(--ink);box-shadow:inset 0 -5px 0 var(--peach-l)}
+  .tp-perk p b.pk-em{color:var(--taupe-d)}
+  .tprev-go{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px auto 0;height:38px;padding:0 16px 0 7px;border:1.3px solid var(--ink);border-radius:99px;background:var(--white);font-family:var(--hand);font-size:13.5px;font-weight:700;box-shadow:2px 2px 0 rgba(28,28,28,.08);transition:transform .14s, box-shadow .14s}
+  .tprev-go:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.08)}
+  .tprev-go .up{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--peach-l);border:1px solid var(--peach);color:var(--taupe-d)}
+  .tprev-go .up svg{width:13px;height:13px;transform:rotate(-90deg)}
+  @keyframes formPulse{0%{box-shadow:3px 3px 0 rgba(28,28,28,.06),0 0 0 0 rgba(242,181,174,.95)}100%{box-shadow:3px 3px 0 rgba(28,28,28,.06),0 0 0 13px rgba(242,181,174,0)}}
+  .form.flash{animation:formPulse .9s ease-out 1}
+  @media (max-width:359px){
+    .tprev-head h2{font-size:14px}
+    .tprev-chip{height:20px;padding:0 7px;font-size:10.5px}
+    .tp-ribbon{left:8px}
+    .tp-pils{gap:4px}
+    .tp-pil .gan,.tp-pil .ji{font-size:17.5px}
+    .tp-elbars{column-gap:8px}
+    .tp-elbars .elrow .en{width:37px;font-size:10px}
+    .tp-flow-h .ttl{font-size:13px}
+  }
+
   /* ---------- report ---------- */
   .subhead{display:flex;align-items:center;gap:8px;margin:8px 0 1px}
   .back{
@@ -196,7 +268,7 @@
   }
   .back svg{width:12px;height:12px;color:var(--taupe-d)}
   .subhead .who{margin-left:auto;font-size:12.5px;letter-spacing:.02em;color:#6E6760}
-  .report-h{font-family:var(--hand);font-size:24px;font-weight:700;line-height:1.28;margin-top:6px}
+  .report-h{font-family:var(--hand);font-size:19px;font-weight:700;line-height:1.28;margin-top:6px}
   .report-h b{color:var(--taupe-d);font-weight:700}
   .report-sub{font-size:13px;line-height:1.4;color:var(--muted);margin-top:1px}
 
@@ -292,11 +364,11 @@
   .y27note span{flex:1;min-width:0}
   .y27note b{font-weight:400;color:var(--ink)}
 
-  /* 첫 결제 혜택 */
+  /* 오늘의 사주 · 오늘의 타로 아코디언 카드 */
+  .todayfree{margin-top:11px}
   .benefit{
-    border:1.5px solid var(--ink);border-radius:18px 16px 18px 17px;padding:12px;
-    background:linear-gradient(180deg,#FFFDFB 0%,#FDF7F2 100%);
-    box-shadow:3px 3px 0 rgba(28,28,28,.06);
+    border:1.4px solid var(--line);border-radius:17px 15px 17px 16px;padding:2px 12px;
+    background:var(--white);box-shadow:2px 2px 0 rgba(28,28,28,.04);
   }
   .bh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:6px}
   .bh .chip{
@@ -307,9 +379,10 @@
   .bh .today{margin-left:auto;font-size:12px;color:#6E6760}
   .bs{margin-top:7px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
   .bs b{color:var(--ink);box-shadow:inset 0 -6px 0 var(--peach-l)}
-  .acc{margin-top:9px;border-top:1px dashed #E3DCD2}
-  .acc:first-of-type{margin-top:10px}
-  .acc-h{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0 0;text-align:left}
+  .acc{margin-top:0;border-top:1px dashed #E3DCD2}
+  .acc:first-of-type{margin-top:0;border-top:0}
+  .acc-h{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0 12px;text-align:left}
+  .acc.open .acc-h{padding-bottom:5px}
   .acc-h .ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--white);border:1.1px solid var(--line);display:grid;place-items:center;overflow:hidden}
   .acc-h .ico img{width:30px;height:30px;object-fit:contain}
   .acc-h .tx{flex:1;min-width:0}
@@ -560,12 +633,12 @@
     .hero{padding-bottom:12px}
     h1{font-size:24px}
     .hero .bubble{font-size:14.5px}
-    .report-h{font-size:22px}
+    .report-h{font-size:18.5px}
   }
   @media (max-width:359px){
     .hero .frame{height:200px}
     h1{font-size:23px}
-    .report-h{font-size:21px}
+    .report-h{font-size:18px}
     .pil .gan,.pil .ji{font-size:21px}
   }
 
@@ -659,16 +732,30 @@
   .dw .dr .mk{flex:none;font-size:11px;color:#fff;background:var(--ink);border-radius:99px;padding:2px 7px}
 
   details.fold{margin-top:16px}
-  details.fold > summary{list-style:none;cursor:pointer}
+  details.fold > summary{
+    display:block;list-style:none;cursor:pointer;padding:13px 14px;
+    background:var(--white);border:1.4px solid var(--line);border-radius:16px;
+    box-shadow:2px 2px 0 rgba(28,28,28,.04);transition:transform .14s, box-shadow .14s;
+  }
+  details.fold > summary:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.04)}
+  details.fold > summary:focus-visible{outline:2px solid rgba(184,156,135,.5);outline-offset:2px}
   details.fold > summary::-webkit-details-marker{display:none}
-  details.fold > summary .sm-fold{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:.06em;color:#6E6760}
-  details.fold > summary .cv{flex:none;width:8px;height:8px;border-right:1.3px solid #B6B2AB;border-bottom:1.3px solid #B6B2AB;transform:rotate(45deg);margin-top:-3px;transition:transform .25s}
-  details.fold[open] > summary .cv{transform:rotate(-135deg);margin-top:3px}
+  details.fold > summary .sechead{margin:0}
+  details.fold > summary .sm-fold{
+    display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;
+    border-radius:99px;background:var(--peach-l);border:1px solid var(--peach);
+    font-size:11.5px;letter-spacing:.05em;font-weight:700;color:var(--taupe-d);
+  }
+  details.fold > summary .sm-fold .op{display:none}
+  details.fold[open] > summary .sm-fold .cl{display:none}
+  details.fold[open] > summary .sm-fold .op{display:inline}
+  details.fold > summary .cv{flex:none;width:7px;height:7px;border-right:1.5px solid var(--taupe-d);border-bottom:1.5px solid var(--taupe-d);transform:rotate(45deg);margin-top:-2px;transition:transform .25s}
+  details.fold[open] > summary .cv{transform:rotate(-135deg);margin-top:2px}
   details.fold .foldhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}
-  details.fold .teaser{margin:0 2px;padding:9px 11px;border-radius:11px;background:var(--paper);border:1px dashed #E3DCD2;
+  details.fold .teaser{margin:7px 0 0;padding:0;border:0;border-radius:0;background:transparent;
                        font-size:13.5px;line-height:1.48;color:#5F5851}
   details.fold[open] .teaser{display:none}
-  details.fold .foldbody{margin-top:7px}
+  details.fold .foldbody{margin-top:10px}
 
   .chk{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .chk .c{display:flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.45;color:var(--ink2)}
@@ -792,6 +879,56 @@
         </span>
       </a>
 
+      <!-- ============ 결제 전 맛보기 ============ -->
+      <section class="tprev" id="tastePrev" aria-labelledby="tasteTitle">
+        <div class="tprev-head">
+          <h2 id="tasteTitle">1,000원으로 이런 리포트가 열려요</h2>
+          <span class="tprev-chip">미리보기</span>
+        </div>
+
+        <div class="tprev-card">
+          <span class="tp-ribbon"><b>샘플</b>예디 · 1991.05.19 · 진시</span>
+
+          <div class="tp-pils" aria-label="만세력 네 기둥 샘플">
+            <div class="tp-pil"><span class="pl">시주</span><span class="gan">戊</span><span class="ji">辰</span><span class="kr">무진</span></div>
+            <div class="tp-pil day"><span class="pin">일간</span><span class="pl">일주</span><span class="gan">己</span><span class="ji">丑</span><span class="kr">기축</span></div>
+            <div class="tp-pil"><span class="pl">월주</span><span class="gan">癸</span><span class="ji">巳</span><span class="kr">계사</span></div>
+            <div class="tp-pil"><span class="pl">연주</span><span class="gan">辛</span><span class="ji">未</span><span class="kr">신미</span></div>
+          </div>
+
+          <div class="tp-el">
+            <div class="tp-sub">오행의 무게 <span>다섯 기운의 균형</span></div>
+            <div class="elbars tp-elbars">
+              <div class="elrow el-木"><span class="en">나무 <i>木</i></span><span class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cnt">0</span></div>
+              <div class="elrow el-火"><span class="en">불 <i>火</i></span><span class="cells"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cnt">1</span></div>
+              <div class="elrow el-土"><span class="en">흙 <i>土</i></span><span class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cnt">5</span></div>
+              <div class="elrow el-金"><span class="en">쇠 <i>金</i></span><span class="cells"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cnt">1</span></div>
+              <div class="elrow el-水"><span class="en">물 <i>水</i></span><span class="cells"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cnt">1</span></div>
+            </div>
+          </div>
+
+          <div class="tp-flow">
+            <div class="tp-flow-h">
+              <span class="ttl">2027 정미년 큰 흐름</span>
+              <span class="temp"><span class="tl">흐름</span><span class="bar"><i style="width:78%"></i></span><b>78°</b></span>
+            </div>
+            <p class="tp-flow-txt">2027 정미년 — 천간 <b>丁</b>은 내 일간 <b>己(기)</b> 기준으로 <b>나를 채우는 기운</b>이에요. 밖으로 벌이기보다 안을 채우는 해예요. 배운 것과 사람에게 쓴 시간이 값이 되니, 벌여 둔 일을 다져 남기는 쪽으로 힘이 붙어요. 지지 未는 내 흙과 같은 기운이라 중심이 함께 두꺼워져요.</p>
+          </div>
+
+          <div class="tp-more">
+            <span class="ml"><svg aria-hidden="true"><use href="#i-lock"/></svg>나머지 4개 영역 + 대운 8구간까지</span>
+            <span class="mr">1,000원</span>
+          </div>
+        </div>
+
+        <div class="tp-perk">
+          <span class="pk-ic" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+          <p><b class="pk-em">첫 결제 후 매일 0원 혜택</b> · 오늘의 사주(아침·낮·저녁 / 연애·직장·돈·몸) + 오늘의 타로 1장 포함</p>
+        </div>
+
+        <button type="button" class="tprev-go" id="tprevGo"><span class="up" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><span>내 생년월일로 보기</span></button>
+      </section>
+
       <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
     </section>
 
@@ -801,7 +938,7 @@
         <button class="back" id="backHome"><svg><use href="#i-back"/></svg>첫 화면</button>
         <span class="who" id="whoLine">예디 · 1991.05.19 · 진시</span>
       </div>
-      <h2 class="report-h"><b id="rName">예디</b>님의 2027,<br>만세력부터 볼게요.</h2>
+      <h2 class="report-h"><b id="rName">예디</b>님의 2027, 만세력부터 볼게요.</h2>
       <p class="report-sub">기본 리포트 · 1,000원 결제 완료</p>
       <div id="reportBody"></div>
     </section>
@@ -820,7 +957,7 @@
           <span class="ico"><img src="assets/sogeumdang/bell-sogeum.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">01</span>그날, 나한테 무슨 일이?</span>
-            <span class="t2">소개팅·면접·이사, 그날만 콕</span>
+            <span class="t2">소개팅·면접·이사·계약·시험<br>이직 제안·중요한 약속까지</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -865,7 +1002,7 @@
           <span class="ico"><img src="assets/sogeumdang/compat.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">06</span>우리 둘, 계속 만나도 될까?</span>
-            <span class="t2">두 사람 사주로 보는 사이</span>
+            <span class="t2">썸·연애·친구·동료, 우리 사이</span>
           </span>
           <span class="pr"><b>1,000원</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -926,7 +1063,7 @@
       </div>
       <div class="extrain" id="extraInfo" hidden>
         <div class="xrow" id="xDateRow" hidden>
-          <span class="flabel">볼 날짜</span>
+          <span class="flabel">볼 날짜 <em style="font-style:normal;color:#7A726B">· 소개팅·계약·시험 같은 중요한 날</em></span>
           <input type="date" class="xinput" id="inDate">
         </div>
         <div class="xrow" id="xTarotRow" hidden>
@@ -2690,6 +2827,58 @@ function renderReport(){
   const dwStatic = daewoonStatic(dw, d27);
 
   const html =
+  /* 오늘의 사주 · 오늘의 타로 (리포트 제목 바로 아래) */
+  '<div class="todayfree">'+
+    '<div class="benefit">'+
+      '<div class="acc" id="accSaju">'+
+        '<button class="acc-h" data-acc="accSaju" aria-expanded="false">'+
+          '<span class="ico"><img src="assets/sogeumdang/loading-saju.webp" alt=""></span>'+
+          '<span class="tx"><span class="t1">오늘의 사주</span><span class="t2" id="dailySajuSub">'+today.sub+'</span></span>'+
+          '<span class="free">0원</span><span class="cv"></span>'+
+        '</button>'+
+        '<div class="acc-b"><div class="acc-in">'+
+          '<div class="todayline"><b id="dailyDate">'+today.date+'</b><span id="dailyFlow">흐름 '+today.flow+'°</span></div>'+
+          '<p class="tline" id="dailyLine">'+today.line+'</p>'+
+          '<div class="dbox" id="dTimeBox" hidden>'+
+            '<div class="dbh">시간대별 흐름</div>'+
+            '<div class="tpoints" id="dTimeRows"></div>'+
+          '</div>'+
+          '<div class="dbox" id="dAreaBox" hidden>'+
+            '<div class="dbh">오늘의 분야별 운</div>'+
+            '<div class="tpoints" id="dAreaRows"></div>'+
+          '</div>'+
+          '<div class="dbox point" id="dPointBox">'+
+            '<div class="dbh">오늘 챙길 포인트</div>'+
+            '<div class="tpoints">'+
+              '<div class="tp"><span>행운 포인트</span><em id="dailyLucky">오전 11시 전, 미뤄 둔 연락 하나</em></div>'+
+              '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem">베이지색 소품, 따뜻한 차 한 잔</em></div>'+
+              '<div class="tp"><span>조심할 것</span><em id="dailyCaution">저녁 약속에서 말이 앞서는 순간</em></div>'+
+            '</div>'+
+          '</div>'+
+        '</div></div>'+
+      '</div>'+
+
+      '<div class="acc" id="accTarot">'+
+        '<button class="acc-h" data-acc="accTarot" aria-expanded="false">'+
+          '<span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>'+
+          '<span class="tx"><span class="t1">오늘의 타로 1장</span><span class="t2" id="dailyTarotSub">완드 3 · 확장과 시야</span></span>'+
+          '<span class="free">0원</span><span class="cv"></span>'+
+        '</button>'+
+        '<div class="acc-b"><div class="acc-in">'+
+          '<div class="tarotrow">'+
+            '<div class="tcard" id="dailyCardArt"><span class="tn">3</span><svg><use href="#i-wand"/></svg><span class="tk">완드</span></div>'+
+            '<div class="tarottx">'+
+              '<div class="tt" id="dailyCardName">완드 3</div>'+
+              '<div class="tk2" id="dailyCardKw">확장과 시야 · 정방향</div>'+
+              '<p id="dailyCardText">지금은 눈앞보다 조금 멀리 보는 게 유리해요. 좁은 자리에서 잘하는 것보다 넓은 판을 짜는 게 값이 됩니다. 이번 주에 한 번 주변을 크게 보세요.</p>'+
+            '</div>'+
+          '</div>'+
+          '<div class="tpoints"><div class="tp"><span>오늘 할 일</span><em id="dailyAct">카드가 가리킨 곳에 짧게 연락해 보세요.</em></div></div>'+
+        '</div></div>'+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+
   /* 0 · 결론 요약 */
   '<div class="summ" style="margin-top:11px">'+
     '<span class="lab">이 리포트의 결론</span>'+
@@ -2755,7 +2944,7 @@ function renderReport(){
   /* 2 · 2027 정미년, 내 한 해는? (기본 펼침) */
   '<div class="sec">'+
     '<div class="sechead"><span class="st"><span class="no">2</span>2027년 정미년, 내 한 해는?</span><span class="sm">한 번에 크게</span></div>'+
-    '<div class="card dashed">'+
+    '<div class="card">'+
       '<div class="y27head">'+
         '<div class="txt">'+
           '<div class="y27t">丁未 · 붉은 양</div>'+
@@ -2785,10 +2974,10 @@ function renderReport(){
     '</div>'+
   '</div>'+
 
-  /* 3 · 평생 대운의 큰 물줄기 (기본 접힘) */
+  /* 3 · 평생 대운의 큰 물줄기 (기본 접힘 · 카드형 요약) */
   '<details class="sec fold">'+
     '<summary>'+
-      '<div class="sechead"><span class="st"><span class="no">3</span>평생 대운의 큰 물줄기</span><span class="sm-fold">펼치기<span class="cv"></span></span></div>'+
+      '<div class="sechead"><span class="st"><span class="no">3</span>평생 대운의 큰 물줄기</span><span class="sm-fold"><span class="cl">펼치기</span><span class="op">접기</span><span class="cv"></span></span></div>'+
       '<p class="teaser">대운 8구간 표와 2027년의 대운 전환</p>'+
     '</summary>'+
     '<div class="foldbody">'+
@@ -2800,62 +2989,6 @@ function renderReport(){
     '</div>'+
     '</div>'+
   '</details>'+
-
-  /* 4 · 첫 결제 회원 매일 0원 혜택 */
-  '<div class="sec">'+
-    '<div class="sechead"><span class="st"><span class="no">4</span>첫 결제 회원 매일 0원 혜택</span><span class="sm">매일 0원</span></div>'+
-    '<div class="benefit">'+
-      '<div class="bh"><span class="chip">첫 결제</span><span class="bt2">매일 0원으로 열려요</span><span class="today" id="todayStamp">'+today.stamp+'</span></div>'+
-      '<p class="bs">한 번 결제하면, 그 계정으로 <b>오늘의 사주</b>와 <b>오늘의 타로</b>가 매일 열려요. 안 내는 사람에게는 열리지 않아요.</p>'+
-
-      '<div class="acc" id="accSaju">'+
-        '<button class="acc-h" data-acc="accSaju" aria-expanded="false">'+
-          '<span class="ico"><img src="assets/sogeumdang/loading-saju.webp" alt=""></span>'+
-          '<span class="tx"><span class="t1">오늘의 사주</span><span class="t2" id="dailySajuSub">'+today.sub+'</span></span>'+
-          '<span class="free">0원</span><span class="cv"></span>'+
-        '</button>'+
-        '<div class="acc-b"><div class="acc-in">'+
-          '<div class="todayline"><b id="dailyDate">'+today.date+'</b><span id="dailyFlow">흐름 '+today.flow+'°</span></div>'+
-          '<p class="tline" id="dailyLine">'+today.line+'</p>'+
-          '<div class="dbox" id="dTimeBox" hidden>'+
-            '<div class="dbh">시간대별 흐름</div>'+
-            '<div class="tpoints" id="dTimeRows"></div>'+
-          '</div>'+
-          '<div class="dbox" id="dAreaBox" hidden>'+
-            '<div class="dbh">오늘의 분야별 운</div>'+
-            '<div class="tpoints" id="dAreaRows"></div>'+
-          '</div>'+
-          '<div class="dbox point" id="dPointBox">'+
-            '<div class="dbh">오늘 챙길 포인트</div>'+
-            '<div class="tpoints">'+
-              '<div class="tp"><span>행운 포인트</span><em id="dailyLucky">오전 11시 전, 미뤄 둔 연락 하나</em></div>'+
-              '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem">베이지색 소품, 따뜻한 차 한 잔</em></div>'+
-              '<div class="tp"><span>조심할 것</span><em id="dailyCaution">저녁 약속에서 말이 앞서는 순간</em></div>'+
-            '</div>'+
-          '</div>'+
-        '</div></div>'+
-      '</div>'+
-
-      '<div class="acc" id="accTarot">'+
-        '<button class="acc-h" data-acc="accTarot" aria-expanded="false">'+
-          '<span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>'+
-          '<span class="tx"><span class="t1">오늘의 타로 1장</span><span class="t2" id="dailyTarotSub">완드 3 · 확장과 시야</span></span>'+
-          '<span class="free">0원</span><span class="cv"></span>'+
-        '</button>'+
-        '<div class="acc-b"><div class="acc-in">'+
-          '<div class="tarotrow">'+
-            '<div class="tcard" id="dailyCardArt"><span class="tn">3</span><svg><use href="#i-wand"/></svg><span class="tk">완드</span></div>'+
-            '<div class="tarottx">'+
-              '<div class="tt" id="dailyCardName">완드 3</div>'+
-              '<div class="tk2" id="dailyCardKw">확장과 시야 · 정방향</div>'+
-              '<p id="dailyCardText">지금은 눈앞보다 조금 멀리 보는 게 유리해요. 좁은 자리에서 잘하는 것보다 넓은 판을 짜는 게 값이 됩니다. 이번 주에 한 번 주변을 크게 보세요.</p>'+
-            '</div>'+
-          '</div>'+
-          '<div class="tpoints"><div class="tp"><span>오늘 할 일</span><em id="dailyAct">카드가 가리킨 곳에 짧게 연락해 보세요.</em></div></div>'+
-        '</div></div>'+
-      '</div>'+
-    '</div>'+
-  '</div>'+
 
   /* 더 깊이 */
   '<div class="more">'+
@@ -3132,6 +3265,23 @@ $$('#menuList .mcard').forEach(b=>{
     openFlow(b.dataset.item, 'pay');
   });
 });
+
+/* 결제 전 맛보기 — '내 생년월일로 보기' 누르면 입력 폼으로 부드럽게 */
+(function(){
+  const b = $('#tprevGo');
+  if(!b) return;
+  b.addEventListener('click', ()=>{
+    const f = $('#s0 .form');
+    if(!f) return;
+    const smooth = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const top = f.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: Math.max(0, top), behavior: smooth });
+    f.classList.remove('flash');
+    void f.offsetWidth;
+    f.classList.add('flash');
+    setTimeout(()=> f.classList.remove('flash'), 1000);
+  });
+})();
 
 /* toast */
 let toastT = null;
