@@ -4620,10 +4620,12 @@ $('#itemBack').addEventListener('click', ()=> show(itemBackTo));
 /* 메뉴 카드 → 그 항목 결제 */
 $$('#menuList .mcard').forEach(b=>{
   b.addEventListener('click', async ()=>{
+    /* 메뉴판에서도 여섯 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
     if(SGD.on){
       const code = ITEM_CODE[b.dataset.item];
-      const bought = await SGD.paidInput(code);
-      if(bought){ openItemReport(b.dataset.item); return; }
+      let bought = null;
+      try{ bought = await SGD.paidInput(code); }catch(_e){ bought = null; }
+      if(bought){ openFlow(b.dataset.item, 'pay', { reopen:true, input:bought }); return; }
     }
     openFlow(b.dataset.item, 'pay');
   });
