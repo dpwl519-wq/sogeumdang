@@ -2504,7 +2504,7 @@ function renderItemReport(code, data){
     sec('한 줄 결론', rep.verdict);
     sec('총평', rep.overview);
     (rep.slots || []).forEach(s => sec(SPREAD.tarot10[s.slot-1] || (s.slot + '번 자리'), s.text));
-    listSec('지금 할 일', rep.do);
+    /* 할 일·피할 것은 아래 심화 6종 공통 블록에서 한 번만 그린다 */
     sec('마무리', rep.advice);      /* 옛 캐시 */
   }else if(code === 'mind10'){
     sec('한 줄 결론', rep.verdict);
