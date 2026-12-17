@@ -2938,11 +2938,23 @@ function sgdNormBirth(b){
   return { y:y, m:m, d:d, h:h, cal:(b.calendar || b.cal) === 'lunar' ? 'lunar' : 'solar' };
 }
 function sgdStr(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
+/* 타로 10장 — 손님이 뽑은 자리(0~11) 10개. 서버 입력 표준화(canonicalInput)와 같은 규칙으로 맞춘다 */
+function sgdPicks(raw){
+  if(!Array.isArray(raw)) return null;
+  const out = [], seen = {};
+  for(const v of raw){
+    const n = Number(v);
+    if(!Number.isInteger(n) || n < 0 || n >= 12 || seen[n]) return null;
+    seen[n] = 1; out.push(n);
+  }
+  return out.length === 10 ? out : null;
+}
 function sgdCanonical(code, input){
   input = input || {};
   const c = { v:1, product:code, birth:sgdNormBirth(input.birth || input) };
   if(code === 'date_reading') c.date = sgdStr(input.date, 10);
   if(code === 'tarot10' || code === 'mind10'){ c.category = sgdStr(input.category, 40); c.question = sgdStr(input.question, 200); }
+  if(code === 'tarot10'){ const p = sgdPicks(input.picks); if(p) c.picks = p;   /* 뽑은 자리도 해시에 — 뽑은 10장이 그대로 풀이에 쓰인다 */ }
   if(code === 'compat'){ c.partner = input.partner ? sgdNormBirth(input.partner) : null; c.mode = input.partner ? 'saju' : 'tarot'; }
   if(code === 'sewoon_month'){ const ty = +input.target_year; c.year = (ty >= 2000 && ty <= 2100) ? ty : 2027; }
   if(code === 'daewoon' || code === 'base_2027'){
