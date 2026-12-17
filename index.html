@@ -625,6 +625,19 @@
   .xinput{width:100%;height:44px;padding:0 10px;border:1.2px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:16px;color:var(--ink)}
   .xinput + .xinput{margin-top:6px}
   .xinput:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
+  .xchips{display:flex;flex-wrap:wrap;gap:6px}
+  .xchip{padding:7px 11px;border:1.2px solid var(--line);border-radius:99px;background:#fff;font-family:inherit;font-size:13px;line-height:1.2;color:var(--taupe-d)}
+  .xchip[aria-pressed="true"]{border-color:#B39B86;background:#FBF6EF;color:var(--ink);font-weight:700}
+  .xnote{margin-top:6px;font-size:12px;line-height:1.5;color:#8A837B}
+  .xdraw{margin-top:8px}
+  .xslots{display:flex;flex-wrap:wrap;gap:4px}
+  .xslot{width:26px;height:34px;border:1.2px dashed #DCD3C7;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#B7ABA0}
+  .xslot.on{border-style:solid;border-color:#B39B86;background:#F6EFE6;color:var(--taupe-d);font-weight:700}
+  .xfan{margin-top:9px;display:flex;gap:4px;overflow-x:auto;padding:2px 0 4px}
+  .xcard{flex:0 0 auto;width:34px;height:48px;border:1.2px solid #D9CFC2;border-radius:6px;background:#fff;position:relative;box-shadow:0 2px 0 rgba(43,35,28,.06)}
+  .xcard::after{content:"";position:absolute;inset:3px;border:1px dashed #D9CFC2;border-radius:4px}
+  .xcard:active{transform:translateY(1px)}
+  .xcard.dim{opacity:.3;pointer-events:none}
 
   /* ---------- AI 풀이가 붙는 자리 ---------- */
   .ai-note{margin-top:11px;padding-top:10px;border-top:1px dotted #E3DCD2;font-size:14.5px;line-height:1.5;color:var(--ink2)}
@@ -933,62 +946,12 @@
   }
   .us-note{margin:9px 2px 0;font-size:11.5px;line-height:1.5;color:#8A837B;letter-spacing:.01em}
 
-  /* ---------- 내 일주 캐릭터 카드 (시안 B · 미니 세로 260px) ---------- */
-  .stageB{margin-top:12px;display:flex;justify-content:center}
-  .ilju-card{
-    width:260px;max-width:100%;background:#fff;border:1.4px solid #E8E5DF;
-    border-radius:18px 15px 18px 16px;padding:10px 12px 11px;text-align:center;
-    box-shadow:3px 3px 0 rgba(68,104,79,.07), 0 12px 24px -18px rgba(43,35,28,.45);
-  }
-  .ilju-card[data-el="木"], #sDanji .djilju[data-el="木"]{--el:#5C8F4A;--el-d:#3F6B32;--el-l:#EDF6E4;--el-b:#D3E5C3;--el-s:#5C8F4A;--el-sh:#3F6B32}
-  .ilju-card[data-el="火"], #sDanji .djilju[data-el="火"]{--el:#D2705A;--el-d:#A84E3A;--el-l:#FDEDE8;--el-b:#F6CCC3;--el-s:#C4675C;--el-sh:#9A4B40}
-  .ilju-card[data-el="土"], #sDanji .djilju[data-el="土"]{--el:#C08F35;--el-d:#8E6417;--el-l:#FCF3D9;--el-b:#EBD5A1;--el-s:#B8862F;--el-sh:#8E6417}
-  .ilju-card[data-el="金"], #sDanji .djilju[data-el="金"]{--el:#8C8578;--el-d:#5F5A50;--el-l:#F5F3EE;--el-b:#DFD9CE;--el-s:#8A8377;--el-sh:#666055}
-  .ilju-card[data-el="水"], #sDanji .djilju[data-el="水"]{--el:#5E88AC;--el-d:#4C7089;--el-l:#E9F2F9;--el-b:#C7DAEA;--el-s:#5E88AC;--el-sh:#456780}
-  .ilju-card[data-el]{border-color:var(--el-b)}
-  .ilju-card .b-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
-  .ilju-card .b-who{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
-  .ilju-card .elchip{
-    display:inline-flex;align-items:center;gap:3px;padding:2px 7px 3px;border-radius:99px;
-    border:1px solid var(--el-b,#D3E5DA);background:var(--el-l,#EAF2EC);color:var(--el-d,#44684F);
-    font-size:10px;letter-spacing:.03em;line-height:1.2;flex:0 0 auto;
-  }
-  .ilju-card .elchip b{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-weight:400;font-size:10.5px;letter-spacing:.02em}
-  .ilju-card .b-pic{
-    width:130px;height:130px;margin:0 auto;border-radius:16px;overflow:hidden;
-    border:1.2px solid var(--el-b,#E0E5DA);background:var(--el-l,#F3F7F0);position:relative;
-    box-shadow:inset 0 0 0 3px #fff;
-  }
-  .ilju-card .b-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
-  .ilju-card .b-name{margin-top:8px;display:flex;align-items:baseline;justify-content:center;gap:5px}
-  .ilju-card .b-name h2{margin:0;font-family:var(--hand);font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
-  .ilju-card .b-name .hz{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-size:13px;color:var(--taupe-d);letter-spacing:.05em}
-  .ilju-card .b-sub{margin-top:2px;font-size:12px;line-height:1.3;color:var(--el-d,#44684F)}
-  .ilju-card .b-line{margin-top:3px;font-size:11px;line-height:1.4;color:#6B645D}
-  .ilju-card .hashtags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
-  .ilju-card .hashtags span{
-    padding:2px 6px 3px;border-radius:7px;background:#FBF9F4;border:1px solid var(--line);
-    font-size:10.5px;color:#6E6760;letter-spacing:.01em;line-height:1.3;white-space:nowrap;
-  }
-  .ilju-card .b-foot{
-    margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .ilju-card .mark{display:flex;align-items:center;gap:5px}
-  .ilju-card .mark .seal{
-    width:19px;height:19px;border-radius:5px;background:#B45540;color:#FFF6F1;
-    display:flex;align-items:center;justify-content:center;
-    font-family:"Sogeumdang Hanja","Gowun Dodum",serif;font-size:9.5px;line-height:1;
-  }
-  .ilju-card .mark .mt{font-size:10.5px;color:var(--muted);line-height:1.2;text-align:left}
-  .ilju-card .mark .mt b{font-family:"Sogeumdang Hanja","Gowun Dodum",serif;color:var(--taupe-d);letter-spacing:.06em;font-weight:400;margin-right:3px}
-  .ilju-card .save{
-    display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 7px;border-radius:8px;
-    background:var(--el-s,#6B9081);color:#fff;font-size:10.5px;letter-spacing:.01em;line-height:1.2;
-    box-shadow:0 1.5px 0 var(--el-sh,#55786A);
-  }
-  .ilju-card .save:active{transform:translateY(1px);box-shadow:none}
-  .ilju-card .save svg{width:12px;height:12px;flex:0 0 auto}
+  /* ---------- 오행별 색 (소금단지 메인 일주 카드가 씀) ---------- */
+  #sDanji .djilju[data-el="木"]{--el:#5C8F4A;--el-d:#3F6B32;--el-l:#EDF6E4;--el-b:#D3E5C3;--el-s:#5C8F4A;--el-sh:#3F6B32}
+  #sDanji .djilju[data-el="火"]{--el:#D2705A;--el-d:#A84E3A;--el-l:#FDEDE8;--el-b:#F6CCC3;--el-s:#C4675C;--el-sh:#9A4B40}
+  #sDanji .djilju[data-el="土"]{--el:#C08F35;--el-d:#8E6417;--el-l:#FCF3D9;--el-b:#EBD5A1;--el-s:#B8862F;--el-sh:#8E6417}
+  #sDanji .djilju[data-el="金"]{--el:#8C8578;--el-d:#5F5A50;--el-l:#F5F3EE;--el-b:#DFD9CE;--el-s:#8A8377;--el-sh:#666055}
+  #sDanji .djilju[data-el="水"]{--el:#5E88AC;--el-d:#4C7089;--el-l:#E9F2F9;--el-b:#C7DAEA;--el-s:#5E88AC;--el-sh:#456780}
   /* ---------- 소금단지 (단색 파스텔 3×3 소금 빙고) ---------- */
   #sDanji{
     --gold-bg:#FBF2DD;  --gold-bd:#EBD9B0;  --gold-tx:#8A6214;  --gold-dot:#C4923B;
@@ -1475,6 +1438,22 @@
             <option value="2027 신년운세">2027 신년운세</option>
           </select>
           <input type="text" class="xinput" id="inQ" maxlength="60" placeholder="궁금한 것 한 줄 (선택)">
+        </div>
+        <div class="xrow" id="xYearRow" hidden>
+          <span class="flabel">볼 연도 <em style="font-style:normal;color:#7A726B">· 해마다 따로 열려요</em></span>
+          <div class="xchips" id="xYearChips"></div>
+        </div>
+        <div class="xrow" id="xDaewoonRow" hidden>
+          <span class="flabel">볼 대운 <em style="font-style:normal;color:#7A726B">· 지금 나이 구간부터 골라요</em></span>
+          <div class="xchips" id="xDaewoonChips"></div>
+        </div>
+        <div class="xrow" id="xDrawRow" hidden>
+          <span class="flabel">카드 10장 뽑기 <em style="font-style:normal;color:#7A726B">· 마음이 가는 카드를 열 장 눌러 주세요</em></span>
+          <div class="xdraw">
+            <div class="xslots" id="xSlots"></div>
+            <div class="xfan" id="xFan"></div>
+            <p class="xnote" id="xDrawNote">0 / 10장</p>
+          </div>
         </div>
         <div class="xrow" id="xGenderRow" hidden>
           <span class="flabel">성별 <em style="font-style:normal;color:#7A726B">· 대운 방향을 정해요</em></span>
@@ -2030,26 +2009,110 @@ function productInput(code){
   const x = birthInput();
   if(code === 'date_reading') x.date = ($('#inDate').value || kstTomorrow());
   if(code === 'tarot10' || code === 'mind10'){ x.category = $('#inCat').value || ''; x.question = ($('#inQ').value || '').trim(); }
+  if(code === 'tarot10') x.picks = XSEL.picks.slice(0, X_DRAW_N);
+  if(code === 'sewoon_month') x.target_year = XSEL.year || 2027;
   if(code === 'daewoon' || code === 'base_2027') x.gender = genderValue();
+  if(code === 'daewoon' && XSEL.age) x.daewoon_age = XSEL.age;
   if(code === 'compat'){ const p = partnerBirth(); if(p) x.partner = p; }
   return x;
 }
 function currentProductCode(){ return state.item ? (ITEM_CODE[state.item] || 'base_2027') : 'base_2027'; }
+
+/* ---------- 심화 6종 선택 값 — 연도 · 대운 구간 · 뽑은 카드 ---------- */
+const XSEL = { year:2027, age:null, drawn:0, picks:[] };
+const X_YEARS = ['2026','2027','2028','2029'];
+const X_DRAW_N = 10, X_DRAW_CARDS = 12;
+let XREOPEN = false;      /* 이미 열어 둔 리포트를 다시 여는 결제 화면인지 */
+
+function xYearSync(){
+  const box = $('#xYearChips');
+  if(!box) return;
+  if(!XSEL.year) XSEL.year = 2027;
+  box.innerHTML = X_YEARS.map(y => '<button type="button" class="xchip" data-x-year="'+y+'" aria-pressed="'+String(+y === XSEL.year)+'">'+y+'년</button>').join('');
+}
+function xDaewoonSync(){
+  const box = $('#xDaewoonChips');
+  if(!box) return;
+  const M = manse(state.y, state.m, state.d, state.noTime ? null : state.hour);
+  const dw = daewoonClient(M, genderValue() || state.gender || 'f', new Date(Date.now() + 9*3600*1000).getUTCFullYear());
+  const list = (dw && dw.list) || [];
+  if(!list.length){ box.innerHTML = '<p class="xnote">성별을 고르면 대운 구간이 나와요.</p>'; return; }
+  const curFrom = (dw && dw.current) ? dw.current.from : (dw ? dw.start : list[0].from);
+  if(XSEL.age == null || !list.some(x => x.from === XSEL.age)) XSEL.age = curFrom;
+  box.innerHTML = list.map(x => '<button type="button" class="xchip" data-x-age="'+x.from+'" aria-pressed="'+String(x.from === XSEL.age)+'">'+x.from+'~'+x.to+'세 · '+x.kr+'</button>').join('');
+}
+function xDrawNoteSync(){
+  const slots = $('#xSlots'), note = $('#xDrawNote');
+  if(slots) [...slots.children].forEach((s, k) => s.classList.toggle('on', k < XSEL.drawn));
+  if(note) note.textContent = XSEL.drawn >= X_DRAW_N
+    ? '열 장을 다 뽑았어요 · 이 열 장으로 풀이를 써요'
+    : XSEL.drawn + ' / ' + X_DRAW_N + '장 · 카드를 눌러 한 장씩 뽑아 주세요';
+}
+function xDrawSync(){
+  const slots = $('#xSlots'), fan = $('#xFan');
+  if(slots) slots.innerHTML = Array.from({length:X_DRAW_N}, (_, i) => '<span class="xslot'+(i < XSEL.drawn ? ' on' : '')+'">'+(i+1)+'</span>').join('');
+  if(fan) fan.innerHTML = Array.from({length:X_DRAW_CARDS}, (_, i) => {
+    const on = XSEL.picks.indexOf(i) >= 0;
+    return '<button type="button" class="xcard'+(on ? ' dim' : '')+'" data-x-draw="'+i+'" aria-label="'+(i+1)+'번째 카드 뽑기"'+(on || XSEL.drawn >= X_DRAW_N ? ' disabled' : '')+'></button>';
+  }).join('');
+  xDrawNoteSync();
+}
+/* 한 장 뽑기 — 누른 카드만 흐리게 하고 나머지는 다시 그리지 않는다 */
+function xDrawTap(i, el){
+  if(XSEL.picks.indexOf(i) >= 0 || XSEL.picks.length >= X_DRAW_N) return;
+  XSEL.picks.push(i);
+  XSEL.drawn = XSEL.picks.length;
+  if(el){ el.classList.add('dim'); el.disabled = true; }
+  if(XSEL.drawn >= X_DRAW_N){
+    $$('#xFan .xcard').forEach(c => { c.disabled = true; });
+  }
+  xDrawNoteSync();
+}
+/* 이전에 본 값(저장된 주문·리포트)을 그대로 채워 둔다 */
+function xPrefill(code, input){
+  input = input || {};
+  if(code === 'date_reading' && input.date && $('#inDate')) $('#inDate').value = String(input.date);
+  if(code === 'tarot10' || code === 'mind10'){
+    if(input.category && $('#inCat')) $('#inCat').value = String(input.category);
+    if(input.question && $('#inQ')) $('#inQ').value = String(input.question);
+  }
+  if(code === 'sewoon_month' && +input.target_year){ XSEL.year = +input.target_year; xYearSync(); }
+  if(code === 'daewoon'){
+    if(+input.daewoon_age) XSEL.age = +input.daewoon_age;
+    if(input.gender) applyGender(input.gender);
+    xDaewoonSync();
+  }
+  if(code === 'base_2027' && input.gender) applyGender(input.gender);
+  if(code === 'compat' && input.partner){
+    const p = input.partner;
+    if($('#py')) $('#py').value = String(p.year || '');
+    if($('#pm')) $('#pm').value = String(p.month || '');
+    if($('#pd')) $('#pd').value = String(p.day || '');
+  }
+}
+/* 상품마다 필요한 칸만 보여 준다 — 심화 6종은 전부 이 화면을 거친다 */
 function applyExtraInputs(code){
   const map = [
     ['#xDateRow', code === 'date_reading'],
     ['#xTarotRow', code === 'tarot10' || code === 'mind10'],
+    ['#xDrawRow', code === 'tarot10'],
+    ['#xYearRow', code === 'sewoon_month'],
+    ['#xDaewoonRow', code === 'daewoon'],
     ['#xGenderRow', code === 'daewoon' || code === 'base_2027'],
     ['#xPartnerRow', code === 'compat']
   ];
   let any = false;
   map.forEach(([sel, show]) => {
     const el = $(sel);
-    if(el) el.hidden = !(SGD.on && show);
-    if(SGD.on && show) any = true;
+    if(el) el.hidden = !show;
+    if(show) any = true;
   });
   const box = $('#extraInfo');
   if(box) box.hidden = !any;
+  XSEL.drawn = 0; XSEL.picks = [];
+  if(code === 'sewoon_month') xYearSync();
+  if(code === 'daewoon') xDaewoonSync();
+  if(code === 'tarot10') xDrawSync();
 }
 function fillPartnerSelects(){
   let y = '<option value="">년</option>';
@@ -2385,6 +2448,7 @@ function applyDaily(d){
 
 /* ---------- 메뉴 상품 리포트 ---------- */
 let itemBackTo = 's2';
+let LAST_ITEM_INPUT = null;   /* 이 리포트를 연 입력 — 화면 라벨(연도·대운 구간)을 고른 값에 맞춘다 */
 const SPREAD = {
   tarot10: ['지금의 나','지나온 길','지금 마주한 것','걸림돌','숨은 힘','주변의 시선','내가 할 수 있는 일','지켜야 할 것','흘러가는 방향','다음 행동'],
   mind10: ['그 사람이 나를 처음 볼 때','지금 마음','말하지 않는 것','주변의 시선','나와 있을 때','반복하는 습관','원하는 것','두 사람 사이의 오해','앞으로 3개월','내가 다가갈 방법']
@@ -2428,9 +2492,7 @@ function renderItemReport(code, data){
   if(code === 'date_reading'){
     if(rep.headline) parts.push('<div class="irep"><h4>' + esc(saju.target_date || '그날') + '</h4><p style="font-family:var(--hand);font-size:16px;line-height:1.55;color:var(--ink)">' + esc(rep.headline) + '</p></div>');
     sec('그날의 흐름', rep.line);
-    sec('아침', rep.morning);
-    sec('낮', rep.afternoon);
-    sec('저녁', rep.evening);
+    /* 아침·낮·저녁은 뺐다 — 이미 저장된 캐시·새 응답의 morning·afternoon·evening 은 화면에 쓰지 않고 흘려보낸다 */
     sec('직장', rep.work);
     sec('돈', rep.money);
     sec('연애', rep.love);
@@ -2453,7 +2515,8 @@ function renderItemReport(code, data){
     sec('지금 연락해도 될까', rep.contact);
     (rep.slots || []).forEach(s => sec(SPREAD.mind10[s.slot-1] || (s.slot + '번 자리'), s.text));
   }else if(code === 'daewoon'){
-    sec('지금의 10년', rep.now);
+    const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || 0;
+    sec(dpick ? '고른 10년' : '지금의 10년', rep.now);
     sec('앞으로의 10년', rep.next);
     if(saju.daewoon && saju.daewoon.list && saju.daewoon.list.length){
       parts.push('<div class="irep"><h4>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
@@ -2466,7 +2529,8 @@ function renderItemReport(code, data){
     sec('대운이 바뀌는 때', rep.change);
     sec('한마디', rep.advice);
   }else if(code === 'sewoon_month'){
-    sec('2027년 총평', rep.year);
+    const yy = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.target_year) || 2027;
+    sec(yy + '년 총평', rep.year);
     sec('상반기 (1~6월)', rep.half1);
     sec('하반기 (7~12월)', rep.half2);
     sec('가장 힘을 실어 볼 달', rep.best);
@@ -2511,6 +2575,7 @@ async function openItemReport(label, opts){
   const waitLine = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">불러오는 중이에요…</p>';
   body.innerHTML = waitLine;
   if(o.instant) show('sItem');
+  LAST_ITEM_INPUT = o.input || null;
   let input = o.input || null;
   if(!input){
     try{
@@ -2518,6 +2583,7 @@ async function openItemReport(label, opts){
       input = (await SGD.paidInput(code)) || productInput(code);
     }catch(_e){ input = productInput(code); }
   }
+  LAST_ITEM_INPUT = input;
   if(!SGD.on && CFG.DEMO_MODE){     /* 시안 — 서버가 없으니 예전처럼 화면만 보여 준다 */
     show('sItem');
     try{
@@ -2533,8 +2599,9 @@ async function openItemReport(label, opts){
     kind:'item', code:code, item:label, input:input, instant:!!o.instant, fake:false,
     onDone:(j)=>{ body.innerHTML = renderItemReport(code, j); show('sItem'); markItemSeen(code); refreshUpsell(); },
     onFail:(err, j)=>{
+      if(j === null && typeof o.onLocked === 'function'){ o.onLocked(); return; }   /* 다른 날짜·연도·대운 구간은 따로 열린다 */
       body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">'
-        + (j === null ? '이 상품을 먼저 결제해 주세요.' : esc((err && err.message) || '리포트를 열지 못했어요.')) + '</p>';
+        + (j === null ? '이 상품을 먼저 결제해 주세요 · 다른 날짜·연도는 따로 열려요.' : esc((err && err.message) || '리포트를 열지 못했어요.')) + '</p>';
       show('sItem');
     }
   });
@@ -2855,7 +2922,7 @@ const WAIT = {
   live:false,      /* 이 화면에서 요청이 도는 중인지 */
   away:false,      /* '나가서 기다리기'로 로딩 화면을 닫았는지 */
   kind:'base', saved:false,
-  t0:0, tickT:null, pollT:null
+  t0:0, pct:0, tickT:null, pollT:null
 };
 
 function isActive(id){
@@ -2877,11 +2944,12 @@ function sgdCanonical(code, input){
   if(code === 'date_reading') c.date = sgdStr(input.date, 10);
   if(code === 'tarot10' || code === 'mind10'){ c.category = sgdStr(input.category, 40); c.question = sgdStr(input.question, 200); }
   if(code === 'compat'){ c.partner = input.partner ? sgdNormBirth(input.partner) : null; c.mode = input.partner ? 'saju' : 'tarot'; }
-  if(code === 'sewoon_month') c.year = 2027;
+  if(code === 'sewoon_month'){ const ty = +input.target_year; c.year = (ty >= 2000 && ty <= 2100) ? ty : 2027; }
   if(code === 'daewoon' || code === 'base_2027'){
     const g = sgdStr(input.gender, 1).toLowerCase();
     c.gender = (g === 'm' || g === 'f') ? g : null;
   }
+  if(code === 'daewoon' && +input.daewoon_age > 0) c.daewoon_age = +input.daewoon_age;
   return c;
 }
 async function sgdInputHash(code, input){
@@ -2902,19 +2970,38 @@ function waitRead(){
   return p;
 }
 function waitClear(){ try{ localStorage.removeItem(WAIT_KEY); }catch(_e){} }
+/* 같은 건을 다시 여는지 — 이어 보기 때 처음 시작 시각(started_at)을 그대로 쓰기 위한 비교 */
+function waitSameRequest(p, spec){
+  if(!p || !spec) return false;
+  if(p.kind !== spec.kind || p.product_code !== spec.code) return false;
+  try{
+    return JSON.stringify(sgdCanonical(p.product_code, p.input)) === JSON.stringify(sgdCanonical(spec.code, spec.input));
+  }catch(_e){ return false; }
+}
 
 /* 로딩 화면 진행바·문구 */
 const LD_STEPS = ['생년월일 여덟 글자를 세우고 있어요', '오행과 십성을 읽고 있어요', '2027 정미년 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'];
 function ldOpen(kind, saved){
+  /* 이어 보기 — 진행 중인 건의 시작 시각(started_at)을 그대로 써서 퍼센트를 이어 올린다 */
+  const st = +((WAIT.p && WAIT.p.started_at) || 0);
+  if(st && !WAIT.t0 && Date.now() - st <= WAIT_TTL) WAIT.t0 = st;
   if(!WAIT.t0) WAIT.t0 = Date.now();
   WAIT.kind = kind; WAIT.saved = !!saved;
   ldSkin();
-  $('#ldFill').style.width = '6%';
-  $('#ldPct').textContent = '6%';
+  const pct = ldPctAt(true);
+  WAIT.pct = pct;
+  $('#ldFill').style.width = pct + '%';
+  $('#ldPct').textContent = pct + '%';
   show('sLoad');
   clearInterval(WAIT.tickT);
   WAIT.tickT = setInterval(ldTick, 400);
   ldTick();
+}
+/* 경과 시간(처음 시작 시각 기준)으로 퍼센트를 계산 — 이미 더 높았으면 내려가지 않는다 */
+function ldPctAt(keepHigh){
+  const el = Math.max(0, Date.now() - WAIT.t0);
+  const pct = Math.min(93, Math.round(6 + 88 * (1 - Math.exp(-el / 12000))));
+  return keepHigh ? Math.max(WAIT.pct || 0, pct) : pct;
 }
 /* 저장본을 다시 여는 중이면 '꺼내고 있어요', 실제로 새로 쓰는 중이면 '풀고 있어요' */
 function ldSkin(){
@@ -2928,19 +3015,22 @@ function ldSkin(){
 function ldTick(){
   const el = Math.max(0, Date.now() - WAIT.t0);
   if(WAIT.saved && el > 1500){ WAIT.saved = false; ldSkin(); }   /* 캐시가 없어 오래 걸리면 새로 쓰는 중으로 */
-  const pct = Math.min(93, Math.round(6 + 88 * (1 - Math.exp(-el / 12000))));
+  const pct = ldPctAt(true);
+  WAIT.pct = pct;
   $('#ldFill').style.width = pct + '%';
   $('#ldPct').textContent = pct + '%';
   if(!WAIT.saved) $('#ldSub').textContent = LD_STEPS[el < 6000 ? 0 : el < 14000 ? 1 : el < 21000 ? 2 : 3];
 }
 function ldFinish(){
   clearInterval(WAIT.tickT); WAIT.tickT = null;
-  WAIT.t0 = 0;
+  WAIT.t0 = 0; WAIT.pct = 100;
   $('#ldFill').style.width = '100%';
   $('#ldPct').textContent = '100%';
   $('#ldSub').textContent = '리포트를 다 썼어요';
 }
-function ldStop(){ clearInterval(WAIT.tickT); WAIT.tickT = null; WAIT.t0 = 0; }
+function ldStop(){ clearInterval(WAIT.tickT); WAIT.tickT = null; WAIT.t0 = 0; WAIT.pct = 0; }
+/* '나가서 기다리기' — 요청은 계속 도니 시작 시각은 남겨 두고 화면만 접는다 */
+function ldPause(){ clearInterval(WAIT.tickT); WAIT.tickT = null; }
 
 /* 홈 배너 — 진행 중 / 완성 */
 function waitRender(){
@@ -2996,13 +3086,19 @@ async function sgdWaitReading(spec){
     if(!spec.instant){ WAIT.away = false; ldOpen(spec.kind, spec.saved); }
     return;
   }
-  WAIT.live = true; WAIT.away = false; WAIT.t0 = 0;
+  WAIT.live = true; WAIT.away = false;
   const hash = spec.fake ? null : await sgdInputHash(spec.code, spec.input);
+  /* 같은 건을 다시 이어 쓰는 중이면 처음 시작 시각을 그대로 쓴다 — 퍼센트가 0%로 돌아가지 않게 */
+  const savedWait = waitRead();
+  const prev = waitSameRequest(WAIT.p, spec) ? WAIT.p : (waitSameRequest(savedWait, spec) ? savedWait : null);
+  const resumeAt = (prev && !prev.done && +prev.started_at && Date.now() - +prev.started_at <= WAIT_TTL) ? +prev.started_at : 0;
+  WAIT.t0 = resumeAt || Date.now();
+  if(!resumeAt) WAIT.pct = 0;
   const p = {
     v:1, user_id:(SGD.user && SGD.user.id) || null, kind:spec.kind, product_code:spec.code,
     item:spec.item || null, input:spec.input, input_hash:hash,
     birth:(spec.input && spec.input.birth) || null, gender:(spec.input && spec.input.gender) || null,
-    started_at:Date.now(), done:false
+    started_at:WAIT.t0, done:false
   };
   if(!spec.fake) waitSave(p);
   WAIT.p = p; WAIT.state = 'running';
@@ -3086,7 +3182,7 @@ async function waitRestore(){
 }
 
 $('#ldGo').addEventListener('click', ()=>{
-  ldStop();
+  ldPause();
   WAIT.away = true;
   if(WAIT.p && WAIT.state === 'running') WAIT.state = 'running';
   show('s0');
@@ -3099,7 +3195,7 @@ $('#waitBar').addEventListener('click', ()=>{
 });
 $('#brandHome').addEventListener('click', ()=>{
   /* 대기 화면에서 로고를 눌러 나가도 '나가서 기다리기'와 같게 — 홈에 진행 중 배너를 남긴다 */
-  if(isActive('sLoad') && WAIT.live){ ldStop(); WAIT.away = true; waitRender(); }
+  if(isActive('sLoad') && WAIT.live){ ldPause(); WAIT.away = true; waitRender(); }
   show('s0');
 });
 $('#backHome').addEventListener('click', ()=> show('s0'));
@@ -3319,7 +3415,7 @@ function fillDemoDaily(today){
 }
 
 /* =========================================================
-   내 일주 캐릭터 카드 · 필요한 것만 더 보기
+   일주 캐릭터 카드 데이터·이미지 저장 (소금단지 메인 #djIlju가 씀)
    ========================================================= */
 const ILJU_PREFIX = { 木:'wood', 火:'fire', 土:'earth', 金:'metal', 水:'water' };
 const ILJU_COLOR = { 木:'푸른', 火:'붉은', 土:'노란', 金:'흰', 水:'짙푸른' };
@@ -3333,7 +3429,6 @@ const ILJU_THEME = {
 };
 const ILJU_HAND = '"Gowun Dodum","Apple SD Gothic Neo",sans-serif';
 const ILJU_HANJA = '"Sogeumdang Hanja","Gowun Dodum",serif';
-let LAST_ILJU = null;
 
 function iljuCardData(M, nameOverride){
   const s = M.day.s, b = M.day.b;
@@ -3353,29 +3448,6 @@ function iljuCardData(M, nameOverride){
     img: 'assets/ilju/' + ILJU_PREFIX[el] + '-' + String(b + 1).padStart(2, '0') + '.png',
     animal: ZHI_AN[b]
   };
-}
-
-function iljuCardHTML(M){
-  const d = iljuCardData(M);
-  return '<div class="stageB">'+
-    '<section class="ilju-card" data-el="'+d.el+'" aria-label="'+esc(d.title+' '+d.animal+' 캐릭터 카드')+'">'+
-      '<div class="b-head">'+
-        '<span class="b-who">'+esc(d.name)+'님의 일주 카드</span>'+
-        '<span class="elchip"><b>'+d.el+'</b>'+d.elKr+'의 기운</span>'+
-      '</div>'+
-      '<div class="b-pic"><img src="'+d.img+'" width="280" height="280" alt="'+esc(d.title+' '+d.animal+' 캐릭터')+'" decoding="async"></div>'+
-      '<div class="b-name"><h2>'+d.title+'</h2><span class="hz">'+d.gan+d.zhi+'</span></div>'+
-      '<div class="b-sub">'+esc(d.sub)+'</div>'+
-      '<p class="b-line">'+esc(d.line)+'</p>'+
-      '<div class="hashtags">'+d.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
-      '<div class="b-foot">'+
-        '<div class="mark"><span class="seal">素</span><span class="mt"><b>素金堂</b>소금당 사주</span></div>'+
-        '<button type="button" class="save" id="iljuSave">'+
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20h15"/></svg>저장'+
-        '</button>'+
-      '</div>'+
-    '</section>'+
-  '</div>';
 }
 
 function iljuRoundRect(ctx, x, y, w, h, r){
@@ -3409,7 +3481,7 @@ function drawIljuCard(d, img){
   const lineLines = iljuWrap(meas, d.line, W - PAD * 2 - 4);
   const lineH = 15.4;
 
-  /* CSS 카드(.ilju-card)와 같은 순서·간격으로 배치 */
+  /* 저장 카드(260px 세로) 순서·간격 */
   const headerTop = 10, headerH = 18;
   const picTop = headerTop + headerH + 7, picS = 130;
   const nameTop = picTop + picS + 8;
@@ -3606,16 +3678,14 @@ function refreshUpsell(){
   if(box) box.outerHTML = upsellHTML();
 }
 function openLockedItem(label){
-  if(SGD.on){
+  /* 여섯 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
+  if(SGD.on && ITEM_CODE[label]){
     try{
-      const code = ITEM_CODE[label];
-      if(code){
-        SGD.paidInput(code).then(function(bought){
-          if(bought) openItemReport(label);
-          else openFlow(label, 'pay');
-        }).catch(function(){ openFlow(label, 'pay'); });
-        return;
-      }
+      SGD.paidInput(ITEM_CODE[label]).then(function(bought){
+        if(bought) openFlow(label, 'pay', { reopen:true, input:bought });
+        else openFlow(label, 'pay');
+      }).catch(function(){ openFlow(label, 'pay'); });
+      return;
     }catch(_e){}
   }
   openFlow(label, 'pay');
@@ -3751,7 +3821,6 @@ function renderReport(){
                   : '<div class="r"><span>시주</span><div>시간을 몰라 비웠어요. 세 기둥만으로도 결은 충분히 보여요.</div></div>')+
       '</div>'+
     '</div>'+
-    iljuCardHTML(M)+
     '<div class="card">'+
       '<div class="minit">오행의 무게 <span>다섯 기운의 균형</span></div>'+
       elBars(M)+
@@ -3828,7 +3897,6 @@ function renderReport(){
   upsellHTML()+
   '<p class="foot" style="margin-top:12px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>';
 
-  LAST_ILJU = iljuCardData(M);
   $('#reportBody').innerHTML = html;
   $$('[data-acc]').forEach(b=>{
     b.addEventListener('click', ()=>{
@@ -3837,14 +3905,12 @@ function renderReport(){
       b.setAttribute('aria-expanded', String(on));
     });
   });
-  const iljuSave = $('#iljuSave');
-  if(iljuSave) iljuSave.addEventListener('click', ()=> saveIljuCard(LAST_ILJU));
   const rb = $('#reportBody');
   rb.onclick = (e)=>{
     const t = e.target;
     if(!t || !t.closest) return;
     const op = t.closest('[data-us-open]');
-    if(op){ openItemReport(op.dataset.usOpen); return; }
+    if(op){ openLockedItem(op.dataset.usOpen); return; }
     const lk = t.closest('[data-us-lock]');
     if(lk){ openLockedItem(lk.dataset.usLock); }
   };
@@ -4218,7 +4284,8 @@ function danjiCellClick(id){
     goReport(p.birth, p.gender || undefined, { saved:true, instant:true, openAcc: cell.acc });
     return;
   }
-  openItemReport(cell.label, { input: danjiInputFor(p, cell), instant:true, backTo:'sDanji' });
+  danjiPrepForm(p);
+  openFlow(cell.label, 'pay', { reopen:true, input: danjiInputFor(p, cell), keepForm:true });
 }
 $('#topDanji').addEventListener('click', ()=> show('sDanji'));
 $('#djBack').addEventListener('click', ()=> show('s0'));
@@ -4274,25 +4341,37 @@ let flowEntry = 'pay';    /* pay: 결제하러 온 사람 / header: 재방문 �
 
 function flowBackLabel(){ return flowFrom === 's2' ? '메뉴' : flowFrom === 'sDanji' ? '소금단지' : '첫 화면'; }
 
-function openFlow(item, entry){
+function openFlow(item, entry, opts){
+  const o = opts || {};
   const cur = document.querySelector('.screen.is-active');
   if(cur && !cur.classList.contains('flow')) flowFrom = cur.id;
   flowEntry = entry || 'pay';
   flowViaLogin = false;
   state.item = item || null;
   state.itemCode = item ? (ITEM_CODE[item] || null) : 'base_2027';
+  XREOPEN = !!o.reopen;                 /* 이미 열어 둔 리포트 — 결제 없이 같은 화면에서 값만 다시 고른다 */
+  if(o.input && o.input.birth && !o.keepForm) syncFormToBirth(o.input.birth);
   applyExtraInputs(state.itemCode);
+  if(o.input) xPrefill(state.itemCode, o.input);
   $('#payItemName').textContent = item || '내 사주 · 2027 정미년 흐름';
   $('#loginSub').innerHTML = item
     ? '결제한 계정에 <b>남아요.</b> 같은 리포트를 다시 열어도 돈을 또 받지 않아요. 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.'
     : '리포트는 <b>결제한 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.';
-  $('#payItemPrice').innerHTML = '1,000<small>원</small>';
+  $('#payItemPrice').innerHTML = XREOPEN ? '열어 둠' : '1,000<small>원</small>';
+  const ssub = document.querySelector('#sPay .ssub');
+  if(ssub) ssub.textContent = XREOPEN
+    ? '열어 둔 리포트예요 · 보고 싶은 값만 다시 골라 주세요. 다른 날짜·연도는 따로 열려요.'
+    : '결제하면 리포트가 바로 열리고, 이 계정에 남아요.';
+  const mth = $('#methods'); if(mth) mth.style.display = XREOPEN ? 'none' : '';
+  const papp = document.querySelector('#sPay .payapp'); if(papp) papp.style.display = XREOPEN ? 'none' : '';
+  const bp = $('#btnPay span'); if(bp) bp.textContent = XREOPEN ? '이 설정으로 열기' : (payBypassOn() ? '무료 테스트로 열기' : '1,000원 결제하기');
   if(flowEntry === 'header'){ step('login'); return; }
   if(state.account) step('pay'); else step('login');
 }
 function step(name){
   if(name === 'login') $('#emailForm').classList.remove('on');
   $('#payBackLabel').textContent = flowViaLogin ? '로그인' : flowBackLabel();
+  if(name === 'pay') applyExtraInputs(state.itemCode);   /* 로그인 뒤에도 상품별 선택 칸이 보이게 */
   show(name === 'login' ? 'sLogin' : name === 'pay' ? 'sPay' : 'sDone');
 }
 
@@ -4391,11 +4470,35 @@ $$('.pm').forEach(b=>{
 $$('#xGender button').forEach(b=>{
   b.addEventListener('click', ()=>{
     $$('#xGender button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    if(state.itemCode === 'daewoon') xDaewoonSync();   /* 성별에 따라 대운 방향과 구간이 달라진다 */
   });
+});
+/* 상품별 선택 — 연도 · 대운 구간 · 카드 뽑기 */
+$('#extraInfo').addEventListener('click', function(e){
+  const t = e.target; if(!t || !t.closest) return;
+  const y = t.closest('[data-x-year]');
+  if(y){ XSEL.year = +y.getAttribute('data-x-year'); xYearSync(); return; }
+  const a = t.closest('[data-x-age]');
+  if(a){ XSEL.age = +a.getAttribute('data-x-age'); xDaewoonSync(); return; }
+  const d = t.closest('[data-x-draw]');
+  if(d){ xDrawTap(+d.getAttribute('data-x-draw'), d); return; }
 });
 $('#btnPay').addEventListener('click', async ()=>{
   const b = $('#btnPay');
   if(b.disabled) return;
+  const _code = currentProductCode();
+  /* 상품별 선택을 마쳐야 열린다 — 타로 10장은 열 장을 뽑고, 그날의 운세는 날짜를 고른다 */
+  if(_code === 'tarot10' && XSEL.drawn < X_DRAW_N){ toast('카드를 열 장 뽑아 주세요'); return; }
+  if(_code === 'date_reading' && !$('#inDate').value){ toast('볼 날짜를 먼저 골라 주세요'); return; }
+  if(XREOPEN && state.item){   /* 이미 열어 둔 리포트 — 고른 값 그대로 다시 연다 */
+    b.disabled = true;
+    try{ await SGD.saveProfile(); }catch(_e){}
+    b.disabled = false;
+    openItemReport(state.item, Object.assign(
+      { input: productInput(_code), onLocked: ()=> openFlow(state.item, 'pay', { input: productInput(_code) }) },
+      flowFrom === 'sDanji' ? { backTo:'sDanji' } : {}));
+    return;
+  }
   if(payBypassOn()){   /* 무료 테스트 — 페이앱을 부르지 않는다 */
     b.disabled = true;
     try{ await SGD.saveProfile(); }catch(_e){}
@@ -4497,7 +4600,10 @@ function finishPay(){
 }
 $('#btnOpenReport').addEventListener('click', ()=>{
   if(SGD.on){
-    if(state.item){ openItemReport(state.item, flowFrom === 'sDanji' ? { backTo:'sDanji' } : undefined); }
+    if(state.item){
+      const cc = currentProductCode();
+      openItemReport(state.item, Object.assign({ input: productInput(cc) }, flowFrom === 'sDanji' ? { backTo:'sDanji' } : {}));
+    }
     else { goReport(); toast(payBypassOn() ? '리포트를 열었어요' : '결제 완료 · 리포트를 열었어요'); }
     return;
   }
