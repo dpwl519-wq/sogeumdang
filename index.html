@@ -668,8 +668,10 @@
   .paysum{margin-top:10px;padding:9px 12px;border-radius:11px;background:var(--paper);border:1px solid var(--line2);font-size:13px;line-height:1.45;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .paysum[hidden]{display:none}
   .paysum b{color:var(--taupe-d);font-weight:700;margin-right:5px}
-  .xinput{width:100%;max-width:100%;min-width:0;box-sizing:border-box;height:44px;padding:0 10px;border:1.2px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:16px;color:var(--ink)}
-  input[type="date"].xinput{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:left}
+  .xinput{width:100%;max-width:100%;min-width:0;box-sizing:border-box;height:46px;padding:0 13px;border:1.2px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:16px;line-height:normal;color:var(--ink);text-align:left}
+  input[type="date"].xinput{display:flex;align-items:center;justify-content:flex-start;width:100%;max-width:100%;min-width:0;height:46px;padding:0 13px;-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
+  input[type="date"].xinput::-webkit-date-and-time-value{text-align:left;margin:0}
+  input[type="date"].xinput::-webkit-datetime-edit{padding:0;text-align:left}
   .xinput + .xinput{margin-top:6px}
   .xinput:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
   .xchips{display:flex;flex-wrap:wrap;gap:6px}
@@ -679,12 +681,16 @@
   .xdraw{margin-top:8px}
   .xslots{display:flex;flex-wrap:wrap;gap:4px}
   .xslot{width:26px;height:34px;border:1.2px dashed #DCD3C7;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#B7ABA0}
-  .xslot.on{border-style:solid;border-color:#B39B86;background:#F6EFE6;color:var(--taupe-d);font-weight:700}
-  .xfan{margin-top:9px;display:flex;gap:4px;overflow-x:auto;padding:2px 0 4px}
-  .xcard{flex:0 0 auto;width:34px;height:48px;border:1.2px solid #D9CFC2;border-radius:6px;background:#fff;position:relative;box-shadow:0 2px 0 rgba(43,35,28,.06)}
-  .xcard::after{content:"";position:absolute;inset:3px;border:1px dashed #D9CFC2;border-radius:4px}
+  .xslot.on{border-style:solid;border-color:#6B3F5E;background:#EAD7E4;color:#6B3F5E;font-weight:700}
+  /* 타로 10장 뽑기 — 22장 6열 그리드(잘림·가로 스크롤 없음) · 단색 파스텔 + 순서 배지 */
+  .xfan{margin-top:9px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;overflow:visible;padding:2px 0 4px}
+  .xcard{width:100%;min-width:0;height:54px;padding:0;border:1.4px solid #D8C3D1;border-radius:8px;background:#F6EEF3;position:relative;display:flex;align-items:center;justify-content:center;font-family:inherit;color:#9A748E;box-shadow:none;-webkit-tap-highlight-color:transparent}
+  .xcard .xstar{font-size:13px;line-height:1;color:#9A748E}
+  .xcard .xnum{font-size:16px;line-height:1;font-weight:800;color:#5B3250;letter-spacing:-.02em}
+  .xcard.on{border:2px solid #6B3F5E;background:#EAD7E4;box-shadow:2px 2px 0 rgba(107,63,94,.16)}
   .xcard:active{transform:translateY(1px)}
-  .xcard.dim{opacity:.3;pointer-events:none}
+  .xcard:not(.on):disabled{opacity:.45}
+  .xcard:focus-visible{outline:2px solid rgba(107,63,94,.5);outline-offset:1px}
 
   /* ---------- AI 풀이가 붙는 자리 ---------- */
   .ai-note{margin-top:11px;padding-top:10px;border-top:1px dotted #E3DCD2;font-size:14.5px;line-height:1.5;color:var(--ink2)}
@@ -962,6 +968,22 @@
   #sItem.daily .dtarot-art{flex:none}
   #sItem.daily .daily-foot{margin-top:14px;text-align:center;font-size:12px;line-height:1.5;color:#7A6A5C}
   #sItem.daily.daily-tarot .daily-foot{color:#7C6A7A}
+  /* 오늘의 사주 — 3박스 단색 파스텔(앰버 · 세이지 · 피치) + 라벨 알약 (그라데이션·형광펜 없음) */
+  #sItem.daily.daily-saju #dTimeBox{background:#FFF8EE;border-color:#EFE0C9}
+  #sItem.daily.daily-saju #dAreaBox{background:#F3F8F5;border-color:#D6E7DD}
+  #sItem.daily.daily-saju #dPointBox{background:#FDF3F1;border-color:#F1D8D2}
+  #sItem.daily.daily-saju #dTimeBox .dbh{color:#9B6A2F}
+  #sItem.daily.daily-saju #dAreaBox .dbh{color:#3E7054}
+  #sItem.daily.daily-saju #dPointBox .dbh{color:#A35043}
+  #sItem.daily.daily-saju .tp, #sItem.daily.daily-saju .tp2{align-items:center}
+  #sItem.daily.daily-saju .tp span, #sItem.daily.daily-saju .tp2 span{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;height:22px;padding:0 8px;border-radius:99px;border:1px solid transparent;font-size:12px;line-height:1;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+  #sItem.daily.daily-saju #dTimeBox .tp2 span{width:40px;padding:0 4px;background:#FBEFD9;border-color:#EFE0C9;color:#9B6A2F}
+  #sItem.daily.daily-saju #dAreaBox .tp2 span{width:44px;padding:0 4px}
+  #sItem.daily.daily-saju #dAreaBox .tp2.s0 span{background:#FBEDEF;border-color:#F0D5DA;color:#9C5361}
+  #sItem.daily.daily-saju #dAreaBox .tp2.s1 span{background:#EEF4F9;border-color:#D6E4EE;color:#4C7089}
+  #sItem.daily.daily-saju #dAreaBox .tp2.s2 span{background:#FBEFD9;border-color:#EFE0C9;color:#9B6A2F}
+  #sItem.daily.daily-saju #dAreaBox .tp2.s3 span{background:#E9F3EE;border-color:#CFE4D8;color:#37664F}
+  #sItem.daily.daily-saju #dPointBox .tp span{width:82px;padding:0 6px;background:#FBE9E5;border-color:#F1D8D2;color:#A35043}
   /* 오늘의 타로 — 카드 한 장 뽑기 */
   .daily-tarot-pick{display:flex;flex-direction:column;align-items:center;text-align:center}
   .dtarot-lead{margin-top:4px;font-size:15px;line-height:1.5;color:var(--ink2)}
@@ -1559,7 +1581,7 @@
           <div class="xchips" id="xDaewoonChips"></div>
         </div>
         <div class="xrow" id="xDrawRow" hidden>
-          <span class="flabel">카드 10장 뽑기 <em style="font-style:normal;color:#7A726B">· 마음이 가는 카드를 열 장 눌러 주세요</em></span>
+          <span class="flabel">카드 10장 뽑기 <em style="font-style:normal;color:#7A726B">· 스물두 장 중 마음이 가는 열 장을 눌러 주세요</em></span>
           <div class="xdraw">
             <div class="xslots" id="xSlots"></div>
             <div class="xfan" id="xFan"></div>
@@ -2230,7 +2252,7 @@ function currentProductCode(){ return state.item ? (ITEM_CODE[state.item] || 'ba
 const XSEL = { year:2027, age:null, drawn:0, picks:[], purpose:'' };
 const X_YEARS = ['2026','2027','2028','2029'];
 const X_PURPOSES = ['승진','취업','소개팅','계약','여행','시험'];
-const X_DRAW_N = 10, X_DRAW_CARDS = 12;
+const X_DRAW_N = 10, X_DRAW_CARDS = 22;
 let XREOPEN = false;      /* 이미 열어 둔 리포트를 다시 여는지 */
 
 function xPurposeSync(){
@@ -2267,21 +2289,20 @@ function xDrawSync(){
   const slots = $('#xSlots'), fan = $('#xFan');
   if(slots) slots.innerHTML = Array.from({length:X_DRAW_N}, (_, i) => '<span class="xslot'+(i < XSEL.drawn ? ' on' : '')+'">'+(i+1)+'</span>').join('');
   if(fan) fan.innerHTML = Array.from({length:X_DRAW_CARDS}, (_, i) => {
-    const on = XSEL.picks.indexOf(i) >= 0;
-    return '<button type="button" class="xcard'+(on ? ' dim' : '')+'" data-x-draw="'+i+'" aria-label="'+(i+1)+'번째 카드 뽑기"'+(on || XSEL.drawn >= X_DRAW_N ? ' disabled' : '')+'></button>';
+    const pos = XSEL.picks.indexOf(i);
+    const on = pos >= 0;
+    const full = XSEL.drawn >= X_DRAW_N;
+    return '<button type="button" class="xcard'+(on ? ' on' : '')+'" data-x-draw="'+i+'" aria-pressed="'+String(on)+'" aria-label="'+(on ? (pos+1)+'번째로 뽑은 카드 · 다시 누르면 선택 해제' : (i+1)+'번째 카드 뽑기')+'"'+((!on && full) ? ' disabled' : '')+'>'+(on ? '<span class="xnum">'+(pos+1)+'</span>' : '<span class="xstar" aria-hidden="true">✦</span>')+'</button>';
   }).join('');
   xDrawNoteSync();
 }
-/* 한 장 뽑기 — 누른 카드만 흐리게 하고 나머지는 다시 그리지 않는다 */
-function xDrawTap(i, el){
-  if(XSEL.picks.indexOf(i) >= 0 || XSEL.picks.length >= X_DRAW_N) return;
-  XSEL.picks.push(i);
-  XSEL.drawn = XSEL.picks.length;
-  if(el){ el.classList.add('dim'); el.disabled = true; }
-  if(XSEL.drawn >= X_DRAW_N){
-    $$('#xFan .xcard').forEach(c => { c.disabled = true; });
-  }
-  xDrawNoteSync();
+/* 카드 한 장 뽑기 / 다시 누르면 선택 해제 — 순서 번호는 뽑은 순서대로 1~10 */
+function xDrawTap(i){
+  const at = XSEL.picks.indexOf(i);
+  if(at >= 0){ XSEL.picks.splice(at, 1); XSEL.drawn = XSEL.picks.length; }
+  else if(XSEL.picks.length < X_DRAW_N){ XSEL.picks.push(i); XSEL.drawn = XSEL.picks.length; }
+  else return;
+  xDrawSync();
 }
 /* 이전에 본 값(저장된 주문·리포트)을 그대로 채워 둔다 */
 function xPrefill(code, input){
@@ -2484,10 +2505,13 @@ const SGD = {
   async reading(productCode, input){
     const token = await this.token();
     if(!token) throw new Error('로그인이 필요해요.');
+    /* 첫 화면 입력 이름을 input.name 으로 함께 보낸다 — 풀이 호칭({이름}님) 전용이고 해시(sgdCanonical)에는 넣지 않는다 */
+    const nm = String((input && input.name) || '').trim() || (($('#userName') && $('#userName').value) || '').trim();
+    const sendInput = Object.assign({}, input || {}, { name: nm });
     const r = await fetch(CFG.FUNCTIONS_URL + '/' + CFG.READING, {
       method:'POST',
       headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + token },
-      body: JSON.stringify({ product_code:productCode, input:input })
+      body: JSON.stringify({ product_code:productCode, input:sendInput })
     });
     let j = {};
     try{ j = await r.json(); }catch(_e){}
@@ -2626,7 +2650,10 @@ function fillDailyBoxes(s){
     const box = document.getElementById(boxId), rows = document.getElementById(rowsId);
     if(!box || !rows) return;
     const pairs = keys.filter(([k]) => s[k] && String(s[k]).trim());
-    rows.innerHTML = pairs.map(([k, label]) => '<div class="tp2"><span>' + label + '</span><em>' + esc(s[k]) + '</em></div>').join('');
+    rows.innerHTML = pairs.map(([k, label]) => {
+      const ci = keys.findIndex(([kk]) => kk === k);
+      return '<div class="tp2' + (rowsId === 'dAreaRows' ? ' s' + ci : '') + '"><span>' + label + '</span><em>' + esc(s[k]) + '</em></div>';
+    }).join('');
     box.hidden = !pairs.length;
   });
 }
@@ -2727,19 +2754,41 @@ function renderItemReport(code, data){
     sec('지금 연락해도 될까', rep.contact);
     (rep.slots || []).forEach(s => sec(SPREAD.mind10[s.slot-1] || (s.slot + '번 자리'), s.text));
   }else if(code === 'daewoon'){
-    const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || 0;
-    sec(dpick ? '고른 10년' : '지금의 10년', rep.now);
-    sec('앞으로의 10년', rep.next);
-    if(saju.daewoon && saju.daewoon.list && saju.daewoon.list.length){
-      parts.push('<div class="irep"><h4>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
+    const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || +saju.daewoon_age || 0;
+    const dwList = (saju.daewoon && saju.daewoon.list) || [];
+    if(dpick){
+      /* 고른 10년 구간 하나만 — 전체 8구간 표와 다른 나이대는 그리지 않는다 */
+      const p = dwList.find(x => +x.from === dpick) || { from:dpick, to:dpick + 9, ganzi:'', kr:'' };
+      const g = String(p.ganzi || '');
+      const gi = GAN.indexOf(g[0]), bi = ZHI.indexOf(g[1]);
+      const el = [gi >= 0 ? EL_KR[GAN_EL[gi]] : '', bi >= 0 ? EL_KR[ZHI_EL[bi]] : ''].filter(Boolean).join(' · ');
+      const badge = '<div class="irep"><h4>고른 10년</h4><div class="dw"><div class="dr now">'
+        + '<span class="ag">' + esc(p.from + '~' + p.to + '세') + '</span>'
+        + '<span class="gz">' + esc(g || '10년 구간') + '</span>'
+        + '<span class="el">' + esc(el || (p.kr || '')) + '</span>'
+        + '<span class="mk">고른 구간</span></div></div></div>';
+      parts.push(badge);
+      sec('이 10년의 흐름', rep.now);
+      sec('이 10년의 전환점', rep.change);
+      sec('다음 흐름으로 넘어가는 포인트', rep.next);
+      sec('한마디', rep.advice);
+      (rep.periods || []).forEach(p2 => {
+        if(p2 && String(p2.label || '').includes(p.from + '~' + p.to)) sec('이 10년 요약', p2.text);
+      });
+    }else{
+      sec('지금의 10년', rep.now);
+      sec('앞으로의 10년', rep.next);
+      if(dwList.length){
+        parts.push('<div class="irep"><h4>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
+      }
+      if(rep.periods && rep.periods.length){
+        rep.periods.forEach(p => sec(p.label || '구간', p.text));
+      }else if(!dwList.length){
+        parts.push('<div class="irep"><p class="note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
+      }
+      sec('대운이 바뀌는 때', rep.change);
+      sec('한마디', rep.advice);
     }
-    if(rep.periods && rep.periods.length){
-      rep.periods.forEach(p => sec(p.label || '구간', p.text));
-    }else if(!(saju.daewoon && saju.daewoon.list)){
-      parts.push('<div class="irep"><p class="note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
-    }
-    sec('대운이 바뀌는 때', rep.change);
-    sec('한마디', rep.advice);
   }else if(code === 'sewoon_month'){
     const yy = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.target_year) || 2027;
     sec(yy + '년 총평', rep.year);
@@ -3232,7 +3281,7 @@ function sgdPicks(raw){
   const out = [], seen = {};
   for(const v of raw){
     const n = Number(v);
-    if(!Number.isInteger(n) || n < 0 || n >= 12 || seen[n]) return null;
+    if(!Number.isInteger(n) || n < 0 || n >= 22 || seen[n]) return null;
     seen[n] = 1; out.push(n);
   }
   return out.length === 10 ? out : null;
@@ -4661,7 +4710,10 @@ function danjiInputFor(p, cell){
     if(sd.note) input.note = sd.note;
   }
   if(code === 'tarot10' || code === 'mind10'){ input.category = sd.category || ''; input.question = sd.question || ''; }
-  if(code === 'daewoon') input.gender = sd.gender || p.gender || null;
+  if(code === 'daewoon'){
+    input.gender = sd.gender || p.gender || null;
+    if(sd.daewoon_age) input.daewoon_age = sd.daewoon_age;
+  }
   if(code === 'compat') input.partner = (sd.partner && sd.partner.birth) ? sd.partner.birth : null;
   if(code === 'base_2027') input.gender = p.gender || null;
   return input;
@@ -4733,7 +4785,9 @@ function dailyRecPut(p, patch){
 }
 function dailyBirthInput(p){
   const b = p.birth;
-  return { birth:{ year:b.y, month:b.m, day:b.d, hour:(b.h === undefined ? null : b.h), calendar:b.cal || 'solar' } };
+  /* 그 사람의 이름 — 내 칸이면 첫 화면 입력 이름, 다른 사람이면 저장된 이름(없으면 비움) */
+  const nm = (p && !p.self) ? ((p.hasName && p.name) ? String(p.name).trim() : '') : (($('#userName') && $('#userName').value) || '').trim();
+  return { birth:{ year:b.y, month:b.m, day:b.d, hour:(b.h === undefined ? null : b.h), calendar:b.cal || 'solar' }, name:nm };
 }
 /* 서버가 없거나 시안(DEMO)일 때 — 화면 안의 규칙 기반 문장으로 오늘의 사주·타로를 만든다 */
 function dailyDemoData(p){
