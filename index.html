@@ -68,6 +68,16 @@
     background:var(--white);font-size:12.5px;letter-spacing:.02em;color:var(--ink2);
   }
   .toplogin:active{background:var(--paper)}
+  /* 내 소금 잔액 · 충전 입구 — 단색 파스텔(금) 알약 */
+  .topsalt{
+    flex:none;display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 8px;
+    border:1px solid #EBD9B0;border-radius:99px;background:#FFF6DC;color:#7A5410;
+    font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  }
+  .topsalt .emo{font-size:11px;line-height:1}
+  .topsalt b{font-family:var(--hand);font-weight:700;font-size:12.5px}
+  .topsalt i{font-style:normal;font-weight:400;font-size:10px;color:#A07C30;margin-left:2px}
+  .topsalt:active{background:#FBEBC3}
   /* 소금단지 입구 — 단색 파스텔(금) 알약 */
   .topdanji{
     flex:none;display:inline-flex;align-items:center;height:28px;padding:0 8px;
@@ -85,6 +95,9 @@
     .brand .bs{font-size:8px;letter-spacing:.1em;margin-top:3px}
     .topdanji{padding:0 7px;font-size:10.5px}
     .toplogin{padding:0 7px;font-size:11px}
+    .topsalt{padding:0 6px;font-size:10.5px}
+    .topsalt b{font-size:11.5px}
+    .topsalt i{font-size:9px;margin-left:1px}
   }
 
   /* ---------- screens ---------- */
@@ -511,6 +524,37 @@
   .pm[aria-pressed="true"] .rd{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
   .payapp{display:flex;align-items:center;gap:5px;margin-top:11px;font-size:12px;line-height:1.7;color:#6E6760}
   .payapp svg{width:11px;height:11px;flex:none;color:var(--taupe)}
+  .payapp[hidden]{display:none}
+  /* ---------- 소금 지갑 (#sPay) ---------- */
+  .walletbox{margin-top:10px;padding:9px 12px;border-radius:14px;border:1.3px solid #EBD9B0;background:#FBF2DD}
+  .wb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .wb-lab{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#8A6214}
+  .wb-bal{font-family:var(--hand);font-size:19px;font-weight:700;line-height:1;color:#5F4308;white-space:nowrap}
+  .wb-bal b{font-family:var(--hand);font-weight:700}
+  .wb-after{margin-top:4px;font-size:12.5px;line-height:1.5;color:#7A5410}
+  .wb-after b{color:#1C1C1C;font-weight:700}
+  .wb-short{margin-top:4px;font-size:12.5px;line-height:1.5;color:#A44E3B;font-weight:700}
+  .wb-after[hidden],.wb-short[hidden]{display:none}
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+  .packs[hidden]{display:none}
+  .pack{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:72px;padding:7px 4px;border-radius:14px;border:1.3px solid var(--line);
+    background:var(--white);text-align:center;line-height:1.25;
+  }
+  .pack b{font-family:var(--hand);font-size:17px;font-weight:700;color:var(--ink)}
+  .pack span{font-size:12.5px;color:var(--ink2)}
+  .pack i{font-style:normal;font-size:10.5px;color:#8A837B;letter-spacing:-.01em}
+  .pack[aria-pressed="true"]{border-color:var(--ink);background:#FFFCF9;box-shadow:2px 2px 0 rgba(28,28,28,.06)}
+  .pack[aria-pressed="true"] b{color:#8A6214}
+  .pack:active{transform:translateY(1px)}
+  @media (max-width:359px){
+    .packs{gap:5px}
+    .pack{padding:7px 2px;min-height:74px}
+    .pack b{font-size:15.5px}
+    .pack span{font-size:11.5px}
+    .pack i{font-size:9.5px}
+  }
   .flow .btn.pay{height:52px;margin-top:16px}
   .flow .btn.pay .bp{background:rgba(255,255,255,.14)}
   .qanote{display:flex;justify-content:center;margin-top:10px}
@@ -1003,6 +1047,21 @@
   #sDanji .djcnt b{font-family:var(--hand);font-size:14px;font-weight:700;color:var(--ink);line-height:1}
   #sDanji .djlead{margin:9px 18px 0;font-size:12.5px;line-height:1.5;color:var(--muted);letter-spacing:.005em}
   #sDanji .djlead b{color:var(--ink2);font-weight:700}
+  /* 소금단지 상단 — 보유 소금 잔액 · 충전하기 */
+  #sDanji .djwallet{
+    display:flex;align-items:center;gap:9px;margin:9px 16px 0;padding:9px 11px;
+    border-radius:14px;border:1px solid #EBD9B0;background:#FBF2DD;
+  }
+  #sDanji .djw-ico{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #EBD9B0;
+    display:grid;place-items:center;font-size:15px}
+  #sDanji .djw-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+  #sDanji .djw-tx i{font-style:normal;font-size:10.5px;color:#9A7A35;letter-spacing:.02em}
+  #sDanji .djw-tx b{font-family:var(--hand);font-size:17px;font-weight:700;color:#5F4308}
+  #sDanji .djw-btn{
+    flex:none;height:34px;padding:0 14px;border-radius:11px;background:#8A6214;color:#fff;
+    font-family:var(--hand);font-size:13px;font-weight:700;letter-spacing:.01em;
+  }
+  #sDanji .djw-btn:active{transform:translateY(1px)}
   #sDanji .djpeople{
     display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
     scrollbar-width:none;padding:10px 16px 2px;margin:0;
@@ -1167,7 +1226,7 @@
     #sDanji .djboard{gap:6px;margin-left:12px;margin-right:12px}
     #sDanji .djcell{padding:8px 8px;min-height:104px}
     #sDanji .djcell.done .djttl{font-size:13px}
-    #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty{margin-left:12px;margin-right:12px}
+    #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet{margin-left:12px;margin-right:12px}
     #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
     #sDanji .djilju{margin-left:12px;margin-right:12px;padding:11px 10px}
     #sDanji .djilju-main{gap:10px}
@@ -1207,6 +1266,7 @@
       </span>
     </button>
     <span class="topright">
+      <button type="button" class="topsalt" id="topSalt" hidden aria-label="보유 소금을 충전하려면 누르세요"><span class="emo" aria-hidden="true">🧂</span><b id="topSaltNum">0</b>알<i>충전</i></button>
       <button type="button" class="topdanji" id="topDanji" aria-label="내 소금단지 보관함 열기">내 소금단지</button>
       <button type="button" class="toplogin" id="topLogin">로그인</button>
     </span>
@@ -1224,7 +1284,7 @@
       </figure>
 
       <h1>내 사주로, 2027년까지.</h1>
-      <p class="sub">만세력 팔자와 내년 큰 흐름을 <b>소금 1알</b>로 한 번에 봐요.</p>
+      <p class="sub">만세력 팔자와 내년 큰 흐름을 <b>소금 10알</b>로 한 번에 봐요.</p>
 
       <button type="button" class="waitbar" id="waitBar" hidden>
         <span class="wb-dot" aria-hidden="true"></span>
@@ -1261,7 +1321,7 @@
 
       <div class="cta">
         <button class="btn" id="goPay"><span>메뉴 보러 가기</span></button>
-        <div class="note">첫 결제면 <b>오늘의 사주·타로</b>가 매일 0원</div>
+        <div class="note">기본 사주를 열면 <b>오늘의 사주·타로</b>가 매일 0원</div>
       </div>
 
       <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
@@ -1275,7 +1335,7 @@
       </div>
       <h2 class="report-h"><b id="rName">소금이</b>님의 2027, 만세력부터 볼게요.</h2>
       <div class="report-meta">
-        <p class="report-sub">기본 리포트 · 1,000원 결제 완료</p>
+        <p class="report-sub">기본 리포트 · 소금 10알로 열림</p>
         <button type="button" class="reset-pill" id="resetReport" hidden
                 aria-label="테스트용 · 기록 지우고 새로 받기">🗑 새로 받기</button>
       </div>
@@ -1286,7 +1346,7 @@
     <section class="screen" id="s2">
       <div class="subhead">
         <button class="back" id="backReport"><svg><use href="#i-back"/></svg><span id="backReportLabel">내 사주</span></button>
-        <span class="who">각 소금 1알</span>
+        <span class="who">그날 5알 · 기본·심화 10알</span>
       </div>
       <h2 class="menu-h">필요할 때만,<br>한 번씩 열어요.</h2>
       <p class="sub">기본 사주부터 타로·궁합까지, 필요한 것만 골라 열어요.</p>
@@ -1298,7 +1358,7 @@
             <span class="t1"><span class="nn">01</span>기본 사주 · 2027 총운</span>
             <span class="t2">만세력·오행·겉모습 vs 속마음·2027 대운</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="그날, 나한테 무슨 일이?">
@@ -1307,7 +1367,7 @@
             <span class="t1"><span class="nn">02</span>그날, 나한테 무슨 일이?</span>
             <span class="t2">소개팅·면접·이사·계약·시험<br>이직 제안·중요한 약속까지</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 5알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="지금 내 고민, 10장으로 끝장내기">
@@ -1316,7 +1376,7 @@
             <span class="t1"><span class="nn">03</span>지금 내 고민, 10장으로 끝장내기</span>
             <span class="t2">78장 중 열 장, 한 편의 이야기</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="그 사람, 나한테 진심일까?">
@@ -1325,7 +1385,7 @@
             <span class="t1"><span class="nn">04</span>그 사람, 나한테 진심일까?</span>
             <span class="t2">그 사람이 나를 보는 마음</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="내 인생 황금기는 언제 올까?">
@@ -1334,7 +1394,7 @@
             <span class="t1"><span class="nn">05</span>내 인생 황금기는 언제 올까?</span>
             <span class="t2">10년 단위로, 언제가 내 때인지</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="2027 돈·연애 터지는 달은?">
@@ -1343,7 +1403,7 @@
             <span class="t1"><span class="nn">06</span>2027 돈·연애 터지는 달은?</span>
             <span class="t2">1월부터 12월, 가장 좋은 달</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="우리 둘, 계속 만나도 될까?">
@@ -1352,13 +1412,13 @@
             <span class="t1"><span class="nn">07</span>우리 둘, 계속 만나도 될까?</span>
             <span class="t2">썸·연애·친구·동료, 우리 사이</span>
           </span>
-          <span class="pr"><b>소금 1알</b><i>1회</i></span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
       </div>
 
       <div class="menu-note">
-        <p>결제한 계정에 <b>계속 남아요.</b> 같은 리포트를 다시 열어도 돈을 또 받지 않아요.<br>기본 사주(소금 1알)를 결제했다면, 첫 결제 혜택으로 <b>오늘의 사주·타로</b>가 매일 0원이에요.</p>
+        <p>충전한 <b>소금은 계정에 남아요.</b> 리포트를 열 때만 소금이 빠지고, 같은 리포트를 다시 열 때는 0알이에요.<br>기본 사주(소금 10알)를 열었다면, 첫 결제 혜택으로 <b>오늘의 사주·타로</b>가 매일 0원이에요.</p>
       </div>
 
       <div class="foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</div>
@@ -1372,6 +1432,11 @@
         <span class="djcnt" id="djCnt" aria-label="9칸 중 0칸 채움"><i>채운 칸</i><b id="djCntNum">0</b><span>/ 9칸</span></span>
       </div>
       <p class="djlead">열어 본 리포트가 <b>소금알</b>이 되어 차곡차곡 쌓여요.</p>
+      <section class="djwallet" id="djWallet" aria-label="내 소금 지갑">
+        <span class="djw-ico" aria-hidden="true">🧂</span>
+        <span class="djw-tx"><i>보유 소금</i><b><span id="djSaltNum">0</span>알</b></span>
+        <button type="button" class="djw-btn" id="djChargeBtn">충전하기</button>
+      </section>
       <div class="djpeople" id="djPeople" role="tablist" aria-label="사람별 보관함"></div>
       <section class="djilju" id="djIlju" aria-label="일주 캐릭터 카드" hidden></section>
       <p class="djempty" id="djEmptyNote" hidden>아직 이 사람으로 열어 본 리포트가 없어요. <b>기본 사주</b>부터 열면 소금알이 하나씩 쌓여요.</p>
@@ -1382,7 +1447,7 @@
       <div class="djboard" id="djBoard" role="group" aria-label="3×3 소금 빙고"></div>
       <div class="djreward">
         <span class="djgift" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
-        <p>1줄 빙고를 완성하면 <b>소금 1알 보너스!</b></p>
+        <p>1줄 빙고를 완성하면 <b>소금 5알 보너스!</b></p>
         <span class="djsoon">곧 적용</span>
       </div>
       <section class="djmine" aria-label="내가 열어 둔 리포트">
@@ -1423,7 +1488,7 @@
           <button class="btn" id="btnEmailGo"><span>이메일로 계속</span><svg class="arw" style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
-      <p class="legal">처음이면 자동으로 가입돼요 · 광고 메일은 보내지 않아요<br><b>결제하지 않으면 아무것도 저장되지 않아요</b><span id="guestNote" hidden><br>로그인 없이 보면 리포트가 <b>이 브라우저에만</b> 남아요</span></p>
+      <p class="legal">처음이면 자동으로 가입돼요 · 광고 메일은 보내지 않아요<br><b>소금으로 리포트를 열지 않으면 아무것도 저장되지 않아요</b><span id="guestNote" hidden><br>로그인 없이 보면 리포트가 <b>이 브라우저에만</b> 남아요</span></p>
     </div>
   </section>
 
@@ -1493,24 +1558,48 @@
     </div>
   </section>
 
-  <!-- ============ 결제 (풀페이지) ============ -->
+  <!-- ============ 소금 지갑 · 결제 (풀페이지) ============ -->
   <section class="screen flow" id="sPay">
     <div class="subhead">
       <button class="back" id="payBack"><svg><use href="#i-back"/></svg><span id="payBackLabel">로그인</span></button>
-      <span class="who">결제</span>
+      <span class="who" id="payWho">소금 지갑</span>
     </div>
     <div class="pane">
-      <h3 id="payTitle">소금 1알 · 1,000원 결제</h3>
-      <p class="ssub">결제하면 리포트가 바로 열리고, 이 계정에 남아요.</p>
+      <h3 id="payTitle">소금 10알으로 열까요?</h3>
+      <p class="ssub" id="paySub">가진 소금으로 바로 열려요.</p>
       <span class="whochip" id="whoChip"><svg><use href="#i-kakao"/></svg>카카오 계정 · 소금이님</span>
-      <div class="item">
+      <div class="item" id="payItemBox">
         <span class="it">
           <span class="n" id="payItemName">내 사주 · 2027 정미년 흐름</span>
-          <span class="s">결제 후 바로 열림 · 다시 볼 때 무료</span>
+          <span class="s" id="payItemSub">여는 데 소금 10알 · 다시 볼 때 0알</span>
         </span>
-        <span class="ip" id="payItemPrice">1,000<small>원</small></span>
+        <span class="ip" id="payItemPrice">소금 10알</span>
       </div>
       <p class="paysum" id="paySummary" hidden></p>
+
+      <!-- 내 소금 지갑 잔액 -->
+      <div class="walletbox" id="walletBox">
+        <div class="wb-top">
+          <span class="wb-lab"><span aria-hidden="true">🧂</span> 내 소금</span>
+          <span class="wb-bal"><b id="walletBal">0</b>알</span>
+        </div>
+        <p class="wb-after" id="walletAfter" hidden></p>
+        <p class="wb-short" id="walletShort" hidden></p>
+      </div>
+
+      <!-- 충전 팩 3종 — 잔액이 부족하거나 충전만 할 때 -->
+      <div class="packs" id="chargePacks" role="group" aria-label="소금 충전 팩" hidden>
+        <button type="button" class="pack" data-pack="salt_10" aria-pressed="true">
+          <b>10알</b><span>1,000원</span><i>가볍게 한 번</i>
+        </button>
+        <button type="button" class="pack" data-pack="salt_30" aria-pressed="false">
+          <b>30알</b><span>3,000원</span><i>세 번 볼 때</i>
+        </button>
+        <button type="button" class="pack" data-pack="salt_50" aria-pressed="false">
+          <b>50알</b><span>5,000원</span><i>두고두고</i>
+        </button>
+      </div>
+
       <div class="methods" id="methods">
         <button class="pm" data-pm="kakao" aria-pressed="true">
           <span class="mk k">K</span>
@@ -1528,21 +1617,21 @@
           <span class="rd"></span>
         </button>
       </div>
-      <p class="payapp"><svg><use href="#i-lock"/></svg>페이앱(PayApp) 결제창에서 안전하게 결제돼요 · 소금 1알 = 1,000원</p>
-      <button class="btn pay" id="btnPay"><span>1,000원 결제하기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
+      <p class="payapp" id="payNote"><svg><use href="#i-lock"/></svg><span id="payNoteTx">페이앱(PayApp) 결제창에서 안전하게 결제돼요 · 소금 10알 = 1,000원</span></p>
+      <button class="btn pay" id="btnPay"><span>소금 10알으로 바로 열기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
       <div class="qanote"><button class="qabtn" id="qaDone">시안 · 결제 완료로 보기</button></div>
     </div>
   </section>
 
-  <!-- ============ 결제 완료 (풀페이지) ============ -->
+  <!-- ============ 열림 완료 (풀페이지) ============ -->
   <section class="screen flow" id="sDone">
     <div class="subhead">
-      <span class="who" id="doneWho">결제 완료 · 1,000원</span>
+      <span class="who" id="doneWho">소금으로 열림</span>
     </div>
     <div class="pane center">
       <div class="done">
         <span class="ck"><svg><use href="#i-check"/></svg></span>
-        <h3>결제가 끝났어요.</h3>
+        <h3 id="doneTitle">열었어요.</h3>
         <p><b id="doneName">소금이</b>님의 사주 리포트를 열었어요.<br>매일 <b>오늘의 사주·타로</b>는 홈에서 0원으로 열려요.</p>
         <button class="btn" id="btnOpenReport"><span>내 사주 보기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
         <div class="qanote"><span class="qabtn">시안이라 실제 결제는 되지 않았어요</span></div>
@@ -2022,6 +2111,49 @@ const ITEM_CODE = {
   '2027 돈·연애 터지는 달은?':'sewoon_month',
   '우리 둘, 계속 만나도 될까?':'compat'
 };
+/* =========================================================
+   소금 지갑 — 10알 = 1,000원 · 충전 팩 3종(10·30·50알)
+   · 그날의 운세(date_reading) 5알 · 기본 사주·심화 5종 10알
+   · PAY_BYPASS(무료 테스트)에서는 이 기기의 테스트 지갑(localStorage)으로 충전·차감을 그대로 해 본다
+   ========================================================= */
+const SALT_COST = { base_2027:10, date_reading:5, tarot10:10, mind10:10, daewoon:10, sewoon_month:10, compat:10 };
+const CHARGE_PACKS = [
+  { code:'salt_10', salt:10, won:1000 },
+  { code:'salt_30', salt:30, won:3000 },
+  { code:'salt_50', salt:50, won:5000 }
+];
+const TEST_WALLET_KEY = 'sgd_test_wallet_v1';
+const WALLET = { balance:0, loaded:false, pack:'salt_10', mode:'server' };
+let payMode = 'product';   /* product: 상품을 소금으로 열기 · charge: 소금 충전만 */
+let chargeBackTo = 's0';
+let LAST_PAY_INFO = null;  /* 마지막 차감 결과 { salt, balance } — 완료 화면 문구에 쓴다 */
+function saltCostOf(code){ return SALT_COST[code] || 10; }
+function chargePack(code){ return CHARGE_PACKS.find(p => p.code === code) || CHARGE_PACKS[0]; }
+function localWalletGet(){ try{ return Math.max(0, parseInt(localStorage.getItem(TEST_WALLET_KEY) || '0', 10) || 0); }catch(_e){ return 0; } }
+function localWalletSet(n){ const v = Math.max(0, n|0); try{ localStorage.setItem(TEST_WALLET_KEY, String(v)); }catch(_e){} WALLET.balance = v; WALLET.loaded = true; syncWalletUI(); }
+async function loadWallet(force){
+  if(payBypassOn() || CFG.DEMO_MODE){ WALLET.mode = 'local'; WALLET.balance = localWalletGet(); WALLET.loaded = true; syncWalletUI(); return WALLET.balance; }
+  WALLET.mode = 'server';
+  if(force || !WALLET.loaded){
+    if(SGD.on && SGD.user && SGD.sb){
+      try{
+        const { data, error } = await SGD.sb.from('sgd_wallets').select('balance').eq('user_id', SGD.user.id).maybeSingle();
+        WALLET.balance = (!error && data && Number.isFinite(+data.balance)) ? +data.balance : 0;
+      }catch(_e){ WALLET.balance = 0; }
+    } else WALLET.balance = 0;
+    WALLET.loaded = true;
+  }
+  syncWalletUI(); return WALLET.balance;
+}
+function syncWalletUI(){
+  const bal = WALLET.balance || 0;
+  const ts = $('#topSaltNum'); if(ts) ts.textContent = String(bal);
+  const ds = $('#djSaltNum'); if(ds) ds.textContent = String(bal);
+  const cur = (document.querySelector('.screen.is-active') || {}).id;
+  const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
+  const tb = $('#topSalt'); if(tb){ tb.hidden = !headerSignedIn() || inFlow; tb.setAttribute('aria-label', '보유 소금 ' + bal + '알 · 충전하려면 누르세요'); }
+  const wb = $('#walletBal'); if(wb) wb.textContent = String(bal);
+}
 function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
@@ -2318,11 +2450,25 @@ const SGD = {
     const r = await fetch(CFG.FUNCTIONS_URL + '/' + CFG.PAY_REQUEST, {
       method:'POST',
       headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + token },
-      body: JSON.stringify({ product_code:productCode, input:input, method:method || null })
+      body: JSON.stringify({ product_code:productCode, input:input || {}, method:method || null })
     });
     let j = {};
     try{ j = await r.json(); }catch(_e){}
-    if(!r.ok || !j.ok){ const e = new Error(j.message || '결제를 시작하지 못했어요.'); e.code = j.error; throw e; }
+    if(!r.ok || !j.ok){ const e = new Error(j.message || '결제를 시작하지 못했어요.'); e.code = j.error; e.body = j; throw e; }
+    return j;
+  },
+  /* 소금 지갑으로 바로 열기 — action:'spend' (잔액 부족이면 e.code = 'insufficient_salt', e.body.balance) */
+  async spend(productCode, input){
+    const token = await this.token();
+    if(!token) throw new Error('로그인이 풀렸어요. 다시 로그인해 주세요.');
+    const r = await fetch(CFG.FUNCTIONS_URL + '/' + CFG.PAY_REQUEST, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + token },
+      body: JSON.stringify({ action:'spend', product_code:productCode, input:input || {} })
+    });
+    let j = {};
+    try{ j = await r.json(); }catch(_e){}
+    if(!r.ok || !j.ok){ const e = new Error(j.message || '소금으로 열지 못했어요.'); e.code = j.error; e.body = j; throw e; }
     return j;
   },
   async reading(productCode, input){
@@ -2645,7 +2791,7 @@ async function openItemReport(label, opts){
   if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>' + (itemBackTo === 'sDanji' ? '소금단지' : '메뉴');
   const code = ITEM_CODE[label] || 'base_2027';
   $('#itemTitle').textContent = label;
-  $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + (payBypassOn() ? '무료 테스트로 열었어요 · 다시 열어도 그대로예요.' : '결제 완료 · 다시 열어도 돈을 또 받지 않아요.');
+  $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + (payBypassOn() ? '무료 테스트로 열었어요 · 다시 열어도 그대로예요.' : '소금으로 열림 · 다시 열어도 소금을 또 빼지 않아요.');
   const body = $('#itemBody');
   const waitLine = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">불러오는 중이에요…</p>';
   body.innerHTML = waitLine;
@@ -2683,19 +2829,56 @@ async function openItemReport(label, opts){
 }
 
 /* ---------- 결제하고 돌아왔을 때 ---------- */
+const PENDING_KEYS = ['sgd_pending_order','sgd_pending_product','sgd_pending_item','sgd_pending_kind','sgd_pending_pack','sgd_pending_spend_code','sgd_pending_spend_input','sgd_pending_charge_back'];
+function clearPendingPay(){ PENDING_KEYS.forEach(k => { try{ sessionStorage.removeItem(k); }catch(_e){} }); }
 async function handlePaymentReturn(){
   const id = sessionStorage.getItem('sgd_pending_order');
   if(!SGD.on || !id) return;
   const item = sessionStorage.getItem('sgd_pending_item') || '';
   const code = sessionStorage.getItem('sgd_pending_product') || 'base_2027';
+  const kind = sessionStorage.getItem('sgd_pending_kind') || '';
+  const packCode = sessionStorage.getItem('sgd_pending_pack') || 'salt_10';
+  const spendCode = sessionStorage.getItem('sgd_pending_spend_code') || '';
+  const spendInputRaw = sessionStorage.getItem('sgd_pending_spend_input') || '';
+  const chargeBack = sessionStorage.getItem('sgd_pending_charge_back') || 's0';
+  let spendInput = null;
+  try{ spendInput = spendInputRaw ? JSON.parse(spendInputRaw) : null; }catch(_e){ spendInput = null; }
   state.item = item || null;
-  state.itemCode = code;
+  state.itemCode = kind === 'charge' ? (spendCode || 'base_2027') : code;
   for(let i=0; i<8; i++){
     const o = await SGD.orderStatus(id);
     if(o && o.status === 'paid'){
-      sessionStorage.removeItem('sgd_pending_order');
-      sessionStorage.removeItem('sgd_pending_product');
-      sessionStorage.removeItem('sgd_pending_item');
+      clearPendingPay();
+      /* 충전 팩 결제 완료 — 잔액을 새로 읽는다 */
+      if(kind === 'charge'){
+        await loadWallet(true);
+        const pack = chargePack(packCode);
+        if(!spendCode) toast('소금 ' + pack.salt + '알 충전 완료 · 보유 ' + WALLET.balance + '알');
+        if(spendCode){
+          /* 충전하자마자 방금 보려던 상품을 소금으로 연다 */
+          try{
+            const input = spendInput || productInput(spendCode);
+            const j = await SGD.spend(spendCode, input);
+            const spent = (typeof j.salt === 'number') ? j.salt : saltCostOf(spendCode);
+            WALLET.balance = (typeof j.balance === 'number') ? j.balance : Math.max(0, WALLET.balance - spent);
+            WALLET.loaded = true; syncWalletUI();
+            toast('소금 ' + pack.salt + '알 충전 · ' + spent + '알 차감 · 남은 ' + WALLET.balance + '알');
+            LAST_PAY_INFO = { salt:spent, balance:WALLET.balance, item:state.item };
+            finishPay();
+            loadPaidCodes();
+            if(item) openItemReport(item, Object.assign({ input }, flowFrom === 'sDanji' ? { backTo:'sDanji' } : {}));
+            else { goReport(spendInput && spendInput.birth ? birthToForm(spendInput.birth) : undefined, spendInput && spendInput.gender); }
+          }catch(e){
+            toast((e && e.message) || '충전했지만 열지 못했어요 · 소금은 지갑에 남아 있어요');
+            if(e && e.code === 'insufficient_salt'){ show('sPay'); renderPayWallet(); return; }
+            show('s0');
+          }
+          return;
+        }
+        /* 충전만 한 경우 — 보던 화면으로 */
+        show(chargeBack && chargeBack !== 'sPay' && chargeBack !== 'sDone' ? chargeBack : 's0');
+        return;
+      }
       finishPay();
       loadPaidCodes();
       if(item) openItemReport(item);
@@ -2703,7 +2886,7 @@ async function handlePaymentReturn(){
       return;
     }
     if(o && (o.status === 'canceled' || o.status === 'refunded')){
-      sessionStorage.removeItem('sgd_pending_order');
+      clearPendingPay();
       toast('결제가 완료되지 않았어요. 다시 시도해 주세요.');
       show('s0');
       return;
@@ -2806,8 +2989,8 @@ function openBirthModal(saved, cur){
     ? '이미 본 사주는 <b>' + birthLabel(savedB) + '</b>예요. 지금 넣은 값은 <b>성별' + (gText ? '·' + gText : '') + '</b>이 달라서 대운 방향이 바뀌어요.'
     : '이미 본 사주는 <b>' + birthLabel(savedB) + '</b>예요. 지금 넣은 <b>' + birthLabel(curB) + '</b>는 다른 생년월일시라 사주를 새로 만들어요.';
   $('#bmNote').textContent = payBypassOn()
-    ? '지금은 무료 테스트라 결제 없이 새로 열려요 · 한 계정에 생년월일시마다 한 칸씩 저장돼요.'
-    : '새로 보면 소금 1알(1,000원)이에요. 한 번 본 생년월일시는 다시 볼 때 0원이에요.';
+    ? '지금은 무료 테스트라 소금 차감 없이 새로 열려요 · 한 계정에 생년월일시마다 한 칸씩 저장돼요.'
+    : '새로 보면 소금 10알이에요(10알 = 1,000원). 한 번 본 생년월일시는 다시 볼 때 0알이에요.';
   const m = $('#birthModal');
   m.hidden = false;
   document.body.classList.add('modal-open');
@@ -2878,7 +3061,7 @@ function syncResetBtn(){
 function resetLocalCaches(){
   try{ localStorage.removeItem(WAIT_KEY); }catch(_e){}
   try{ localStorage.removeItem(SEEN_KEY); }catch(_e){}
-  ['sgd_auth_resume','sgd_pending_order','sgd_pending_product','sgd_pending_item','sgd_unlocked']
+  ['sgd_auth_resume','sgd_pending_order','sgd_pending_product','sgd_pending_item','sgd_pending_kind','sgd_pending_pack','sgd_pending_spend_code','sgd_pending_spend_input','sgd_pending_charge_back','sgd_unlocked']
     .forEach(k => { try{ sessionStorage.removeItem(k); }catch(_e){} });
   stopPoll();
   ldStop();
@@ -2948,9 +3131,14 @@ function syncDanjiAccount(){
 }
 function syncHeader(activeId){
   const cur = activeId || (document.querySelector('.screen.is-active') || {}).id;
+  const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
   const login = $('#topLogin');
-  if(login) login.hidden = headerSignedIn() || (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
+  if(login) login.hidden = headerSignedIn() || inFlow;
+  /* 소금 잔액 알약 — 로그인했고 흐름 화면이 아닐 때만 헤더에 보인다 */
+  const salt = $('#topSalt');
+  if(salt) salt.hidden = !headerSignedIn() || inFlow;
   syncDanjiAccount();
+  syncWalletUI();
 }
 function show(id){
   const cur = document.querySelector('.screen.is-active');
@@ -3727,22 +3915,22 @@ async function saveIljuCard(d){
 
 /* ---------- 필요한 것만 더 볼까요 — 열어 둔 것 / 아직 안 연 것 ---------- */
 const UPSELL_ITEMS = [
-  { code:'sewoon_month', label:'2027 돈·연애 터지는 달은?', t:'2027 월별 세운', tc:'#C4675C',
+  { code:'sewoon_month', label:'2027 돈·연애 터지는 달은?', t:'2027 월별 세운', salt:10, tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
     desc:'1월부터 12월까지 — 돈이 붙는 달, 사람이 붙는 달, <b>한 번 쉬어 갈 달</b>을 세 줄로 뽑아 드려요.' },
-  { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 운세', tc:'#C4675C',
+  { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 운세', salt:5, tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
     desc:'소개팅·면접·계약·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
-  { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', tc:'#5E8A4E',
+  { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', salt:10, tc:'#5E8A4E',
     pl:'#EAF3DC', pt:'#6B8C4C',
     desc:'78장 중 열 장을 뽑아 지금 고민을 <b>한 편의 이야기</b>로 풀어 드려요.' },
-  { code:'daewoon', label:'내 인생 황금기는 언제 올까?', t:'평생 대운', tc:'#5C82A6',
+  { code:'daewoon', label:'내 인생 황금기는 언제 올까?', t:'평생 대운', salt:10, tc:'#5C82A6',
     pl:'#E3EEF8', pt:'#4C7089',
     desc:'여덟 구간 중 지금 10년과 다음 10년, <b>흐름이 바뀌는 해</b>를 짚어 드려요.' },
-  { code:'mind10', label:'그 사람, 나한테 진심일까?', t:'상대 속마음', tc:'#A8793E',
+  { code:'mind10', label:'그 사람, 나한테 진심일까?', t:'상대 속마음', salt:10, tc:'#A8793E',
     pl:'#FBEBD8', pt:'#A8793E',
     desc:'그 사람이 나를 보는 마음이 <b>지금 어디쯤</b>인지 읽어 드려요.' },
-  { code:'compat', label:'우리 둘, 계속 만나도 될까?', t:'우리 둘 궁합', tc:'#7B6BA8',
+  { code:'compat', label:'우리 둘, 계속 만나도 될까?', t:'우리 둘 궁합', salt:10, tc:'#7B6BA8',
     pl:'#EDE7F6', pt:'#7B6BA8',
     desc:'두 사람의 기질과 부딪히는 자리, <b>조율하는 법</b>까지 짚어 드려요.' }
 ];
@@ -3776,11 +3964,11 @@ function upsellHTML(){
       '</details>';
     }
     return '<button type="button" class="us-card lock" data-us-lock="'+esc(it.label)+'" style="--pl:'+it.pl+';--pt:'+it.pt+'">'+
-      '<span class="us-row"><span class="t">'+it.t+'</span><span class="us-pill">+ 소금 1알</span></span>'+
+      '<span class="us-row"><span class="t">'+it.t+'</span><span class="us-pill">+ 소금 '+(it.salt||10)+'알</span></span>'+
     '</button>';
   }).join('');
   return '<div class="upsell" id="upsellBox">'+
-    '<div class="us-head"><b>필요한 것만 더 볼까요</b><span>한 알 = 1,000원</span></div>'+
+    '<div class="us-head"><b>필요한 것만 더 볼까요</b><span>10알 = 1,000원</span></div>'+
     '<div class="us-list">'+list+'</div>'+
     '<p class="us-note">결제한 계정에 남아요 · 다시 열어도 또 받지 않아요</p>'+
   '</div>';
@@ -4034,15 +4222,15 @@ function renderReport(){
    소금단지 — 사람별 3×3 소금 빙고 (Supabase + 로컬 기록)
    ========================================================= */
 const DANJI_CELLS = [
-  { id:'base',       code:'base_2027',    title:'기본 사주',      lab:'기본',     pal:'gold',  kind:'base' },
+  { id:'base',       code:'base_2027',    title:'기본 사주',      lab:'기본',     pal:'gold',  kind:'base',  salt:10 },
   { id:'daily_saju', code:'daily_saju',   title:'오늘의 사주',    lab:'매일 0원', pal:'coral', kind:'daily', acc:'accSaju' },
-  { id:'date',       code:'date_reading', title:'그날의 운세',    lab:'날짜별',   pal:'mauve', kind:'item', label:'그날, 나한테 무슨 일이?' },
+  { id:'date',       code:'date_reading', title:'그날의 운세',    lab:'날짜별',   pal:'mauve', kind:'item',  salt:5,  label:'그날, 나한테 무슨 일이?' },
   { id:'daily_tarot',code:'daily_tarot',  title:'오늘의 타로',    lab:'매일 0원', pal:'mauve', kind:'daily', acc:'accTarot' },
-  { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item', label:'지금 내 고민, 10장으로 끝장내기' },
-  { id:'sewoon',     code:'sewoon_month', title:'2027 월별 세운', lab:'심화',     pal:'sky',   kind:'item', label:'2027 돈·연애 터지는 달은?' },
-  { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item', label:'내 인생 황금기는 언제 올까?' },
-  { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item', label:'그 사람, 나한테 진심일까?' },
-  { id:'compat',     code:'compat',       title:'우리 둘 궁합',   lab:'심화',     pal:'gold',  kind:'item', label:'우리 둘, 계속 만나도 될까?' }
+  { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'지금 내 고민, 10장으로 끝장내기' },
+  { id:'sewoon',     code:'sewoon_month', title:'2027 월별 세운', lab:'심화',     pal:'sky',   kind:'item',  salt:10, label:'2027 돈·연애 터지는 달은?' },
+  { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item',  salt:10, label:'내 인생 황금기는 언제 올까?' },
+  { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item',  salt:10, label:'그 사람, 나한테 진심일까?' },
+  { id:'compat',     code:'compat',       title:'우리 둘 궁합',   lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'우리 둘, 계속 만나도 될까?' }
 ];
 const DANJI_PAL = {
   gold:  { bg:'var(--gold-bg)',  bd:'var(--gold-bd)',  ac:'var(--gold-tx)',  dot:'var(--gold-dot)' },
@@ -4295,8 +4483,9 @@ function renderDanji(){
         '<span class="djstate"><svg><use href="#i-check"/></svg>열람완료</span>' +
         '</button>';
     }
-    return '<button type="button" class="djcell empty" data-dj-cell="' + cell.id + '" aria-label="' + esc(cell.title) + ', 소금 1알">' +
-      '<span class="djttl">' + esc(cell.title) + '</span><span class="djpill">+ 소금 1알</span></button>';
+    const pill = cell.salt ? ('+ 소금 ' + cell.salt + '알') : '매일 0원';
+    return '<button type="button" class="djcell empty" data-dj-cell="' + cell.id + '" aria-label="' + esc(cell.title) + ', ' + esc(pill) + '">' +
+      '<span class="djttl">' + esc(cell.title) + '</span><span class="djpill">' + esc(pill) + '</span></button>';
   }).join('');
   /* 진행 문구 · 진행 바 · 머리 카운트 */
   const lines = DANJI_LINES.filter(ln => ln.every(i => u[DANJI_CELLS[i].id]));
@@ -4404,6 +4593,11 @@ function danjiCellClick(id){
   openFlow(cell.label, 'pay', { reopen:true, input: danjiInputFor(p, cell), keepForm:true });
 }
 $('#topDanji').addEventListener('click', ()=> show('sDanji'));
+$('#topSalt').addEventListener('click', ()=> openCharge((document.querySelector('.screen.is-active') || {}).id || 's0'));
+$('#djChargeBtn').addEventListener('click', ()=>{
+  if(SGD.on && !SGD.user){ toast('로그인하면 소금을 충전할 수 있어요'); openFlow(null, 'header'); return; }
+  openCharge('sDanji');
+});
 $('#djBack').addEventListener('click', ()=> show('s0'));
 $('#djPeople').addEventListener('click', function(e){
   const t = e.target; if(!t || !t.closest) return;
@@ -4442,6 +4636,7 @@ async function danjiAccountSwitch(){
     state.account = null;
     state.paidCodes = {};
     DANJI.model = null; DANJI.userId = null; DANJI.active = null;
+    WALLET.loaded = false; loadWallet(true);
     const who = $('#whoChip'); if(who) who.innerHTML = '';
     openFlow(null, 'header');
     toast('로그아웃했어요 · 다른 계정으로 들어와 주세요');
@@ -4525,21 +4720,117 @@ function syncFlowCopy(){
     ? '열어 둔 리포트예요 · 보고 싶은 값만 다시 골라 주세요. 다른 날짜·연도는 따로 열려요.'
     : (PREP_SUB[code] || '보고 싶은 값을 골라 주세요.');
   $('#loginSub').innerHTML = item
-    ? '결제한 계정에 <b>남아요.</b> 같은 리포트를 다시 열어도 돈을 또 받지 않아요. 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.'
-    : '리포트는 <b>결제한 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.';
-  $('#payItemPrice').innerHTML = XREOPEN ? '열어 둠' : '1,000<small>원</small>';
-  const ssub = document.querySelector('#sPay .ssub');
-  if(ssub) ssub.textContent = XREOPEN
-    ? '열어 둔 리포트예요 · 보고 싶은 값만 다시 골라 주세요. 다른 날짜·연도는 따로 열려요.'
-    : '결제하면 리포트가 바로 열리고, 이 계정에 남아요.';
-  const mth = $('#methods'); if(mth) mth.style.display = XREOPEN ? 'none' : '';
-  const papp = document.querySelector('#sPay .payapp'); if(papp) papp.style.display = XREOPEN ? 'none' : '';
-  const bp = $('#btnPay span'); if(bp) bp.textContent = XREOPEN ? '이 설정으로 열기' : (payBypassOn() ? '무료 테스트로 열기' : '1,000원 결제하기');
+    ? '여는 리포트는 <b>이 계정에 남아요.</b> 같은 리포트를 다시 열면 소금을 또 빼지 않아요. 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.'
+    : '리포트는 <b>이 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.';
   const np = $('#btnPrepNext span'); if(np) np.textContent = XREOPEN ? '다시 보기' : '다음';
+  renderPayWallet();
+}
+
+/* #sPay — 잔액이 충분하면 '소금 N알로 바로 열기', 부족하면 3종 충전 팩 → 결제 → 충전 후 이어서 열기 */
+function renderPayWallet(){
+  const bypass = payBypassOn();
+  const bal = WALLET.balance || 0;
+  const chargeOnly = payMode === 'charge';
+  const code = currentProductCode();
+  const need = saltCostOf(code);
+  const pack = chargePack(WALLET.pack);
+  const title = $('#payTitle'), sub = $('#paySub');
+  const itemBox = $('#payItemBox'), mth = $('#methods'), note = $('#payNote'), noteTx = $('#payNoteTx');
+  const packs = $('#chargePacks'), after = $('#walletAfter'), short = $('#walletShort');
+  const bp = $('#btnPay span');
+  const wc = $('#whoChip'); if(wc) wc.hidden = !headerSignedIn();
+  const balEl = $('#walletBal'); if(balEl) balEl.textContent = String(bal);
+  $$('.pack').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pack === pack.code)));
+
+  if(!chargeOnly && XREOPEN){
+    /* 이미 열어 둔 리포트 — 값만 다시 고르는 화면. 소금은 들지 않는다 */
+    $('#payWho').textContent = '열어 둔 리포트';
+    title.textContent = '열어 둔 리포트';
+    sub.textContent = '보고 싶은 값만 다시 골라 주세요. 다른 날짜·연도는 따로 열려요.';
+    itemBox.hidden = false; $('#payItemPrice').textContent = '열어 둠';
+    $('#payItemSub').textContent = '다시 봐도 0알';
+    $('#walletBox').hidden = true; packs.hidden = true; mth.style.display = 'none'; note.hidden = true;
+    bp.textContent = '이 설정으로 열기';
+    return;
+  }
+
+  $('#walletBox').hidden = false;
+  if(chargeOnly){
+    $('#payWho').textContent = '소금 충전';
+    title.textContent = '소금 충전하기';
+    sub.textContent = bypass
+      ? '무료 테스트 지갑이에요 · 결제 없이 테스트 소금을 충전해요.'
+      : '충전한 소금은 계정에 남아요 · 필요할 때 꺼내 써요.';
+    itemBox.hidden = true; $('#paySummary').hidden = true;
+    packs.hidden = false;
+    after.hidden = true; short.hidden = true;
+    mth.style.display = bypass ? 'none' : '';
+    note.hidden = false;
+    noteTx.textContent = bypass
+      ? '무료 테스트예요 · 실제 결제 없이 테스트 소금이 충전돼요'
+      : '페이앱(PayApp) 결제창에서 안전하게 결제돼요 · 소금 10알 = 1,000원';
+    bp.textContent = bypass
+      ? '무료 테스트로 ' + pack.salt + '알 충전'
+      : pack.won.toLocaleString('ko-KR') + '원 결제 · ' + pack.salt + '알 충전';
+    return;
+  }
+
+  /* 상품을 소금으로 열기 */
+  $('#payWho').textContent = '소금 지갑';
+  itemBox.hidden = false;
+  $('#payItemSub').textContent = '여는 데 소금 ' + need + '알 · 다시 볼 때 0알';
+  $('#payItemPrice').textContent = '소금 ' + need + '알';
+
+  if(bal >= need){
+    title.textContent = '소금 ' + need + '알으로 열까요?';
+    sub.textContent = bypass
+      ? '무료 테스트 지갑에서 ' + need + '알을 빼고 바로 열어요.'
+      : '가진 소금으로 바로 열려요 · 결제창 없이 차감돼요.';
+    packs.hidden = true; mth.style.display = 'none'; note.hidden = true;
+    after.hidden = false; short.hidden = true;
+    after.innerHTML = '보유 <b>' + bal + '알</b> → 차감 후 <b>' + (bal - need) + '알</b>';
+    bp.textContent = '소금 ' + need + '알로 바로 열기';
+    return;
+  }
+
+  const lack = need - bal;
+  title.textContent = '소금이 ' + lack + '알 부족해요';
+  sub.textContent = need + '알을 충전하면 바로 열 수 있어요. 충전한 소금은 계정에 남아요.';
+  packs.hidden = false;
+  short.hidden = false;
+  short.textContent = '필요 소금 ' + need + '알 · 지금 ' + bal + '알 · ' + lack + '알 더 필요해요';
+  after.hidden = false;
+  after.innerHTML = '충전 후 <b>' + (bal + pack.salt) + '알</b> → 열고 나면 <b>' + Math.max(0, bal + pack.salt - need) + '알</b> 남아요';
+  mth.style.display = bypass ? 'none' : '';
+  note.hidden = false;
+  noteTx.textContent = bypass
+    ? '무료 테스트 모드예요 · 실제 결제 없이 테스트 소금이 충전돼요'
+    : '페이앱(PayApp) 결제창에서 안전하게 결제돼요 · 소금 10알 = 1,000원';
+  bp.textContent = bypass
+    ? '테스트로 ' + pack.salt + '알 충전하고 열기'
+    : pack.won.toLocaleString('ko-KR') + '원 결제 · ' + pack.salt + '알 충전';
+}
+
+/* 헤더 잔액 알약 · 소금단지 [충전하기] — 충전만 하는 화면 */
+function openCharge(from){
+  if(SGD.on && !SGD.user){ toast('로그인하면 소금을 충전할 수 있어요'); openFlow(null, 'header'); return; }
+  const cur = document.querySelector('.screen.is-active');
+  chargeBackTo = from || (cur && cur.id && !cur.classList.contains('flow') ? cur.id : 's0');
+  if(chargeBackTo === 'sPay' || chargeBackTo === 'sDone') chargeBackTo = 's0';
+  payMode = 'charge';
+  flowFrom = chargeBackTo;
+  state.item = null; state.itemCode = null; XREOPEN = false;
+  const lb = $('#payBackLabel'); if(lb) lb.textContent = flowBackLabel();
+  const wc = $('#whoChip');
+  if(wc && SGD.on && SGD.user){ wc.hidden = false; wc.innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + (state.account || SGD.accountLabel()); }
+  loadWallet().then(()=>{ if(isActive('sPay') && payMode === 'charge') renderPayWallet(); });
+  renderPayWallet();
+  show('sPay');
 }
 
 function openFlow(item, entry, opts){
   const o = opts || {};
+  payMode = 'product';
   const cur = document.querySelector('.screen.is-active');
   if(o.from) flowFrom = o.from;
   else if(cur && !cur.classList.contains('flow')) flowFrom = cur.id;
@@ -4562,9 +4853,11 @@ function step(name){
     const lb = $('#prepBackLabel'); if(lb) lb.textContent = flowBackLabel();
   }
   if(name === 'pay'){
+    payMode = 'product';
     const lb = $('#payBackLabel'); if(lb) lb.textContent = '다시 고르기';
-    const wc = $('#whoChip'); if(wc) wc.hidden = !headerSignedIn();   /* 로그인 전엔 계정 알약을 보여 주지 않는다 */
     syncPaySummary();
+    loadWallet().then(()=>{ if(isActive('sPay') && payMode === 'product') renderPayWallet(); });
+    renderPayWallet();
   }
   if(name === 'done'){
     const lb = $('#payBackLabel'); if(lb) lb.textContent = flowBackLabel();
@@ -4584,6 +4877,7 @@ $('#loginBack').addEventListener('click', ()=>{
   show(flowFrom);
 });
 $('#payBack').addEventListener('click', ()=>{
+  if(payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
   if(flowEntry === 'pay'){ step('prep'); return; }
   show(flowFrom);
 });
@@ -4592,6 +4886,7 @@ document.addEventListener('keydown', (e)=>{
   const cur = document.querySelector('.screen.is-active');
   if(!cur || !cur.classList.contains('flow')) return;
   if(cur.id === 'sItem'){ show(itemBackTo); return; }
+  if(cur.id === 'sPay' && payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
   if(cur.id === 'sPay' && flowEntry === 'pay'){ step('prep'); return; }
   if(cur.id === 'sLogin' && loginFrom === 'prep'){ step('prep'); return; }
   if(cur.id === 'sLogin' && loginFrom === 'pay'){ step('pay'); return; }
@@ -4605,6 +4900,7 @@ function afterLogin(opts){
     $('#whoChip').innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + state.account;
     syncHeader();
     loadPaidCodes();
+    WALLET.loaded = false; loadWallet(true);
     if(flowEntry === 'header' && !guest){
       if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ openMySaju(true); }
       else { toast('로그인했어요 · 아직 결제한 리포트가 없어요'); show('s0'); }
@@ -4721,9 +5017,95 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   step('login');
 });
 
+/* ---------- 소금 충전 · 바로 차감 ---------- */
+async function doSpend(b, code){
+  const need = saltCostOf(code);
+  const input = productInput(code);
+  const lbl = b.querySelector('span'); const orig = lbl.textContent;
+  b.disabled = true; lbl.textContent = '소금 빼는 중…';
+  try{
+    try{ await SGD.saveProfile(); }catch(_e){}
+    const j = await SGD.spend(code, input);
+    WALLET.balance = (typeof j.balance === 'number') ? j.balance : Math.max(0, (WALLET.balance || 0) - need);
+    WALLET.loaded = true; syncWalletUI();
+    LAST_PAY_INFO = { salt:(typeof j.salt === 'number' ? j.salt : need), balance:WALLET.balance, item:state.item, already:!!j.already_paid };
+    finishPay();
+    loadPaidCodes();
+  }catch(e){
+    if(e && e.code === 'insufficient_salt' && e.body){
+      WALLET.balance = Number(e.body.balance) || 0; WALLET.loaded = true;
+      renderPayWallet();
+    }
+    toast((e && e.message) || '소금으로 열지 못했어요.');
+  }finally{
+    b.disabled = false; lbl.textContent = orig;
+  }
+}
+async function doCharge(b, ctx){
+  const pack = chargePack(WALLET.pack);
+  const bypass = payBypassOn();
+  const lbl = b.querySelector('span'); const orig = lbl.textContent;
+  if(bypass || CFG.DEMO_MODE){
+    /* 무료 테스트 — 페이앱 없이 이 기기 테스트 지갑에 바로 충전 */
+    if(SGD.on && !SGD.user){ loginFrom = 'pay'; step('login'); toast('충전할 계정으로 로그인해 주세요'); return; }
+    if(SGD.on){ try{ await SGD.saveProfile(); }catch(_e){} }
+    localWalletSet((WALLET.balance || 0) + pack.salt);
+    if(ctx && ctx.autoSpend){
+      const need = saltCostOf(ctx.productCode);
+      if(WALLET.balance >= need){
+        localWalletSet(WALLET.balance - need);
+        toast('테스트 소금 ' + pack.salt + '알 충전 · ' + need + '알 차감 · 남은 ' + WALLET.balance + '알');
+        LAST_PAY_INFO = { salt:need, balance:WALLET.balance, item:state.item };
+        finishPay();
+        return;
+      }
+    }
+    toast('테스트 소금 ' + pack.salt + '알 충전 · 보유 ' + WALLET.balance + '알');
+    renderPayWallet();
+    show(chargeBackTo || 's0');
+    return;
+  }
+  b.disabled = true; lbl.textContent = '결제창 여는 중…';
+  try{
+    if(!(SGD.on && SGD.user)){ b.disabled = false; lbl.textContent = orig; loginFrom = 'pay'; step('login'); toast('충전할 계정으로 로그인해 주세요'); return; }
+    try{ await SGD.saveProfile(); }catch(_e){}
+    const j = await SGD.requestPay(pack.code, {}, currentMethod());
+    if(j.bypass || j.credited){
+      /* 서버가 무료 테스트 모드일 때 — 바로 적립됐다 */
+      WALLET.balance = (typeof j.balance === 'number') ? j.balance : ((WALLET.balance || 0) + pack.salt);
+      WALLET.loaded = true; syncWalletUI();
+      toast('소금 ' + pack.salt + '알을 충전했어요 · 보유 ' + WALLET.balance + '알');
+      if(ctx && ctx.autoSpend){ LAST_PAY_INFO = { salt:saltCostOf(ctx.productCode), balance:WALLET.balance, item:state.item }; finishPay(); }
+      else show(chargeBackTo || 's0');
+      return;
+    }
+    sessionStorage.setItem('sgd_pending_order', j.order_id || '');
+    sessionStorage.setItem('sgd_pending_product', pack.code);
+    sessionStorage.setItem('sgd_pending_item', ctx ? (state.item || '') : '');
+    sessionStorage.setItem('sgd_pending_kind', 'charge');
+    sessionStorage.setItem('sgd_pending_pack', pack.code);
+    sessionStorage.setItem('sgd_pending_spend_code', ctx ? ctx.productCode : '');
+    sessionStorage.setItem('sgd_pending_spend_input', ctx ? JSON.stringify(ctx.input || {}) : '');
+    sessionStorage.setItem('sgd_pending_charge_back', ctx ? '' : (chargeBackTo || 's0'));
+    if(j.payurl){ location.href = j.payurl; return; }
+    throw new Error('결제창 주소를 받지 못했어요.');
+  }catch(e){
+    toast((e && e.message) || '충전을 시작하지 못했어요.');
+  }finally{
+    b.disabled = false; lbl.textContent = orig;
+  }
+}
+$$('#chargePacks .pack').forEach(p => {
+  p.addEventListener('click', ()=>{
+    WALLET.pack = p.dataset.pack || 'salt_10';
+    renderPayWallet();
+  });
+});
+
 $('#btnPay').addEventListener('click', async ()=>{
   const b = $('#btnPay');
   if(b.disabled) return;
+  if(payMode === 'charge'){ await doCharge(b, null); return; }
   const _code = currentProductCode();
   /* 상품별 선택을 마쳐야 열린다 — 생년월일시·타로 10장·그날의 운세 날짜 */
   readForm();
@@ -4731,6 +5113,7 @@ $('#btnPay').addEventListener('click', async ()=>{
   if(miss1){ toast(miss1); return; }
   if(_code === 'tarot10' && XSEL.drawn < X_DRAW_N){ toast('카드를 열 장 뽑아 주세요'); return; }
   if(_code === 'date_reading' && !$('#inDate').value){ toast('볼 날짜를 먼저 골라 주세요'); return; }
+  if((_code === 'daewoon' || _code === 'base_2027') && !genderValue()){ toast('성별을 골라 주세요'); return; }
   if(XREOPEN && state.item){   /* 이미 열어 둔 리포트 — 고른 값 그대로 다시 연다 */
     b.disabled = true;
     try{ await SGD.saveProfile(); }catch(_e){}
@@ -4740,54 +5123,24 @@ $('#btnPay').addEventListener('click', async ()=>{
       flowFrom === 'sDanji' ? { backTo:'sDanji' } : {}));
     return;
   }
-  if(payBypassOn()){   /* 무료 테스트 — 페이앱을 부르지 않는다 */
-    if(SGD.on && !SGD.user){
-      /* #sPrep → #sPay 는 로그인 없이 와도 되지만, 리포트는 계정에 저장되니 열기 전에 로그인을 받는다 */
-      loginFrom = 'pay';
-      step('login');
-      toast('리포트를 저장할 계정으로 로그인해 주세요');
+  if(!WALLET.loaded) await loadWallet();
+  const need = saltCostOf(_code);
+  if(payBypassOn() || CFG.DEMO_MODE){
+    /* 무료 테스트 — 이 기기 테스트 지갑에서 충전·차감 */
+    if(SGD.on && !SGD.user){ loginFrom = 'pay'; step('login'); toast('리포트를 저장할 계정으로 로그인해 주세요'); return; }
+    if((WALLET.balance || 0) >= need){
+      if(SGD.on){ try{ await SGD.saveProfile(); }catch(_e){} }
+      localWalletSet(WALLET.balance - need);
+      LAST_PAY_INFO = { salt:need, balance:WALLET.balance, item:state.item };
+      finishPay();
       return;
     }
-    b.disabled = true;
-    try{ await SGD.saveProfile(); }catch(_e){}
-    b.disabled = false;
-    finishPay();
+    await doCharge(b, { autoSpend:true, productCode:_code, input:productInput(_code) });
     return;
   }
-  if(SGD.on){
-    const lbl = b.querySelector('span');
-    const orig = lbl.textContent;
-    b.disabled = true;
-    lbl.textContent = '결제창 여는 중…';
-    try{
-      await SGD.saveProfile();
-      const code = currentProductCode();
-      const j = await SGD.requestPay(code, productInput(code), currentMethod());
-      sessionStorage.setItem('sgd_pending_order', j.order_id || '');
-      sessionStorage.setItem('sgd_pending_product', code);
-      sessionStorage.setItem('sgd_pending_item', state.item || '');
-      if(j.already_paid){
-        toast(j.message || '이미 결제한 리포트예요');
-        finishPay();
-        return;
-      }
-      if(j.payurl){ location.href = j.payurl; return; }
-      throw new Error('결제창 주소를 받지 못했어요.');
-    }catch(e){
-      toast(e.message || '결제를 시작하지 못했어요.');
-    }finally{
-      b.disabled = false;
-      lbl.textContent = orig;
-    }
-    return;
-  }
-  b.disabled = true;
-  b.querySelector('span').textContent = '결제창 여는 중…';
-  setTimeout(()=>{
-    b.disabled = false;
-    b.querySelector('span').textContent = '1,000원 결제하기';
-    finishPay();
-  }, 1000);
+  if(!(SGD.on && SGD.user)){ loginFrom = 'pay'; step('login'); toast('로그인하면 소금으로 열 수 있어요'); return; }
+  if((WALLET.balance || 0) >= need){ await doSpend(b, _code); return; }
+  await doCharge(b, { autoSpend:true, productCode:_code, input:productInput(_code) });
 });
 /* 확인 팝업 — 기존 사주 보기 / 새 생년월일로 보기 */
 $('#bmPrevBtn').addEventListener('click', ()=>{
@@ -4824,7 +5177,6 @@ function showGuestButton(on){
 function applyBypassCopy(){
   if(!payBypassOn()) return;
   const g = $('#goPay span'); if(g) g.textContent = '메뉴 보러 가기';
-  const bp = $('#btnPay span'); if(bp) bp.textContent = '무료 테스트로 열기';
   const who = $('#doneWho'); if(who) who.textContent = '무료 테스트 · 결제 없이 열림';
   const dh = document.querySelector('#sDone .done h3'); if(dh) dh.textContent = '무료 테스트로 열렸어요.';
   const rs = document.querySelector('#s1 .report-sub'); if(rs) rs.textContent = '기본 리포트 · 무료 테스트로 열림';
@@ -4832,12 +5184,26 @@ function applyBypassCopy(){
   const iw = document.querySelector('#sItem .who'); if(iw) iw.textContent = '무료 테스트';
 }
 function finishPay(){
+  const bypass = payBypassOn() || CFG.DEMO_MODE;
   if(payBypassOn()) sessionStorage.setItem('sgd_unlocked', '1');
   markItemSeen(currentProductCode()); refreshUpsell();
   danjiRememberCurrentName(birthInput().birth);
   $('#doneName').textContent = dispName();
+  const info = LAST_PAY_INFO;
   const who = $('#doneWho');
-  if(who && payBypassOn()) who.textContent = (SGD.on && SGD.isGuest()) ? '게스트 · 결제 없이 열림' : '무료 테스트 · 결제 없이 열림';
+  if(who){
+    if(bypass){
+      who.textContent = (SGD.on && SGD.isGuest() ? '게스트 · ' : '무료 테스트 · ') +
+        (info && typeof info.salt === 'number' ? '테스트 소금 ' + info.salt + '알 차감 · 남은 ' + info.balance + '알' : '결제 없이 열림');
+    } else if(info && typeof info.salt === 'number'){
+      who.textContent = '소금 ' + info.salt + '알 차감 · 남은 소금 ' + info.balance + '알';
+    } else {
+      who.textContent = '소금으로 열림';
+    }
+  }
+  const dt = $('#doneTitle');
+  if(dt) dt.textContent = bypass ? '무료 테스트로 열렸어요.' : '열었어요.';
+  LAST_PAY_INFO = null;
   step('done');
   if(state.item){
     $('#btnOpenReport').querySelector('span').textContent = (SGD.on ? '리포트 보기' : '메뉴로 돌아가기');
@@ -4928,6 +5294,10 @@ function toast(msg){
     syncHeader();
     readForm();
     loadPaidCodes();
+    WALLET.loaded = false; loadWallet(true);
+  } else {
+    syncHeader();
+    loadWallet(true);
   }
 
   /* 카카오 로그인에서 돌아온 경우 — 하던 결제로 이어 준다 */
