@@ -368,36 +368,7 @@
   .y27note span{flex:1;min-width:0}
   .y27note b{font-weight:400;color:var(--ink)}
 
-  /* 오늘의 사주 · 오늘의 타로 아코디언 카드 */
-  .todayfree{margin-top:11px}
-  .benefit{
-    border:1.4px solid var(--line);border-radius:17px 15px 17px 16px;padding:2px 12px;
-    background:var(--white);box-shadow:2px 2px 0 rgba(28,28,28,.04);
-  }
-  .bh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:6px}
-  .bh .chip{
-    display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:99px;
-    background:var(--ink);color:#fff;font-size:12px;letter-spacing:.02em;
-  }
-  .bh .bt2{font-family:var(--hand);font-size:17.5px;font-weight:700}
-  .bh .today{margin-left:auto;font-size:12px;color:#6E6760}
-  .bs{margin-top:7px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
-  .bs b{color:var(--ink);box-shadow:inset 0 -6px 0 var(--peach-l)}
-  .acc{margin-top:0;border-top:1px dashed #E3DCD2}
-  .acc:first-of-type{margin-top:0;border-top:0}
-  .acc-h{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0 12px;text-align:left}
-  .acc.open .acc-h{padding-bottom:5px}
-  .acc-h .ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--white);border:1.1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-  .acc-h .ico img{width:30px;height:30px;object-fit:contain}
-  .acc-h .tx{flex:1;min-width:0}
-  .acc-h .t1{display:block;font-size:15px;color:var(--ink);font-weight:700}
-  .acc-h .t2{display:block;font-size:12.5px;color:#6E6760;margin-top:1px}
-  .acc-h .free{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:99px;background:var(--white);border:1.1px solid var(--peach);font-family:var(--hand);font-size:12.5px;font-weight:700;color:var(--taupe-d)}
-  .acc-h .cv{flex:none;width:9px;height:9px;border-right:1.3px solid #B6B2AB;border-bottom:1.3px solid #B6B2AB;transform:rotate(45deg);transition:transform .25s;margin-top:-3px}
-  .acc.open .acc-h .cv{transform:rotate(-135deg);margin-top:3px}
-  .acc-b{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.2,.7,.3,1)}
-  .acc.open .acc-b{max-height:2800px}
-  .acc-in{padding:10px 0 4px}
+  /* 오늘의 사주 · 오늘의 타로 전용 풀페이지 (#sItem.daily)에서 함께 쓰는 조각 */
   .todayline{display:flex;align-items:baseline;gap:6px;margin-bottom:9px;flex-wrap:wrap;row-gap:2px}
   .todayline b{font-family:var(--hand);font-size:16px;font-weight:700}
   .todayline span{font-size:12.5px;color:var(--muted)}
@@ -958,35 +929,67 @@
   .summ .chs span.c4{background:var(--gold-l);border-color:var(--gold-b);color:var(--gold-d)}
   .summ .chs span b{color:var(--ink)}
 
-  /* 맨 위 오늘의 사주 · 오늘의 타로 — 화면 좌우 끝까지 풀블리드, 단색 파스텔(사주 앰버 · 타로 모브로즈) */
-  .todayfree{margin-left:-20px;margin-right:-20px}
-  .todayfree .benefit{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-  .todayfree .acc{--ac:var(--taupe);--ac-d:var(--taupe-d);--ac-l:var(--taupe-l);--ac-b:#EFE4D9;--ac-bg:#F7F1EB;background:var(--ac-bg)}
-  .todayfree .acc.saju{--ac:var(--amber);--ac-d:var(--amber-d);--ac-l:var(--amber-l);--ac-b:var(--amber-b);--ac-bg:#FDF4E7}
-  .todayfree .acc.tarot{--ac:var(--mauve);--ac-d:var(--mauve-d);--ac-l:var(--mauve-l);--ac-b:var(--mauve-b);--ac-bg:#F9EFF4}
-  .todayfree .acc + .acc{border-top:1px solid rgba(255,255,255,.8);margin-top:0}
-  .todayfree .acc-h{padding:12px 20px;border-radius:0;background:var(--ac-bg)}
-  .todayfree .acc.open .acc-h{padding-bottom:5px;border-radius:0;background:var(--ac-bg)}
-  .todayfree .acc-in{padding:8px 20px 14px}
-  .todayfree .acc-h .ico{background:#fff;border-color:var(--ac-b);box-shadow:0 1px 2px rgba(28,28,28,.04)}
-  .todayfree .acc-h .t2{color:var(--ac-d)}
-  .todayfree .acc-h .free{background:#fff;border-color:var(--ac-b);color:var(--ac-d)}
-  .todayfree .acc-h .cv{border-color:var(--ac)}
-  .todayfree .todayline b{color:var(--ac-d)}
-  .todayfree .todayline span{color:var(--muted)}
-  .todayfree .tline b{box-shadow:inset 0 -6px 0 var(--ac-l)}
-  .todayfree .tpoints .tp span{color:var(--ac-d)}
-  .todayfree .dbox{background:#FFFDFB;border-color:#F1E7DB}
-  .todayfree .acc.saju .dbox{background:#FFFCF7;border-color:#F3E3CF}
-  .todayfree .acc.saju .dbox.point{background:#FBF0E2;border-color:var(--amber-b)}
-  .todayfree .acc.tarot .dbox{background:#FFFCFD;border-color:#EEDDE8}
-  .todayfree .dbox .dbh{color:var(--ac-d)}
-  .todayfree .acc.tarot .tcard{background:#F8EEF4;border-color:#B08FA6}
-  .todayfree .acc.tarot .tcard svg{color:#8A6784}
-  .todayfree .acc.tarot .tcard .tk{color:var(--mauve-d)}
-  .todayfree .acc.tarot .tcard::after{border-color:rgba(138,103,132,.35)}
-  .todayfree .acc.tarot .tarottx .tt{color:var(--mauve-d)}
-  .todayfree .acc.tarot .tarottx .tk2{color:var(--mauve-d)}
+  /* ---------- 오늘의 사주 · 오늘의 타로 — 내 소금단지 전용 풀페이지 (#sItem 재활용 · 단색 파스텔) ---------- */
+  #sItem.daily{background:#FDF4E7}
+  #sItem.daily.daily-tarot{background:#F9EFF4}
+  #sItem.daily .subhead .who{
+    display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;
+    background:#fff;border:1px solid var(--amber-b);color:var(--amber-d);
+    font-family:var(--hand);font-size:12.5px;font-weight:700;letter-spacing:.01em;
+  }
+  #sItem.daily.daily-tarot .subhead .who{border-color:var(--mauve-b);color:var(--mauve-d)}
+  #sItem.daily #itemBody{margin-top:12px}
+  #sItem.daily .daily-head{font-family:var(--hand);font-size:17px;font-weight:700;line-height:1.4;color:var(--amber-d);letter-spacing:.005em;margin-bottom:8px}
+  #sItem.daily .daily-head:empty{display:none}
+  #sItem.daily.daily-tarot .daily-head{color:var(--mauve-d)}
+  #sItem.daily .todayline b{color:var(--amber-d)}
+  #sItem.daily .tline b{box-shadow:inset 0 -6px 0 #F6E3C8}
+  #sItem.daily .tpoints .tp span{color:var(--amber-d)}
+  #sItem.daily .dbox{background:#FFFCF7;border-color:#F3E3CF}
+  #sItem.daily .dbox.point{background:#FBF0E2;border-color:var(--amber-b)}
+  #sItem.daily .dbox .dbh{color:var(--amber-d)}
+  #sItem.daily.daily-tarot .dbox{background:#FFFCFD;border-color:#EEDDE8}
+  #sItem.daily.daily-tarot .dbox .dbh{color:var(--mauve-d)}
+  #sItem.daily.daily-tarot .tpoints .tp span{color:var(--mauve-d)}
+  #sItem.daily.daily-tarot .tcard{width:86px;height:128px;background:#F8EEF4;border-color:#B08FA6;gap:4px}
+  #sItem.daily.daily-tarot .tcard svg{width:42px;height:42px;color:#8A6784}
+  #sItem.daily.daily-tarot .tcard .tk{color:var(--mauve-d)}
+  #sItem.daily.daily-tarot .tcard::after{border-color:rgba(138,103,132,.35)}
+  #sItem.daily.daily-tarot .tcard.dtarot-major .tn{font-size:13px;line-height:1.2;text-align:center;padding:0 6px}
+  #sItem.daily.daily-tarot .tarottx .tt{color:var(--mauve-d);font-size:17px}
+  #sItem.daily.daily-tarot .tarottx .tk2{color:var(--mauve-d)}
+  #sItem.daily .dtarot-cardbox{padding:12px}
+  #sItem.daily .dtarot-art{flex:none}
+  #sItem.daily .daily-foot{margin-top:14px;text-align:center;font-size:12px;line-height:1.5;color:#7A6A5C}
+  #sItem.daily.daily-tarot .daily-foot{color:#7C6A7A}
+  /* 오늘의 타로 — 카드 한 장 뽑기 */
+  .daily-tarot-pick{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .dtarot-lead{margin-top:4px;font-size:15px;line-height:1.5;color:var(--ink2)}
+  .dtarot-lead b{color:var(--ink);box-shadow:inset 0 -6px 0 var(--mauve-l)}
+  .dtarot-back{position:relative;display:block;width:158px;height:230px;margin:16px auto 0;padding:9px;
+    border-radius:16px;border:1.5px solid var(--mauve-d);background:#F1E4EC;
+    box-shadow:3px 3px 0 rgba(122,81,114,.14);transition:transform .14s,box-shadow .14s}
+  .dtarot-back:active{transform:translateY(1px);box-shadow:2px 2px 0 rgba(122,81,114,.14)}
+  .dtarot-back-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;
+    border:1.2px dashed rgba(122,81,114,.45);border-radius:10px;color:var(--mauve-d)}
+  .dtarot-back-in svg{width:34px;height:34px;color:var(--mauve-d)}
+  .dtarot-back-in b{font-family:var(--hand);font-size:17px;font-weight:700;color:var(--mauve-d);letter-spacing:.02em}
+  .dtarot-back-in i{font-style:normal;font-size:12px;color:#8A6784;letter-spacing:.02em}
+  .dtarot-note{margin-top:12px;font-size:12.5px;color:#7A6A7A;letter-spacing:.01em}
+  /* 불러오는 중 · 실패 */
+  .daily-wait{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:34px 0 30px}
+  .daily-wait .dw-dots{display:flex;gap:5px;margin-bottom:6px}
+  .daily-wait .dw-dots i{width:7px;height:7px;border-radius:50%;background:var(--amber);opacity:.35;animation:dwPulse 1.1s ease-in-out infinite}
+  .daily-wait .dw-dots i:nth-child(2){animation-delay:.16s}
+  .daily-wait .dw-dots i:nth-child(3){animation-delay:.32s}
+  #sItem.daily-tarot .daily-wait .dw-dots i{background:var(--mauve)}
+  @keyframes dwPulse{0%,100%{opacity:.28;transform:scale(.86)}50%{opacity:1;transform:scale(1)}}
+  .daily-wait b{font-family:var(--hand);font-size:16.5px;font-weight:700;color:var(--ink)}
+  .daily-wait .dw-sub{font-size:13px;line-height:1.5;color:#6E6760}
+  .daily-fail{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:30px 0 24px}
+  .daily-fail p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
+  .daily-fail .btn{width:100%;height:48px}
+  @media (prefers-reduced-motion:reduce){.daily-wait .dw-dots i{animation:none}}
 
   /* ---------- 필요한 것만 더 볼까요 — 열린 항목(실선) · 잠긴 항목(점선 + 파스텔 알약) ---------- */
   .upsell{margin-top:16px}
@@ -1273,6 +1276,9 @@
     <symbol id="i-kakao" viewBox="0 0 24 24"><path d="M12 4c-4.6 0-8.2 2.8-8.2 6.3 0 2.2 1.5 4.1 3.8 5.3l-.8 2.9c-.1.3.2.5.5.4l3.4-2.2c.4.1.9.1 1.3.1 4.6 0 8.2-2.8 8.2-6.4S16.6 4 12 4z" fill="currentColor"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 7l8.4 6 8.4-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <symbol id="i-wand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 19.4L15.6 8.8"/><path d="M9.4 5.2v3.2M7.8 6.8h3.2"/><path d="M17.4 12.4v2.4M16.2 13.6h2.4"/><path d="M6.4 9.4v2M5.4 10.4h2"/></g></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 4.4h10.4v4.4a5.2 5.2 0 01-10.4 0V4.4z"/><path d="M12 14v5"/><path d="M8.4 19.6h7.2"/></g></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2v12.2"/><path d="M7.6 12.4L12 16.8l4.4-4.4"/><path d="M12 16.8v3.6"/><path d="M9.4 20.4h5.2"/></g></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="3.2"/></g></symbol>
   </defs>
 </svg>
 
@@ -2582,24 +2588,6 @@ function syncFormToBirth(b){
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
 }
-/* 매일 0원(오늘의 사주·타로) — 메인 리포트를 연 뒤 뒤에서 같이 채운다 */
-async function sgdDaily(birth){
-  const b = birth || birthInput();
-  try{
-    const d = await SGD.reading('daily_free', b);
-    if(d && d.daily) applyDaily(d.daily);
-  }catch(e){ console.warn('daily', e.message); }
-}
-async function fillBaseReport(birth){
-  const b = birth || birthInput();
-  try{
-    const j = await SGD.reading('base_2027', b);
-    /* 열린 리포트의 생년월일시로 화면 표도 맞춘다(같은 생일이면 캐시가 그대로 온다). */
-    if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
-    if(j && j.report) applyBaseAI(j.report);
-  }catch(e){ console.warn('base report', e.message); }
-  sgdDaily(b);
-}
 function aiPut(id, text){
   const el = document.getElementById(id);
   if(!el || !text) return false;
@@ -2642,28 +2630,28 @@ function fillDailyBoxes(s){
     box.hidden = !pairs.length;
   });
 }
+/* 오늘의 사주·타로 화면 채우기 — 사주 화면에는 사주만, 타로 화면에는 타로만 있으므로 없는 칸은 건너뛴다 */
 function applyDaily(d){
-  const s = d.saju_result || {}, t = d.tarot_result || {};
-  if(s.date) $('#dailyDate').textContent = s.date.replace(/-/g,'.') + ' · ' + (s.ganzi || '') + '(' + (s.ganziKr || '') + ')일';
-  if(s.flow){
-    $('#dailyFlow').textContent = (s.flowPrev ? '어제 ' + s.flowPrev + '° → 오늘 ' + s.flow + '°' : '흐름 ' + s.flow + '°');
-  }
-  if(s.line) $('#dailyLine').textContent = s.line;
-  if(s.lucky) $('#dailyLucky').textContent = s.lucky;
-  if(s.luckyItem && $('#dailyLuckyItem')) $('#dailyLuckyItem').textContent = s.luckyItem;
-  if(s.caution) $('#dailyCaution').textContent = s.caution;
-  if(s.headline) $('#dailySajuSub').textContent = (s.ganziKr || '') + '일 · ' + s.headline;
+  const s = (d && d.saju_result) || {}, t = (d && d.tarot_result) || {};
+  const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.textContent = String(v); };
+  if(s.date) set('dailyDate', s.date.replace(/-/g,'.') + ' · ' + (s.ganzi || '') + '(' + (s.ganziKr || '') + ')일');
+  if(s.flow != null) set('dailyFlow', s.flowPrev ? '어제 ' + s.flowPrev + '° → 오늘 ' + s.flow + '°' : '흐름 ' + s.flow + '°');
+  if(s.line) set('dailyLine', s.line);
+  if(s.lucky) set('dailyLucky', s.lucky);
+  if(s.luckyItem) set('dailyLuckyItem', s.luckyItem);
+  if(s.caution) set('dailyCaution', s.caution);
+  if(s.headline) set('dailySajuSub', (s.ganziKr || '') + '일 · ' + s.headline);
   /* 시간대 3 + 분야 4 — 값이 있을 때만 박스가 열린다(옛 캐시 호환) */
   fillDailyBoxes(s);
   if(t.name){
-    $('#dailyCardName').textContent = t.name;
-    $('#dailyCardKw').textContent = (t.kw || '') + (t.orientation ? ' · ' + t.orientation : '');
-    $('#dailyCardText').textContent = t.reading || '';
-    $('#dailyTarotSub').textContent = t.name + (t.kw ? ' · ' + t.kw : '');
-    const art = $('#dailyCardArt');
-    if(art) art.hidden = true;
+    set('dailyCardName', t.name);
+    set('dailyCardKw', (t.kw || '') + (t.orientation ? ' · ' + t.orientation : ''));
+    set('dailyCardText', t.reading || '');
+    set('dailyTarotSub', t.name + (t.kw ? ' · ' + t.kw : ''));
+    const art = document.getElementById('dailyCardArt');
+    if(art) art.innerHTML = dailyTarotArtHTML(t.name);
   }
-  if(t.act && $('#dailyAct')) $('#dailyAct').textContent = t.act;
+  if(t.act) set('dailyAct', t.act);
 }
 
 /* ---------- 메뉴 상품 리포트 ---------- */
@@ -2791,6 +2779,7 @@ function renderItemReport(code, data){
 
 async function openItemReport(label, opts){
   const o = opts || {};
+  if(DAILY_VIEW.active) dailyPageClear();
   itemBackTo = o.backTo || 's2';
   const ib = $('#itemBack');
   if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>' + (itemBackTo === 'sDanji' ? '소금단지' : '메뉴');
@@ -3164,6 +3153,7 @@ function show(id){
   if(id === 's2' && cur && (cur.id === 's0' || cur.id === 's1')) menuFrom = cur.id;
   if(id === 's2'){ const lb = $('#backReportLabel'); if(lb) lb.textContent = menuFrom === 's0' ? '첫 화면' : '내 사주'; }
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
+  if(id !== 'sItem' && DAILY_VIEW.active) dailyPageClear();   /* 오늘의 사주·타로 전용 페이지에서 나오면 원래 #sItem 모양으로 되돌린다 */
   if(id === 's1'){ refreshUpsell(); syncResetBtn(); }
   if(id === 'sDanji'){ openDanji(); }
   syncHeader(id);
@@ -3201,10 +3191,8 @@ function goReport(birth, gender, opts){
       if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
       if(j && j.report) applyBaseAI(j.report);
       show('s1');
-      if(o.openAcc) danjiOpenAcc(o.openAcc);
-      if(SGD.on) sgdDaily(state.baseBirth);
     },
-    onFail:()=>{ show('s1'); if(o.openAcc) danjiOpenAcc(o.openAcc); }   /* 문장을 못 받아도 표는 보여 준다 */
+    onFail:()=>{ show('s1'); }   /* 문장을 못 받아도 표는 보여 준다 */
   });
 }
 
@@ -3714,25 +3702,6 @@ function demoToday(elDay){
     rel
   };
 }
-/* DEMO 모드에서 오늘의 사주·타로 카드 자리를 실제 문장으로 채운다 */
-function fillDemoDaily(today){
-  const set = (id, v) => { const el = document.getElementById(id); if(el && v) el.textContent = v; };
-  set('dailyDate', today.date);
-  set('dailyFlow', '어제 ' + today.prev + '° → 오늘 ' + today.flow + '°');
-  set('dailyLine', today.line);
-  set('dailyLucky', today.lucky);
-  set('dailyLuckyItem', today.item);
-  set('dailyCaution', today.caution);
-  set('dailySajuSub', today.sub);
-  fillDailyBoxes({ morning: today.am, afternoon: today.pm, evening: today.ev,
-                   love: today.love, work: today.work, money: today.money, health: today.health });
-  set('dailyCardName', DEMO_TAROT.name);
-  set('dailyCardKw', DEMO_TAROT.kw + ' · 정방향');
-  set('dailyCardText', DEMO_TAROT.reading);
-  set('dailyTarotSub', DEMO_TAROT.name + ' · ' + DEMO_TAROT.kw);
-  set('dailyAct', DEMO_TAROT.act);
-}
-
 /* =========================================================
    일주 캐릭터 카드 데이터·이미지 저장 (소금단지 메인 #djIlju가 씀)
    ========================================================= */
@@ -4033,7 +4002,6 @@ function renderReport(){
   const empties = emptyTen(tc.c);
   const dw = daewoonClient(M, state.gender || 'f', new Date().getFullYear());
   const ganKr = GAN_KR[M.day.s];
-  const today = demoToday(dayEl);
 
   /* 시안·프리뷰용 기본 해설 (실제 모드에서는 AI 문장으로 바뀐다) */
   const summaryStatic = '일간 ' + GAN[M.day.s] + '(' + ganKr + ')에 ' + EL_KR[over] + '이 ' + M.count[over] + '개인 사주예요.<br><u>2027년은 ' + SUMM_TAIL[d27] + '예요.</u>';
@@ -4049,58 +4017,6 @@ function renderReport(){
   const dwStatic = daewoonStatic(dw, d27);
 
   const html =
-  /* 오늘의 사주 · 오늘의 타로 (리포트 제목 바로 아래) */
-  '<div class="todayfree">'+
-    '<div class="benefit">'+
-      '<div class="acc saju" id="accSaju">'+
-        '<button class="acc-h" data-acc="accSaju" aria-expanded="false">'+
-          '<span class="ico"><img src="assets/sogeumdang/loading-saju.webp" alt=""></span>'+
-          '<span class="tx"><span class="t1">오늘의 사주</span><span class="t2" id="dailySajuSub">'+today.sub+'</span></span>'+
-          '<span class="free">0원</span><span class="cv"></span>'+
-        '</button>'+
-        '<div class="acc-b"><div class="acc-in">'+
-          '<div class="todayline"><b id="dailyDate">'+today.date+'</b><span id="dailyFlow">흐름 '+today.flow+'°</span></div>'+
-          '<p class="tline" id="dailyLine">'+today.line+'</p>'+
-          '<div class="dbox" id="dTimeBox" hidden>'+
-            '<div class="dbh">시간대별 흐름</div>'+
-            '<div class="tpoints" id="dTimeRows"></div>'+
-          '</div>'+
-          '<div class="dbox" id="dAreaBox" hidden>'+
-            '<div class="dbh">오늘의 분야별 운</div>'+
-            '<div class="tpoints" id="dAreaRows"></div>'+
-          '</div>'+
-          '<div class="dbox point" id="dPointBox">'+
-            '<div class="dbh">오늘 챙길 포인트</div>'+
-            '<div class="tpoints">'+
-              '<div class="tp"><span>행운 포인트</span><em id="dailyLucky">오전 11시 전, 미뤄 둔 연락 하나</em></div>'+
-              '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem">베이지색 소품, 따뜻한 차 한 잔</em></div>'+
-              '<div class="tp"><span>조심할 것</span><em id="dailyCaution">저녁 약속에서 말이 앞서는 순간</em></div>'+
-            '</div>'+
-          '</div>'+
-        '</div></div>'+
-      '</div>'+
-
-      '<div class="acc tarot" id="accTarot">'+
-        '<button class="acc-h" data-acc="accTarot" aria-expanded="false">'+
-          '<span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>'+
-          '<span class="tx"><span class="t1">오늘의 타로 1장</span><span class="t2" id="dailyTarotSub">완드 3 · 확장과 시야</span></span>'+
-          '<span class="free">0원</span><span class="cv"></span>'+
-        '</button>'+
-        '<div class="acc-b"><div class="acc-in">'+
-          '<div class="tarotrow">'+
-            '<div class="tcard" id="dailyCardArt"><span class="tn">3</span><svg><use href="#i-wand"/></svg><span class="tk">완드</span></div>'+
-            '<div class="tarottx">'+
-              '<div class="tt" id="dailyCardName">완드 3</div>'+
-              '<div class="tk2" id="dailyCardKw">확장과 시야 · 정방향</div>'+
-              '<p id="dailyCardText">지금은 눈앞보다 조금 멀리 보는 게 유리해요. 좁은 자리에서 잘하는 것보다 넓은 판을 짜는 게 값이 됩니다. 이번 주에 한 번 주변을 크게 보세요.</p>'+
-            '</div>'+
-          '</div>'+
-          '<div class="tpoints"><div class="tp"><span>오늘 할 일</span><em id="dailyAct">카드가 가리킨 곳에 짧게 연락해 보세요.</em></div></div>'+
-        '</div></div>'+
-      '</div>'+
-    '</div>'+
-  '</div>'+
-
   /* 0 · 결론 요약 */
   '<div class="summ" style="margin-top:11px">'+
     '<span class="lab">이 리포트의 결론</span>'+
@@ -4217,13 +4133,6 @@ function renderReport(){
   '<p class="foot" style="margin-top:12px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>';
 
   $('#reportBody').innerHTML = html;
-  $$('[data-acc]').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      const box = document.getElementById(b.dataset.acc);
-      const on = box.classList.toggle('open');
-      b.setAttribute('aria-expanded', String(on));
-    });
-  });
   const rb = $('#reportBody');
   rb.onclick = (e)=>{
     const t = e.target;
@@ -4233,8 +4142,6 @@ function renderReport(){
     const lk = t.closest('[data-us-lock]');
     if(lk){ openLockedItem(lk.dataset.usLock); }
   };
-  /* 시안·프리뷰에서는 오늘의 사주·타로도 실제 문장으로 채운다(실제 모드는 서버 응답이 덮어씀) */
-  if(CFG.DEMO_MODE) fillDemoDaily(today);
 }
 
 /* =========================================================
@@ -4242,9 +4149,9 @@ function renderReport(){
    ========================================================= */
 const DANJI_CELLS = [
   { id:'base',       code:'base_2027',    title:'기본 사주',      lab:'기본',     pal:'gold',  kind:'base',  salt:10 },
-  { id:'daily_saju', code:'daily_saju',   title:'오늘의 사주',    lab:'매일 0원', pal:'coral', kind:'daily', acc:'accSaju' },
+  { id:'daily_saju', code:'daily_saju',   title:'오늘의 사주',    lab:'매일 0원', pal:'coral', kind:'daily', mode:'saju' },
   { id:'date',       code:'date_reading', title:'그날의 운세',    lab:'날짜별',   pal:'mauve', kind:'item',  salt:5,  label:'그날, 나한테 무슨 일이?' },
-  { id:'daily_tarot',code:'daily_tarot',  title:'오늘의 타로',    lab:'매일 0원', pal:'mauve', kind:'daily', acc:'accTarot' },
+  { id:'daily_tarot',code:'daily_tarot',  title:'오늘의 타로',    lab:'매일 0원', pal:'mauve', kind:'daily', mode:'tarot' },
   { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'지금 내 고민, 10장으로 끝장내기' },
   { id:'sewoon',     code:'sewoon_month', title:'2027 월별 세운', lab:'심화',     pal:'sky',   kind:'item',  salt:10, label:'2027 돈·연애 터지는 달은?' },
   { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item',  salt:10, label:'내 인생 황금기는 언제 올까?' },
@@ -4759,16 +4666,6 @@ function danjiInputFor(p, cell){
   if(code === 'base_2027') input.gender = p.gender || null;
   return input;
 }
-function danjiOpenAcc(accId){
-  setTimeout(()=>{
-    const box = document.getElementById(accId);
-    if(!box) return;
-    box.classList.add('open');
-    const btn = box.querySelector('[data-acc]');
-    if(btn) btn.setAttribute('aria-expanded', 'true');
-    try{ box.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(_e){ try{ box.scrollIntoView(); }catch(_e2){} }
-  }, 90);
-}
 function danjiStartLocked(cell, p){
   danjiPrepForm(p);
   if(cell.kind === 'base' || cell.kind === 'daily'){ openFlow(null, 'pay'); return; }
@@ -4785,12 +4682,265 @@ function danjiCellClick(id){
     return;
   }
   if(cell.kind === 'daily'){
-    danjiPrepForm(p);
-    goReport(p.birth, p.gender || undefined, { saved:true, instant:true, openAcc: cell.acc });
+    openDailyPage(cell, p);   /* 오늘의 사주·타로는 #s1 대신 전용 풀페이지(#sItem)로 바로 */
     return;
   }
   danjiPrepForm(p);
   openFlow(cell.label, 'pay', { reopen:true, input: danjiInputFor(p, cell), keepForm:true });
+}
+
+/* =========================================================
+   오늘의 사주 · 오늘의 타로 — 내 소금단지 빙고 전용 풀페이지 (#sItem 재활용)
+   · 빙고 칸을 누르면 #s1 로 가지 않고 이 화면을 연다 (← 내 소금단지 · 매일 0원)
+   · 오늘의 사주: 오늘 일진·흐름 + 3박스(시간대 · 분야 · 챙길 포인트)
+   · 오늘의 타로: 아직 안 뽑았으면 카드 한 장 뽑기 → 뽑으면 카드와 풀이,
+     이미 뽑았으면 저장해 둔 카드와 풀이를 그대로 보여 준다
+   ========================================================= */
+const DAILY_STORE_KEY = 'sgd_daily_page_v1';
+const DAILY_VIEW = { seq:0, active:false, busy:false, mode:null, p:null };
+
+function kstTodayStr(){
+  const t = new Date(Date.now() + 9*3600*1000);
+  const p = n => String(n).padStart(2,'0');
+  return t.getUTCFullYear() + '-' + p(t.getUTCMonth()+1) + '-' + p(t.getUTCDate());
+}
+function kstTodayLabel(){
+  const t = new Date(Date.now() + 9*3600*1000);
+  return (t.getUTCMonth()+1) + '월 ' + t.getUTCDate() + '일 ' + '일월화수목금토'[t.getUTCDay()] + '요일';
+}
+function dailyStoreRead(){
+  try{ const v = JSON.parse(localStorage.getItem(DAILY_STORE_KEY) || '{}'); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }catch(_e){ return {}; }
+}
+function dailyStoreWrite(all){
+  try{
+    const keys = Object.keys(all).sort((a,b)=> ((all[b] && all[b].at) || 0) - ((all[a] && all[a].at) || 0));
+    const keep = {}; keys.slice(0, 24).forEach(k => { keep[k] = all[k]; });
+    localStorage.setItem(DAILY_STORE_KEY, JSON.stringify(keep));
+  }catch(_e){}
+}
+function dailyRecKey(p){ return birthKeyOf(p.birth) + '|' + kstTodayStr(); }
+function dailyRecGet(p){
+  const r = dailyStoreRead()[dailyRecKey(p)];
+  return (r && typeof r === 'object' && r.date === kstTodayStr()) ? r : null;
+}
+function dailyRecPut(p, patch){
+  const all = dailyStoreRead();
+  const k = dailyRecKey(p);
+  const cur = (all[k] && all[k].date === kstTodayStr()) ? all[k] : { date:kstTodayStr() };
+  all[k] = Object.assign({}, cur, patch || {}, { at:Date.now() });
+  dailyStoreWrite(all);
+  return all[k];
+}
+function dailyBirthInput(p){
+  const b = p.birth;
+  return { birth:{ year:b.y, month:b.m, day:b.d, hour:(b.h === undefined ? null : b.h), calendar:b.cal || 'solar' } };
+}
+/* 서버가 없거나 시안(DEMO)일 때 — 화면 안의 규칙 기반 문장으로 오늘의 사주·타로를 만든다 */
+function dailyDemoData(p){
+  const b = p.birth;
+  const M = manse(b.y, b.m, b.d, (b.h === undefined ? null : b.h));
+  const td = demoToday(GAN_EL[M.day.s]);
+  const t = new Date(Date.now() + 9*3600*1000);
+  const Y = t.getUTCFullYear(), Mo = t.getUTCMonth()+1, D = t.getUTCDate();
+  const p2 = n => String(n).padStart(2,'0');
+  const jj = jdn(Y, Mo, D), gi = ((jj + 49) % 60 + 60) % 60, s = gi % 10, z = gi % 12;
+  const head = String(td.sub || '').split(' · ').slice(1).join(' · ') || '오늘의 흐름';
+  return {
+    saju_result: {
+      date: Y + '-' + p2(Mo) + '-' + p2(D), ganzi: GAN[s] + ZHI[z], ganziKr: GAN_KR[s] + ZHI_KR[z],
+      flow: td.flow, flowPrev: td.prev, headline: head, line: td.line,
+      morning: td.am, afternoon: td.pm, evening: td.ev,
+      love: td.love, work: td.work, money: td.money, health: td.health,
+      lucky: td.lucky, luckyItem: td.item, caution: td.caution
+    },
+    tarot_result: { name: DEMO_TAROT.name, kw: DEMO_TAROT.kw, orientation: '정방향', reading: DEMO_TAROT.reading, act: DEMO_TAROT.act }
+  };
+}
+async function dailyFetch(p){
+  if(!SGD.on) return dailyDemoData(p);
+  const j = await SGD.reading('daily_free', dailyBirthInput(p));
+  if(j && j.daily) return j.daily;
+  if(j === null) throw new Error('기본 사주를 열면 오늘의 사주·타로를 매일 0원으로 볼 수 있어요.');
+  throw new Error('오늘의 운세를 불러오지 못했어요.');
+}
+function dailyWaitHTML(title, sub){
+  return '<div class="daily-wait" role="status" aria-live="polite">' +
+    '<span class="dw-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    '<b>' + esc(title || '불러오는 중이에요') + '</b>' +
+    (sub ? '<span class="dw-sub">' + esc(sub) + '</span>' : '') +
+  '</div>';
+}
+function dailyFailHTML(msg){
+  return '<div class="daily-fail" role="alert">' +
+    '<p>' + esc(msg || '불러오지 못했어요.') + '</p>' +
+    '<button type="button" class="btn" id="dailyRetry"><span>다시 시도</span></button>' +
+  '</div>';
+}
+function dailyBindRetry(fn){
+  const b = document.getElementById('dailyRetry');
+  if(b) b.addEventListener('click', fn);
+}
+function dailySajuShellHTML(){
+  return '<div class="daily-wrap daily-saju-wrap">' +
+    '<h4 class="daily-head" id="dailySajuSub"></h4>' +
+    '<div class="todayline"><b id="dailyDate"></b><span id="dailyFlow"></span></div>' +
+    '<p class="tline" id="dailyLine"></p>' +
+    '<div class="dbox" id="dTimeBox" hidden><div class="dbh">시간대별 흐름</div><div class="tpoints" id="dTimeRows"></div></div>' +
+    '<div class="dbox" id="dAreaBox" hidden><div class="dbh">오늘의 분야별 운</div><div class="tpoints" id="dAreaRows"></div></div>' +
+    '<div class="dbox point" id="dPointBox"><div class="dbh">오늘 챙길 포인트</div><div class="tpoints">' +
+      '<div class="tp"><span>행운 포인트</span><em id="dailyLucky"></em></div>' +
+      '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem"></em></div>' +
+      '<div class="tp"><span>조심할 것</span><em id="dailyCaution"></em></div>' +
+    '</div></div>' +
+    '<p class="daily-foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
+  '</div>';
+}
+function dailyTarotArtHTML(name){
+  const n = String(name || '').trim();
+  const suits = [['완드','#i-wand'],['컵','#i-cup'],['소드','#i-sword'],['펜타클','#i-coin']];
+  for(const [suit, icon] of suits){
+    if(n.indexOf(suit) === 0){
+      const rank = n.slice(suit.length).trim();
+      return '<div class="tcard dtarot-card" aria-hidden="true">' +
+        '<span class="tn">' + esc(rank) + '</span>' +
+        '<svg><use href="' + icon + '"/></svg>' +
+        '<span class="tk">' + esc(suit) + '</span>' +
+      '</div>';
+    }
+  }
+  return '<div class="tcard dtarot-card dtarot-major" aria-hidden="true">' +
+    '<span class="tn">' + esc(n || '오늘의 카드') + '</span>' +
+    '<svg><use href="#i-sparkle"/></svg>' +
+    '<span class="tk">메이저 카드</span>' +
+  '</div>';
+}
+function dailyTarotPickHTML(){
+  return '<div class="daily-wrap daily-tarot-pick">' +
+    '<p class="dtarot-lead">오늘의 마음이 가는 <b>카드 한 장</b>을 눌러 주세요.</p>' +
+    '<button type="button" class="dtarot-back" id="dailyDrawBtn" aria-label="오늘의 타로 카드 한 장 뽑기">' +
+      '<span class="dtarot-back-in" aria-hidden="true">' +
+        '<svg><use href="#i-sparkle"/></svg>' +
+        '<b>오늘의 카드</b>' +
+        '<i>눌러서 한 장 뽑기</i>' +
+      '</span>' +
+    '</button>' +
+    '<p class="dtarot-note">하루 한 장 · 매일 0원</p>' +
+    '<p class="daily-foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
+  '</div>';
+}
+function dailyTarotResultHTML(){
+  return '<div class="daily-wrap daily-tarot-result">' +
+    '<div class="dbox dtarot-cardbox">' +
+      '<div class="tarotrow">' +
+        '<div class="dtarot-art" id="dailyCardArt"></div>' +
+        '<div class="tarottx">' +
+          '<div class="tt" id="dailyCardName"></div>' +
+          '<div class="tk2" id="dailyCardKw"></div>' +
+          '<p id="dailyCardText"></p>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="dbox point dtarot-act"><div class="dbh">오늘의 한 수</div>' +
+      '<div class="tpoints"><div class="tp"><span>오늘 할 일</span><em id="dailyAct"></em></div></div>' +
+    '</div>' +
+    '<p class="daily-foot">오늘의 카드 한 장 · 사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
+  '</div>';
+}
+function dailyRenderSaju(p, seq){
+  const body = $('#itemBody');
+  const rec = dailyRecGet(p);
+  if(rec && rec.saju){
+    body.innerHTML = dailySajuShellHTML();
+    applyDaily({ saju_result: rec.saju, tarot_result: rec.tarot || {} });
+    return;
+  }
+  body.innerHTML = dailyWaitHTML('오늘의 사주를 풀고 있어요', '오늘 일진과 사주를 맞춰 보는 중이에요');
+  dailyFetch(p).then(daily => {
+    if(seq !== DAILY_VIEW.seq) return;
+    if(!daily || !daily.saju_result) throw new Error('오늘의 사주를 불러오지 못했어요.');
+    dailyRecPut(p, { saju: daily.saju_result, tarot: (rec && rec.tarot) || daily.tarot_result || null });
+    body.innerHTML = dailySajuShellHTML();
+    applyDaily(daily);
+  }).catch(err => {
+    if(seq !== DAILY_VIEW.seq) return;
+    body.innerHTML = dailyFailHTML((err && err.message) || '오늘의 사주를 불러오지 못했어요.');
+    dailyBindRetry(()=> dailyRenderSaju(p, seq));
+  });
+}
+function dailyRenderTarotResult(p, seq){
+  const rec = dailyRecGet(p);
+  const t = rec && rec.tarot;
+  if(!t || !t.name){ dailyRenderTarotPick(p, seq); return; }
+  const body = $('#itemBody');
+  body.innerHTML = dailyTarotResultHTML();
+  applyDaily({ tarot_result: t });
+}
+function dailyRenderTarotPick(p, seq){
+  const body = $('#itemBody');
+  body.innerHTML = dailyTarotPickHTML();
+  const btn = document.getElementById('dailyDrawBtn');
+  if(btn) btn.addEventListener('click', ()=> dailyDrawTarot(p, seq));
+}
+function dailyRenderTarot(p, seq){
+  const rec = dailyRecGet(p);
+  if(rec && rec.drawn && rec.tarot && rec.tarot.name) dailyRenderTarotResult(p, seq);
+  else dailyRenderTarotPick(p, seq);
+}
+async function dailyDrawTarot(p, seq){
+  if(DAILY_VIEW.busy) return;
+  const rec = dailyRecGet(p);
+  if(rec && rec.tarot && rec.tarot.name){
+    /* 오늘의 사주 화면에서 받아 둔 오늘의 카드가 있으면 바로 펼친다 */
+    dailyRecPut(p, { drawn:true });
+    dailyRenderTarotResult(p, seq);
+    return;
+  }
+  DAILY_VIEW.busy = true;
+  const body = $('#itemBody');
+  body.innerHTML = dailyWaitHTML('카드를 펼치고 있어요', '오늘의 카드 한 장을 고르는 중이에요');
+  try{
+    const daily = await dailyFetch(p);
+    if(seq !== DAILY_VIEW.seq) return;
+    const t = daily && daily.tarot_result;
+    if(!t || !t.name) throw new Error('오늘의 카드를 펼치지 못했어요.');
+    dailyRecPut(p, { drawn:true, tarot:t, saju:(daily.saju_result || (rec && rec.saju) || null) });
+    dailyRenderTarotResult(p, seq);
+  }catch(err){
+    if(seq !== DAILY_VIEW.seq) return;
+    body.innerHTML = dailyFailHTML((err && err.message) || '오늘의 카드를 펼치지 못했어요.');
+    dailyBindRetry(()=> dailyRenderTarot(p, seq));
+  }finally{
+    if(seq === DAILY_VIEW.seq) DAILY_VIEW.busy = false;
+  }
+}
+function openDailyPage(cell, p){
+  const mode = cell.mode === 'tarot' ? 'tarot' : 'saju';
+  const seq = ++DAILY_VIEW.seq;
+  DAILY_VIEW.active = true; DAILY_VIEW.mode = mode; DAILY_VIEW.p = p; DAILY_VIEW.busy = false;
+  itemBackTo = 'sDanji';
+  const ib = $('#itemBack');
+  if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>내 소금단지';
+  const sec = $('#sItem');
+  sec.classList.remove('daily','daily-saju','daily-tarot');
+  sec.classList.add('daily', 'daily-' + mode);
+  const who = sec.querySelector('.who'); if(who) who.textContent = '매일 0원';
+  $('#itemTitle').textContent = mode === 'tarot' ? '오늘의 타로' : '오늘의 사주';
+  const nm = danjiNameOf(p);
+  const whoLabel = (p.self || p.hasName) ? (nm + '님') : nm;
+  $('#itemSub').textContent = whoLabel + ' · ' + kstTodayLabel() + ' · ' + (mode === 'tarot' ? '오늘의 카드 한 장' : '오늘 하루의 흐름');
+  $('#itemBody').innerHTML = '';
+  show('sItem');
+  if(mode === 'tarot') dailyRenderTarot(p, seq); else dailyRenderSaju(p, seq);
+}
+/* 오늘의 사주·타로 전용 페이지에서 나올 때 — #sItem 을 원래 메뉴 리포트 모양으로 되돌린다 */
+function dailyPageClear(){
+  DAILY_VIEW.active = false; DAILY_VIEW.mode = null; DAILY_VIEW.p = null; DAILY_VIEW.busy = false;
+  DAILY_VIEW.seq++;
+  const sec = document.getElementById('sItem');
+  if(!sec) return;
+  sec.classList.remove('daily','daily-saju','daily-tarot');
+  const who = sec.querySelector('.who');
+  if(who) who.textContent = (payBypassOn() || CFG.DEMO_MODE) ? '무료 테스트' : '결제 완료';
 }
 $('#topDanji').addEventListener('click', ()=> show('sDanji'));
 $('#topSalt').addEventListener('click', ()=> openCharge((document.querySelector('.screen.is-active') || {}).id || 's0'));
