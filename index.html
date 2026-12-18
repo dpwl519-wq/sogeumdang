@@ -166,6 +166,22 @@
   .check[aria-pressed="true"] .bx{background:var(--ink);border-color:var(--ink)}
   .check[aria-pressed="true"] .bx svg{opacity:1}
   .form .fields:last-child{margin-bottom:0}
+  /* ---------- 저장된 정보 불러오기 — 첫 화면 인라인 목록 (단색 파스텔) ---------- */
+  .loadbtn{flex:none;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border:1px solid #E4D5C7;border-radius:99px;background:var(--taupe-l);color:var(--taupe-d);font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap}
+  .loadbtn::after{content:"";width:5px;height:5px;margin-top:-2px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  .loadbtn[aria-expanded="true"]::after{margin-top:2px;transform:rotate(-135deg)}
+  .loadbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .loadbtn:active{opacity:.75}
+  .loadlist{margin:0 0 8px;padding:4px;border:1.2px solid var(--line);border-radius:12px;background:#FDFBF8}
+  .loadrow{display:flex;align-items:center;gap:2px}
+  .loaditem{flex:1;min-width:0;display:flex;align-items:center;height:36px;padding:0 9px;border-radius:9px;text-align:left;white-space:nowrap;overflow:hidden;font-size:13px;color:var(--ink2)}
+  .loaditem b{flex:none;max-width:56%;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--ink)}
+  .loaditem span{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:12.5px}
+  .loaditem[aria-pressed="true"]{background:var(--taupe-l);box-shadow:inset 0 0 0 1px #E4D5C7}
+  .loaddel{flex:none;width:30px;height:36px;border-radius:9px;font-size:17px;line-height:1;color:#A39A90}
+  .loaddel:active{background:var(--line2)}
+  .loadclear{display:block;width:100%;height:34px;margin-top:3px;border-top:1px dashed var(--line);border-radius:0 0 9px 9px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+  .loadclear:active{background:var(--line2)}
 
   /* ---------- cta ---------- */
   .cta{margin-top:8px}
@@ -664,6 +680,10 @@
   /* ---------- 보고 싶은 값 고르기 (#sPrep) ---------- */
   #sPrep .pane{justify-content:flex-start;padding:12px 0 calc(8px + env(safe-area-inset-bottom));min-width:0}
   #sPrep .pane h3{margin-top:4px}
+  /* 상품 리포트(#sItem)는 세로 가운데 정렬을 하지 않고 서브헤드 바로 아래에서 시작한다 */
+  #sItem.flow{justify-content:flex-start}
+  #sItem .pane{justify-content:flex-start;margin-top:0;margin-bottom:auto}
+  #sItem .pane h3{margin-top:4px}
   #sPrep .prepfoot{margin-top:auto;padding-top:14px}
   #sPrep .btn.pay{height:52px;margin-top:0}
   .extrain{margin-top:14px;padding:13px 13px;border:1.3px solid var(--line);border-radius:16px;background:var(--white);min-width:0;max-width:100%;box-sizing:border-box}
@@ -1293,7 +1313,11 @@
       </button>
 
       <div class="form">
-        <div class="frow"><span class="flabel">이름 또는 닉네임</span></div>
+        <div class="frow formtop">
+          <span class="flabel">이름 또는 닉네임</span>
+          <button type="button" class="loadbtn" id="savedPickBtn" aria-expanded="false" aria-pressed="false" aria-controls="savedPickList" hidden>불러오기</button>
+        </div>
+        <div class="loadlist" id="savedPickList" aria-label="저장된 사주 불러오기" hidden></div>
         <input class="nameinput" id="userName" type="text" maxlength="12" placeholder="비우면 소금이" autocomplete="nickname" enterkeyhint="done">
 
         <div class="frow">
@@ -2347,28 +2371,8 @@ const SGD = {
     if(!this.user) return null;
     const { data, error } = await this.sb.from('sgd_profiles').select('*').eq('user_id', this.user.id).maybeSingle();
     if(!error && data) this.profile = data;
-    if(this.profile){
-      if(this.profile.nickname) $('#userName').value = this.profile.nickname;
-      if(this.profile.birth_year && this.profile.birth_month && this.profile.birth_day){
-        $('#by').value = String(this.profile.birth_year);
-        $('#bm').value = String(this.profile.birth_month);
-        fillDays();
-        $('#bd').value = String(this.profile.birth_day);
-        if(this.profile.birth_hour === null || this.profile.birth_hour === undefined){
-          state.noTime = true;
-          $('#noTime').setAttribute('aria-pressed','true');
-          $('#thour').disabled = true;
-        }else{
-          state.noTime = false;
-          $('#noTime').setAttribute('aria-pressed','false');
-          $('#thour').disabled = false;
-          $('#thour').value = String(this.profile.birth_hour);
-        }
-        state.cal = this.profile.calendar_type || 'solar';
-        $$('#calSeg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cal === state.cal)));
-        readForm();
-      }
-    }
+    /* 첫 화면 입력창은 자동으로 채우지 않는다 — 저장된 내 정보는 [불러오기] 목록에서 골라 채운다 */
+    try{ refreshSavedPicks(); }catch(_e){}
     return this.profile;
   },
   isGuest(){
@@ -2417,7 +2421,7 @@ const SGD = {
     };
     const { error } = await this.sb.from('sgd_profiles').upsert(row, { onConflict:'user_id' });
     if(error) console.warn('profile save', error.message);
-    else this.profile = Object.assign({}, this.profile, row);
+    else { this.profile = Object.assign({}, this.profile, row); try{ refreshSavedPicks(); }catch(_e){} }
   },
   async signInKakao(){
     if(!this.kakao) throw new Error('카카오 로그인은 아직 준비 중이에요. 이메일로 로그인해 주세요.');
@@ -2557,6 +2561,7 @@ function syncFormToBirth(b){
   if(f.cal && f.cal !== state.cal){
     state.cal = f.cal;
     $$('#calSeg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cal === f.cal)));
+    syncCalHint();
   }
   $('#by').value = String(f.y);
   $('#bm').value = String(f.m);
@@ -2820,10 +2825,16 @@ async function openItemReport(label, opts){
     kind:'item', code:code, item:label, input:input, instant:!!o.instant, fake:false,
     onDone:(j)=>{ body.innerHTML = renderItemReport(code, j); show('sItem'); markItemSeen(code); refreshUpsell(); },
     onFail:(err, j)=>{
-      if(j === null && typeof o.onLocked === 'function'){ o.onLocked(); return; }   /* 다른 날짜·연도·대운 구간은 따로 열린다 */
-      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">'
-        + (j === null ? '이 상품을 먼저 결제해 주세요 · 다른 날짜·연도는 따로 열려요.' : esc((err && err.message) || '리포트를 열지 못했어요.')) + '</p>';
+      /* 결제가 필요한 경우(!err && j === null)에만 잠금 안내 — 다른 날짜·연도·대운 구간은 따로 열린다 */
+      if(!err && j === null && typeof o.onLocked === 'function'){ o.onLocked(); return; }
+      const failMsg = err
+        ? esc((err && err.message) || '리포트를 열지 못했어요.')
+        : '이 상품을 먼저 결제해 주세요 · 다른 날짜·연도는 따로 열려요.';
+      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + failMsg + '</p>'
+        + (err ? '<button type="button" class="btn" id="itemRetry" style="margin-top:14px"><span>다시 시도</span></button>' : '');
       show('sItem');
+      const rb = $('#itemRetry');
+      if(rb) rb.addEventListener('click', ()=> openItemReport(label, opts));
     }
   });
 }
@@ -2942,6 +2953,12 @@ function whoText(){
   const h = state.noTime ? '시간 모름' : (JISIN.find(j=>j.v===state.hour)||{}).n || '';
   return state.name + ' · ' + state.y + '.' + String(state.m).padStart(2,'0') + '.' + String(state.d).padStart(2,'0') + (h ? ' · ' + h : '');
 }
+function syncCalHint(){
+  const el = $('#calHint'); if(!el) return;
+  el.innerHTML = state.cal==='lunar'
+    ? '음력은 양력으로 바꿔 계산해요 · 윤달은 그때 골라 주세요. <b style="color:#C0A48E">(시안은 양력으로 계산)</b>'
+    : '양력 그대로 계산해요 · 연주는 <b>입춘</b>, 월주는 <b>절입 시각</b>으로 나눠요.';
+}
 
 /* ---------- 생년월일시 표기·비교 (기본 사주) ---------- */
 function birthKeyOf(b){
@@ -3011,6 +3028,7 @@ async function startBase(){
   readForm();
   const miss = birthMissingNote();
   if(miss){ toast(miss); return; }
+  recentRemember(birthInput().birth, state.name);
   showMenu('s0');
 }
 /* 메뉴판 01 '기본 사주 · 2027 총운' — 열어 둔 기본 사주가 있으면 바로/모달로, 없으면 #sPrep(성별) → #sPay */
@@ -3167,6 +3185,7 @@ function goReport(birth, gender, opts){
   const gv = genderValue();
   if(gv) state.baseBirth.gender = gv;   /* 기본 사주 해시에는 성별이 들어간다(대운 방향) — 결제 때와 같은 입력으로 열기 */
   danjiRememberCurrentName(state.baseBirth.birth);
+  recentRemember(state.baseBirth.birth, state.name);
   renderReport();
   $('#whoLine').textContent = whoText();
   $('#rName').textContent = state.name;
@@ -3506,21 +3525,21 @@ $$('#calSeg button').forEach(b=>{
   b.addEventListener('click', ()=>{
     state.cal = b.dataset.cal;
     $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-    $('#calHint').innerHTML = state.cal==='lunar'
-      ? '음력은 양력으로 바꿔 계산해요 · 윤달은 그때 골라 주세요. <b style="color:#C0A48E">(시안은 양력으로 계산)</b>'
-      : '양력 그대로 계산해요 · 연주는 <b>입춘</b>, 월주는 <b>절입 시각</b>으로 나눠요.';
+    syncCalHint();
+    pickClearActive();
   });
 });
-$('#by').addEventListener('change', ()=>{ fillDays(); readForm(); });
-$('#bm').addEventListener('change', ()=>{ fillDays(); readForm(); });
-$('#bd').addEventListener('change', readForm);
-$('#thour').addEventListener('change', readForm);
-$('#userName').addEventListener('input', readForm);
+$('#by').addEventListener('change', ()=>{ fillDays(); readForm(); pickClearActive(); });
+$('#bm').addEventListener('change', ()=>{ fillDays(); readForm(); pickClearActive(); });
+$('#bd').addEventListener('change', ()=>{ readForm(); pickClearActive(); });
+$('#thour').addEventListener('change', ()=>{ readForm(); pickClearActive(); });
+$('#userName').addEventListener('input', ()=>{ readForm(); pickClearActive(); });
 $('#noTime').addEventListener('click', ()=>{
   state.noTime = !state.noTime;
   $('#noTime').setAttribute('aria-pressed', String(state.noTime));
   $('#thour').disabled = state.noTime;
   readForm();
+  pickClearActive();
 });
 
 /* =========================================================
@@ -4314,6 +4333,187 @@ function danjiCurrentBirth(){
   readForm();
   return danjiBirthOf({ y:state.y, m:state.m, d:state.d, h:(state.noTime ? null : state.hour), cal:state.cal });
 }
+
+/* =========================================================
+   저장된 정보 불러오기 — 첫 화면 [불러오기] (인라인 목록 · 바텀시트 아님)
+   · 내 정보(SGD.profile) + 최근 본 사주(SGD.baseHistory) + 이 기기 최근 기록(sgd_recent_people_v1)
+   · 생년월일시가 같은 사람은 합치고, 최신순 최대 5건
+   ========================================================= */
+const RECENT_KEY = 'sgd_recent_people_v1';
+const RECENT_HIDE_KEY = 'sgd_recent_hidden_v1';
+const PICK = { items:[], open:false, active:null, seq:0 };
+
+function pickRecentRead(){
+  try{
+    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(v) ? v.filter(x => x && x.birth) : [];
+  }catch(_e){ return []; }
+}
+function pickRecentWrite(list){
+  try{ localStorage.setItem(RECENT_KEY, JSON.stringify((list || []).slice(0, 12))); }catch(_e){}
+}
+function pickHiddenRead(){
+  const s = new Set();
+  try{
+    const v = JSON.parse(localStorage.getItem(RECENT_HIDE_KEY) || '[]');
+    if(Array.isArray(v)) v.forEach(k => { if(typeof k === 'string' && k) s.add(k); });
+  }catch(_e){}
+  return s;
+}
+function pickHiddenWrite(set){
+  try{ localStorage.setItem(RECENT_HIDE_KEY, JSON.stringify(Array.from(set || []))); }catch(_e){}
+}
+function recentKeyOf(birth){
+  const b = danjiBirthOf(birth); if(!b) return '';
+  return birthKeyOf(b);
+}
+/* 이 기기에 최근 본 생년월일시를 남긴다 — 같은 값은 앞으로 올리고 하나만 (로그인 전에도 남는다) */
+function recentRemember(birth, name){
+  const b = danjiBirthOf(birth); if(!b) return;
+  const k = birthKeyOf(b); if(!k) return;
+  const list = pickRecentRead().filter(x => recentKeyOf(x.birth) !== k);
+  list.unshift({ birth:{ y:b.y, m:b.m, d:b.d, h:b.h, cal:b.cal }, name:String(name == null ? '' : name).trim(), at:Date.now() });
+  pickRecentWrite(list);
+  const hid = pickHiddenRead();
+  if(hid.has(k)){ hid.delete(k); pickHiddenWrite(hid); }
+  try{ refreshSavedPicks(); }catch(_e){}
+}
+function pickPad(n){ return String(n).padStart(2, '0'); }
+function pickBirthLine(b){ return b.y + '.' + pickPad(b.m) + '.' + pickPad(b.d) + ' · ' + jisinName(b.h); }
+/* 입력칸을 직접 고치면 목록의 선택 상태를 해제한다 */
+function pickClearActive(){
+  if(!PICK.active) return;
+  PICK.active = null;
+  renderSavedPicks();
+}
+/* 입력칸을 빈 상태로 (직접 입력) */
+function pickClearForm(){
+  $('#userName').value = '';
+  $('#by').value = ''; $('#bm').value = '';
+  fillDays();
+  $('#bd').value = ''; $('#thour').value = '';
+  state.noTime = false;
+  $('#noTime').setAttribute('aria-pressed','false');
+  $('#thour').disabled = false;
+  state.cal = 'solar';
+  $$('#calSeg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cal === 'solar')));
+  syncCalHint();
+  PICK.active = null; PICK.open = false;
+  readForm();
+  renderSavedPicks();
+}
+/* 목록에서 한 사람을 골라 입력칸을 채운다 */
+function applySavedPick(key){
+  const it = PICK.items.find(x => x.key === key);
+  if(!it) return;
+  $('#userName').value = it.name || '';
+  syncFormToBirth({ y:it.birth.y, m:it.birth.m, d:it.birth.d, h:it.birth.h, cal:it.birth.cal });
+  PICK.active = key;
+  PICK.open = false;
+  readForm();
+  renderSavedPicks();
+  if(it.name) toast((it.self ? '내 정보' : it.name + '님 정보') + '를 불러왔어요');
+}
+function pickDelete(key){
+  const list = pickRecentRead().filter(x => recentKeyOf(x.birth) !== key);
+  pickRecentWrite(list);
+  const hid = pickHiddenRead(); hid.add(key); pickHiddenWrite(hid);
+  if(PICK.active === key) PICK.active = null;
+  refreshSavedPicks();
+}
+function renderSavedPicks(){
+  const btn = $('#savedPickBtn'), list = $('#savedPickList');
+  if(!btn || !list) return;
+  const items = PICK.items;
+  btn.hidden = !items.length;
+  if(!items.length){
+    PICK.open = false; PICK.active = null; list.hidden = true; list.innerHTML = '';
+    btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-pressed','false');
+    return;
+  }
+  if(PICK.active && !items.some(x => x.key === PICK.active)) PICK.active = null;
+  btn.setAttribute('aria-expanded', PICK.open ? 'true' : 'false');
+  btn.setAttribute('aria-pressed', PICK.active ? 'true' : 'false');
+  btn.setAttribute('aria-label', PICK.active ? '저장된 정보 불러오기 · 선택됨' : '저장된 정보 불러오기');
+  if(!PICK.open){ list.hidden = true; list.innerHTML = ''; return; }
+  list.hidden = false;
+  list.innerHTML = items.map(it => {
+    const on = PICK.active === it.key;
+    const nm = (it.self ? '내 정보 · ' : '') + (it.name || '저장된 사주');
+    return '<div class="loadrow">' +
+      '<button type="button" class="loaditem" data-pick="' + esc(it.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<b>' + esc(nm) + '</b><span> · ' + esc(pickBirthLine(it.birth)) + '</span></button>' +
+      (it.self ? '' : '<button type="button" class="loaddel" data-pick-del="' + esc(it.key) + '" aria-label="' + esc((it.name || pickBirthLine(it.birth)) + ' 기록 지우기') + '">×</button>') +
+    '</div>';
+  }).join('') +
+  '<button type="button" class="loadclear" id="savedPickClear">입력창 비우기</button>';
+}
+async function refreshSavedPicks(){
+  const seq = ++PICK.seq;
+  const hidden = pickHiddenRead();
+  const names = danjiNames();
+  const self = [];
+  const seen = {};
+  const pb = danjiProfileBirth();
+  if(SGD.on && SGD.user && pb){
+    const k = birthKeyOf(pb);
+    if(k && !hidden.has(k)){
+      const it = { key:k, birth:pb, name: danjiProfileName() || '소금이', at:0, self:true };
+      self.push(it); seen[k] = it;
+    }
+  }
+  const others = [];
+  const seenOther = {};
+  const addOther = (birth, name, at) => {
+    const b = danjiBirthOf(birth); if(!b) return;
+    const k = birthKeyOf(b); if(!k || hidden.has(k) || seen[k]) return;
+    let o = seenOther[k];
+    if(!o){ o = { key:k, birth:b, name:'', at:0, self:false }; seenOther[k] = o; others.push(o); }
+    if(!o.name && name) o.name = String(name).trim();
+    if(at && at > o.at) o.at = at;
+  };
+  if(SGD.on && SGD.user){
+    let hist = [];
+    try{ hist = await SGD.baseHistory(); }catch(_e){ hist = []; }
+    if(seq !== PICK.seq) return;
+    (hist || []).forEach((h, i) => { addOther(h.birth, '', Date.parse(h.at || '') || (9e11 - i)); });
+  }
+  pickRecentRead().forEach(r => addOther(r.birth, r.name || '', +r.at || 0));
+  Object.keys(seenOther).forEach(k => { const o = seenOther[k]; if(!o.name && names[k]) o.name = names[k]; });
+  /* 이름만 저장돼 있던 생년월일시 기록도 목록에 넣는다 */
+  Object.keys(names || {}).forEach(k => {
+    if(seen[k] || seenOther[k] || hidden.has(k)) return;
+    const p = String(k).split('-'); if(p.length < 5) return;
+    const b = danjiBirthOf({ y:+p[0], m:+p[1], d:+p[2], h:(p[3] === 'x' ? null : +p[3]), cal:(p[4] === 'lunar' ? 'lunar' : 'solar') });
+    if(b) addOther(b, names[k], 0);
+  });
+  others.sort((a, b) => (b.at || 0) - (a.at || 0));
+  PICK.items = self.concat(others).slice(0, 5);
+  renderSavedPicks();
+}
+$('#savedPickBtn').addEventListener('click', ()=>{
+  if(!PICK.items.length) return;
+  PICK.open = !PICK.open;
+  renderSavedPicks();
+});
+$('#savedPickList').addEventListener('click', (e)=>{
+  const t = e.target; if(!t || !t.closest) return;
+  if(t.closest('#savedPickClear')){ pickClearForm(); return; }
+  const del = t.closest('[data-pick-del]');
+  if(del){ pickDelete(del.getAttribute('data-pick-del')); return; }
+  const it = t.closest('[data-pick]');
+  if(it) applySavedPick(it.getAttribute('data-pick'));
+});
+document.addEventListener('click', (e)=>{
+  if(!PICK.open) return;
+  const t = e.target;
+  if(t && t.closest && (t.closest('#savedPickBtn') || t.closest('#savedPickList'))) return;
+  PICK.open = false; renderSavedPicks();
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key !== 'Escape' || !PICK.open) return;
+  PICK.open = false; renderSavedPicks();
+});
 function danjiNameOf(p){
   if(!p) return '';
   if(p.self){
@@ -4637,6 +4837,7 @@ async function danjiAccountSwitch(){
     state.paidCodes = {};
     DANJI.model = null; DANJI.userId = null; DANJI.active = null;
     WALLET.loaded = false; loadWallet(true);
+    try{ refreshSavedPicks(); }catch(_e){}
     const who = $('#whoChip'); if(who) who.innerHTML = '';
     openFlow(null, 'header');
     toast('로그아웃했어요 · 다른 계정으로 들어와 주세요');
@@ -4901,6 +5102,7 @@ function afterLogin(opts){
     syncHeader();
     loadPaidCodes();
     WALLET.loaded = false; loadWallet(true);
+    try{ refreshSavedPicks(); }catch(_e){}
     if(flowEntry === 'header' && !guest){
       if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ openMySaju(true); }
       else { toast('로그인했어요 · 아직 결제한 리포트가 없어요'); show('s0'); }
@@ -5295,9 +5497,11 @@ function toast(msg){
     readForm();
     loadPaidCodes();
     WALLET.loaded = false; loadWallet(true);
+    try{ refreshSavedPicks(); }catch(_e){}
   } else {
     syncHeader();
     loadWallet(true);
+    try{ refreshSavedPicks(); }catch(_e){}
   }
 
   /* 카카오 로그인에서 돌아온 경우 — 하던 결제로 이어 준다 */
