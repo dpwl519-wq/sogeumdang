@@ -1319,6 +1319,36 @@
       <button type="button" class="toplogin" id="topLogin">로그인</button>
     </span>
   </header>
+  <script>
+  /* 첫 프레임 로그인 프리체크 — 저장된 세션(공개 정보)과 지갑 캐시만 동기로 읽어 헤더 깜빡임을 없앤다 */
+  (function(){
+    try{
+      var raw = localStorage.getItem('sgd.auth');
+      if(!raw) return;
+      var s = JSON.parse(raw);
+      if(!s || !(s.user || s.access_token)) return;
+      var uid = (s.user && s.user.id) || '';
+      window.__sgdPre = { signedIn:true, userId:uid, balance:null };
+      var login = document.getElementById('topLogin');
+      if(login) login.hidden = true;
+      try{
+        var cr = localStorage.getItem('sgd_wallet_cache_v1');
+        if(cr && uid){
+          var c = JSON.parse(cr);
+          var cid = c && (c.userId || c.user_id);
+          var bal = c && Number(c.balance);
+          if(cid === uid && isFinite(bal) && bal >= 0){
+            window.__sgdPre.balance = bal;
+            var num = document.getElementById('topSaltNum');
+            if(num) num.textContent = String(bal);
+            var salt = document.getElementById('topSalt');
+            if(salt){ salt.hidden = false; salt.setAttribute('aria-label', '보유 소금 ' + bal + '알 · 충전하려면 누르세요'); }
+          }
+        }
+      }catch(_e2){}
+    }catch(_e){}
+  })();
+  </script>
 
   <main>
     <!-- ============ 첫 화면 ============ -->
@@ -2175,25 +2205,44 @@ const CHARGE_PACKS = [
   { code:'salt_50', salt:50, won:5000 }
 ];
 const TEST_WALLET_KEY = 'sgd_test_wallet_v1';
-const WALLET = { balance:0, loaded:false, pack:'salt_10', mode:'server' };
+const WALLET_CACHE_KEY = 'sgd_wallet_cache_v1';
+/* 첫 프레임 프리체크가 읽은 값 — 헤더에 캐시 잔액을 이미 보여 줬는지 */
+const WALLET_PRE = (window.__sgdPre && window.__sgdPre.signedIn && window.__sgdPre.balance != null) ? window.__sgdPre : null;
+const WALLET = { balance: WALLET_PRE ? WALLET_PRE.balance : 0, loaded:false, preloaded:!!WALLET_PRE, pack:'salt_10', mode:'server' };
 let payMode = 'product';   /* product: 상품을 소금으로 열기 · charge: 소금 충전만 */
 let chargeBackTo = 's0';
 let LAST_PAY_INFO = null;  /* 마지막 차감 결과 { salt, balance } — 완료 화면 문구에 쓴다 */
 function saltCostOf(code){ return SALT_COST[code] || 10; }
 function chargePack(code){ return CHARGE_PACKS.find(p => p.code === code) || CHARGE_PACKS[0]; }
+function walletCacheSave(bal){
+  try{
+    if(SGD.on && SGD.user && SGD.user.id) localStorage.setItem(WALLET_CACHE_KEY, JSON.stringify({ userId:SGD.user.id, balance:Number(bal) || 0 }));
+  }catch(_e){}
+}
+function walletCacheClear(){
+  try{ localStorage.removeItem(WALLET_CACHE_KEY); }catch(_e){}
+  WALLET.preloaded = false;
+}
 function localWalletGet(){ try{ return Math.max(0, parseInt(localStorage.getItem(TEST_WALLET_KEY) || '0', 10) || 0); }catch(_e){ return 0; } }
-function localWalletSet(n){ const v = Math.max(0, n|0); try{ localStorage.setItem(TEST_WALLET_KEY, String(v)); }catch(_e){} WALLET.balance = v; WALLET.loaded = true; syncWalletUI(); }
+function localWalletSet(n){ const v = Math.max(0, n|0); try{ localStorage.setItem(TEST_WALLET_KEY, String(v)); }catch(_e){} WALLET.balance = v; WALLET.loaded = true; walletCacheSave(v); syncWalletUI(); }
 async function loadWallet(force){
-  if(payBypassOn() || CFG.DEMO_MODE){ WALLET.mode = 'local'; WALLET.balance = localWalletGet(); WALLET.loaded = true; syncWalletUI(); return WALLET.balance; }
+  if(payBypassOn() || CFG.DEMO_MODE){
+    WALLET.mode = 'local'; WALLET.balance = localWalletGet(); WALLET.loaded = true; WALLET.preloaded = false;
+    walletCacheSave(WALLET.balance); syncWalletUI(); return WALLET.balance;
+  }
   WALLET.mode = 'server';
   if(force || !WALLET.loaded){
+    let ok = false;
     if(SGD.on && SGD.user && SGD.sb){
+      const uid = SGD.user.id;
       try{
-        const { data, error } = await SGD.sb.from('sgd_wallets').select('balance').eq('user_id', SGD.user.id).maybeSingle();
-        WALLET.balance = (!error && data && Number.isFinite(+data.balance)) ? +data.balance : 0;
-      }catch(_e){ WALLET.balance = 0; }
+        const { data, error } = await SGD.sb.from('sgd_wallets').select('balance').eq('user_id', uid).maybeSingle();
+        if(!SGD.on || !SGD.user || SGD.user.id !== uid) return WALLET.balance;   /* 응답 사이 로그아웃·계정 전환 */
+        if(!error){ WALLET.balance = (data && Number.isFinite(+data.balance)) ? +data.balance : 0; ok = true; }
+      }catch(_e){}
     } else WALLET.balance = 0;
-    WALLET.loaded = true;
+    WALLET.loaded = true; WALLET.preloaded = false;
+    if(ok) walletCacheSave(WALLET.balance);
   }
   syncWalletUI(); return WALLET.balance;
 }
@@ -2203,7 +2252,9 @@ function syncWalletUI(){
   const ds = $('#djSaltNum'); if(ds) ds.textContent = String(bal);
   const cur = (document.querySelector('.screen.is-active') || {}).id;
   const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
-  const tb = $('#topSalt'); if(tb){ tb.hidden = !headerSignedIn() || inFlow; tb.setAttribute('aria-label', '보유 소금 ' + bal + '알 · 충전하려면 누르세요'); }
+  /* 캐시 잔액을 이미 보여 줬거나 지갑을 읽었을 때만 알약을 보여 준다 — '0알' 잠깐 깜빡임 방지 */
+  const known = WALLET.loaded || WALLET.preloaded;
+  const tb = $('#topSalt'); if(tb){ tb.hidden = !headerSignedIn() || inFlow || !known; tb.setAttribute('aria-label', '보유 소금 ' + bal + '알 · 충전하려면 누르세요'); }
   const wb = $('#walletBal'); if(wb) wb.textContent = String(bal);
 }
 function esc(s){
@@ -2377,6 +2428,7 @@ function fillPartnerSelects(){
 
 const SGD = {
   on:false, sb:null, user:null, profile:null, kakao:false, anon:false,
+  _profilePromise:null, _settingsPromise:null,
   async init(){
     if(CFG.DEMO_MODE) return;
     if(!window.supabase || !window.supabase.createClient){ console.warn('supabase-js 를 찾지 못했어요'); return; }
@@ -2386,18 +2438,41 @@ const SGD = {
       });
       this.on = true;
       const { data } = await this.sb.auth.getSession();
-      if(data && data.session){ this.user = data.session.user; await this.loadProfile(); }
-      /* 로그인 제공자 상태 — 카카오/익명 로그인이 꺼져 있으면 그 버튼을 내보이지 않는다 */
-      try{
-        const r = await fetch(CFG.SUPABASE_URL + '/auth/v1/settings', { headers:{ apikey:CFG.SUPABASE_KEY } });
-        if(r.ok){ const j = await r.json(); this.kakao = !!(j.external && j.external.kakao); this.anon = !!(j.external && j.external.anonymous_users); }
-      }catch(_e){}
+      if(data && data.session) this.user = data.session.user;
+      /* 헤더는 세션 확인 직후 바로 확정 — 프로필과 제공자 설정은 기다리지 않고 병렬로 받아 온다 */
+      if(this.user) syncHeader();
+      this._profilePromise = this.user ? this.loadProfile() : Promise.resolve(null);
+      this._settingsPromise = this.loadAuthSettings();
     }catch(e){ console.warn('SGD init', e); this.on = false; }
+  },
+  /* 로그인 제공자 상태 — 카카오/익명 로그인이 꺼져 있으면 그 버튼을 내보이지 않는다 */
+  async loadAuthSettings(){
+    try{
+      const r = await fetch(CFG.SUPABASE_URL + '/auth/v1/settings', { headers:{ apikey:CFG.SUPABASE_KEY } });
+      if(r.ok){ const j = await r.json(); this.kakao = !!(j.external && j.external.kakao); this.anon = !!(j.external && j.external.anonymous_users); }
+    }catch(_e){}
+    try{ showGuestButton(CFG.DEMO_MODE || this.anon); }catch(_e){}
+    return { kakao:this.kakao, anon:this.anon };
   },
   async loadProfile(){
     if(!this.user) return null;
-    const { data, error } = await this.sb.from('sgd_profiles').select('*').eq('user_id', this.user.id).maybeSingle();
+    const uid = this.user.id;
+    let data = null, error = null;
+    try{
+      const r = await this.sb.from('sgd_profiles').select('*').eq('user_id', uid).maybeSingle();
+      data = r.data; error = r.error;
+    }catch(e){ error = e; }
+    if(!this.user || this.user.id !== uid) return null;   /* 응답 사이 로그아웃·계정 전환됐으면 버린다 */
     if(!error && data) this.profile = data;
+    /* 프로필이 도착하면 계정 표시를 확정값으로 갱신한다 */
+    try{
+      if(this.on && this.user){
+        state.account = this.accountLabel();
+        const chip = $('#whoChip');
+        if(chip) chip.innerHTML = '<svg><use href="#' + this.accountIcon() + '"/></svg>' + state.account;
+        syncDanjiAccount();
+      }
+    }catch(_e){}
     /* 첫 화면 입력창은 자동으로 채우지 않는다 — 저장된 내 정보는 [불러오기] 목록에서 골라 채운다 */
     try{ refreshSavedPicks(); }catch(_e){}
     return this.profile;
@@ -2451,6 +2526,8 @@ const SGD = {
     else { this.profile = Object.assign({}, this.profile, row); try{ refreshSavedPicks(); }catch(_e){} }
   },
   async signInKakao(){
+    /* 제공자 설정이 아직 오는 중이면 기다렸다가 확인한다 */
+    if(this._settingsPromise){ try{ await this._settingsPromise; }catch(_e){} }
     if(!this.kakao) throw new Error('카카오 로그인은 아직 준비 중이에요. 이메일로 로그인해 주세요.');
     /* 돌아왔을 때 #sPrep 에서 고른 값(날짜·상황·메모·카드 등)을 그대로 이어 가려고 함께 저장한다 */
     let prep = null;
@@ -2910,7 +2987,7 @@ async function handlePaymentReturn(){
             const j = await SGD.spend(spendCode, input);
             const spent = (typeof j.salt === 'number') ? j.salt : saltCostOf(spendCode);
             WALLET.balance = (typeof j.balance === 'number') ? j.balance : Math.max(0, WALLET.balance - spent);
-            WALLET.loaded = true; syncWalletUI();
+            WALLET.loaded = true; walletCacheSave(WALLET.balance); syncWalletUI();
             toast('소금 ' + pack.salt + '알 충전 · ' + spent + '알 차감 · 남은 ' + WALLET.balance + '알');
             LAST_PAY_INFO = { salt:spent, balance:WALLET.balance, item:state.item };
             finishPay();
@@ -3154,6 +3231,7 @@ async function resetReportTest(){
     if(SGD.on && SGD.sb){
       try{ await SGD.sb.auth.signOut(); }catch(_e){}
       try{ localStorage.removeItem('sgd.auth'); }catch(_e){}
+      walletCacheClear();
       SGD.user = null; SGD.profile = null;
       await SGD.signInGuest();
       state.account = SGD.accountLabel();
@@ -5036,6 +5114,7 @@ async function danjiAccountSwitch(){
   try{
     if(SGD.on && SGD.sb){ try{ await SGD.sb.auth.signOut(); }catch(_e){} }
     try{ localStorage.removeItem('sgd.auth'); }catch(_e){}
+    walletCacheClear();
     SGD.user = null; SGD.profile = null;
     state.account = null;
     state.paidCodes = {};
@@ -5433,13 +5512,14 @@ async function doSpend(b, code){
     try{ await SGD.saveProfile(); }catch(_e){}
     const j = await SGD.spend(code, input);
     WALLET.balance = (typeof j.balance === 'number') ? j.balance : Math.max(0, (WALLET.balance || 0) - need);
-    WALLET.loaded = true; syncWalletUI();
+    WALLET.loaded = true; walletCacheSave(WALLET.balance); syncWalletUI();
     LAST_PAY_INFO = { salt:(typeof j.salt === 'number' ? j.salt : need), balance:WALLET.balance, item:state.item, already:!!j.already_paid };
     finishPay();
     loadPaidCodes();
   }catch(e){
     if(e && e.code === 'insufficient_salt' && e.body){
       WALLET.balance = Number(e.body.balance) || 0; WALLET.loaded = true;
+      walletCacheSave(WALLET.balance);
       renderPayWallet();
     }
     toast((e && e.message) || '소금으로 열지 못했어요.');
@@ -5479,7 +5559,7 @@ async function doCharge(b, ctx){
     if(j.bypass || j.credited){
       /* 서버가 무료 테스트 모드일 때 — 바로 적립됐다 */
       WALLET.balance = (typeof j.balance === 'number') ? j.balance : ((WALLET.balance || 0) + pack.salt);
-      WALLET.loaded = true; syncWalletUI();
+      WALLET.loaded = true; walletCacheSave(WALLET.balance); syncWalletUI();
       toast('소금 ' + pack.salt + '알을 충전했어요 · 보유 ' + WALLET.balance + '알');
       if(ctx && ctx.autoSpend){ LAST_PAY_INFO = { salt:saltCostOf(ctx.productCode), balance:WALLET.balance, item:state.item }; finishPay(); }
       else show(chargeBackTo || 's0');
@@ -5683,7 +5763,14 @@ function toast(msg){
   await SGD.init();
   /* 로그인 없이 바로 보기 — 서버에 익명 로그인이 켜져 있을 때만 내보인다(시안은 항상) */
   showGuestButton(CFG.DEMO_MODE || SGD.anon);
-  if(!SGD.on) return;
+  if(!SGD.on){
+    /* 세션 확인을 못 했으면 프리체크로 숨긴 헤더를 원래대로 돌린다 */
+    try{
+      const lg = $('#topLogin'); if(lg) lg.hidden = false;
+      const ts = $('#topSalt'); if(ts) ts.hidden = true;
+    }catch(_e){}
+    return;
+  }
 
   /* 시안용 출구(결제 없이 완료 보기)는 실제 모드에서 숨긴다 */
   $$('.qanote').forEach(el => { el.hidden = true; });
@@ -5717,6 +5804,8 @@ function toast(msg){
     if(r.item) state.item = r.item;
     if(r.from) flowFrom = r.from;
     if(r.entry === 'header'){
+      /* 프로필의 has_paid_base 를 판단해야 하므로 이 경우에만 프로필 응답을 기다린다 */
+      if(SGD._profilePromise){ try{ await SGD._profilePromise; }catch(_e){} }
       if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)) openMySaju(true);
       else show('s0');
     }else if(r.prep){
