@@ -410,7 +410,7 @@
   .more .btn{height:50px;font-size:14.5px;margin-top:12px}
   .more .btn .bp{background:rgba(255,255,255,.16)}
 
-  /* ---------- 6종 메뉴 ---------- */
+  /* ---------- 8종 메뉴 ---------- */
   .menu-h{font-family:var(--hand);font-size:24px;font-weight:700;line-height:1.28;margin-top:10px}
   .menu-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
   .mcard{
@@ -1403,7 +1403,7 @@
 
       <div class="cta">
         <button class="btn" id="goPay"><span>메뉴 보러 가기</span></button>
-        <div class="note">기본 사주를 열면 <b>오늘의 사주·타로</b>가 매일 0원</div>
+        <div class="note">기본 사주를 열면 <b>오늘의 운세</b>가 매일 0원</div>
       </div>
 
       <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
@@ -1424,7 +1424,7 @@
       <div id="reportBody"></div>
     </section>
 
-    <!-- ============ 사주·타로 7종 메뉴 ============ -->
+    <!-- ============ 사주·타로 8종 메뉴 ============ -->
     <section class="screen" id="s2">
       <div class="subhead">
         <button class="back" id="backReport"><svg><use href="#i-back"/></svg><span id="backReportLabel">내 사주</span></button>
@@ -1434,11 +1434,20 @@
       <p class="sub">기본 사주부터 타로·궁합까지, 필요한 것만 골라 열어요.</p>
 
       <div class="menu-list" id="menuList">
-        <button class="mcard" data-base="1" data-item="기본 사주 · 2027 총운">
+        <button class="mcard" data-base="1" data-item="기본 사주">
           <span class="ico"><img src="assets/sogeumdang/saju.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">01</span>기본 사주 · 2027 총운</span>
-            <span class="t2">만세력·오행·겉모습 vs 속마음·2027 대운</span>
+            <span class="t1"><span class="nn">01</span>기본 사주</span>
+            <span class="t2">만세력·오행·겉모습 vs 속마음 · 2027 큰 틀</span>
+          </span>
+          <span class="pr"><b>소금 10알</b><i>1회</i></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
+        <button class="mcard" data-item="2027 신년운세">
+          <span class="ico"><img src="assets/sogeumdang/newyear.webp" alt=""></span>
+          <span class="tx">
+            <span class="t1"><span class="nn">02</span>2027 신년운세</span>
+            <span class="t2">정미년 총운·직장·연애·재물·건강<br>1~12월 흐름까지 자세하게</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1446,7 +1455,7 @@
         <button class="mcard" data-item="그날, 나한테 무슨 일이?">
           <span class="ico"><img src="assets/sogeumdang/bell-sogeum.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">02</span>그날, 나한테 무슨 일이?</span>
+            <span class="t1"><span class="nn">03</span>그날, 나한테 무슨 일이?</span>
             <span class="t2">소개팅·면접·이사·계약·시험<br>이직 제안·중요한 약속까지</span>
           </span>
           <span class="pr"><b>소금 5알</b><i>1회</i></span>
@@ -1455,7 +1464,7 @@
         <button class="mcard" data-item="지금 내 고민, 10장으로 끝장내기">
           <span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">03</span>지금 내 고민, 10장으로 끝장내기</span>
+            <span class="t1"><span class="nn">04</span>지금 내 고민, 10장으로 끝장내기</span>
             <span class="t2">78장 중 열 장, 한 편의 이야기</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
@@ -1464,8 +1473,8 @@
         <button class="mcard" data-item="그 사람, 나한테 진심일까?">
           <span class="ico"><img src="assets/sogeumdang/mind.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">04</span>그 사람, 나한테 진심일까?</span>
-            <span class="t2">그 사람이 나를 보는 마음</span>
+            <span class="t1"><span class="nn">05</span>그 사람, 나한테 진심일까?</span>
+            <span class="t2">타로 10장 · 생일 몰라도 OK</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1473,17 +1482,17 @@
         <button class="mcard" data-item="내 인생 황금기는 언제 올까?">
           <span class="ico"><img src="assets/sogeumdang/saju.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">05</span>내 인생 황금기는 언제 올까?</span>
+            <span class="t1"><span class="nn">06</span>내 인생 황금기는 언제 올까?</span>
             <span class="t2">10년 단위로, 언제가 내 때인지</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard" data-item="2027 돈·연애 터지는 달은?">
+        <button class="mcard" data-item="월별 세운">
           <span class="ico"><img src="assets/sogeumdang/newyear.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">06</span>2027 돈·연애 터지는 달은?</span>
-            <span class="t2">1월부터 12월, 가장 좋은 달</span>
+            <span class="t1"><span class="nn">07</span>월별 세운</span>
+            <span class="t2">2026·2028·2029년 월별 흐름</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1491,8 +1500,8 @@
         <button class="mcard" data-item="우리 둘, 계속 만나도 될까?">
           <span class="ico"><img src="assets/sogeumdang/compat.webp" alt=""></span>
           <span class="tx">
-            <span class="t1"><span class="nn">07</span>우리 둘, 계속 만나도 될까?</span>
-            <span class="t2">썸·연애·친구·동료, 우리 사이</span>
+            <span class="t1"><span class="nn">08</span>우리 둘, 계속 만나도 될까?</span>
+            <span class="t2">사주 궁합 · 온도·케미</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1500,7 +1509,7 @@
       </div>
 
       <div class="menu-note">
-        <p>충전한 <b>소금은 계정에 남아요.</b> 리포트를 열 때만 소금이 빠지고, 같은 리포트를 다시 열 때는 0알이에요.<br>기본 사주(소금 10알)를 열었다면, 첫 결제 혜택으로 <b>오늘의 사주·타로</b>가 매일 0원이에요.</p>
+        <p>충전한 <b>소금은 계정에 남아요.</b> 리포트를 열 때만 소금이 빠지고, 같은 리포트를 다시 열 때는 0알이에요.<br>기본 사주(소금 10알)를 열었다면, 첫 결제 혜택으로 <b>오늘의 운세</b>가 매일 0원이에요.</p>
       </div>
 
       <div class="foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</div>
@@ -1557,7 +1566,7 @@
       <div class="lgblock">
         <div class="masc"><span class="m"></span></div>
         <h3>결제 전에, 딱 하나만.</h3>
-        <p class="ssub" id="loginSub">리포트는 <b>결제한 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.</p>
+        <p class="ssub" id="loginSub">리포트는 <b>결제한 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 운세</b>도 이 계정으로 열려요.</p>
         <div class="logins">
           <button class="login guest" id="btnGuest" hidden><svg><use href="#i-paw"/></svg>로그인 없이 바로 보기<i class="sub2">가입 없이</i></button>
           <div class="orline" id="loginOr" hidden><span>또는</span></div>
@@ -1714,7 +1723,7 @@
       <div class="done">
         <span class="ck"><svg><use href="#i-check"/></svg></span>
         <h3 id="doneTitle">열었어요.</h3>
-        <p><b id="doneName">소금이</b>님의 사주 리포트를 열었어요.<br>매일 <b>오늘의 사주·타로</b>는 홈에서 0원으로 열려요.</p>
+        <p><b id="doneName">소금이</b>님의 사주 리포트를 열었어요.<br>매일 <b>오늘의 운세</b>는 홈에서 0원으로 열려요.</p>
         <button class="btn" id="btnOpenReport"><span>내 사주 보기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
         <div class="qanote"><span class="qabtn">시안이라 실제 결제는 되지 않았어요</span></div>
       </div>
@@ -2186,19 +2195,22 @@ const CFG = Object.assign({ DEMO_MODE:true, PAY_BYPASS:false }, window.SGD_CONFI
 /* 무료 테스트 모드 — 시안(DEMO)이 아닌 실제 모드에서만 동작한다 */
 function payBypassOn(){ return !!(CFG.PAY_BYPASS && !CFG.DEMO_MODE); }
 const ITEM_CODE = {
+  '기본 사주':'base_2027',
+  '2027 신년운세':'newyear_2027',
   '그날, 나한테 무슨 일이?':'date_reading',
   '지금 내 고민, 10장으로 끝장내기':'tarot10',
   '그 사람, 나한테 진심일까?':'mind10',
   '내 인생 황금기는 언제 올까?':'daewoon',
-  '2027 돈·연애 터지는 달은?':'sewoon_month',
+  '월별 세운':'sewoon_month',
+  '2027 돈·연애 터지는 달은?':'sewoon_month',   /* 2026-12 이전 라벨 · 옛 저장 기록 호환 */
   '우리 둘, 계속 만나도 될까?':'compat'
 };
 /* =========================================================
    소금 지갑 — 10알 = 1,000원 · 충전 팩 3종(10·30·50알)
-   · 그날의 운세(date_reading) 5알 · 기본 사주·심화 5종 10알
+   · 그날의 운세(date_reading) 5알 · 기본 사주·2027 신년운세·심화 5종 10알
    · PAY_BYPASS(무료 테스트)에서는 이 기기의 테스트 지갑(localStorage)으로 충전·차감을 그대로 해 본다
    ========================================================= */
-const SALT_COST = { base_2027:10, date_reading:5, tarot10:10, mind10:10, daewoon:10, sewoon_month:10, compat:10 };
+const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:5, tarot10:10, mind10:10, daewoon:10, sewoon_month:10, compat:10 };
 const CHARGE_PACKS = [
   { code:'salt_10', salt:10, won:1000 },
   { code:'salt_30', salt:30, won:3000 },
@@ -2291,7 +2303,7 @@ function productInput(code){
   }
   if(code === 'tarot10' || code === 'mind10'){ x.category = $('#inCat').value || ''; x.question = ($('#inQ').value || '').trim(); }
   if(code === 'tarot10') x.picks = XSEL.picks.slice(0, X_DRAW_N);
-  if(code === 'sewoon_month') x.target_year = XSEL.year || 2027;
+  if(code === 'sewoon_month') x.target_year = XSEL.year || X_YEAR_DEFAULT;
   if(code === 'daewoon' || code === 'base_2027') x.gender = genderValue();
   if(code === 'daewoon' && XSEL.age) x.daewoon_age = XSEL.age;
   if(code === 'compat'){ const p = partnerBirth(); if(p) x.partner = p; }
@@ -2299,9 +2311,11 @@ function productInput(code){
 }
 function currentProductCode(){ return state.item ? (ITEM_CODE[state.item] || 'base_2027') : 'base_2027'; }
 
-/* ---------- 심화 6종 선택 값 — 연도 · 대운 구간 · 뽑은 카드 ---------- */
-const XSEL = { year:2027, age:null, drawn:0, picks:[], purpose:'' };
-const X_YEARS = ['2026','2027','2028','2029'];
+/* ---------- 심화 7종 선택 값 — 연도 · 대운 구간 · 뽑은 카드 ---------- */
+/* 월별 세운 연도 — 2027 은 2027 신년운세로 분리 · 2026·2028·2029 만 고를 수 있다 (기본 2028) */
+const X_YEARS = ['2026','2028','2029'];
+const X_YEAR_DEFAULT = 2028;
+const XSEL = { year:X_YEAR_DEFAULT, age:null, drawn:0, picks:[], purpose:'' };
 const X_PURPOSES = ['승진','취업','소개팅','계약','여행','시험'];
 const X_DRAW_N = 10, X_DRAW_CARDS = 22;
 let XREOPEN = false;      /* 이미 열어 둔 리포트를 다시 여는지 */
@@ -2314,8 +2328,11 @@ function xPurposeSync(){
 function xYearSync(){
   const box = $('#xYearChips');
   if(!box) return;
-  if(!XSEL.year) XSEL.year = 2027;
-  box.innerHTML = X_YEARS.map(y => '<button type="button" class="xchip" data-x-year="'+y+'" aria-pressed="'+String(+y === XSEL.year)+'">'+y+'년</button>').join('');
+  if(!XSEL.year) XSEL.year = X_YEAR_DEFAULT;
+  const ys = X_YEARS.slice();
+  /* 옛 2027 결제 기록을 다시 열 때만 2027 칩을 하나 끼워 그대로 다시 볼 수 있게 한다 */
+  if(ys.indexOf(String(XSEL.year)) < 0 && XSEL.year === 2027) ys.unshift('2027');
+  box.innerHTML = ys.map(y => '<button type="button" class="xchip" data-x-year="'+y+'" aria-pressed="'+String(+y === XSEL.year)+'">'+y+'년'+(y === '2027' ? ' · 지난 기록' : '')+'</button>').join('');
 }
 function xDaewoonSync(){
   const box = $('#xDaewoonChips');
@@ -2374,7 +2391,12 @@ function xPrefill(code, input){
     XSEL.picks = ps; XSEL.drawn = ps.length;
     xDrawSync();
   }
-  if(code === 'sewoon_month' && +input.target_year){ XSEL.year = +input.target_year; xYearSync(); }
+  if(code === 'sewoon_month'){
+    const ty = +input.target_year;
+    /* target_year 없이 저장된 옛 주문·기록은 2027 로 연다 — 예전 기본값(2027)과 해시를 맞춰 캐시로 열리게 */
+    XSEL.year = (ty >= 2000 && ty <= 2100) ? ty : 2027;
+    xYearSync();
+  }
   if(code === 'daewoon'){
     if(+input.daewoon_age) XSEL.age = +input.daewoon_age;
     if(input.gender) applyGender(input.gender);
@@ -2388,7 +2410,7 @@ function xPrefill(code, input){
     if($('#pd')) $('#pd').value = String(p.day || '');
   }
 }
-/* 상품마다 필요한 칸만 보여 준다 — 심화 6종은 전부 이 화면을 거친다 */
+/* 상품마다 필요한 칸만 보여 준다 — 심화·신년운세 7종은 전부 이 화면을 거친다 */
 function applyExtraInputs(code){
   const map = [
     ['#xDateRow', code === 'date_reading'],
@@ -2409,7 +2431,7 @@ function applyExtraInputs(code){
   if(box) box.hidden = !any;
   XSEL.drawn = 0; XSEL.picks = []; XSEL.purpose = '';
   if($('#inDateNote')) $('#inDateNote').value = '';
-  if(code === 'sewoon_month') xYearSync();
+  if(code === 'sewoon_month'){ XSEL.year = X_YEAR_DEFAULT; xYearSync(); }
   if(code === 'daewoon') xDaewoonSync();
   if(code === 'tarot10') xDrawSync();
   if(code === 'date_reading') xPurposeSync();
@@ -2734,9 +2756,9 @@ function fillDailyBoxes(s){
     box.hidden = !pairs.length;
   });
 }
-/* 오늘의 사주·타로 화면 채우기 — 사주 화면에는 사주만, 타로 화면에는 타로만 있으므로 없는 칸은 건너뛴다 */
+/* 오늘의 운세(사주) 화면 채우기 — 오늘 일진·흐름과 3박스(시간대·분야·챙길 포인트) */
 function applyDaily(d){
-  const s = (d && d.saju_result) || {}, t = (d && d.tarot_result) || {};
+  const s = (d && d.saju_result) || {};
   const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.textContent = String(v); };
   if(s.date) set('dailyDate', s.date.replace(/-/g,'.') + ' · ' + (s.ganzi || '') + '(' + (s.ganziKr || '') + ')일');
   if(s.flow != null) set('dailyFlow', s.flowPrev ? '어제 ' + s.flowPrev + '° → 오늘 ' + s.flow + '°' : '흐름 ' + s.flow + '°');
@@ -2747,15 +2769,6 @@ function applyDaily(d){
   if(s.headline) set('dailySajuSub', (s.ganziKr || '') + '일 · ' + s.headline);
   /* 시간대 3 + 분야 4 — 값이 있을 때만 박스가 열린다(옛 캐시 호환) */
   fillDailyBoxes(s);
-  if(t.name){
-    set('dailyCardName', t.name);
-    set('dailyCardKw', (t.kw || '') + (t.orientation ? ' · ' + t.orientation : ''));
-    set('dailyCardText', t.reading || '');
-    set('dailyTarotSub', t.name + (t.kw ? ' · ' + t.kw : ''));
-    const art = document.getElementById('dailyCardArt');
-    if(art) art.innerHTML = dailyTarotArtHTML(t.name);
-  }
-  if(t.act) set('dailyAct', t.act);
 }
 
 /* ---------- 메뉴 상품 리포트 ---------- */
@@ -2766,6 +2779,7 @@ const SPREAD = {
   mind10: ['그 사람이 나를 처음 볼 때','지금 마음','말하지 않는 것','주변의 시선','나와 있을 때','반복하는 습관','원하는 것','두 사람 사이의 오해','앞으로 3개월','내가 다가갈 방법']
 };
 const ITEM_TAG = {
+  newyear_2027: '2027 정미년 신년운세',
   date_reading: '특정 날짜 D-Day 운세',
   tarot10: '심화 타로 10장',
   mind10: '속마음 타로 10장',
@@ -2820,7 +2834,7 @@ function renderItemReport(code, data){
     sec('한 줄 결론', rep.verdict);
     sec('총평', rep.overview);
     (rep.slots || []).forEach(s => sec(SPREAD.tarot10[s.slot-1] || (s.slot + '번 자리'), s.text));
-    /* 할 일·피할 것은 아래 심화 6종 공통 블록에서 한 번만 그린다 */
+    /* 할 일·피할 것은 아래 심화·신년운세 7종 공통 블록에서 한 번만 그린다 */
     sec('마무리', rep.advice);      /* 옛 캐시 */
   }else if(code === 'mind10'){
     sec('한 줄 결론', rep.verdict);
@@ -2866,8 +2880,21 @@ function renderItemReport(code, data){
       sec('대운이 바뀌는 때', rep.change);
       sec('한마디', rep.advice);
     }
+  }else if(code === 'newyear_2027'){
+    sec('2027 정미년 한 줄 결론', rep.verdict);
+    sec('2027년 총운', rep.summary);
+    sec('직장 · 커리어', rep.work);
+    sec('연애 · 인연', rep.love);
+    sec('재물 · 지출', rep.money);
+    sec('건강 · 멘탈', rep.health);
+    sec('가장 힘을 실어 볼 달', rep.best);
+    sec('가장 조심할 달', rep.watch);
+    (rep.months || []).forEach(m => {
+      parts.push('<div class="irep"><h4>' + m.month + '월 · ' + esc(m.title) + '</h4><p>' + esc(m.text) + '</p></div>');
+    });
+    sec('한 해를 어떻게 쓸까', rep.advice);
   }else if(code === 'sewoon_month'){
-    const yy = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.target_year) || 2027;
+    const yy = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.target_year) || X_YEAR_DEFAULT;
     sec(yy + '년 총평', rep.year);
     sec('상반기 (1~6월)', rep.half1);
     sec('하반기 (7~12월)', rep.half2);
@@ -2894,7 +2921,7 @@ function renderItemReport(code, data){
   }else{
     sec('풀이', rep.topicAnswer || rep.overview || rep.summary || '');
   }
-  /* 심화 6종 공통 — 할 일 2개 / 피할 것 2개 (지정일 운세는 위에서 '그날 하면 좋은 일·그날 피할 것'으로 따로 그림) */
+  /* 심화·신년운세 7종 공통 — 할 일 2개 / 피할 것 2개 (지정일 운세는 위에서 '그날 하면 좋은 일·그날 피할 것'으로 따로 그림) */
   if(code !== 'date_reading'){
     listSec('지금 할 일', rep.do);
     listSec('피할 것', rep.dont);
@@ -3146,7 +3173,7 @@ async function startBase(){
   recentRemember(birthInput().birth, state.name);
   showMenu('s0');
 }
-/* 메뉴판 01 '기본 사주 · 2027 총운' — 열어 둔 기본 사주가 있으면 바로/모달로, 없으면 #sPrep(성별) → #sPay */
+/* 메뉴판 01 '기본 사주' — 열어 둔 기본 사주가 있으면 바로/모달로, 없으면 #sPrep(성별) → #sPay */
 async function openBaseFromMenu(){
   readForm();
   const miss = birthMissingNote();
@@ -3280,7 +3307,7 @@ function show(id){
   if(id === 's2' && cur && (cur.id === 's0' || cur.id === 's1')) menuFrom = cur.id;
   if(id === 's2'){ const lb = $('#backReportLabel'); if(lb) lb.textContent = menuFrom === 's0' ? '첫 화면' : '내 사주'; }
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
-  if(id !== 'sItem' && DAILY_VIEW.active) dailyPageClear();   /* 오늘의 사주·타로 전용 페이지에서 나오면 원래 #sItem 모양으로 되돌린다 */
+  if(id !== 'sItem' && DAILY_VIEW.active) dailyPageClear();   /* 오늘의 운세 전용 페이지에서 나오면 원래 #sItem 모양으로 되돌린다 */
   if(id === 's1'){ refreshUpsell(); syncResetBtn(); }
   if(id === 'sDanji'){ openDanji(); }
   syncHeader(id);
@@ -4030,9 +4057,12 @@ async function saveIljuCard(d){
 
 /* ---------- 필요한 것만 더 볼까요 — 열어 둔 것 / 아직 안 연 것 ---------- */
 const UPSELL_ITEMS = [
-  { code:'sewoon_month', label:'2027 돈·연애 터지는 달은?', t:'2027 월별 세운', salt:10, tc:'#C4675C',
+  { code:'newyear_2027', label:'2027 신년운세', t:'2027 신년운세', salt:10, tc:'#5C82A6',
+    pl:'#E3EEF8', pt:'#4C7089',
+    desc:'2027 정미년 총운부터 직장·연애·재물·건강, <b>1~12월 흐름</b>까지 자세하게 풀어 드려요.' },
+  { code:'sewoon_month', label:'월별 세운', t:'월별 세운', salt:10, tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
-    desc:'1월부터 12월까지 — 돈이 붙는 달, 사람이 붙는 달, <b>한 번 쉬어 갈 달</b>을 세 줄로 뽑아 드려요.' },
+    desc:'2026·2028·2029년 1월부터 12월까지 — 돈이 붙는 달, 사람이 붙는 달, <b>한 번 쉬어 갈 달</b>을 짚어 드려요.' },
   { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 운세', salt:5, tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
     desc:'소개팅·면접·계약·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
@@ -4093,7 +4123,7 @@ function refreshUpsell(){
   if(box) box.outerHTML = upsellHTML();
 }
 function openLockedItem(label){
-  /* 여섯 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
+  /* 메뉴 8종 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
   if(SGD.on && ITEM_CODE[label]){
     try{
       SGD.paidInput(ITEM_CODE[label]).then(function(bought){
@@ -4235,7 +4265,7 @@ function renderReport(){
         '<div class="lc a-money"><b><i></i>재물 · 지출</b><span class="one">'+SY_2027.money[d27].one+'</span><p id="aiY27money">'+SY_2027.money[d27].text+'</p><span class="tip">'+SY_2027.money[d27].tip+'</span></div>'+
         '<div class="lc a-health"><b><i></i>건강 · 멘탈</b><span class="one">'+SY_2027.health[d27].one+'</span><p id="aiY27health">'+SY_2027.health[d27].text+'</p><span class="tip">'+SY_2027.health[d27].tip+'</span></div>'+
       '</div>'+
-      '<div class="y27note" style="margin-top:12px"><svg><use href="#i-info"/></svg><span>1월~12월 타이밍은 <b style="font-weight:400">2027 돈·연애 터지는 달은?</b>에서 따로 봐요</span></div>'+
+      '<div class="y27note" style="margin-top:12px"><svg><use href="#i-info"/></svg><span>1월~12월 타이밍은 <b style="font-weight:400">2027 신년운세</b>에서 따로 봐요</span></div>'+
     '</div>'+
   '</div>'+
 
@@ -4276,13 +4306,13 @@ function renderReport(){
    ========================================================= */
 const DANJI_CELLS = [
   { id:'base',       code:'base_2027',    title:'기본 사주',      lab:'기본',     pal:'gold',  kind:'base',  salt:10 },
-  { id:'daily_saju', code:'daily_saju',   title:'오늘의 사주',    lab:'매일 0원', pal:'coral', kind:'daily', mode:'saju' },
+  { id:'newyear',    code:'newyear_2027', title:'2027 신년운세',  lab:'신년',     pal:'sky',   kind:'item',  salt:10, label:'2027 신년운세' },
   { id:'date',       code:'date_reading', title:'그날의 운세',    lab:'날짜별',   pal:'mauve', kind:'item',  salt:5,  label:'그날, 나한테 무슨 일이?' },
-  { id:'daily_tarot',code:'daily_tarot',  title:'오늘의 타로',    lab:'매일 0원', pal:'mauve', kind:'daily', mode:'tarot' },
   { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'지금 내 고민, 10장으로 끝장내기' },
-  { id:'sewoon',     code:'sewoon_month', title:'2027 월별 세운', lab:'심화',     pal:'sky',   kind:'item',  salt:10, label:'2027 돈·연애 터지는 달은?' },
-  { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item',  salt:10, label:'내 인생 황금기는 언제 올까?' },
+  { id:'daily_saju', code:'daily_saju',   title:'오늘의 운세',    lab:'매일 0원', pal:'coral', kind:'daily', mode:'saju' },
   { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item',  salt:10, label:'그 사람, 나한테 진심일까?' },
+  { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item',  salt:10, label:'내 인생 황금기는 언제 올까?' },
+  { id:'sewoon',     code:'sewoon_month', title:'월별 세운',      lab:'심화',     pal:'sky',   kind:'item',  salt:10, label:'월별 세운' },
   { id:'compat',     code:'compat',       title:'우리 둘 궁합',   lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'우리 둘, 계속 만나도 될까?' }
 ];
 const DANJI_PAL = {
@@ -4292,7 +4322,7 @@ const DANJI_PAL = {
   sky:   { bg:'var(--sky-bg)',   bd:'var(--sky-bd)',   ac:'var(--sky-tx)',   dot:'var(--sky-dot)' }
 };
 const DANJI_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-const DANJI_CODES = ['base_2027','date_reading','tarot10','mind10','daewoon','sewoon_month','compat'];
+const DANJI_CODES = ['base_2027','newyear_2027','date_reading','tarot10','mind10','daewoon','sewoon_month','compat'];
 const DANJI_NAMES_KEY = 'sgd_danji_names';
 const DANJI = { model:null, userId:null, active:null, seq:0 };
 const EL_SOUND = { 木:'목', 火:'화', 土:'토', 金:'금', 水:'수' };
@@ -4606,8 +4636,8 @@ function danjiFinalize(map, selfKey, ctx){
     DANJI_CODES.forEach(c => { if(paidCodes[c] && !attributed[c] && p.self) p.have[c] = true; });
     const base = !!p.have['base_2027'];
     p.unlocked = {
-      base:base, daily_saju:base, daily_tarot:base,
-      date:!!p.have.date_reading, tarot10:!!p.have.tarot10, sewoon:!!p.have.sewoon_month,
+      base:base, daily_saju:base,
+      newyear:!!p.have.newyear_2027, date:!!p.have.date_reading, tarot10:!!p.have.tarot10, sewoon:!!p.have.sewoon_month,
       daewoon:!!p.have.daewoon, mind10:!!p.have.mind10, compat:!!p.have.compat
     };
     p.self = (k === selfKey);
@@ -4746,7 +4776,7 @@ function renderDanji(){
     ml.innerHTML = filledCells.map(cell => {
       const pal = DANJI_PAL[cell.pal];
       let extra = '';
-      if(cell.id === 'base') extra = '· 2027';
+      if(cell.id === 'base' || cell.id === 'newyear') extra = '· 2027';
       else if(cell.id === 'date'){
         const sd = (p.reports.date_reading || {}).saju_data || {};
         const td = sd.target_date || (((p.orders.date_reading || {}).input_data || {}).date);
@@ -4812,7 +4842,7 @@ function danjiCellClick(id){
     return;
   }
   if(cell.kind === 'daily'){
-    openDailyPage(cell, p);   /* 오늘의 사주·타로는 #s1 대신 전용 풀페이지(#sItem)로 바로 */
+    openDailyPage(cell, p);   /* 오늘의 운세는 #s1 대신 전용 풀페이지(#sItem)로 바로 */
     return;
   }
   danjiPrepForm(p);
@@ -4820,11 +4850,10 @@ function danjiCellClick(id){
 }
 
 /* =========================================================
-   오늘의 사주 · 오늘의 타로 — 내 소금단지 빙고 전용 풀페이지 (#sItem 재활용)
+   오늘의 운세 — 내 소금단지 빙고 전용 풀페이지 (#sItem 재활용)
    · 빙고 칸을 누르면 #s1 로 가지 않고 이 화면을 연다 (← 내 소금단지 · 매일 0원)
-   · 오늘의 사주: 오늘 일진·흐름 + 3박스(시간대 · 분야 · 챙길 포인트)
-   · 오늘의 타로: 아직 안 뽑았으면 카드 한 장 뽑기 → 뽑으면 카드와 풀이,
-     이미 뽑았으면 저장해 둔 카드와 풀이를 그대로 보여 준다
+   · 오늘의 운세(사주): 오늘 일진·흐름 + 3박스(시간대 · 분야 · 챙길 포인트)
+   · 오늘의 타로는 뺐다 — 매일 0원 칸은 오늘의 운세 하나뿐 (2026-12-19 8종 개편)
    ========================================================= */
 const DAILY_STORE_KEY = 'sgd_daily_page_v1';
 const DAILY_VIEW = { seq:0, active:false, busy:false, mode:null, p:null };
@@ -4867,7 +4896,7 @@ function dailyBirthInput(p){
   const nm = (p && !p.self) ? ((p.hasName && p.name) ? String(p.name).trim() : '') : (($('#userName') && $('#userName').value) || '').trim();
   return { birth:{ year:b.y, month:b.m, day:b.d, hour:(b.h === undefined ? null : b.h), calendar:b.cal || 'solar' }, name:nm };
 }
-/* 서버가 없거나 시안(DEMO)일 때 — 화면 안의 규칙 기반 문장으로 오늘의 사주·타로를 만든다 */
+/* 서버가 없거나 시안(DEMO)일 때 — 화면 안의 규칙 기반 문장으로 오늘의 운세를 만든다 */
 function dailyDemoData(p){
   const b = p.birth;
   const M = manse(b.y, b.m, b.d, (b.h === undefined ? null : b.h));
@@ -4892,7 +4921,7 @@ async function dailyFetch(p){
   if(!SGD.on) return dailyDemoData(p);
   const j = await SGD.reading('daily_free', dailyBirthInput(p));
   if(j && j.daily) return j.daily;
-  if(j === null) throw new Error('기본 사주를 열면 오늘의 사주·타로를 매일 0원으로 볼 수 있어요.');
+  if(j === null) throw new Error('기본 사주를 열면 오늘의 운세를 매일 0원으로 볼 수 있어요.');
   throw new Error('오늘의 운세를 불러오지 못했어요.');
 }
 function dailyWaitHTML(title, sub){
@@ -4927,144 +4956,46 @@ function dailySajuShellHTML(){
     '<p class="daily-foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
   '</div>';
 }
-function dailyTarotArtHTML(name){
-  const n = String(name || '').trim();
-  const suits = [['완드','#i-wand'],['컵','#i-cup'],['소드','#i-sword'],['펜타클','#i-coin']];
-  for(const [suit, icon] of suits){
-    if(n.indexOf(suit) === 0){
-      const rank = n.slice(suit.length).trim();
-      return '<div class="tcard dtarot-card" aria-hidden="true">' +
-        '<span class="tn">' + esc(rank) + '</span>' +
-        '<svg><use href="' + icon + '"/></svg>' +
-        '<span class="tk">' + esc(suit) + '</span>' +
-      '</div>';
-    }
-  }
-  return '<div class="tcard dtarot-card dtarot-major" aria-hidden="true">' +
-    '<span class="tn">' + esc(n || '오늘의 카드') + '</span>' +
-    '<svg><use href="#i-sparkle"/></svg>' +
-    '<span class="tk">메이저 카드</span>' +
-  '</div>';
-}
-function dailyTarotPickHTML(){
-  return '<div class="daily-wrap daily-tarot-pick">' +
-    '<p class="dtarot-lead">오늘의 마음이 가는 <b>카드 한 장</b>을 눌러 주세요.</p>' +
-    '<button type="button" class="dtarot-back" id="dailyDrawBtn" aria-label="오늘의 타로 카드 한 장 뽑기">' +
-      '<span class="dtarot-back-in" aria-hidden="true">' +
-        '<svg><use href="#i-sparkle"/></svg>' +
-        '<b>오늘의 카드</b>' +
-        '<i>눌러서 한 장 뽑기</i>' +
-      '</span>' +
-    '</button>' +
-    '<p class="dtarot-note">하루 한 장 · 매일 0원</p>' +
-    '<p class="daily-foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
-  '</div>';
-}
-function dailyTarotResultHTML(){
-  return '<div class="daily-wrap daily-tarot-result">' +
-    '<div class="dbox dtarot-cardbox">' +
-      '<div class="tarotrow">' +
-        '<div class="dtarot-art" id="dailyCardArt"></div>' +
-        '<div class="tarottx">' +
-          '<div class="tt" id="dailyCardName"></div>' +
-          '<div class="tk2" id="dailyCardKw"></div>' +
-          '<p id="dailyCardText"></p>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="dbox point dtarot-act"><div class="dbh">오늘의 한 수</div>' +
-      '<div class="tpoints"><div class="tp"><span>오늘 할 일</span><em id="dailyAct"></em></div></div>' +
-    '</div>' +
-    '<p class="daily-foot">오늘의 카드 한 장 · 사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
-  '</div>';
-}
 function dailyRenderSaju(p, seq){
   const body = $('#itemBody');
   const rec = dailyRecGet(p);
   if(rec && rec.saju){
     body.innerHTML = dailySajuShellHTML();
-    applyDaily({ saju_result: rec.saju, tarot_result: rec.tarot || {} });
+    applyDaily({ saju_result: rec.saju });
     return;
   }
-  body.innerHTML = dailyWaitHTML('오늘의 사주를 풀고 있어요', '오늘 일진과 사주를 맞춰 보는 중이에요');
+  body.innerHTML = dailyWaitHTML('오늘의 운세를 풀고 있어요', '오늘 일진과 사주를 맞춰 보는 중이에요');
   dailyFetch(p).then(daily => {
     if(seq !== DAILY_VIEW.seq) return;
-    if(!daily || !daily.saju_result) throw new Error('오늘의 사주를 불러오지 못했어요.');
-    dailyRecPut(p, { saju: daily.saju_result, tarot: (rec && rec.tarot) || daily.tarot_result || null });
+    if(!daily || !daily.saju_result) throw new Error('오늘의 운세를 불러오지 못했어요.');
+    dailyRecPut(p, { saju: daily.saju_result });
     body.innerHTML = dailySajuShellHTML();
-    applyDaily(daily);
+    applyDaily({ saju_result: daily.saju_result });
   }).catch(err => {
     if(seq !== DAILY_VIEW.seq) return;
-    body.innerHTML = dailyFailHTML((err && err.message) || '오늘의 사주를 불러오지 못했어요.');
+    body.innerHTML = dailyFailHTML((err && err.message) || '오늘의 운세를 불러오지 못했어요.');
     dailyBindRetry(()=> dailyRenderSaju(p, seq));
   });
 }
-function dailyRenderTarotResult(p, seq){
-  const rec = dailyRecGet(p);
-  const t = rec && rec.tarot;
-  if(!t || !t.name){ dailyRenderTarotPick(p, seq); return; }
-  const body = $('#itemBody');
-  body.innerHTML = dailyTarotResultHTML();
-  applyDaily({ tarot_result: t });
-}
-function dailyRenderTarotPick(p, seq){
-  const body = $('#itemBody');
-  body.innerHTML = dailyTarotPickHTML();
-  const btn = document.getElementById('dailyDrawBtn');
-  if(btn) btn.addEventListener('click', ()=> dailyDrawTarot(p, seq));
-}
-function dailyRenderTarot(p, seq){
-  const rec = dailyRecGet(p);
-  if(rec && rec.drawn && rec.tarot && rec.tarot.name) dailyRenderTarotResult(p, seq);
-  else dailyRenderTarotPick(p, seq);
-}
-async function dailyDrawTarot(p, seq){
-  if(DAILY_VIEW.busy) return;
-  const rec = dailyRecGet(p);
-  if(rec && rec.tarot && rec.tarot.name){
-    /* 오늘의 사주 화면에서 받아 둔 오늘의 카드가 있으면 바로 펼친다 */
-    dailyRecPut(p, { drawn:true });
-    dailyRenderTarotResult(p, seq);
-    return;
-  }
-  DAILY_VIEW.busy = true;
-  const body = $('#itemBody');
-  body.innerHTML = dailyWaitHTML('카드를 펼치고 있어요', '오늘의 카드 한 장을 고르는 중이에요');
-  try{
-    const daily = await dailyFetch(p);
-    if(seq !== DAILY_VIEW.seq) return;
-    const t = daily && daily.tarot_result;
-    if(!t || !t.name) throw new Error('오늘의 카드를 펼치지 못했어요.');
-    dailyRecPut(p, { drawn:true, tarot:t, saju:(daily.saju_result || (rec && rec.saju) || null) });
-    dailyRenderTarotResult(p, seq);
-  }catch(err){
-    if(seq !== DAILY_VIEW.seq) return;
-    body.innerHTML = dailyFailHTML((err && err.message) || '오늘의 카드를 펼치지 못했어요.');
-    dailyBindRetry(()=> dailyRenderTarot(p, seq));
-  }finally{
-    if(seq === DAILY_VIEW.seq) DAILY_VIEW.busy = false;
-  }
-}
 function openDailyPage(cell, p){
-  const mode = cell.mode === 'tarot' ? 'tarot' : 'saju';
   const seq = ++DAILY_VIEW.seq;
-  DAILY_VIEW.active = true; DAILY_VIEW.mode = mode; DAILY_VIEW.p = p; DAILY_VIEW.busy = false;
+  DAILY_VIEW.active = true; DAILY_VIEW.mode = 'saju'; DAILY_VIEW.p = p; DAILY_VIEW.busy = false;
   itemBackTo = 'sDanji';
   const ib = $('#itemBack');
   if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>내 소금단지';
   const sec = $('#sItem');
   sec.classList.remove('daily','daily-saju','daily-tarot');
-  sec.classList.add('daily', 'daily-' + mode);
+  sec.classList.add('daily', 'daily-saju');
   const who = sec.querySelector('.who'); if(who) who.textContent = '매일 0원';
-  $('#itemTitle').textContent = mode === 'tarot' ? '오늘의 타로' : '오늘의 사주';
+  $('#itemTitle').textContent = '오늘의 운세';
   const nm = danjiNameOf(p);
   const whoLabel = (p.self || p.hasName) ? (nm + '님') : nm;
-  $('#itemSub').textContent = whoLabel + ' · ' + kstTodayLabel() + ' · ' + (mode === 'tarot' ? '오늘의 카드 한 장' : '오늘 하루의 흐름');
+  $('#itemSub').textContent = whoLabel + ' · ' + kstTodayLabel() + ' · 오늘 하루의 흐름';
   $('#itemBody').innerHTML = '';
   show('sItem');
-  if(mode === 'tarot') dailyRenderTarot(p, seq); else dailyRenderSaju(p, seq);
+  dailyRenderSaju(p, seq);
 }
-/* 오늘의 사주·타로 전용 페이지에서 나올 때 — #sItem 을 원래 메뉴 리포트 모양으로 되돌린다 */
+/* 오늘의 운세 전용 페이지에서 나올 때 — #sItem 을 원래 메뉴 리포트 모양으로 되돌린다 */
 function dailyPageClear(){
   DAILY_VIEW.active = false; DAILY_VIEW.mode = null; DAILY_VIEW.p = null; DAILY_VIEW.busy = false;
   DAILY_VIEW.seq++;
@@ -5145,11 +5076,12 @@ function showMenu(from){
 
 const PREP_SUB = {
   base_2027: '성별을 확인해 주세요 · 대운 방향이 달라져요.',
+  newyear_2027: '2027 정미년 총운·직장·연애·재물·건강·1~12월을 자세히 봐요.',
   date_reading: '볼 날짜와 그날의 상황을 골라 주세요.',
   tarot10: '큰 주제를 고르고 마음이 가는 카드를 열 장 뽑아 주세요.',
   mind10: '궁금한 주제와 질문을 한 줄 적어 주세요.',
   daewoon: '성별과 보고 싶은 10년 구간을 골라 주세요.',
-  sewoon_month: '보고 싶은 연도를 골라 주세요 · 1월부터 12월까지 봐요.',
+  sewoon_month: '보고 싶은 연도를 골라 주세요 · 2026·2028·2029년 1~12월 흐름.',
   compat: '상대 생년월일을 넣으면 두 사람 사주로 봐요 · 모르면 비워 두세요.'
 };
 
@@ -5173,7 +5105,8 @@ function paySummaryText(code){
     const q = ($('#inQ').value || '').trim();
     return [($('#inCat').value || '큰 주제'), q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
   }
-  if(code === 'sewoon_month') return (XSEL.year || 2027) + '년 · 1~12월';
+  if(code === 'newyear_2027') return '2027 정미년 · 총운·4영역·1~12월';
+  if(code === 'sewoon_month') return (XSEL.year || X_YEAR_DEFAULT) + '년 · 1~12월';
   if(code === 'daewoon'){
     const chip = $('#xDaewoonChips .xchip[aria-pressed="true"]');
     const span = chip ? chip.textContent.trim() : (XSEL.age ? XSEL.age + '세부터 · 10년' : '지금 10년');
@@ -5204,8 +5137,8 @@ function syncFlowCopy(){
     ? '열어 둔 리포트예요 · 보고 싶은 값만 다시 골라 주세요. 다른 날짜·연도는 따로 열려요.'
     : (PREP_SUB[code] || '보고 싶은 값을 골라 주세요.');
   $('#loginSub').innerHTML = item
-    ? '여는 리포트는 <b>이 계정에 남아요.</b> 같은 리포트를 다시 열면 소금을 또 빼지 않아요. 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.'
-    : '리포트는 <b>이 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 사주·타로</b>도 이 계정으로 열려요.';
+    ? '여는 리포트는 <b>이 계정에 남아요.</b> 같은 리포트를 다시 열면 소금을 또 빼지 않아요. 매일 여는 <b>오늘의 운세</b>도 이 계정으로 열려요.'
+    : '리포트는 <b>이 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 운세</b>도 이 계정으로 열려요.';
   const np = $('#btnPrepNext span'); if(np) np.textContent = XREOPEN ? '다시 보기' : '다음';
   renderPayWallet();
 }
@@ -5720,7 +5653,7 @@ $('#itemBack').addEventListener('click', ()=> show(itemBackTo));
 $$('#menuList .mcard').forEach(b=>{
   b.addEventListener('click', async ()=>{
     if(b.dataset.base){ openBaseFromMenu(); return; }
-    /* 메뉴판에서도 여섯 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
+    /* 메뉴판에서도 여덟 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
     if(SGD.on){
       const code = ITEM_CODE[b.dataset.item];
       let bought = null;
