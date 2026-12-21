@@ -3315,7 +3315,7 @@ function pstDateKr(v){
   const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? (+m[1]) + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일' : String(v || '').trim();
 }
-/* 궁합 결과 상단 — 상대 1991.05.19 · 진시 / 시 모름 / 카드 모드 */
+/* 궁합 결과 상단 — 상대 2000.01.01 · 진시 / 시 모름 / 카드 모드 */
 function pstPartnerLine(saju){
   const pb = (saju && saju.partner && saju.partner.birth) || (LAST_ITEM_INPUT && LAST_ITEM_INPUT.partner) || null;
   if(pb){
