@@ -1137,16 +1137,13 @@
   #sItem.daily .dtarot-art{flex:none}
   #sItem.daily .daily-foot{margin-top:14px;text-align:center;font-size:12px;line-height:1.5;color:#7A6A5C}
   #sItem.daily.daily-tarot .daily-foot{color:#7C6A7A}
-  /* 오늘의 사주 — 3박스 단색 파스텔(앰버 · 세이지 · 피치) + 라벨 알약 (그라데이션·형광펜 없음) */
-  #sItem.daily.daily-saju #dTimeBox{background:#FFF8EE;border-color:#EFE0C9}
+  /* 오늘의 사주 — 2박스 단색 파스텔(세이지 · 피치) + 라벨 알약 (그라데이션·형광펜 없음) */
   #sItem.daily.daily-saju #dAreaBox{background:#F3F8F5;border-color:#D6E7DD}
   #sItem.daily.daily-saju #dPointBox{background:#FDF3F1;border-color:#F1D8D2}
-  #sItem.daily.daily-saju #dTimeBox .dbh{color:#9B6A2F}
   #sItem.daily.daily-saju #dAreaBox .dbh{color:#3E7054}
   #sItem.daily.daily-saju #dPointBox .dbh{color:#A35043}
   #sItem.daily.daily-saju .tp, #sItem.daily.daily-saju .tp2{align-items:center}
   #sItem.daily.daily-saju .tp span, #sItem.daily.daily-saju .tp2 span{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;height:22px;padding:0 8px;border-radius:99px;border:1px solid transparent;font-size:12px;line-height:1;font-weight:700;letter-spacing:.01em;white-space:nowrap}
-  #sItem.daily.daily-saju #dTimeBox .tp2 span{width:40px;padding:0 4px;background:#FBEFD9;border-color:#EFE0C9;color:#9B6A2F}
   #sItem.daily.daily-saju #dAreaBox .tp2 span{width:44px;padding:0 4px}
   #sItem.daily.daily-saju #dAreaBox .tp2.s0 span{background:#FBEDEF;border-color:#F0D5DA;color:#9C5361}
   #sItem.daily.daily-saju #dAreaBox .tp2.s1 span{background:#EEF4F9;border-color:#D6E4EE;color:#4C7089}
@@ -3184,23 +3181,21 @@ function applyBaseAI(rep){
   [['health','aiY27health'],['work','aiY27work'],['love','aiY27love'],['money','aiY27money']]
     .forEach(([k,id]) => { if(y[k]) aiPut(id, y[k]); });
 }
-/* 오늘의 사주 — 시간대(3)·분야(4)를 각각 작은 박스로 채운다. 옛 캐시에서 값이 비어 있으면 박스째 숨김 */
-const DAILY_TIME = [['morning','아침'],['afternoon','낮'],['evening','저녁']];
+/* 오늘의 사주 — 분야(4)를 작은 박스로 채운다. 옛 캐시에서 값이 비어 있으면 박스째 숨김.
+   시간대 필드(morning·afternoon·evening·night·time 등)는 화면에 쓰지 않고 흘려보낸다(에러 없이 무시). */
 const DAILY_AREA = [['love','연애'],['work','직장'],['money','돈'],['health','몸']];
 function fillDailyBoxes(s){
   s = s || {};
-  [['dTimeBox','dTimeRows', DAILY_TIME], ['dAreaBox','dAreaRows', DAILY_AREA]].forEach(([boxId, rowsId, keys]) => {
-    const box = document.getElementById(boxId), rows = document.getElementById(rowsId);
-    if(!box || !rows) return;
-    const pairs = keys.filter(([k]) => s[k] && String(s[k]).trim());
-    rows.innerHTML = pairs.map(([k, label]) => {
-      const ci = keys.findIndex(([kk]) => kk === k);
-      return '<div class="tp2' + (rowsId === 'dAreaRows' ? ' s' + ci : '') + '"><span>' + label + '</span><em>' + esc(s[k]) + '</em></div>';
-    }).join('');
-    box.hidden = !pairs.length;
-  });
+  const box = document.getElementById('dAreaBox'), rows = document.getElementById('dAreaRows');
+  if(!box || !rows) return;
+  const pairs = DAILY_AREA.filter(([k]) => s[k] && String(s[k]).trim());
+  rows.innerHTML = pairs.map(([k, label]) => {
+    const ci = DAILY_AREA.findIndex(([kk]) => kk === k);
+    return '<div class="tp2 s' + ci + '"><span>' + label + '</span><em>' + esc(s[k]) + '</em></div>';
+  }).join('');
+  box.hidden = !pairs.length;
 }
-/* 오늘의 운세(사주) 화면 채우기 — 오늘 일진·흐름과 3박스(시간대·분야·챙길 포인트) */
+/* 오늘의 운세(사주) 화면 채우기 — 오늘 일진·흐름과 2박스(분야·챙길 포인트). 시간대 필드는 받아도 무시한다 */
 function applyDaily(d){
   const s = (d && d.saju_result) || {};
   const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.textContent = String(v); };
@@ -3211,7 +3206,7 @@ function applyDaily(d){
   if(s.luckyItem) set('dailyLuckyItem', s.luckyItem);
   if(s.caution) set('dailyCaution', s.caution);
   if(s.headline) set('dailySajuSub', (s.ganziKr || '') + '일 · ' + s.headline);
-  /* 시간대 3 + 분야 4 — 값이 있을 때만 박스가 열린다(옛 캐시 호환) */
+  /* 분야 4 — 값이 있을 때만 박스가 열린다(옛 캐시 호환). 시간대 필드는 읽지 않는다 */
   fillDailyBoxes(s);
 }
 
@@ -5505,7 +5500,7 @@ function danjiCellClick(id){
 /* =========================================================
    오늘의 운세 — 내 소금단지 빙고 전용 풀페이지 (#sItem 재활용)
    · 빙고 칸을 누르면 #s1 로 가지 않고 이 화면을 연다 (← 내 소금단지 · 매일 0원)
-   · 오늘의 운세(사주): 오늘 일진·흐름 + 3박스(시간대 · 분야 · 챙길 포인트)
+   · 오늘의 운세(사주): 오늘 일진·흐름 + 2박스(분야 · 챙길 포인트)
    · 오늘의 타로는 뺐다 — 매일 0원 칸은 오늘의 운세 하나뿐 (2026-12-19 8종 개편)
    ========================================================= */
 const DAILY_STORE_KEY = 'sgd_daily_page_v1';
@@ -5599,7 +5594,6 @@ function dailySajuShellHTML(){
     '<h4 class="daily-head" id="dailySajuSub"></h4>' +
     '<div class="todayline"><b id="dailyDate"></b><span id="dailyFlow"></span></div>' +
     '<p class="tline" id="dailyLine"></p>' +
-    '<div class="dbox" id="dTimeBox" hidden><div class="dbh">시간대별 흐름</div><div class="tpoints" id="dTimeRows"></div></div>' +
     '<div class="dbox" id="dAreaBox" hidden><div class="dbh">오늘의 분야별 운</div><div class="tpoints" id="dAreaRows"></div></div>' +
     '<div class="dbox point" id="dPointBox"><div class="dbh">오늘 챙길 포인트</div><div class="tpoints">' +
       '<div class="tp"><span>행운 포인트</span><em id="dailyLucky"></em></div>' +
