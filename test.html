@@ -1508,6 +1508,44 @@
     #sDanji .djilju-act{gap:6px}
     #sDanji .djilju-save,#sDanji .djilju-base{font-size:12.5px;padding:0 6px}
   }
+
+  /* ---------- 문의·환불 접수 푸터 (#s0) ---------- */
+  .inqfoot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);text-align:center;font-size:11.5px;line-height:1.55;color:#7A726B;letter-spacing:.01em}
+  .inqfoot .infline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 7px}
+  .inqfoot .inlink{padding:4px 2px;font-size:12px;font-weight:700;color:var(--taupe-d);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D9CFC4;letter-spacing:.01em}
+  .inqfoot .inlink:active{color:var(--ink)}
+  .inqfoot .indot{color:#C9C2BA}
+  .inqfoot .inmail{font-size:11.5px;color:#6E6760;text-decoration:none}
+  .inqfoot .innote{display:block;margin-top:1px;font-size:11px;line-height:1.5;color:#8A837B}
+
+  /* ---------- 문의·환불 접수 (#sInquiry, 풀페이지) ---------- */
+  #sInquiry.flow{justify-content:flex-start}
+  #sInquiry .pane{justify-content:flex-start;margin-top:0;margin-bottom:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom))}
+  #sInquiry .pane h3{margin-top:4px}
+  .inqform{display:flex;flex-direction:column;margin-top:14px}
+  .inqform .flabel{display:block;margin:14px 0 6px}
+  .inqform .flabel:first-child{margin-top:0}
+  .inqcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .inqcats button{height:44px;padding:0 2px;border:1.2px solid var(--line);border-radius:11px;background:var(--white);font-size:13.5px;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inqcats button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:700}
+  .inqcats button:active{opacity:.85}
+  .inqinput{width:100%;min-width:0;box-sizing:border-box;border:1.2px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:16px;color:var(--ink);padding:0 13px}
+  input.inqinput{height:46px}
+  textarea.inqinput{min-height:136px;padding:11px 13px;line-height:1.6;resize:vertical}
+  .inqinput::placeholder{color:#9C958D;font-size:14.5px}
+  .inqinput:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
+  .inqcount{align-self:flex-end;margin:4px 2px 0 0;font-size:11.5px;color:#9A928A}
+  .inqpolicy{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--paper);border:1px dashed #E3DCD2;font-size:12px;line-height:1.6;color:#6E6760}
+  .inqpolicy b{color:var(--ink2)}
+  .inqmsg{margin-top:10px;padding:10px 12px;border-radius:11px;background:#FBEDEA;color:#B4432F;font-size:13px;line-height:1.5}
+  #sInquiry .btn.pay{height:52px;margin-top:12px}
+  #sInquiry .btn.pay:disabled{background:#E6E2DB;color:#6E6760}
+  #sInquiry .done{padding-top:24px}
+  #sInquiry .done .inqnum{margin-top:6px;font-size:12px;color:#8A837B}
+  @media (max-width:359px){
+    .inqcats{gap:5px}
+    .inqcats button{font-size:12.5px;height:42px}
+  }
 </style>
 </head>
 <body>
@@ -1709,6 +1747,15 @@
       </section>
 
       <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
+
+      <div class="inqfoot" id="inqFoot" aria-label="문의·환불 접수">
+        <div class="infline">
+          <button type="button" class="inlink" id="inqOpen">문의·환불 접수</button>
+          <span class="indot" aria-hidden="true">·</span>
+          <a class="inmail" href="mailto:kej89558@naver.com">kej89558@naver.com</a>
+        </div>
+        <span class="innote">디지털 리포트 열람 후에는 환불이 어려워요</span>
+      </div>
     </section>
 
     <!-- ============ 기본 리포트 ============ -->
@@ -1862,6 +1909,42 @@
       <p class="djfoot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>
     </section>
   </main>
+
+  <!-- ============ 문의·환불 접수 (풀페이지) ============ -->
+  <section class="screen flow" id="sInquiry" aria-label="문의·환불 접수">
+    <div class="subhead">
+      <button type="button" class="back" id="inqBack"><svg><use href="#i-back"/></svg>돌아가기</button>
+      <span class="who">문의·환불 접수</span>
+    </div>
+    <div class="pane">
+      <h3>어떤 도움이 필요하세요?</h3>
+      <p class="ssub">접수해 주시면 확인 후 회신 이메일로 답변드려요.</p>
+      <form class="inqform" id="inqForm" novalidate>
+        <span class="flabel" id="inqCatLabel">문의 유형</span>
+        <div class="inqcats" id="inqCats" role="group" aria-labelledby="inqCatLabel">
+          <button type="button" data-cat="refund" aria-pressed="false">환불</button>
+          <button type="button" data-cat="payment" aria-pressed="false">결제</button>
+          <button type="button" data-cat="report" aria-pressed="false">리포트 오류</button>
+          <button type="button" data-cat="etc" aria-pressed="false">기타</button>
+        </div>
+        <label class="flabel" for="inqContact">회신 이메일</label>
+        <input class="inqinput" id="inqContact" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="답변받을 이메일 주소">
+        <label class="flabel" for="inqMessage">문의 내용</label>
+        <textarea class="inqinput" id="inqMessage" maxlength="1000" placeholder="궁금한 점이나 환불 요청 내용을 적어 주세요 (5자 이상)"></textarea>
+        <span class="inqcount" id="inqCount">0 / 1000</span>
+        <div class="inqpolicy">디지털 리포트 열람 후에는 환불이 어려워요 · 문의 <b>kej89558@naver.com</b></div>
+        <div class="inqmsg" id="inqMsg" role="alert" hidden></div>
+        <button type="submit" class="btn pay" id="inqSubmit"><span>접수하기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="done" id="inqDone" hidden>
+        <span class="ck"><svg><use href="#i-check"/></svg></span>
+        <h3>접수했어요.</h3>
+        <p id="inqDoneTx">확인 후 회신 이메일로 답변드릴게요.</p>
+        <p class="inqnum" id="inqDoneNum"></p>
+        <button type="button" class="btn" id="inqDoneBack"><span>돌아가기</span></button>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ 로그인 (풀페이지) ============ -->
   <section class="screen flow" id="sLogin">
@@ -2702,7 +2785,7 @@ function syncWalletUI(){
   const ts = $('#topSaltNum'); if(ts) ts.textContent = String(bal);
   const ds = $('#djSaltNum'); if(ds) ds.textContent = String(bal);
   const cur = (document.querySelector('.screen.is-active') || {}).id;
-  const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
+  const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad' || cur === 'sInquiry');
   /* 캐시 잔액을 이미 보여 줬거나 지갑을 읽었을 때만 알약을 보여 준다 — '0알' 잠깐 깜빡임 방지 */
   const known = WALLET.loaded || WALLET.preloaded;
   const tb = $('#topSalt'); if(tb){ tb.hidden = !headerSignedIn() || inFlow || !known; tb.setAttribute('aria-label', '보유 소금 ' + bal + '알 · 충전하려면 누르세요'); }
@@ -4017,7 +4100,7 @@ function syncDanjiAccount(){
 }
 function syncHeader(activeId){
   const cur = activeId || (document.querySelector('.screen.is-active') || {}).id;
-  const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad');
+  const inFlow = (cur === 'sLogin' || cur === 'sPrep' || cur === 'sPay' || cur === 'sDone' || cur === 'sItem' || cur === 'sLoad' || cur === 'sInquiry');
   const login = $('#topLogin');
   if(login) login.hidden = headerSignedIn() || inFlow;
   /* 소금 잔액 알약 — 로그인했고 흐름 화면이 아닐 때만 헤더에 보인다 */
@@ -6716,6 +6799,127 @@ function pwaCloseClick(){
 }
 const _pwaAdd = document.getElementById('pwaAdd'); if(_pwaAdd) _pwaAdd.addEventListener('click', pwaAddClick);
 const _pwaX = document.getElementById('pwaClose'); if(_pwaX) _pwaX.addEventListener('click', pwaCloseClick);
+
+/* =========================================================
+   문의·환불 접수 (#sInquiry) — 전체 화면 · 공개 접수 함수 sogeumdang-inquiry
+   ========================================================= */
+const INQUIRY_FN = 'sogeumdang-inquiry';
+const INQ = { from:'s0', category:'', sending:false };
+function inquiryUrl(){
+  return ((CFG && CFG.FUNCTIONS_URL) || 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1') + '/' + INQUIRY_FN;
+}
+function inqContactOk(v){
+  const s = String(v || '').trim();
+  if(!s || s.length > 120) return false;
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;          /* 이메일 */
+  const digits = s.replace(/[^0-9]/g, '');
+  return /^[0-9+\-\s()]{7,20}$/.test(s) && digits.length >= 8 && digits.length <= 15;   /* 연락처 */
+}
+function inqErr(msg){
+  const el = document.getElementById('inqMsg'); if(!el) return;
+  el.textContent = msg || '';
+  el.hidden = !msg;
+}
+function inqReset(){
+  INQ.category = ''; INQ.sending = false;
+  $$('#inqCats button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  const msg = document.getElementById('inqMessage'); if(msg) msg.value = '';
+  const cnt = document.getElementById('inqCount'); if(cnt) cnt.textContent = '0 / 1000';
+  inqErr('');
+  const form = document.getElementById('inqForm'), done = document.getElementById('inqDone');
+  if(form) form.hidden = false;
+  if(done) done.hidden = true;
+  const contact = document.getElementById('inqContact');
+  if(contact){
+    const em = (SGD.on && SGD.user && !SGD.user.is_anonymous && SGD.user.email) ? String(SGD.user.email) : '';
+    contact.value = em;
+  }
+  const btn = document.getElementById('inqSubmit');
+  if(btn){ btn.disabled = false; const sp = btn.querySelector('span'); if(sp) sp.textContent = '접수하기'; }
+}
+function openInquiry(){
+  const cur = document.querySelector('.screen.is-active');
+  if(cur && cur.id !== 'sInquiry') INQ.from = cur.id;
+  inqReset();
+  show('sInquiry');
+}
+function closeInquiry(){
+  const back = (INQ.from && INQ.from !== 'sInquiry') ? INQ.from : 's0';
+  show(back);
+}
+async function submitInquiry(ev){
+  if(ev) ev.preventDefault();
+  if(INQ.sending) return;
+  const cat = INQ.category;
+  const contact = ((document.getElementById('inqContact') || {}).value || '').trim();
+  const message = ((document.getElementById('inqMessage') || {}).value || '').trim();
+  if(!cat){ inqErr('문의 유형을 골라 주세요.'); return; }
+  if(!contact){ inqErr('회신 받을 이메일을 적어 주세요.'); return; }
+  if(!inqContactOk(contact)){ inqErr('회신 이메일 주소를 확인해 주세요. (120자 이내)'); return; }
+  if(message.length < 5){ inqErr('문의 내용을 5자 이상 적어 주세요.'); return; }
+  if(message.length > 1000){ inqErr('문의 내용은 1000자 이내로 적어 주세요.'); return; }
+
+  INQ.sending = true;
+  inqErr('');
+  const btn = document.getElementById('inqSubmit'), label = btn ? btn.querySelector('span') : null;
+  if(btn) btn.disabled = true;
+  if(label) label.textContent = '접수 중…';
+
+  try{
+    const headers = { 'Content-Type':'application/json', 'apikey': (CFG && CFG.SUPABASE_KEY) || '' };
+    let tok = null;
+    try{ tok = (SGD.on && SGD.sb) ? await SGD.token() : null; }catch(_e){ tok = null; }
+    if(tok) headers['Authorization'] = 'Bearer ' + tok;
+
+    const r = await fetch(inquiryUrl(), { method:'POST', headers: headers, body: JSON.stringify({ category:cat, contact:contact, message:message }) });
+    let j = null;
+    try{ j = await r.json(); }catch(_e){ j = null; }
+    if(!r.ok || !j || j.ok !== true){
+      const code = j && j.error;
+      let m = (j && j.message) || '';
+      if(code === 'invalid_category') m = '문의 유형을 골라 주세요.';
+      else if(code === 'invalid_contact') m = '회신 이메일을 120자 이내로 적어 주세요.';
+      else if(code === 'invalid_message') m = '문의 내용은 5자 이상 1000자 이내로 적어 주세요.';
+      else if(!m) m = '접수하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      throw new Error(m);
+    }
+
+    const form = document.getElementById('inqForm'), done = document.getElementById('inqDone');
+    if(form) form.hidden = true;
+    if(done) done.hidden = false;
+    const tx = document.getElementById('inqDoneTx');
+    if(tx) tx.textContent = '확인 후 ' + contact + '으로 답변드릴게요.';
+    const num = document.getElementById('inqDoneNum');
+    if(num) num.textContent = '접수 번호 · ' + String(j.id || '').slice(0, 8);
+    window.scrollTo(0, 0);
+  }catch(e){
+    inqErr((e && e.message) ? e.message : '접수하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+  }finally{
+    INQ.sending = false;
+    if(btn) btn.disabled = false;
+    if(label) label.textContent = '접수하기';
+  }
+}
+const _inqOpen = document.getElementById('inqOpen'); if(_inqOpen) _inqOpen.addEventListener('click', openInquiry);
+const _inqBack = document.getElementById('inqBack'); if(_inqBack) _inqBack.addEventListener('click', closeInquiry);
+const _inqDoneBack = document.getElementById('inqDoneBack'); if(_inqDoneBack) _inqDoneBack.addEventListener('click', closeInquiry);
+const _inqCats = document.getElementById('inqCats');
+if(_inqCats) _inqCats.addEventListener('click', function(ev){
+  const b = ev.target && ev.target.closest ? ev.target.closest('button[data-cat]') : null;
+  if(!b) return;
+  INQ.category = b.getAttribute('data-cat') || '';
+  $$('#inqCats button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  inqErr('');
+});
+const _inqMsgInput = document.getElementById('inqMessage');
+if(_inqMsgInput) _inqMsgInput.addEventListener('input', function(){
+  const cnt = document.getElementById('inqCount');
+  if(cnt) cnt.textContent = String((this.value || '').length) + ' / 1000';
+  inqErr('');
+});
+const _inqContactInput = document.getElementById('inqContact');
+if(_inqContactInput) _inqContactInput.addEventListener('input', function(){ inqErr(''); });
+const _inqForm = document.getElementById('inqForm'); if(_inqForm) _inqForm.addEventListener('submit', submitInquiry);
 
 /* toast */
 let toastT = null;

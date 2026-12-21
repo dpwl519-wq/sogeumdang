@@ -116,10 +116,15 @@
     background:var(--white);font-size:12.5px;letter-spacing:.02em;color:var(--ink2);
   }
   .logout:active{background:var(--paper)}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2)}
-  .tab{position:relative;height:44px;font-size:14px;letter-spacing:.01em;color:var(--muted)}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2)}
+  .tab{position:relative;height:44px;padding:0 2px;font-size:14px;letter-spacing:.01em;color:var(--muted)}
   .tab.on{color:var(--ink);font-weight:700}
   .tab.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  .tab .tbadge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:3px;
+    border-radius:99px;background:var(--minus);color:#fff;font-family:var(--sans);font-size:10.5px;font-weight:700;
+    line-height:1;vertical-align:1px;
+  }
 
   /* ---------- 패널 공통 ---------- */
   .panel{padding:12px 0 calc(28px + env(safe-area-inset-bottom))}
@@ -232,6 +237,40 @@
   .txamt.plus{color:var(--plus)}
   .txamt.minus{color:var(--minus)}
 
+  /* ---------- 문의 내역 ---------- */
+  .iqhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px}
+  .iqsum{font-size:12.5px;color:var(--muted)}
+  .iqlist{display:block;border-top:1px solid var(--line2);margin-top:10px}
+  .iqcard{padding:13px 16px 15px;border-bottom:1px solid var(--line2)}
+  .iqcard.done{background:var(--paper)}
+  .iqtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .iqbadge{flex:none;display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700;line-height:1.6;letter-spacing:.02em}
+  .iqbadge.open{background:var(--peach-l);color:var(--minus)}
+  .iqbadge.done{background:#EFEDE9;color:var(--muted)}
+  .iqcat{flex:none;display:inline-block;padding:1px 7px;border-radius:99px;background:var(--taupe-l);color:var(--taupe-d);font-size:11px;line-height:1.6}
+  .iqdate{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .iqcontact{margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+  .iqcontact b{font-weight:700}
+  .iqwho{color:var(--muted);font-size:12px;margin-left:2px}
+  .iqmsg{margin-top:7px;padding:10px 12px;border-radius:11px;background:var(--white);border:1.2px solid var(--line);font-size:14px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+  .iqcard.done .iqmsg{background:var(--snow);border-color:var(--line2);color:var(--ink2)}
+  .iqmeta{margin-top:6px;font-size:11px;line-height:1.5;color:#9C958D}
+  .iqform{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+  .iq-note{
+    width:100%;height:42px;padding:0 12px;border:1.2px solid var(--line);border-radius:11px;
+    background:var(--white);font-size:15px;
+  }
+  .iq-note::placeholder{color:#9C958D;font-size:13.5px}
+  .iq-note:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
+  .iq-go{
+    display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:12px;
+    background:var(--ink);color:#fff;font-family:var(--hand);font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  }
+  .iq-go.reopen{background:var(--white);color:var(--ink2);border:1.2px solid var(--line)}
+  .iq-go:active{opacity:.86}
+  .iq-go:disabled{background:#E6E2DB;color:#6E6760;border-color:#E6E2DB;cursor:default}
+  .iq-err{margin-top:2px;font-size:12.5px;color:var(--minus);line-height:1.45}
+
   /* ---------- 토스트 ---------- */
   .toast{
     position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
@@ -252,7 +291,9 @@
     .uhead,.txrow{padding-left:12px;padding-right:12px}
     .uform{padding-left:12px;padding-right:12px}
     .sumline{padding-left:12px;padding-right:12px}
-    .tab{font-size:13px}
+    .iqhead,.iqcard{padding-left:12px;padding-right:12px}
+    .tab{padding:0 1px;font-size:12.5px}
+    .tab .tbadge{margin-left:2px}
     .txfilter span{display:none}
   }
 </style>
@@ -312,6 +353,7 @@
       <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
         <button type="button" role="tab" class="tab on" id="tabUsers" aria-selected="true" aria-controls="panelUsers">회원 · 지급/차감</button>
         <button type="button" role="tab" class="tab" id="tabTx" aria-selected="false" aria-controls="panelTx">전체 내역</button>
+        <button type="button" role="tab" class="tab" id="tabInq" aria-selected="false" aria-controls="panelInq">문의 내역<span class="tbadge" id="tabInqBadge" hidden>0</span></button>
       </nav>
     </div>
 
@@ -346,6 +388,20 @@
         <ul class="txlist" id="txList"></ul>
         <div class="empty" id="txEmpty" hidden>아직 변동 내역이 없어요.</div>
       </section>
+
+      <!-- 문의 내역 -->
+      <section class="panel" id="panelInq" role="tabpanel" aria-labelledby="tabInq" hidden>
+        <div class="iqhead">
+          <span class="iqsum" id="inqSummary">불러오는 중…</span>
+          <button type="button" class="refresh" id="btnRefreshInq">새로고침</button>
+        </div>
+        <div class="sumline">
+          <span></span>
+          <span class="sumerr" id="inqErr" role="alert" hidden></span>
+        </div>
+        <ul class="iqlist" id="inqList"></ul>
+        <div class="empty" id="inqEmpty" hidden>아직 접수된 문의가 없어요.</div>
+      </section>
     </main>
   </section>
 
@@ -367,7 +423,9 @@
   var STORAGE_KEY = 'sgd.admin.auth';
   var USERS_LIMIT = 30;
   var TX_LIMIT = 50;
+  var INQ_LIMIT = 100;
   var MAX_ADJUST = 1000;
+  var INQ_CAT_LABEL = { refund:'환불', payment:'결제', report:'리포트 오류', etc:'기타' };
 
   var REASONS = [
     { value:'direct_trade', label:'직거래 지급' },
@@ -407,7 +465,17 @@
     loadingTx: false,
     txQueued: false,
     txErr: '',
-    txLoaded: false
+    txLoaded: false,
+    inq: [],
+    inqOpenCount: 0,
+    inqTotal: 0,
+    inqLoaded: false,
+    loadingInq: false,
+    inqQueued: false,
+    inqErr: '',
+    inqNotes: {},
+    inqBusy: {},
+    inqErrById: {}
   };
 
   /* =====================================================
@@ -654,6 +722,7 @@
     showView('app');
     resetWorkspace();
     loadUsers();
+    loadInquiries();
   }
 
   async function doLogout(){
@@ -662,6 +731,9 @@
     S.users = []; S.total = 0; S.q = ''; S.usersErr = '';
     S.openId = null; S.adj = null;
     S.tx = []; S.txUser = null; S.txUserLabel = ''; S.txErr = ''; S.txLoaded = false;
+    S.inq = []; S.inqOpenCount = 0; S.inqTotal = 0; S.inqErr = ''; S.inqLoaded = false;
+    S.loadingInq = false; S.inqQueued = false; S.inqNotes = {}; S.inqBusy = {}; S.inqErrById = {};
+    renderInqBadge();
     $('meEmail').textContent = '';
     $('q').value = '';
     $('loginMsg').hidden = true;
@@ -674,18 +746,23 @@
      탭
      ===================================================== */
   function renderTabs(){
-    var u = S.tab === 'users';
-    $('tabUsers').classList.toggle('on', u);
-    $('tabUsers').setAttribute('aria-selected', u ? 'true' : 'false');
-    $('tabTx').classList.toggle('on', !u);
-    $('tabTx').setAttribute('aria-selected', !u ? 'true' : 'false');
-    $('panelUsers').hidden = !u;
-    $('panelTx').hidden = u;
+    var t = S.tab;
+    var map = { users: 'tabUsers', tx: 'tabTx', inq: 'tabInq' };
+    Object.keys(map).forEach(function(k){
+      var btn = $(map[k]);
+      var on = (t === k);
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('panelUsers').hidden = t !== 'users';
+    $('panelTx').hidden = t !== 'tx';
+    $('panelInq').hidden = t !== 'inq';
   }
   function setTab(t){
-    S.tab = (t === 'tx') ? 'tx' : 'users';
+    S.tab = (t === 'tx') ? 'tx' : (t === 'inq' ? 'inq' : 'users');
     renderTabs();
     if(S.tab === 'tx') loadTx();
+    if(S.tab === 'inq') loadInquiries();
   }
   function resetWorkspace(){
     S.tab = 'users';
@@ -693,10 +770,13 @@
     S.users = []; S.total = 0; S.usersErr = ''; S.loadingUsers = false; S.usersQueued = false;
     S.openId = null; S.adj = null;
     S.tx = []; S.txUser = null; S.txUserLabel = ''; S.txErr = ''; S.txLoaded = false; S.loadingTx = false; S.txQueued = false;
+    S.inq = []; S.inqOpenCount = 0; S.inqTotal = 0; S.inqErr = ''; S.inqLoaded = false; S.loadingInq = false; S.inqQueued = false;
+    S.inqNotes = {}; S.inqBusy = {}; S.inqErrById = {};
     renderTabs();
     renderUsers();
     syncTxFilter();
     renderTx();
+    renderInq();
   }
 
   /* =====================================================
@@ -1074,6 +1154,140 @@
   }
 
   /* =====================================================
+     문의 내역 (sgd_inquiries) — inquiries_list · inquiry_resolve
+     ===================================================== */
+  function inqCategoryLabel(c){ return INQ_CAT_LABEL[c] || c || '기타'; }
+  function inqOpenCountLocal(){
+    var n = 0;
+    for(var i=0;i<S.inq.length;i++) if(S.inq[i].status === 'open') n++;
+    return n;
+  }
+  function renderInqBadge(){
+    var badge = $('tabInqBadge');
+    if(!badge) return;
+    var n = Number(S.inqOpenCount);
+    if(!isFinite(n) || n < 0) n = 0;
+    badge.hidden = n <= 0;
+    badge.textContent = n > 99 ? '99+' : String(n);
+  }
+  async function loadInquiries(){
+    if(S.loadingInq){ S.inqQueued = true; return; }
+    S.loadingInq = true;
+    S.inqErr = '';
+    $('btnRefreshInq').disabled = true;
+    renderInq();
+
+    var res = null, err = null;
+    try{ res = await callAdmin('inquiries_list', { limit: INQ_LIMIT }); }catch(e){ err = e; }
+    S.loadingInq = false;
+    $('btnRefreshInq').disabled = false;
+
+    if(err){
+      if(authLost(err)) return;
+      S.inqErr = err.message || '문의 내역을 불러오지 못했어요.';
+      renderInq();
+    }else{
+      S.inq = Array.isArray(res.inquiries) ? res.inquiries : [];
+      var oc = Number(res.open_count);
+      S.inqOpenCount = isFinite(oc) ? oc : inqOpenCountLocal();
+      var tt = Number(res.total);
+      S.inqTotal = isFinite(tt) ? tt : S.inq.length;
+      S.inqLoaded = true;
+      renderInq();
+    }
+    if(S.inqQueued && !S.loadingInq){
+      S.inqQueued = false;
+      loadInquiries();
+    }
+  }
+  function renderInq(){
+    var sum = $('inqSummary'), errEl = $('inqErr');
+    if(S.loadingInq) sum.textContent = '불러오는 중…';
+    else if(S.inqErr) sum.textContent = '';
+    else sum.textContent = '대기 ' + S.inqOpenCount + '건 · 전체 ' + S.inqTotal + '건';
+    errEl.hidden = !S.inqErr;
+    errEl.textContent = S.inqErr || '';
+    $('inqList').innerHTML = S.inq.map(inqCardHtml).join('');
+    var empty = $('inqEmpty');
+    empty.hidden = !(!S.loadingInq && !S.inqErr && S.inq.length === 0);
+    $('btnRefreshInq').disabled = !!S.loadingInq;
+    renderInqBadge();
+  }
+  function inqCardHtml(q){
+    var id = String(q.id || '');
+    var done = q.status === 'done';
+    var note = (S.inqNotes[id] !== undefined) ? S.inqNotes[id] : (q.admin_note || '');
+    var busy = !!S.inqBusy[id];
+    var err = S.inqErrById[id] || '';
+    var who = '';
+    if(q.name || q.email){
+      var parts = [];
+      if(q.name) parts.push(String(q.name));
+      if(q.email && q.email !== q.contact) parts.push(String(q.email));
+      if(parts.length) who = '<span class="iqwho">회원 · ' + esc(parts.join(' · ')) + '</span>';
+    }
+    var meta = ['작성 ' + fmtTime(q.created_at)];
+    if(q.resolved_at) meta.push('완료 ' + fmtTime(q.resolved_at));
+    return '' +
+      '<li class="iqcard' + (done ? ' done' : '') + '" data-inq="' + esc(id) + '">' +
+        '<div class="iqtop">' +
+          '<span class="iqbadge ' + (done ? 'done' : 'open') + '">' + (done ? '완료' : '대기') + '</span>' +
+          '<span class="iqcat">' + esc(inqCategoryLabel(q.category)) + '</span>' +
+          (q.user_id ? '' : '<span class="iqwho">비로그인</span>') +
+          '<span class="iqdate">' + esc(fmtDate(q.created_at)) + '</span>' +
+        '</div>' +
+        '<div class="iqcontact">회신 · <b>' + esc(q.contact || '') + '</b>' + who + '</div>' +
+        '<p class="iqmsg">' + esc(q.message || '') + '</p>' +
+        '<div class="iqform">' +
+          '<input type="text" class="iq-note" maxlength="1000" placeholder="메모 (선택) — 처리 내용을 적어 두세요" aria-label="문의 메모" value="' + esc(note) + '"' + (busy ? ' disabled' : '') + '>' +
+          '<button type="button" class="iq-go' + (done ? ' reopen' : '') + '" data-inq-act="' + (done ? 'open' : 'done') + '" data-id="' + esc(id) + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '처리 중…' : (done ? '다시 열기' : '처리 완료')) + '</button>' +
+          (err ? '<div class="iq-err" role="alert">' + esc(err) + '</div>' : '') +
+        '</div>' +
+        '<div class="iqmeta">' + esc(meta.join(' · ')) + '</div>' +
+      '</li>';
+  }
+  async function resolveInquiry(id, status){
+    if(S.inqBusy[id]) return;
+    var q = null;
+    for(var i=0;i<S.inq.length;i++) if(S.inq[i].id === id){ q = S.inq[i]; break; }
+    if(!q) return;
+    var note = (S.inqNotes[id] !== undefined) ? S.inqNotes[id] : (q.admin_note || '');
+    S.inqBusy[id] = true;
+    S.inqErrById[id] = '';
+    renderInq();
+
+    var res = null, err = null;
+    try{ res = await callAdmin('inquiry_resolve', { id: id, status: status, admin_note: note }); }catch(e){ err = e; }
+    S.inqBusy[id] = false;
+
+    if(err){
+      if(authLost(err)) return;
+      S.inqErrById[id] = err.message || '상태를 바꾸지 못했어요.';
+      renderInq();
+      return;
+    }
+
+    var prev = q.status;
+    var upd = (res && res.inquiry) ? res.inquiry : null;
+    if(upd){
+      for(var k=0;k<S.inq.length;k++) if(S.inq[k].id === id) S.inq[k] = upd;
+    }else{
+      q.status = status;
+      q.admin_note = note;
+    }
+    delete S.inqNotes[id];
+    if(prev === 'open' && status === 'done') S.inqOpenCount = Math.max(0, S.inqOpenCount - 1);
+    if(prev === 'done' && status === 'open') S.inqOpenCount = S.inqOpenCount + 1;
+    S.inq.sort(function(a, b){
+      var ao = a.status === 'open' ? 0 : 1, bo = b.status === 'open' ? 0 : 1;
+      if(ao !== bo) return ao - bo;
+      return Date.parse(b.created_at) - Date.parse(a.created_at);
+    });
+    renderInq();
+    toast(status === 'done' ? '처리 완료로 바꿨어요' : '다시 대기로 열었어요');
+  }
+
+  /* =====================================================
      이벤트 연결
      ===================================================== */
   function bindEvents(){
@@ -1084,9 +1298,24 @@
 
     $('tabUsers').addEventListener('click', function(){ setTab('users'); });
     $('tabTx').addEventListener('click', function(){ setTab('tx'); });
+    $('tabInq').addEventListener('click', function(){ setTab('inq'); });
 
     $('btnRefreshUsers').addEventListener('click', function(){ loadUsers(); });
     $('btnRefreshTx').addEventListener('click', function(){ loadTx(); });
+    $('btnRefreshInq').addEventListener('click', function(){ loadInquiries(); });
+
+    var iqList = $('inqList');
+    iqList.addEventListener('input', function(ev){
+      if(ev.target && ev.target.classList && ev.target.classList.contains('iq-note')){
+        var card = ev.target.closest ? ev.target.closest('.iqcard') : null;
+        if(card) S.inqNotes[card.getAttribute('data-inq')] = ev.target.value;
+      }
+    });
+    iqList.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('.iq-go') : null;
+      if(!b) return;
+      resolveInquiry(b.getAttribute('data-id'), b.getAttribute('data-inq-act') === 'open' ? 'open' : 'done');
+    });
 
     var qEl = $('q');
     var searchTimer = null;
