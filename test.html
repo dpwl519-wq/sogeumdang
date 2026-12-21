@@ -668,6 +668,7 @@
   .extrain .flabel{display:block;margin-bottom:6px}
   .extrain .xflabel2{margin-top:13px}
   .extrain .xchips + .xinput{margin-top:9px}
+  .extrain .fields-hour{margin-bottom:0}
   .xchips.xpurpose{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-width:0;max-width:100%}
   .xchips.xpurpose .xchip{padding:9px 4px;text-align:center;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .paysum{margin-top:10px;padding:9px 12px;border-radius:11px;background:var(--paper);border:1px solid var(--line2);font-size:13px;line-height:1.45;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -774,6 +775,43 @@
   .ny-advice h4{margin:0;font-family:var(--hand);font-size:17px;font-weight:800;color:var(--ink);line-height:1.3}
   .ny-advice p{margin-top:7px;font-size:15px;line-height:1.6;color:var(--ink2);white-space:pre-line}
   @media (max-width:339px){ .ny-m2{grid-template-columns:1fr} }
+
+  /* ---------- 대운 결과 (#sItem · daewoon) — 단색 파스텔 리듬 ---------- */
+  .dwv{margin-top:10px;display:flex;flex-direction:column;gap:12px}
+  .dwv-kick{display:inline-block;font-size:11.5px;letter-spacing:.06em;font-weight:700}
+  .dwv-card{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:#FFFFFF;min-width:0}
+  .dwv-card h4{display:flex;align-items:center;gap:6px;margin:0;font-family:var(--hand);font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.3}
+  .dwv-card h4 i{flex:none;width:8px;height:8px;border-radius:50%}
+  .dwv-card p{margin-top:7px;font-size:15px;line-height:1.62;color:var(--ink2);white-space:pre-line}
+  .dwv-note{margin-top:0!important;font-size:12.5px!important;line-height:1.5!important;color:var(--muted)!important}
+  .dwv-pick{padding:16px 15px;border-radius:18px;background:#FBF2DE;border-color:#EAD6AC}
+  .dwv-pick-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .dwv-pick .dwv-kick{color:#8A6214}
+  .dwv-mark{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:#FFFFFF;border:1px solid #E4CDA0;color:#8A6214;font-size:11.5px;font-weight:700;letter-spacing:.02em;line-height:1}
+  .dwv-pick-main{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:8px}
+  .dwv-pick-age{font-family:var(--hand);font-size:22px;font-weight:800;line-height:1.25;color:#5C4211;letter-spacing:-.01em}
+  .dwv-pick-gz{font-family:var(--hand);font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .dwv-pick-el{margin-top:4px;font-size:14px;line-height:1.5;color:#6E5625}
+  .dwv-rep{background:#FDF2EF;border-color:#F1D8D2}
+  .dwv-rep h4{color:#9C4A3E}
+  .dwv-rep h4 i{background:#D2705A}
+  .dwv-now{background:#EEF4F9;border-color:#D5E3EF}
+  .dwv-now h4{color:#3F6288}
+  .dwv-now h4 i{background:#6E93B8}
+  .dwv-change{background:#F0F6F2;border-color:#D3E5DA}
+  .dwv-change h4{color:#3E6B52}
+  .dwv-change h4 i{background:#7BA085}
+  .dwv-next{background:#FBF4E5;border-color:#EEDFC6}
+  .dwv-next h4{color:#8A6214}
+  .dwv-next h4 i{background:#C0903A}
+  .dwv-advice{background:#F9F4EC;border-color:#EFE6D6}
+  .dwv-advice h4{color:var(--ink)}
+  .dwv-advice h4 i{background:var(--taupe)}
+  .dwv-table{background:#FFFFFF;border-color:var(--line)}
+  .dwv-table h4 i{background:var(--taupe)}
+  .dwv-table .dw{margin-top:9px}
+  .dwv-table .note{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--muted);white-space:pre-line}
+  @media (max-width:339px){ .dwv-pick-age{font-size:20px} }
 
   /* ---------- v4 보강 시안에서 새로 붙는 조각 ---------- */
   .summ{border:1.6px solid var(--ink);border-radius:19px 17px 19px 18px;padding:12px;
@@ -1737,6 +1775,13 @@
           <span class="flabel">볼 연도 <em style="font-style:normal;color:#7A726B">· 해마다 따로 열려요</em></span>
           <div class="xchips" id="xYearChips"></div>
         </div>
+        <div class="xrow" id="xGenderRow" hidden>
+          <span class="flabel">성별 <em style="font-style:normal;color:#7A726B">· 대운 방향을 정해요</em></span>
+          <div class="seg" id="xGender" role="group" aria-label="성별">
+            <button type="button" data-g="f" aria-pressed="true">여성</button>
+            <button type="button" data-g="m" aria-pressed="false">남성</button>
+          </div>
+        </div>
         <div class="xrow" id="xDaewoonRow" hidden>
           <span class="flabel">볼 대운 <em style="font-style:normal;color:#7A726B">· 지금 나이 구간부터 골라요</em></span>
           <div class="xchips" id="xDaewoonChips"></div>
@@ -1749,19 +1794,15 @@
             <p class="xnote" id="xDrawNote">0 / 10장</p>
           </div>
         </div>
-        <div class="xrow" id="xGenderRow" hidden>
-          <span class="flabel">성별 <em style="font-style:normal;color:#7A726B">· 대운 방향을 정해요</em></span>
-          <div class="seg" id="xGender" role="group" aria-label="성별">
-            <button type="button" data-g="f" aria-pressed="true">여성</button>
-            <button type="button" data-g="m" aria-pressed="false">남성</button>
-          </div>
-        </div>
         <div class="xrow" id="xPartnerRow" hidden>
-          <span class="flabel">상대 생년월일 <em style="font-style:normal;color:#7A726B">· 모르면 비워 두세요</em></span>
+          <span class="flabel">상대 생년월일시 <em style="font-style:normal;color:#7A726B">· 모르면 비워 두세요</em></span>
           <div class="fields">
             <div class="sel"><select id="py" aria-label="상대 태어난 해"></select></div>
             <div class="sel"><select id="pm" aria-label="상대 태어난 달"></select></div>
             <div class="sel"><select id="pd" aria-label="상대 태어난 날"></select></div>
+          </div>
+          <div class="fields fields-hour">
+            <div class="sel"><select id="ph" aria-label="상대 태어난 시"></select></div>
           </div>
         </div>
       </div>
@@ -2435,7 +2476,9 @@ function genderValue(){
 }
 function partnerBirth(){
   const y = +($('#py').value || 0), m = +($('#pm').value || 0), d = +($('#pd').value || 0);
-  return (y && m && d) ? { year:y, month:m, day:d, hour:null, calendar:'solar' } : null;
+  const hv = $('#ph') ? $('#ph').value : '';
+  const hour = (hv === '' || hv === null || hv === undefined) ? null : +hv;
+  return (y && m && d) ? { year:y, month:m, day:d, hour:hour, calendar:'solar' } : null;
 }
 function productInput(code){
   const x = birthInput();
@@ -2554,9 +2597,16 @@ function xPrefill(code, input){
   if(code === 'base_2027' && input.gender) applyGender(input.gender);
   if(code === 'compat' && input.partner){
     const p = input.partner;
-    if($('#py')) $('#py').value = String(p.year || '');
-    if($('#pm')) $('#pm').value = String(p.month || '');
-    if($('#pd')) $('#pd').value = String(p.day || '');
+    const py = (p.year !== undefined && p.year !== null) ? p.year : p.y;
+    const pm = (p.month !== undefined && p.month !== null) ? p.month : p.m;
+    const pd = (p.day !== undefined && p.day !== null) ? p.day : p.d;
+    if($('#py')) $('#py').value = py ? String(py) : '';
+    if($('#pm')) $('#pm').value = pm ? String(pm) : '';
+    if($('#pd')) $('#pd').value = pd ? String(pd) : '';
+    if($('#ph')){
+      const hh = (p.hour !== undefined && p.hour !== null) ? p.hour : p.h;
+      $('#ph').value = (hh === null || hh === undefined || hh === '') ? '' : String(hh);
+    }
   }
 }
 /* 상품마다 필요한 칸만 보여 준다 — 심화·신년운세 7종은 전부 이 화면을 거친다 */
@@ -2595,6 +2645,9 @@ function fillPartnerSelects(){
   let d = '<option value="">일</option>';
   for(let v=1; v<=31; v++) d += '<option value="'+v+'">'+v+'일</option>';
   $('#pd').innerHTML = d;
+  let h = '<option value="">모름</option>';
+  JISIN.forEach(j => { h += '<option value="'+j.v+'">'+j.n+' ('+j.r+')</option>'; });
+  $('#ph').innerHTML = h;
 }
 
 /* 내 정보 캐시 — 첫 프레임 [불러오기]에 '내 정보'를 바로 띄우기 위한 기기 저장(sgd_wallet_cache_v1과 같은 방식) */
@@ -3105,39 +3158,46 @@ function renderItemReport(code, data){
   }else if(code === 'daewoon'){
     const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || +saju.daewoon_age || 0;
     const dwList = (saju.daewoon && saju.daewoon.list) || [];
+    const dwTxt = v => String(v == null ? '' : v).trim();
+    const dwv = [];
+    const dcard = (title, text, cls) => {
+      if(!dwTxt(text)) return;
+      dwv.push('<div class="dwv-card ' + cls + '"><h4><i></i>' + esc(title) + '</h4><p>' + esc(dwTxt(text)) + '</p></div>');
+    };
     if(dpick){
       /* 고른 10년 구간 하나만 — 전체 8구간 표와 다른 나이대는 그리지 않는다 */
       const p = dwList.find(x => +x.from === dpick) || { from:dpick, to:dpick + 9, ganzi:'', kr:'' };
       const g = String(p.ganzi || '');
       const gi = GAN.indexOf(g[0]), bi = ZHI.indexOf(g[1]);
       const el = [gi >= 0 ? EL_KR[GAN_EL[gi]] : '', bi >= 0 ? EL_KR[ZHI_EL[bi]] : ''].filter(Boolean).join(' · ');
-      const badge = '<div class="irep"><h4>고른 10년</h4><div class="dw"><div class="dr now">'
-        + '<span class="ag">' + esc(p.from + '~' + p.to + '세') + '</span>'
-        + '<span class="gz">' + esc(g || '10년 구간') + '</span>'
-        + '<span class="el">' + esc(el || (p.kr || '')) + '</span>'
-        + '<span class="mk">고른 구간</span></div></div></div>';
-      parts.push(badge);
-      sec('이 10년의 흐름', rep.now);
-      sec('이 10년의 전환점', rep.change);
-      sec('다음 흐름으로 넘어가는 포인트', rep.next);
-      sec('한마디', rep.advice);
+      dwv.push('<div class="dwv-card dwv-pick">'
+        + '<div class="dwv-pick-top"><span class="dwv-kick">고른 10년</span><span class="dwv-mark">고른 구간</span></div>'
+        + '<div class="dwv-pick-main"><span class="dwv-pick-age">' + esc(p.from + '~' + p.to + '세') + '</span>'
+        + '<span class="dwv-pick-gz">' + esc(g || '10년 구간') + '</span></div>'
+        + (el || p.kr ? '<p class="dwv-pick-el">오행 ' + esc(el || p.kr) + '</p>' : '')
+        + '</div>');
       (rep.periods || []).forEach(p2 => {
-        if(p2 && String(p2.label || '').includes(p.from + '~' + p.to)) sec('이 10년 요약', p2.text);
+        if(p2 && String(p2.label || '').includes(p.from + '~' + p.to)) dcard('이 10년 요약', p2.text, 'dwv-rep');
       });
+      dcard('이 10년의 흐름', rep.now, 'dwv-now');
+      dcard('이 10년의 전환점', rep.change, 'dwv-change');
+      dcard('다음 흐름으로 넘어가는 포인트', rep.next, 'dwv-next');
+      dcard('한마디', rep.advice, 'dwv-advice');
     }else{
-      sec('지금의 10년', rep.now);
-      sec('앞으로의 10년', rep.next);
+      dcard('지금의 10년', rep.now, 'dwv-now');
+      dcard('앞으로의 10년', rep.next, 'dwv-next');
       if(dwList.length){
-        parts.push('<div class="irep"><h4>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
+        dwv.push('<div class="dwv-card dwv-table"><h4><i></i>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
       }
       if(rep.periods && rep.periods.length){
-        rep.periods.forEach(p => sec(p.label || '구간', p.text));
+        rep.periods.forEach(p => dcard(p.label || '구간', p.text, 'dwv-rep'));
       }else if(!dwList.length){
-        parts.push('<div class="irep"><p class="note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
+        dwv.push('<div class="dwv-card"><p class="dwv-note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
       }
-      sec('대운이 바뀌는 때', rep.change);
-      sec('한마디', rep.advice);
+      dcard('대운이 바뀌는 때', rep.change, 'dwv-change');
+      dcard('한마디', rep.advice, 'dwv-advice');
     }
+    if(dwv.length) parts.push('<div class="dwv">' + dwv.join('') + '</div>');
   }else if(code === 'newyear_2027'){
     parts.push(newyearItemHtml(rep, saju));
   }else if(code === 'sewoon_month'){
@@ -5346,7 +5406,7 @@ const PREP_SUB = {
   mind10: '궁금한 주제와 질문을 한 줄 적어 주세요 · 7장으로 3개월 흐름을 봐요.',
   daewoon: '성별과 보고 싶은 10년 구간을 골라 주세요.',
   sewoon_month: '보고 싶은 연도를 골라 주세요 · 2026·2028·2029년 1~12월 흐름.',
-  compat: '상대 생년월일을 넣으면 두 사람 사주로 봐요 · 모르면 비워 두세요.'
+  compat: '상대 생년월일시를 넣으면 두 사람 사주로 봐요 · 모르면 비워 두세요.'
 };
 
 function flowBackLabel(){
@@ -5378,7 +5438,9 @@ function paySummaryText(code){
   }
   if(code === 'compat'){
     const p = partnerBirth();
-    return p ? '상대 ' + p.year + '.' + String(p.month).padStart(2,'0') + '.' + String(p.day).padStart(2,'0') : '상대 생년월일 없음 · 카드로 보기';
+    if(!p) return '상대 생년월일 없음 · 카드로 보기';
+    const h = (p.hour === null || p.hour === undefined) ? '시 모름' : jisinName(p.hour);
+    return '상대 ' + p.year + '.' + String(p.month).padStart(2,'0') + '.' + String(p.day).padStart(2,'0') + ' · ' + h;
   }
   return genderValue() === 'm' ? '남성 · 대운 방향 정함' : '여성 · 대운 방향 정함';
 }
@@ -5653,7 +5715,8 @@ $$('.pm').forEach(b=>{
 $$('#xGender button').forEach(b=>{
   b.addEventListener('click', ()=>{
     $$('#xGender button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-    if(state.itemCode === 'daewoon') xDaewoonSync();   /* 성별에 따라 대운 방향과 구간이 달라진다 */
+    const dwRow = $('#xDaewoonRow');
+    if(state.itemCode === 'daewoon' || (dwRow && !dwRow.hidden)) xDaewoonSync();   /* 성별에 따라 대운 방향과 구간이 달라진다 */
   });
 });
 /* 상품별 선택 — 연도 · 대운 구간 · 카드 뽑기 · 그날의 상황 */
