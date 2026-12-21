@@ -890,6 +890,18 @@
   .pst-sub b{display:block;font-family:var(--hand);font-size:14.5px;font-weight:800;line-height:1.35;color:var(--ink)}
   .pst-card .pst-sub p{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
   .pst-close-tx{margin-top:8px!important}
+  /* ---------- 리포트 하단 지금 할 일 · 피할 것 — 위 카드와 같은 단색 파스텔 라운드 카드 ---------- */
+  .dodont{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .dodont-card{width:100%;min-width:0;box-sizing:border-box;padding:16px 18px;border-radius:16px;border:1px solid #D9E6DC;background:#F2F7F3}
+  .dodont-card h4{display:flex;align-items:center;gap:7px;margin:0;font-family:var(--hand);font-size:14px;font-weight:800;line-height:1.35;color:#3E6B52;letter-spacing:.01em}
+  .dodont-card h4 i{flex:none;width:7px;height:7px;border-radius:50%;background:#5E8B6A}
+  .dodont-card ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+  .dodont-card li{position:relative;padding-left:13px;font-size:14.5px;line-height:1.6;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+  .dodont-card li::before{content:'';position:absolute;left:1px;top:.66em;width:4px;height:4px;border-radius:50%;background:#5E8B6A}
+  .dodont-dont{border-color:#EDD6CF;background:#FCF2EF}
+  .dodont-dont h4{color:#9C4A3E}
+  .dodont-dont h4 i{background:#B86A5E}
+  .dodont-dont li::before{background:#B86A5E}
 
   /* ---------- v4 보강 시안에서 새로 붙는 조각 ---------- */
   .summ{border:1.6px solid var(--ink);border-radius:19px 17px 19px 18px;padding:12px;
@@ -3347,6 +3359,14 @@ function pstList(title, arr){
   if(!a.length) return '';
   return '<div class="pst-sub"><b>' + esc(title) + '</b><p>' + a.map(x => '· ' + esc(x)).join('\n') + '</p></div>';
 }
+/* 리포트 하단 '지금 할 일' · '피할 것' — 위 리포트 카드와 같은 단색 파스텔 라운드 카드 (do / dont 각각 따로) */
+function dodontCard(title, arr, tone){
+  const list = Array.isArray(arr) ? arr : (arr == null ? [] : [arr]);
+  const a = list.map(x => String(x == null ? '' : x).trim()).filter(Boolean);
+  if(!a.length) return '';
+  return '<div class="dodont-card ' + tone + '"><h4><i></i>' + esc(title) + '</h4><ul>'
+    + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+}
 function pstChip(c, tone){
   return '<span class="pst-chip' + (tone ? ' ' + tone : '') + '">' + (c.slot ? '<b>' + esc(c.slot) + '</b>' : '')
     + esc(c.name || '') + (c.orientation ? ' <i>' + esc(c.orientation) + '</i>' : '') + '</span>';
@@ -3391,9 +3411,12 @@ function renderItemReport(code, data){
   const sec = (title, text) => {
     if(text) parts.push('<div class="irep"><h4>' + esc(title) + '</h4><p>' + esc(text) + '</p></div>');
   };
-  const listSec = (title, arr) => {
-    const a = (arr || []).filter(Boolean);
-    if(a.length) parts.push('<div class="irep"><h4>' + esc(title) + '</h4><p>' + a.map(x=>'· ' + esc(x)).join('\n') + '</p></div>');
+  const pushDodont = () => {
+    const dd = [
+      dodontCard('지금 할 일', rep.do, 'dodont-do'),
+      dodontCard('피할 것', rep.dont, 'dodont-dont')
+    ].filter(Boolean);
+    if(dd.length) parts.push('<div class="dodont">' + dd.join('') + '</div>');
   };
   const genericCards = code !== 'tarot10' && code !== 'mind10' && code !== 'compat';
   if(cards.length && genericCards){
@@ -3572,8 +3595,7 @@ function renderItemReport(code, data){
   }
   /* 심화·신년운세 공통 — 할 일 2개 / 피할 것 2개 (그날의 운세·타로 10장·속마음 7장은 위 마무리 크림 카드 안에 함께 그림) */
   if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10'){
-    listSec('지금 할 일', rep.do);
-    listSec('피할 것', rep.dont);
+    pushDodont();
   }
   parts.push('<p class="foot" style="margin-top:16px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>');
   return partial + parts.join('');
