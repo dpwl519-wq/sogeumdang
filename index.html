@@ -665,6 +665,7 @@
   .extrain .flabel{display:block;margin-bottom:6px}
   .extrain .xflabel2{margin-top:13px}
   .extrain .xchips + .xinput{margin-top:9px}
+  .extrain .fields-hour{margin-bottom:0}
   .xchips.xpurpose{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-width:0;max-width:100%}
   .xchips.xpurpose .xchip{padding:9px 4px;text-align:center;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .paysum{margin-top:10px;padding:9px 12px;border-radius:11px;background:var(--paper);border:1px solid var(--line2);font-size:13px;line-height:1.45;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -772,6 +773,99 @@
   .ny-advice p{margin-top:7px;font-size:15px;line-height:1.6;color:var(--ink2);white-space:pre-line}
   @media (max-width:339px){ .ny-m2{grid-template-columns:1fr} }
 
+  /* ---------- 대운 결과 (#sItem · daewoon) — 단색 파스텔 리듬 ---------- */
+  .dwv{margin-top:10px;display:flex;flex-direction:column;gap:12px}
+  .dwv-kick{display:inline-block;font-size:11.5px;letter-spacing:.06em;font-weight:700}
+  .dwv-card{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:#FFFFFF;min-width:0}
+  .dwv-card h4{display:flex;align-items:center;gap:6px;margin:0;font-family:var(--hand);font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.3}
+  .dwv-card h4 i{flex:none;width:8px;height:8px;border-radius:50%}
+  .dwv-card p{margin-top:7px;font-size:15px;line-height:1.62;color:var(--ink2);white-space:pre-line}
+  .dwv-note{margin-top:0!important;font-size:12.5px!important;line-height:1.5!important;color:var(--muted)!important}
+  .dwv-pick{padding:16px 15px;border-radius:18px;background:#FBF2DE;border-color:#EAD6AC}
+  .dwv-pick-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .dwv-pick .dwv-kick{color:#8A6214}
+  .dwv-mark{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:#FFFFFF;border:1px solid #E4CDA0;color:#8A6214;font-size:11.5px;font-weight:700;letter-spacing:.02em;line-height:1}
+  .dwv-pick-main{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:8px}
+  .dwv-pick-age{font-family:var(--hand);font-size:22px;font-weight:800;line-height:1.25;color:#5C4211;letter-spacing:-.01em}
+  .dwv-pick-gz{font-family:var(--hand);font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .dwv-pick-el{margin-top:4px;font-size:14px;line-height:1.5;color:#6E5625}
+  .dwv-rep{background:#FDF2EF;border-color:#F1D8D2}
+  .dwv-rep h4{color:#9C4A3E}
+  .dwv-rep h4 i{background:#D2705A}
+  .dwv-now{background:#EEF4F9;border-color:#D5E3EF}
+  .dwv-now h4{color:#3F6288}
+  .dwv-now h4 i{background:#6E93B8}
+  .dwv-change{background:#F0F6F2;border-color:#D3E5DA}
+  .dwv-change h4{color:#3E6B52}
+  .dwv-change h4 i{background:#7BA085}
+  .dwv-next{background:#FBF4E5;border-color:#EEDFC6}
+  .dwv-next h4{color:#8A6214}
+  .dwv-next h4 i{background:#C0903A}
+  .dwv-advice{background:#F9F4EC;border-color:#EFE6D6}
+  .dwv-advice h4{color:var(--ink)}
+  .dwv-advice h4 i{background:var(--taupe)}
+  .dwv-table{background:#FFFFFF;border-color:var(--line)}
+  .dwv-table h4 i{background:var(--taupe)}
+  .dwv-table .dw{margin-top:9px}
+  .dwv-table .note{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--muted);white-space:pre-line}
+  @media (max-width:339px){ .dwv-pick-age{font-size:20px} }
+
+  /* ---------- 그날의 운세 · 타로 10장 · 속마음 7장 · 궁합 결과 (#sItem) — 단색 파스텔 리듬 ---------- */
+  .pst{margin-top:10px;display:flex;flex-direction:column;gap:12px}
+  .pst-kick{display:inline-block;font-size:11.5px;letter-spacing:.06em;font-weight:700}
+  .pst-hero{padding:16px 15px;border-radius:18px;background:#EAF1F8;border:1px solid #D3E1EE}
+  .pst-hero .pst-kick{color:#4D6E93}
+  .pst-verdict{margin-top:7px;font-family:var(--hand);font-size:21px;font-weight:800;line-height:1.42;color:#1F2C3D}
+  .pst-note{margin-top:8px;font-size:13px;line-height:1.55;color:#4D6E93}
+  .pst-mode-tx{margin-top:7px;font-family:var(--hand);font-size:19px;font-weight:800;line-height:1.42;color:#1F2C3D}
+  .pst-who{margin:0 2px -4px;font-size:12px;letter-spacing:.02em;line-height:1.4;color:#6E6760}
+  .pst-partial{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#F9F4EC;border:1px solid #EFE6D6;font-size:12.5px;line-height:1.5;color:#6E5625}
+  .pst-card{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:#FFFFFF;min-width:0}
+  .pst-card h4{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0;font-family:var(--hand);font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.3}
+  .pst-card h4 i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--taupe)}
+  .pst-card h4 em{font-style:normal;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7A726B}
+  .pst-card p{margin-top:7px;font-size:15px;line-height:1.62;color:var(--ink2);white-space:pre-line}
+  .pst-lead p{font-family:var(--hand);font-size:19px;font-weight:800;line-height:1.45;color:#1F2C3D}
+  .pst-sky{background:#EEF4F9;border-color:#D5E3EF}
+  .pst-sky h4{color:#3F6288}
+  .pst-sky h4 i{background:#6E93B8}
+  .pst-sky h4 em{color:#6E8EAC}
+  .pst-amber{background:#FBF4E5;border-color:#EEDFC6}
+  .pst-amber h4{color:#8A6214}
+  .pst-amber h4 i{background:#C0903A}
+  .pst-amber h4 em{color:#A58A4E}
+  .pst-peach{background:#FDF2EF;border-color:#F1D8D2}
+  .pst-peach h4{color:#9C4A3E}
+  .pst-peach h4 i{background:#D2705A}
+  .pst-peach h4 em{color:#B47C70}
+  .pst-sage{background:#F0F6F2;border-color:#D3E5DA}
+  .pst-sage h4{color:#3E6B52}
+  .pst-sage h4 i{background:#7BA085}
+  .pst-sage h4 em{color:#6E927D}
+  .pst-cream{background:#F9F4EC;border-color:#EFE6D6}
+  .pst-cream h4{color:var(--ink)}
+  .pst-cream h4 i{background:var(--taupe)}
+  .pst-temp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .pst-temp-val{font-family:var(--hand);font-size:26px;font-weight:800;line-height:1.1;color:#2F4C6B}
+  .pst-temp-bar{height:8px;margin-top:9px;border-radius:99px;background:#DCE8F2;overflow:hidden}
+  .pst-temp-bar i{display:block;height:100%;border-radius:99px;background:#8FB0D0}
+  .pst-temp-note{margin-top:8px;font-size:12px;line-height:1.5;color:#5E7C99}
+  .pst-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .pst-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:99px;background:#FFFFFF;border:1px solid var(--line);font-size:12.5px;line-height:1.3;color:var(--ink2)}
+  .pst-chip b{font-family:var(--hand);color:var(--taupe-d)}
+  .pst-chip i{font-style:normal;font-size:11px;color:var(--muted)}
+  .pst-chip.pst-sky{background:#EEF4F9;border-color:#D5E3EF}
+  .pst-chip.pst-sky b{color:#3F6288}
+  .pst-chip.pst-amber{background:#FBF4E5;border-color:#EEDFC6}
+  .pst-chip.pst-amber b{color:#8A6214}
+  .pst-chip.pst-peach{background:#FDF2EF;border-color:#F1D8D2}
+  .pst-chip.pst-peach b{color:#9C4A3E}
+  .pst-sub{margin-top:10px;padding-top:9px;border-top:1px dotted #E3DCD2}
+  .pst-card h4 + .pst-sub{margin-top:9px}
+  .pst-sub b{display:block;font-family:var(--hand);font-size:14.5px;font-weight:800;line-height:1.35;color:var(--ink)}
+  .pst-card .pst-sub p{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+  .pst-close-tx{margin-top:8px!important}
+
   /* ---------- v4 보강 시안에서 새로 붙는 조각 ---------- */
   .summ{border:1.6px solid var(--ink);border-radius:19px 17px 19px 18px;padding:12px;
         background:#FEF9F4;box-shadow:3px 3px 0 rgba(28,28,28,.06)}
@@ -784,10 +878,14 @@
                   border-radius:99px;padding:4px 10px}
   .summ .chs b{font-family:var(--hand);color:var(--ink)}
 
-  .read{margin-top:11px;padding-top:9px;border-top:1px dotted #E3DCD2;display:flex;flex-direction:column;gap:7px}
-  .read .r{display:flex;gap:8px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
-  .read .r span{flex:none;width:38px;font-size:12.5px;color:var(--taupe-d);padding-top:2px;font-weight:700}
-  .read .r b{color:var(--ink)}
+  .read{margin-top:11px;padding-top:10px;border-top:1px dotted #E3DCD2;display:flex;flex-direction:column;gap:10px}
+  .read .r{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+  .read .r > span{flex:none;width:38px;font-size:12.5px;color:var(--taupe-d);padding-top:2px;font-weight:700}
+  .read .r > div{flex:1;min-width:0}
+  .read .rd-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:3px}
+  .read .rd-head b{color:var(--ink);font-family:var(--hand);font-size:14.5px;font-weight:700;line-height:1.3}
+  .read .rd-tag{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border:1px solid #E7D9CB;border-radius:99px;background:#FAF5EF;color:#7C5F4B;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
+  .read .r p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 
   .tenbox{margin-top:10px;display:flex;flex-direction:column;gap:7px}
   .tenbox .tn-row{display:flex;align-items:center;gap:9px}
@@ -919,7 +1017,7 @@
   .sec .minit span{color:var(--ac-d)}
   .sec .traits p::before{background:var(--ac)}
   .sec .traits p b{box-shadow:inset 0 -6px 0 var(--ac-l)}
-  .sec .read .r span{color:var(--ac-d)}
+  .sec .read .r > span{color:var(--ac-d)}
   .sec .aitem h5 em{color:var(--ac-d)}
 
   /* 1 · 사주 원국 — 일간 기둥 */
@@ -1570,7 +1668,7 @@
           <span class="ico"><img src="assets/sogeumdang/bell-sogeum.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">03</span>그날, 나한테 무슨 일이?</span>
-            <span class="t2">소개팅·면접·이사·계약·시험<br>이직 제안·중요한 약속까지</span>
+            <span class="t2">승진·취업·소개팅·계약<br>여행·시험까지 · 6가지 상황</span>
           </span>
           <span class="pr"><b>소금 3알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1617,7 +1715,7 @@
           <span class="ico"><img src="assets/sogeumdang/compat.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">07</span>우리 둘, 계속 만나도 될까?</span>
-            <span class="t2">사주 궁합 · 온도·케미</span>
+            <span class="t2">상대 생일 넣으면 사주 궁합 · 모르면 카드</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1731,6 +1829,13 @@
           <span class="flabel">볼 연도 <em style="font-style:normal;color:#7A726B">· 해마다 따로 열려요</em></span>
           <div class="xchips" id="xYearChips"></div>
         </div>
+        <div class="xrow" id="xGenderRow" hidden>
+          <span class="flabel">성별 <em style="font-style:normal;color:#7A726B">· 대운 방향을 정해요</em></span>
+          <div class="seg" id="xGender" role="group" aria-label="성별">
+            <button type="button" data-g="f" aria-pressed="true">여성</button>
+            <button type="button" data-g="m" aria-pressed="false">남성</button>
+          </div>
+        </div>
         <div class="xrow" id="xDaewoonRow" hidden>
           <span class="flabel">볼 대운 <em style="font-style:normal;color:#7A726B">· 지금 나이 구간부터 골라요</em></span>
           <div class="xchips" id="xDaewoonChips"></div>
@@ -1743,19 +1848,15 @@
             <p class="xnote" id="xDrawNote">0 / 10장</p>
           </div>
         </div>
-        <div class="xrow" id="xGenderRow" hidden>
-          <span class="flabel">성별 <em style="font-style:normal;color:#7A726B">· 대운 방향을 정해요</em></span>
-          <div class="seg" id="xGender" role="group" aria-label="성별">
-            <button type="button" data-g="f" aria-pressed="true">여성</button>
-            <button type="button" data-g="m" aria-pressed="false">남성</button>
-          </div>
-        </div>
         <div class="xrow" id="xPartnerRow" hidden>
-          <span class="flabel">상대 생년월일 <em style="font-style:normal;color:#7A726B">· 모르면 비워 두세요</em></span>
+          <span class="flabel">상대 생년월일시 <em style="font-style:normal;color:#7A726B">· 모르면 비워 두세요</em></span>
           <div class="fields">
             <div class="sel"><select id="py" aria-label="상대 태어난 해"></select></div>
             <div class="sel"><select id="pm" aria-label="상대 태어난 달"></select></div>
             <div class="sel"><select id="pd" aria-label="상대 태어난 날"></select></div>
+          </div>
+          <div class="fields fields-hour">
+            <div class="sel"><select id="ph" aria-label="상대 태어난 시"></select></div>
           </div>
         </div>
       </div>
@@ -2232,24 +2333,130 @@ const SUMM_TAIL = {
   in:'벌여 둔 것이 값으로 바뀌는 해', give:'흩어진 것을 정리해 남기는 해',
   press:'속도를 줄이고 자리를 단단히 잡는 해'
 };
-/* 기둥 한 줄 해설 — 포지션 × 관계 */
-const PILLAR_POS = {
-  year: { where:'집안과 어른의 자리', tail:'어릴 때 배운 태도가 오래가요' },
-  month:{ where:'배우고 버티는 자리', tail:'20~30대에 힘을 쓰는 자리가 여기예요' },
-  day:  { where:'나와 가까운 사람의 자리', tail:'가까운 사람에게 이 결이 그대로 나와요' },
-  hour: { where:'나이 들며 채워지는 자리', tail:'뒷사람과 뒷시간이 이 자리에서 두터워져요' }
+/* 기둥 한 줄 해설 — 천간·지지 십성 조합별 개별 문장 */
+const PILLAR_READ = {
+  year: {
+    stemLead:'어릴 적엔 ', branchLead:'집안 뿌리엔 ',
+    stem: {
+      '비견':'무엇이든 혼자 해보려는 고집이 먼저 보였어요.',
+      '겁재':'서먹한 사이도 먼저 깨는 대담함이 눈에 띄었어요.',
+      '식신':'먹고 노는 데서 기쁨을 잘 찾는 여유가 보였어요.',
+      '상관':'말재주가 빠르고 어른 말에 고개를 갸웃하던 아이였어요.',
+      '편재':'새로운 곳을 향한 호기심이 커서 밖으로 뛰어놀기 좋아했어요.',
+      '정재':'주어진 일을 차근차근 해내는 얌전함이 먼저 눈에 띄었어요.',
+      '편관':'겁이 없이 먼저 부딪히는 기세가 인상적이었어요.',
+      '정관':'어른이 정한 틀을 지키려는 단정함이 먼저 보였어요.',
+      '편인':'남들이 안 보는 곳에 눈길을 두는 엉뚱한 상상이 많았어요.',
+      '정인':'품에 안기듯 편안히 기대는 순한 기색이 먼저 보였어요.'
+    },
+    branch: {
+      '비견':'각자 자기 몫을 지키는 독립적인 분위기가 바탕에 깔려 있어요.',
+      '겁재':'형제·친척 사이의 경쟁과 의지가 함께 섞여 있었어요.',
+      '식신':'식탁과 놀이처럼 일상의 즐거움을 챙기는 분위기였어요.',
+      '상관':'말과 재주로 분위기를 바꾸는 개성이 자연스레 흘렀어요.',
+      '편재':'바깥 활동과 돈의 기회를 넓게 오가는 분위기였어요.',
+      '정재':'아껴 쓰고 제자리에 두는 알뜰함이 바탕에 깔려 있어요.',
+      '편관':'어려운 일도 버텨 내는 긴장과 책임감이 있었어요.',
+      '정관':'예의와 규칙을 중히 여기는 분위기가 그대로 내려왔어요.',
+      '편인':'손에 익은 기술이나 남다른 생각을 귀히 여겼어요.',
+      '정인':'돌봄과 공부, 보호받는 기억이 바탕에 남아 있어요.'
+    }
+  },
+  month: {
+    stemLead:'20~30대 사회에선 ', branchLead:'일터에서는 ',
+    stem: {
+      '비견':'내 방식대로 일을 꾸려야 성과가 나는 편이에요.',
+      '겁재':'경쟁이 붙을수록 오히려 힘이 솟는 편이에요.',
+      '식신':'꾸준히 만들어 내는 결과물로 평판을 쌓아요.',
+      '상관':'말과 기발한 아이디어로 판을 바꾸는 데 강해요.',
+      '편재':'기회를 빨리 알아보고 판을 넓히는 데 강해요.',
+      '정재':'맡은 몫을 정확히 해내며 안정적으로 쌓아 올려요.',
+      '편관':'압박이 큰 자리에서도 끝까지 버티며 성과를 만들어요.',
+      '정관':'조직의 규칙과 책임을 지키며 신뢰를 얻어요.',
+      '편인':'남다른 방식으로 배우고 응용하는 데 재능이 있어요.',
+      '정인':'배움과 자격을 바탕으로 주변의 두터운 믿음을 쌓아요.'
+    },
+    branch: {
+      '비견':'동료와 어깨를 나란히 맞추는 수평적인 자리를 좋아해요.',
+      '겁재':'수단과 승부가 오가는 현장에서도 밀리지 않는 편이에요.',
+      '식신':'꾸준한 실무와 편안한 분위기로 팀을 이어요.',
+      '상관':'정해진 규칙에 얽매이기보다 새 길을 여는 쪽이 맞아요.',
+      '편재':'사람을 만나고 기회를 오가는 활동적인 일이 잘 맞아요.',
+      '정재':'숫자와 조건을 확인하며 꼼꼼히 관리하는 일이 맞아요.',
+      '편관':'책임이 무거운 자리일수록 오히려 진가가 드러나요.',
+      '정관':'안정된 조직과 분명한 직책이 있어야 힘을 발휘해요.',
+      '편인':'기술과 전문 분야를 깊게 파고들 때 실력이 살아나요.',
+      '정인':'복지·교육·돌봄처럼 사람을 돕는 일에서 평판이 좋아요.'
+    }
+  },
+  hour: {
+    stemLead:'나이가 들수록 ', branchLead:'말년의 자리엔 ',
+    stem: {
+      '비견':'내 페이스를 지키며 혼자서도 해내려는 고집이 남아요.',
+      '겁재':'사람들과 어울려 한 판 더 벌이고 싶어 해요.',
+      '식신':'먹고 즐기고 손수 무언가를 만드는 욕심이 남아요.',
+      '상관':'하고 싶은 말과 새 시도를 끝까지 꺼내 보려 해요.',
+      '편재':'새 판을 벌이고 사람을 만나는 활동 욕심이 식지 않아요.',
+      '정재':'가진 것을 아끼고 제자리에 쌓아 두는 마음이 남아요.',
+      '편관':'한 번 더 도전해 성취를 남기려는 급한 마음이 있어요.',
+      '정관':'예의와 평판을 끝까지 지키려는 책임감이 있어요.',
+      '편인':'혼자 몰두할 취미와 공부욕이 점점 커져요.',
+      '정인':'배우고 돌보며 사람들 곁에 남으려는 마음이 커요.'
+    },
+    branch: {
+      '비견':'자식보다 친구처럼 독립된 관계가 편해요.',
+      '겁재':'후배와는 경쟁하며 서로를 밀어 주는 관계가 돼요.',
+      '식신':'후배나 자녀와 밥을 먹고 즐기는 온기가 남아요.',
+      '상관':'후배의 새로운 방식이 마음에 맞아 자유롭게 맡겨요.',
+      '편재':'아랫사람에게 기회를 열어 주고 밖으로 나서게 해요.',
+      '정재':'재산과 생활 기반을 차분히 정리해 남기려 해요.',
+      '편관':'후배에게 엄격한 기준을 세워 책임을 지게 해요.',
+      '정관':'집안의 맡은 몫을 끝까지 지키는 든든함이 있어요.',
+      '편인':'자녀와 거리를 두고 각자만의 세계를 존중해요.',
+      '정인':'후배나 자녀를 돌보고 가르치는 데 보람을 느껴요.'
+    }
+  }
 };
-const REL_TAIL = {
-  same:'내 기운이 한 번 더 겹치는 자리', out:'내가 쓰는 기운이 붙는 자리',
-  in:'나를 채우는 기운이 붙는 자리', give:'내가 다스리는 기운이 붙는 자리', press:'나를 누르는 기운이 붙는 자리'
+/* 일주 — 일간 기질 10종 + 일지 십성 10종 */
+const DAY_MASTER_TEXT = [
+  '곧게 뻗은 큰 나무처럼 앞장서고, 한번 정한 길은 쉽게 꺾지 않아요.',
+  '휘어도 꺾이지 않는 풀처럼 부드럽게 사람 사이를 잇고, 속은 단단해요.',
+  '밝게 퍼지는 해처럼 먼저 분위기를 열고, 표정에 마음이 그대로 드러나요.',
+  '한곳을 밝히는 촛불처럼 좁고 깊게 파고들며, 마음의 온도를 오래 지녀요.',
+  '큰 산처럼 중심이 무거워 쉽게 흔들리지 않고, 한번 앉으면 오래 지켜요.',
+  '부드러운 흙처럼 겉은 온순해 보여도 속 계산이 빠르고 현실을 잘 챙겨요.',
+  '단단한 쇠처럼 선을 긋고 정리하는 데 망설임이 없으며, 결단이 빨라요.',
+  '결이 고운 보석처럼 작은 차이를 알아보고, 완성도와 마감에 예민해요.',
+  '넓게 흐르는 큰 물처럼 판을 크게 보고, 상황에 맞춰 유연하게 움직여요.',
+  '스며드는 이슬처럼 조용히 관찰하고, 필요한 곳을 섬세하게 챙겨요.'
+];
+const DAY_BRANCH_TEXT = {
+  '비견':'배우자나 가까운 사람에겐 친구처럼 대등한 관계가 편해요.',
+  '겁재':'가까울수록 승부욕이 드러나 주도권을 잡으려는 면이 있어요.',
+  '식신':'곁에 있는 사람에게 먹을 것과 여유를 아낌없이 나눠요.',
+  '상관':'가까운 사이라도 돌려 말하기보다 솔직한 표현을 택해요.',
+  '편재':'배우자와 함께 더 넓은 세상을 보자는 기대와 활동성을 바라요.',
+  '정재':'가정과 가까운 사람에게 꾸준히 책임지는 현실적인 면이 있어요.',
+  '편관':'곁에 있는 사람에게도 긴장과 기준을 세우는 엄격함이 있어요.',
+  '정관':'배우자와 약속을 중히 여기고 안정된 관계를 지키려 해요.',
+  '편인':'가까운 사람에게도 혼자만의 시간과 취미를 존중받고 싶어 해요.',
+  '정인':'배우자에게 엄마처럼 포근히 기대고 보호받는 걸 좋아해요.'
 };
-function pillarLine(pos, gi, bi, dayEl){
-  const p = PILLAR_POS[pos];
-  const rel = elRel(dayEl, ZHI_EL[bi]);
-  const zk = EL_KR[ZHI_EL[bi]];
-  const josa = ((zk.charCodeAt(zk.length-1) - 0xAC00) % 28) ? '이라서' : '라서';
-  return GAN[gi] + ZHI[bi] + '(' + GAN_KR[gi] + ZHI_KR[bi] + ') — ' + p.where + '예요. '
-    + EL_KR[GAN_EL[gi]] + ' 위의 ' + zk + josa + ' ' + REL_TAIL[rel] + '이고, ' + p.tail + '.';
+function pillarLine(pos, gi, bi, dayEl, dayStem){
+  const gName = tenOf(dayStem, gi).n;
+  const bName = tenOf(dayStem, ZHI_MAIN[bi]).n;
+  const ganji = GAN[gi] + ZHI[bi] + '(' + GAN_KR[gi] + ZHI_KR[bi] + ')';
+  const tag = (pos === 'day' ? '일간' : gName) + ' · ' + bName;
+  let text;
+  if(pos === 'day'){
+    text = '일간은 ' + GAN[dayStem] + '(' + GAN_KR[dayStem] + '), ' + EL_KR[dayEl] + ' 기운이에요. '
+      + DAY_MASTER_TEXT[dayStem] + ' ' + DAY_BRANCH_TEXT[bName];
+  } else {
+    const p = PILLAR_READ[pos];
+    text = p.stemLead + p.stem[gName] + ' ' + p.branchLead + p.branch[bName];
+  }
+  return '<div class="rd-head"><b>' + ganji + '</b><em class="rd-tag">' + tag + '</em></div>'
+    + '<p>' + text + '</p>';
 }
 
 function ganzhi60(s, b){ for(let i=0;i<60;i++) if(i%10===s && i%12===b) return i; return 0; }
@@ -2429,7 +2636,17 @@ function genderValue(){
 }
 function partnerBirth(){
   const y = +($('#py').value || 0), m = +($('#pm').value || 0), d = +($('#pd').value || 0);
-  return (y && m && d) ? { year:y, month:m, day:d, hour:null, calendar:'solar' } : null;
+  const hv = $('#ph') ? $('#ph').value : '';
+  const hour = (hv === '' || hv === null || hv === undefined) ? null : +hv;
+  return (y && m && d) ? { year:y, month:m, day:d, hour:hour, calendar:'solar' } : null;
+}
+/* 궁합 상대 생년월일이 반만 골라졌는지 — 년·월·일 중 하나라도 골랐거나 시만 골랐으면 조용히 카드 모드로 넘기지 않고 안내한다 */
+function partnerMissingNote(){
+  const y = +($('#py').value || 0), m = +($('#pm').value || 0), d = +($('#pd').value || 0);
+  const hv = $('#ph') ? $('#ph').value : '';
+  if(y && m && d) return null;
+  if(y || m || d || hv !== '') return '상대 생년월일을 끝까지 골라 주세요';
+  return null;
 }
 function productInput(code){
   const x = birthInput();
@@ -2548,9 +2765,16 @@ function xPrefill(code, input){
   if(code === 'base_2027' && input.gender) applyGender(input.gender);
   if(code === 'compat' && input.partner){
     const p = input.partner;
-    if($('#py')) $('#py').value = String(p.year || '');
-    if($('#pm')) $('#pm').value = String(p.month || '');
-    if($('#pd')) $('#pd').value = String(p.day || '');
+    const py = (p.year !== undefined && p.year !== null) ? p.year : p.y;
+    const pm = (p.month !== undefined && p.month !== null) ? p.month : p.m;
+    const pd = (p.day !== undefined && p.day !== null) ? p.day : p.d;
+    if($('#py')) $('#py').value = py ? String(py) : '';
+    if($('#pm')) $('#pm').value = pm ? String(pm) : '';
+    if($('#pd')) $('#pd').value = pd ? String(pd) : '';
+    if($('#ph')){
+      const hh = (p.hour !== undefined && p.hour !== null) ? p.hour : p.h;
+      $('#ph').value = (hh === null || hh === undefined || hh === '') ? '' : String(hh);
+    }
   }
 }
 /* 상품마다 필요한 칸만 보여 준다 — 심화·신년운세 7종은 전부 이 화면을 거친다 */
@@ -2589,6 +2813,9 @@ function fillPartnerSelects(){
   let d = '<option value="">일</option>';
   for(let v=1; v<=31; v++) d += '<option value="'+v+'">'+v+'일</option>';
   $('#pd').innerHTML = d;
+  let h = '<option value="">모름</option>';
+  JISIN.forEach(j => { h += '<option value="'+j.v+'">'+j.n+' ('+j.r+')</option>'; });
+  $('#ph').innerHTML = h;
 }
 
 /* 내 정보 캐시 — 첫 프레임 [불러오기]에 '내 정보'를 바로 띄우기 위한 기기 저장(sgd_wallet_cache_v1과 같은 방식) */
@@ -3048,10 +3275,59 @@ function newyearItemHtml(rep, saju){
   h += '</div>';
   return h;
 }
+/* ---------- 결과 카드 도우미 (그날의 운세 · 타로 10장 · 속마음 7장 · 궁합 — 단색 파스텔) ---------- */
+const PST_TONES = ['pst-sky', 'pst-amber', 'pst-peach'];
+function pstCard(title, text, tone, em){
+  const tx = String(text == null ? '' : text).trim();
+  if(!tx) return '';
+  return '<div class="pst-card' + (tone ? ' ' + tone : '') + '"><h4><i></i>' + esc(title)
+    + (em ? '<em>' + esc(em) + '</em>' : '') + '</h4><p>' + esc(tx) + '</p></div>';
+}
+function pstList(title, arr){
+  const a = (arr || []).filter(x => x && String(x).trim());
+  if(!a.length) return '';
+  return '<div class="pst-sub"><b>' + esc(title) + '</b><p>' + a.map(x => '· ' + esc(x)).join('\n') + '</p></div>';
+}
+function pstChip(c, tone){
+  return '<span class="pst-chip' + (tone ? ' ' + tone : '') + '">' + (c.slot ? '<b>' + esc(c.slot) + '</b>' : '')
+    + esc(c.name || '') + (c.orientation ? ' <i>' + esc(c.orientation) + '</i>' : '') + '</span>';
+}
+/* 자리별 카드 — 교차 톤(sky → amber → peach)으로 리듬감, 카드 이름·방향은 작게 곁들인다 */
+function pstSlots(rep, names, cards, startTone){
+  const slots = (rep.slots || []).filter(s => s && (s.slot || s.text));
+  slots.sort((a, b) => (+a.slot || 0) - (+b.slot || 0));
+  const cardOf = sl => cards.find(c => +c.slot === +sl) || null;
+  return slots.map((s, i) => {
+    const no = +s.slot || (i + 1);
+    const c = cardOf(s.slot);
+    const em = c ? [c.name, c.orientation].filter(Boolean).join(' · ') : '';
+    return pstCard(names[no - 1] || (no + '번 자리'), s.text, PST_TONES[(i + (startTone || 0)) % PST_TONES.length], em);
+  }).join('');
+}
+/* 2027-01-04 → 2027년 1월 4일 */
+function pstDateKr(v){
+  const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (+m[1]) + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일' : String(v || '').trim();
+}
+/* 궁합 결과 상단 — 상대 2000.01.01 · 진시 / 시 모름 / 카드 모드 */
+function pstPartnerLine(saju){
+  const pb = (saju && saju.partner && saju.partner.birth) || (LAST_ITEM_INPUT && LAST_ITEM_INPUT.partner) || null;
+  if(pb){
+    const p = sgdNormBirth(pb);
+    if(p.y && p.m && p.d) return '상대 ' + p.y + '.' + String(p.m).padStart(2, '0') + '.' + String(p.d).padStart(2, '0')
+      + ' · ' + (p.h === null ? '시 모름' : jisinName(p.h));
+  }
+  return '카드 모드';
+}
 function renderItemReport(code, data){
+  data = data || {};
   const rep = data.report || {};
   const saju = data.saju || {};
   const cards = saju.cards || [];
+  const txt = v => String(v == null ? '' : v).trim();
+  /* partial: true — 잘려 짧게 끝난 리포트임을 결과 맨 위에 정직하게 알린다 */
+  const partial = (data.partial === true || rep.partial === true)
+    ? '<p class="pst-partial">일부 문장이 짧게 끝났어요. 다시 보기로 새로 받을 수 있어요.</p>' : '';
   const parts = [];
   const sec = (title, text) => {
     if(text) parts.push('<div class="irep"><h4>' + esc(title) + '</h4><p>' + esc(text) + '</p></div>');
@@ -3060,78 +3336,120 @@ function renderItemReport(code, data){
     const a = (arr || []).filter(Boolean);
     if(a.length) parts.push('<div class="irep"><h4>' + esc(title) + '</h4><p>' + a.map(x=>'· ' + esc(x)).join('\n') + '</p></div>');
   };
-  if(cards.length){
+  const genericCards = code !== 'tarot10' && code !== 'mind10' && code !== 'compat';
+  if(cards.length && genericCards){
     parts.push('<div class="irep"><h4>뽑은 카드</h4><div class="cards">' + cards.map(c =>
       '<span class="chip">' + (c.slot ? '<b>' + c.slot + '</b>' : '') + esc(c.name) +
       ' <i>' + esc(c.orientation || '') + '</i></span>').join('') + '</div></div>');
   }
   if(code === 'date_reading'){
-    const dh = esc(saju.target_date || '그날') + (saju.purpose ? ' · ' + esc(saju.purpose) : '');
-    if(rep.headline) parts.push('<div class="irep"><h4>' + dh + '</h4><p style="font-family:var(--hand);font-size:16px;line-height:1.55;color:var(--ink)">' + esc(rep.headline) + '</p></div>');
-    if(saju.note) parts.push('<p style="margin-top:4px;font-size:13px;line-height:1.6;color:#6E6760">“' + esc(saju.note) + '”</p>');
-    sec('그날의 흐름', rep.line);
+    /* 그날의 운세 — 날짜(2027년 1월 4일) + headline 히어로 → 흐름(흰) → 일(sky)·돈(amber)·연애(peach) → 행운(sage) → 조심·마무리(cream) */
+    const dv = txt(saju.target_date) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.date);
+    const purpose = txt(saju.purpose) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.purpose);
+    const note = txt(saju.note) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.note);
+    const kick = [dv ? pstDateKr(dv) : '그날', purpose].filter(Boolean).join(' · ');
+    const d = ['<div class="pst">'];
+    if(txt(rep.headline)){
+      d.push('<div class="pst-hero"><span class="pst-kick">' + esc(kick) + '</span><p class="pst-verdict">' + esc(rep.headline) + '</p>'
+        + (note ? '<p class="pst-note">“' + esc(note) + '”</p>' : '') + '</div>');
+    }else if(kick){
+      d.push('<div class="pst-hero"><span class="pst-kick">' + esc(kick) + '</span></div>');
+    }
+    d.push(pstCard('그날의 흐름', rep.line, ''));
     /* 아침·낮·저녁은 뺐다 — 이미 저장된 캐시·새 응답의 morning·afternoon·evening 은 화면에 쓰지 않고 흘려보낸다 */
-    sec('일·직장', rep.work);
-    sec('돈', rep.money);
-    sec('연애·관계', rep.love);
-    sec('행운 포인트', rep.lucky);
-    sec('조심할 것', rep.caution);
-    listSec('그날 할 일', rep.todo);       /* 옛 캐시만 있음 */
-    sec('한마디', rep.closing);             /* 옛 캐시 */
-    listSec('그날 하면 좋은 일', rep.do);
-    listSec('그날 피할 것', rep.dont);
+    d.push(pstCard('일·직장', rep.work, 'pst-sky'));
+    d.push(pstCard('돈', rep.money, 'pst-amber'));
+    d.push(pstCard('연애·관계', rep.love, 'pst-peach'));
+    d.push(pstCard('행운 포인트', rep.lucky, 'pst-sage'));
+    d.push(pstCard('조심할 것', rep.caution, 'pst-cream'));
+    /* 마무리 크림 카드 — 옛 캐시 한마디·그날 할 일 + 그날 하면 좋은 일 / 피할 것 */
+    const close = [txt(rep.closing) ? '<p class="pst-close-tx">' + esc(txt(rep.closing)) + '</p>' : '',
+      pstList('그날 할 일', rep.todo), pstList('그날 하면 좋은 일', rep.do), pstList('그날 피할 것', rep.dont)];
+    if(close.filter(Boolean).length) d.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
+    d.push('</div>');
+    parts.push(d.join(''));
   }else if(code === 'tarot10'){
-    sec('한 줄 결론', rep.verdict);
-    sec('총평', rep.overview);
-    (rep.slots || []).forEach(s => sec(SPREAD.tarot10[s.slot-1] || (s.slot + '번 자리'), s.text));
-    /* 할 일·피할 것은 아래 심화·신년운세 7종 공통 블록에서 한 번만 그린다 */
-    sec('마무리', rep.advice);      /* 옛 캐시 */
+    /* 타로 10장 — 한 줄 결론 히어로 → 총평(sage) → 뽑은 카드 칩 → 자리별 카드(교차 톤) → 마무리(cream) */
+    const cat = txt(saju.category) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.category);
+    const q = txt(saju.question) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.question);
+    const meta = [cat, q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
+    const t = ['<div class="pst">'];
+    if(txt(rep.verdict)) t.push('<div class="pst-hero"><span class="pst-kick">한 줄 결론</span><p class="pst-verdict">' + esc(rep.verdict) + '</p>'
+      + (meta ? '<p class="pst-note">' + esc(meta) + '</p>' : '') + '</div>');
+    t.push(pstCard('총평', rep.overview, 'pst-sage'));
+    if(cards.length){
+      t.push('<div class="pst-card pst-deck"><h4><i></i>뽑은 카드 ' + cards.length + '장</h4><div class="pst-chips">'
+        + cards.map((c, i) => pstChip(c, PST_TONES[i % PST_TONES.length])).join('') + '</div></div>');
+    }
+    t.push(pstSlots(rep, SPREAD.tarot10, cards, 0));
+    const close = [txt(rep.advice) ? '<p class="pst-close-tx">' + esc(txt(rep.advice)) + '</p>' : '',
+      pstList('지금 할 일', rep.do), pstList('피할 것', rep.dont)];
+    if(close.filter(Boolean).length) t.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
+    t.push('</div>');
+    parts.push(t.join(''));
   }else if(code === 'mind10'){
-    sec('한 줄 결론', rep.verdict);
-    sec('그 사람의 마음', rep.overview);
-    sec('지금 마음', rep.mind);
-    sec('반복하는 패턴', rep.pattern);
-    sec('다가갈 방법', rep.approach);
-    sec('지금 연락해도 될까', rep.contact);
+    /* 속마음 7장 — 한 줄 결론 히어로 → 그 사람의 마음(흰) → 지금 마음(sky)·반복 패턴(amber)·다가갈 방법(sage)·연락(peach) → 자리별 카드 → 마무리(cream) */
     const mindOld = cards.length === 10 || (rep.slots || []).length === 10;
     const mindNames = mindOld ? SPREAD_MIND10_OLD : SPREAD.mind10;
-    (rep.slots || []).forEach(s => sec(mindNames[s.slot-1] || (s.slot + '번 자리'), s.text));
+    const cat = txt(saju.category) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.category);
+    const q = txt(saju.question) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.question);
+    const meta = [cat, q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
+    const m = ['<div class="pst">'];
+    if(txt(rep.verdict)) m.push('<div class="pst-hero"><span class="pst-kick">한 줄 결론</span><p class="pst-verdict">' + esc(rep.verdict) + '</p>'
+      + (meta ? '<p class="pst-note">' + esc(meta) + '</p>' : '') + '</div>');
+    m.push(pstCard('그 사람의 마음', rep.overview, ''));
+    m.push(pstCard('지금 마음', rep.mind, 'pst-sky'));
+    m.push(pstCard('반복하는 패턴', rep.pattern, 'pst-amber'));
+    m.push(pstCard('다가갈 방법', rep.approach, 'pst-sage'));
+    m.push(pstCard('지금 연락해도 될까', rep.contact, 'pst-peach'));
+    m.push(pstSlots(rep, mindNames, cards, 0));
+    const close = [pstList('지금 할 수 있는 일', rep.do), pstList('지금 하면 안 되는 일', rep.dont)];
+    if(close.filter(Boolean).length) m.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
+    m.push('</div>');
+    parts.push(m.join(''));
   }else if(code === 'daewoon'){
     const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || +saju.daewoon_age || 0;
     const dwList = (saju.daewoon && saju.daewoon.list) || [];
+    const dwTxt = v => String(v == null ? '' : v).trim();
+    const dwv = [];
+    const dcard = (title, text, cls) => {
+      if(!dwTxt(text)) return;
+      dwv.push('<div class="dwv-card ' + cls + '"><h4><i></i>' + esc(title) + '</h4><p>' + esc(dwTxt(text)) + '</p></div>');
+    };
     if(dpick){
       /* 고른 10년 구간 하나만 — 전체 8구간 표와 다른 나이대는 그리지 않는다 */
       const p = dwList.find(x => +x.from === dpick) || { from:dpick, to:dpick + 9, ganzi:'', kr:'' };
       const g = String(p.ganzi || '');
       const gi = GAN.indexOf(g[0]), bi = ZHI.indexOf(g[1]);
       const el = [gi >= 0 ? EL_KR[GAN_EL[gi]] : '', bi >= 0 ? EL_KR[ZHI_EL[bi]] : ''].filter(Boolean).join(' · ');
-      const badge = '<div class="irep"><h4>고른 10년</h4><div class="dw"><div class="dr now">'
-        + '<span class="ag">' + esc(p.from + '~' + p.to + '세') + '</span>'
-        + '<span class="gz">' + esc(g || '10년 구간') + '</span>'
-        + '<span class="el">' + esc(el || (p.kr || '')) + '</span>'
-        + '<span class="mk">고른 구간</span></div></div></div>';
-      parts.push(badge);
-      sec('이 10년의 흐름', rep.now);
-      sec('이 10년의 전환점', rep.change);
-      sec('다음 흐름으로 넘어가는 포인트', rep.next);
-      sec('한마디', rep.advice);
+      dwv.push('<div class="dwv-card dwv-pick">'
+        + '<div class="dwv-pick-top"><span class="dwv-kick">고른 10년</span><span class="dwv-mark">고른 구간</span></div>'
+        + '<div class="dwv-pick-main"><span class="dwv-pick-age">' + esc(p.from + '~' + p.to + '세') + '</span>'
+        + '<span class="dwv-pick-gz">' + esc(g || '10년 구간') + '</span></div>'
+        + (el || p.kr ? '<p class="dwv-pick-el">오행 ' + esc(el || p.kr) + '</p>' : '')
+        + '</div>');
       (rep.periods || []).forEach(p2 => {
-        if(p2 && String(p2.label || '').includes(p.from + '~' + p.to)) sec('이 10년 요약', p2.text);
+        if(p2 && String(p2.label || '').includes(p.from + '~' + p.to)) dcard('이 10년 요약', p2.text, 'dwv-rep');
       });
+      dcard('이 10년의 흐름', rep.now, 'dwv-now');
+      dcard('이 10년의 전환점', rep.change, 'dwv-change');
+      dcard('다음 흐름으로 넘어가는 포인트', rep.next, 'dwv-next');
+      dcard('한마디', rep.advice, 'dwv-advice');
     }else{
-      sec('지금의 10년', rep.now);
-      sec('앞으로의 10년', rep.next);
+      dcard('지금의 10년', rep.now, 'dwv-now');
+      dcard('앞으로의 10년', rep.next, 'dwv-next');
       if(dwList.length){
-        parts.push('<div class="irep"><h4>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
+        dwv.push('<div class="dwv-card dwv-table"><h4><i></i>대운 8구간</h4>' + dwTablePayload(saju.daewoon) + '</div>');
       }
       if(rep.periods && rep.periods.length){
-        rep.periods.forEach(p => sec(p.label || '구간', p.text));
+        rep.periods.forEach(p => dcard(p.label || '구간', p.text, 'dwv-rep'));
       }else if(!dwList.length){
-        parts.push('<div class="irep"><p class="note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
+        dwv.push('<div class="dwv-card"><p class="dwv-note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
       }
-      sec('대운이 바뀌는 때', rep.change);
-      sec('한마디', rep.advice);
+      dcard('대운이 바뀌는 때', rep.change, 'dwv-change');
+      dcard('한마디', rep.advice, 'dwv-advice');
     }
+    if(dwv.length) parts.push('<div class="dwv">' + dwv.join('') + '</div>');
   }else if(code === 'newyear_2027'){
     parts.push(newyearItemHtml(rep, saju));
   }else if(code === 'sewoon_month'){
@@ -3146,29 +3464,40 @@ function renderItemReport(code, data){
     });
     sec('한마디', rep.advice);
   }else if(code === 'compat'){
-    if(typeof saju.compatTemp === 'number'){
-      parts.push('<div class="irep"><h4>소금당 궁합 온도</h4>'
-        + '<div class="ctemp"><span class="cl">궁합 온도</span><span class="cbar"><i style="width:' + saju.compatTemp + '%"></i></span><span class="cv2">' + saju.compatTemp + '°</span></div>'
-        + '<p class="ctemp-note">전통 궁합식이 아니라 소금당이 두 사람 사주로 계산한 자체 지표예요 · 오락·참고용</p></div>');
+    /* 궁합 — 상대 요약(작게) → 온도 카드(사주 모드) 또는 카드 모드 헤더 → 한 줄 결론·기질 → 좋은 점(sage)·부딪히는 점(peach)·조율(sky)·지킬 선(amber)·다음(cream) */
+    const hasTemp = typeof saju.compatTemp === 'number';
+    const c = ['<div class="pst">'];
+    c.push('<p class="pst-who">' + esc(pstPartnerLine(saju)) + '</p>');
+    if(hasTemp){
+      const tv = Math.max(0, Math.min(100, saju.compatTemp));
+      c.push('<div class="pst-hero pst-temp"><div class="pst-temp-head"><span class="pst-kick">소금당 궁합 온도</span><span class="pst-temp-val">' + tv + '°</span></div>'
+        + '<div class="pst-temp-bar"><i style="width:' + tv + '%"></i></div>'
+        + '<p class="pst-temp-note">전통 궁합식이 아니라 소금당이 두 사람 사주로 계산한 자체 지표예요 · 오락·참고용</p></div>');
+    }else{
+      c.push('<div class="pst-hero pst-mode"><span class="pst-kick">카드 모드</span><p class="pst-mode-tx">상대 생년월일 없이, 내 사주와 뽑은 카드 '
+        + (cards.length || 3) + '장으로 봤어요.</p>'
+        + (cards.length ? '<div class="pst-chips">' + cards.map((x, i) => pstChip(x, PST_TONES[i % PST_TONES.length])).join('') + '</div>' : '') + '</div>');
     }
-    sec('한 줄 결론', rep.verdict);
-    sec('두 사람의 기질', rep.traits);
-    sec('좋은 점', rep.good);
-    sec('부딪히는 점', rep.clash);
-    sec('조율하는 법', rep.tune);
-    sec('지켜야 할 것', rep.keep);
-    sec('다음에 만나면', rep.next);
-    sec('보완할 점', rep.care);     /* 옛 캐시 */
+    c.push(pstCard('한 줄 결론', rep.verdict, 'pst-sky pst-lead'));
+    c.push(pstCard('두 사람의 기질', rep.traits, ''));
+    c.push(pstCard('좋은 점', rep.good, 'pst-sage'));
+    c.push(pstCard('부딪히는 점', rep.clash, 'pst-peach'));
+    c.push(pstCard('조율하는 법', rep.tune, 'pst-sky'));
+    c.push(pstCard('지켜야 할 것', rep.keep, 'pst-amber'));
+    c.push(pstCard('다음에 만나면', rep.next, 'pst-cream'));
+    c.push(pstCard('보완할 점', rep.care, 'pst-cream'));     /* 옛 캐시 */
+    c.push('</div>');
+    parts.push(c.join(''));
   }else{
     sec('풀이', rep.topicAnswer || rep.overview || rep.summary || '');
   }
-  /* 심화·신년운세 7종 공통 — 할 일 2개 / 피할 것 2개 (지정일 운세는 위에서 '그날 하면 좋은 일·그날 피할 것'으로 따로 그림) */
-  if(code !== 'date_reading'){
+  /* 심화·신년운세 공통 — 할 일 2개 / 피할 것 2개 (그날의 운세·타로 10장·속마음 7장은 위 마무리 크림 카드 안에 함께 그림) */
+  if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10'){
     listSec('지금 할 일', rep.do);
     listSec('피할 것', rep.dont);
   }
   parts.push('<p class="foot" style="margin-top:16px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>');
-  return parts.join('');
+  return partial + parts.join('');
 }
 
 async function openItemReport(label, opts){
@@ -3683,7 +4012,24 @@ function waitSameRequest(p, spec){
 }
 
 /* 로딩 화면 진행바·문구 */
-const LD_STEPS = ['생년월일 여덟 글자를 세우고 있어요', '오행과 십성을 읽고 있어요', '2027 정미년 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'];
+/* 로딩 화면 진행바·문구 — 상품마다 그 상품에 맞는 한 줄로 바뀐다(모든 상품에 '2027 정미년 흐름'이 뜨지 않게) */
+const LD_STEPS_BASE = ['생년월일 여덟 글자를 세우고 있어요', '오행과 십성을 읽고 있어요', '2027 정미년 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'];
+const LD_STEPS = {
+  base_2027: LD_STEPS_BASE,
+  newyear_2027: ['2027 정미년 열두 달 간지를 펼치고 있어요', '직장·연애·재물·건강의 결을 읽고 있어요', '1~12월 흐름을 한 해 전체에 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  date_reading: ['그날의 일진을 세우고 있어요', '내 사주와 만나는 지점을 읽고 있어요', '그날 하루의 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  tarot10: ['펼쳐진 열 장의 카드를 놓고 있어요', '열 자리의 카드가 이어지는 이야기를 읽고 있어요', '지금 고민과 겹쳐 흐름을 풀고 있어요', '마지막 문장을 다듬고 있어요'],
+  mind10: ['펼쳐진 일곱 장의 카드를 놓고 있어요', '그 사람의 지금 마음과 자리를 읽고 있어요', '1·2·3개월 흐름을 이어 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  daewoon: ['대운의 방향과 대운수를 세고 있어요', '열 해 구간의 간지와 오행을 읽고 있어요', '지금 10년과 다음 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  sewoon_month: ['그 해 열두 달 간지를 펼치고 있어요', '달마다 오는 기운과 내 사주를 읽고 있어요', '1~12월 흐름을 한 해 전체에 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  compat_saju: ['두 사람의 사주를 나란히 놓고 있어요', '일간·오행·일지가 만나는 지점을 읽고 있어요', '궁합 온도와 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  compat_tarot: ['뽑은 카드 세 장을 펼치고 있어요', '카드와 내 사주가 만나는 지점을 읽고 있어요', '두 사람의 결과 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요']
+};
+function ldStepsFor(p){
+  const code = (p && p.product_code) || 'base_2027';
+  if(code === 'compat') return LD_STEPS[(p && p.input && p.input.partner) ? 'compat_saju' : 'compat_tarot'];
+  return LD_STEPS[code] || LD_STEPS_BASE;
+}
 function ldOpen(kind, saved){
   /* 이어 보기 — 진행 중인 건의 시작 시각(started_at)을 그대로 써서 퍼센트를 이어 올린다 */
   const st = +((WAIT.p && WAIT.p.started_at) || 0);
@@ -3712,7 +4058,7 @@ function ldSkin(){
   $('#ldTitle').textContent = WAIT.saved
     ? (item ? '저장한 리포트를 꺼내고 있어요' : '저장한 사주를 꺼내고 있어요')
     : (item ? '소금이가 이 리포트를 쓰고 있어요' : '소금이가 사주를 풀고 있어요');
-  $('#ldSub').textContent = WAIT.saved ? '한 번 본 리포트는 그대로 다시 열려요' : LD_STEPS[0];
+  $('#ldSub').textContent = WAIT.saved ? '한 번 본 리포트는 그대로 다시 열려요' : ldStepsFor(WAIT.p)[0];
   $('#ldMeta').textContent = WAIT.saved ? '리포트 꺼내는 중' : '리포트 쓰는 중';
 }
 function ldTick(){
@@ -3722,7 +4068,7 @@ function ldTick(){
   WAIT.pct = pct;
   $('#ldFill').style.width = pct + '%';
   $('#ldPct').textContent = pct + '%';
-  if(!WAIT.saved) $('#ldSub').textContent = LD_STEPS[el < 6000 ? 0 : el < 14000 ? 1 : el < 21000 ? 2 : 3];
+  if(!WAIT.saved){ const steps = ldStepsFor(WAIT.p); $('#ldSub').textContent = steps[el < 6000 ? 0 : el < 14000 ? 1 : el < 21000 ? 2 : 3]; }
 }
 function ldFinish(){
   clearInterval(WAIT.tickT); WAIT.tickT = null;
@@ -4308,7 +4654,7 @@ const UPSELL_ITEMS = [
     desc:'2026·2028·2029년 1월부터 12월까지 — 돈이 붙는 달, 사람이 붙는 달, <b>한 번 쉬어 갈 달</b>을 짚어 드려요.' },
   { code:'date_reading', label:'그날, 나한테 무슨 일이?', t:'그날의 운세', salt:3, tc:'#C4675C',
     pl:'#FDE7E4', pt:'#B25F55',
-    desc:'소개팅·면접·계약·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
+    desc:'승진·취업·소개팅·계약·여행·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
   { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', salt:10, tc:'#5E8A4E',
     pl:'#EAF3DC', pt:'#6B8C4C',
     desc:'78장 중 열 장을 뽑아 지금 고민을 <b>한 편의 이야기</b>로 풀어 드려요.' },
@@ -4450,10 +4796,10 @@ function renderReport(){
             : '<div class="mrow"><span>시주</span>시간을 몰라 비웠어요 · 세 기둥으로 봐요</div>')+
       '</div>'+
       '<div class="read">'+
-        '<div class="r"><span>연주</span><div>'+pillarLine('year', M.year.s, M.year.b, dayEl)+'</div></div>'+
-        '<div class="r"><span>월주</span><div>'+pillarLine('month', M.month.s, M.month.b, dayEl)+'</div></div>'+
-        '<div class="r"><span>일주</span><div>'+pillarLine('day', M.day.s, M.day.b, dayEl)+'</div></div>'+
-          (M.hour ? '<div class="r"><span>시주</span><div>'+pillarLine('hour', M.hour.s, M.hour.b, dayEl)+'</div></div>'
+        '<div class="r"><span>연주</span><div>'+pillarLine('year', M.year.s, M.year.b, dayEl, M.day.s)+'</div></div>'+
+        '<div class="r"><span>월주</span><div>'+pillarLine('month', M.month.s, M.month.b, dayEl, M.day.s)+'</div></div>'+
+        '<div class="r"><span>일주</span><div>'+pillarLine('day', M.day.s, M.day.b, dayEl, M.day.s)+'</div></div>'+
+          (M.hour ? '<div class="r"><span>시주</span><div>'+pillarLine('hour', M.hour.s, M.hour.b, dayEl, M.day.s)+'</div></div>'
                   : '<div class="r"><span>시주</span><div>시간을 몰라 비웠어요. 세 기둥만으로도 결은 충분히 보여요.</div></div>')+
       '</div>'+
     '</div>'+
@@ -5340,7 +5686,7 @@ const PREP_SUB = {
   mind10: '궁금한 주제와 질문을 한 줄 적어 주세요 · 7장으로 3개월 흐름을 봐요.',
   daewoon: '성별과 보고 싶은 10년 구간을 골라 주세요.',
   sewoon_month: '보고 싶은 연도를 골라 주세요 · 2026·2028·2029년 1~12월 흐름.',
-  compat: '상대 생년월일을 넣으면 두 사람 사주로 봐요 · 모르면 비워 두세요.'
+  compat: '상대 생년월일시를 넣으면 두 사람 사주로 봐요 · 모르면 비워 두세요.'
 };
 
 function flowBackLabel(){
@@ -5372,7 +5718,9 @@ function paySummaryText(code){
   }
   if(code === 'compat'){
     const p = partnerBirth();
-    return p ? '상대 ' + p.year + '.' + String(p.month).padStart(2,'0') + '.' + String(p.day).padStart(2,'0') : '상대 생년월일 없음 · 카드로 보기';
+    if(!p) return '상대 생년월일 없음 · 카드로 보기';
+    const h = (p.hour === null || p.hour === undefined) ? '시 모름' : jisinName(p.hour);
+    return '상대 ' + p.year + '.' + String(p.month).padStart(2,'0') + '.' + String(p.day).padStart(2,'0') + ' · ' + h;
   }
   return genderValue() === 'm' ? '남성 · 대운 방향 정함' : '여성 · 대운 방향 정함';
 }
@@ -5645,7 +5993,8 @@ $$('.pm').forEach(b=>{
 $$('#xGender button').forEach(b=>{
   b.addEventListener('click', ()=>{
     $$('#xGender button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-    if(state.itemCode === 'daewoon') xDaewoonSync();   /* 성별에 따라 대운 방향과 구간이 달라진다 */
+    const dwRow = $('#xDaewoonRow');
+    if(state.itemCode === 'daewoon' || (dwRow && !dwRow.hidden)) xDaewoonSync();   /* 성별에 따라 대운 방향과 구간이 달라진다 */
   });
 });
 /* 상품별 선택 — 연도 · 대운 구간 · 카드 뽑기 · 그날의 상황 */
@@ -5677,6 +6026,7 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   if(miss0){ toast(miss0); return; }
   if(code === 'tarot10' && XSEL.drawn < X_DRAW_N){ toast('카드를 열 장 뽑아 주세요'); return; }
   if(code === 'date_reading' && !$('#inDate').value){ toast('볼 날짜를 먼저 골라 주세요'); return; }
+  if(code === 'compat'){ const missP = partnerMissingNote(); if(missP){ toast(missP); return; } }
   if((code === 'daewoon' || code === 'base_2027') && !genderValue()){ toast('성별을 골라 주세요'); return; }
   if(XREOPEN && state.item){   /* 이미 열어 둔 리포트 — 고른 값 그대로 바로 다시 연다 */
     b.disabled = true;
@@ -5789,6 +6139,7 @@ $('#btnPay').addEventListener('click', async ()=>{
   if(miss1){ toast(miss1); return; }
   if(_code === 'tarot10' && XSEL.drawn < X_DRAW_N){ toast('카드를 열 장 뽑아 주세요'); return; }
   if(_code === 'date_reading' && !$('#inDate').value){ toast('볼 날짜를 먼저 골라 주세요'); return; }
+  if(_code === 'compat'){ const missP2 = partnerMissingNote(); if(missP2){ toast(missP2); return; } }
   if((_code === 'daewoon' || _code === 'base_2027') && !genderValue()){ toast('성별을 골라 주세요'); return; }
   if(XREOPEN && state.item){   /* 이미 열어 둔 리포트 — 고른 값 그대로 다시 연다 */
     b.disabled = true;
