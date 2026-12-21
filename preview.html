@@ -677,7 +677,7 @@
 
       <div class="form">
         <div class="frow"><span class="flabel">이름 또는 닉네임</span></div>
-        <input class="nameinput" id="userName" type="text" maxlength="12" placeholder="비우면 예디" autocomplete="nickname" enterkeyhint="done">
+        <input class="nameinput" id="userName" type="text" maxlength="12" placeholder="비우면 소금이" autocomplete="nickname" enterkeyhint="done">
 
         <div class="frow">
           <span class="flabel">내 생년월일</span>
@@ -722,9 +722,9 @@
     <section class="screen" id="s1">
       <div class="subhead">
         <button class="back" id="backHome"><svg><use href="#i-back"/></svg>첫 화면</button>
-        <span class="who" id="whoLine">예디 · 1991.05.19 · 진시</span>
+        <span class="who" id="whoLine">소금이</span>
       </div>
-      <h2 class="report-h"><b id="rName">예디</b>님의 2027,<br>만세력부터 볼게요.</h2>
+      <h2 class="report-h"><b id="rName">소금이</b>님의 2027,<br>만세력부터 볼게요.</h2>
       <p class="report-sub">기본 리포트 · 1,000원 결제 완료</p>
       <div id="reportBody"></div>
     </section>
@@ -839,7 +839,7 @@
     <div class="pane">
       <h3 id="payTitle">1,000원 결제</h3>
       <p class="ssub">결제하면 리포트가 바로 열리고, 이 계정에 남아요.</p>
-      <span class="whochip" id="whoChip"><svg><use href="#i-kakao"/></svg>카카오 계정 · 예디님</span>
+      <span class="whochip" id="whoChip"><svg><use href="#i-kakao"/></svg>카카오 계정 · 소금이님</span>
       <div class="item">
         <span class="it">
           <span class="n" id="payItemName">내 사주 · 2027 정미년 흐름</span>
@@ -911,7 +911,7 @@
       <div class="done">
         <span class="ck"><svg><use href="#i-check"/></svg></span>
         <h3>결제가 끝났어요.</h3>
-        <p><b id="doneName">예디</b>님의 사주 리포트를 열었어요.<br>매일 <b>오늘의 사주·타로</b>는 홈에서 0원으로 열려요.</p>
+        <p><b id="doneName">소금이</b>님의 사주 리포트를 열었어요.<br>매일 <b>오늘의 사주·타로</b>는 홈에서 0원으로 열려요.</p>
         <button class="btn" id="btnOpenReport"><span>내 사주 보기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
         <div class="qanote"><span class="qabtn">시안이라 실제 결제는 되지 않았어요</span></div>
       </div>
@@ -1337,7 +1337,7 @@ const JISIN = [
   {v:16, n:'신시', r:'15:00~16:59'}, {v:18, n:'유시', r:'17:00~18:59'},
   {v:20, n:'술시', r:'19:00~20:59'}, {v:22, n:'해시', r:'21:00~22:59'}
 ];
-const state = { cal:'solar', noTime:false, hour:8, y:1991, m:5, d:19, name:'', gender:'f', item:null, itemCode:null, account:null };
+const state = { cal:'solar', noTime:false, hour:12, y:2000, m:1, d:1, name:'', gender:'f', item:null, itemCode:null, account:null };
 
 /* =========================================================
    실제 연동 — Supabase Auth · DB · PayApp · Edge Functions
@@ -1846,7 +1846,7 @@ function fillMonths(){
 }
 function daysIn(y,m){ return new Date(y, m, 0).getDate(); }
 function fillDays(){
-  const y = +($('#by').value || 1991), m = +($('#bm').value || 1);
+  const y = +($('#by').value || 2000), m = +($('#bm').value || 1);
   const last = daysIn(y,m);
   const keep = +($('#bd').value || 0);
   let h = '<option value="" disabled>일</option>';
@@ -1860,7 +1860,7 @@ function fillHours(){
   $('#thour').innerHTML = h;
 }
 
-function dispName(){ return ($('#userName').value || '').trim() || '예디'; }
+function dispName(){ return ($('#userName').value || '').trim() || '소금이'; }
 function readForm(){
   state.y = +($('#by').value || 0);
   state.m = +($('#bm').value || 0);
@@ -2580,11 +2580,11 @@ function toast(msg){
   fillPartnerSelects();
   $('#inDate').value = kstTomorrow();
   $('#inDate').min = new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10);
-  $('#by').value = '1991';
-  $('#bm').value = '5';
+  $('#by').value = '2000';
+  $('#bm').value = '1';
   fillDays();
-  $('#bd').value = '19';
-  $('#thour').value = '8';
+  $('#bd').value = '1';
+  $('#thour').value = '12';
   readForm();
   renderReport();
 })();
