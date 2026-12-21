@@ -1529,7 +1529,7 @@
     <section class="screen" id="s1">
       <div class="subhead">
         <button class="back" id="backHome"><svg><use href="#i-back"/></svg>첫 화면</button>
-        <span class="who" id="whoLine">소금이 · 1991.05.19 · 진시</span>
+        <span class="who" id="whoLine">소금이</span>
       </div>
       <h2 class="report-h"><b id="rName">소금이</b>님의 2027, 만세력부터 볼게요.</h2>
       <div class="report-meta">
@@ -3305,7 +3305,7 @@ function fillMonths(){
 }
 function daysIn(y,m){ return new Date(y, m, 0).getDate(); }
 function fillDays(){
-  const y = +($('#by').value || 1991), m = +($('#bm').value || 1);
+  const y = +($('#by').value || 2000), m = +($('#bm').value || 1);
   const last = daysIn(y,m);
   const keep = +($('#bd').value || 0);
   let h = '<option value="" disabled>일</option>';
