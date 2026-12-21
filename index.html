@@ -818,6 +818,17 @@
   .dwv-table h4 i{background:var(--taupe)}
   .dwv-table .dw{margin-top:9px}
   .dwv-table .note{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--muted);white-space:pre-line}
+  /* 10년 연도별 카드 — 신년운세 1~12월 리스트와 같은 흰 박스 + 스카이 배지 · 단색 파스텔 */
+  .dwv-years{padding:14px 4px 4px}
+  .dwv-years h4{padding:0 11px}
+  .dwv-years h4 i{background:#6E93B8}
+  .dwv-ylist{margin-top:10px}
+  .dwv-yrow{padding:11px;border-top:1px solid var(--line2)}
+  .dwv-yhead{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .dwv-ybadge{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:9px;background:#EAF1F8;color:#3F6288;font-family:var(--hand);font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+  .dwv-ynow{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:99px;background:#FBF4E5;border:1px solid #EEDFC6;color:#8A6214;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
+  .dwv-ymeta{font-size:12.5px;line-height:1.4;color:#6E6760;letter-spacing:.01em}
+  .dwv-years p{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--ink2);white-space:pre-line}
   @media (max-width:339px){ .dwv-pick-age{font-size:20px} }
 
   /* ---------- 그날의 운세 · 타로 10장 · 속마음 7장 · 궁합 결과 (#sItem) — 단색 파스텔 리듬 ---------- */
@@ -3447,6 +3458,24 @@ function renderItemReport(code, data){
       if(!dwTxt(text)) return;
       dwv.push('<div class="dwv-card ' + cls + '"><h4><i></i>' + esc(title) + '</h4><p>' + esc(dwTxt(text)) + '</p></div>');
     };
+    /* 10년, 해마다 흐르는 결 — 새 응답의 years(10개 해)만 리스트 카드로. 옛 캐시(years 없음·빈 배열)는 숨긴다 */
+    const dwYears = (Array.isArray(rep.years) ? rep.years : (data.reading && Array.isArray(data.reading.years) ? data.reading.years : []))
+      .filter(y => y && dwTxt(y.text));
+    const yearsCard = () => {
+      if(!dwYears.length) return;
+      const kstNow = new Date(Date.now() + 9 * 3600 * 1000).getUTCFullYear();
+      dwv.push('<div class="dwv-card dwv-years"><h4><i></i>10년, 해마다 흐르는 결</h4><div class="dwv-ylist">'
+        + dwYears.map(y => {
+          const yy = +y.year || 0;
+          const meta = [y.age != null && y.age !== '' ? y.age + '세' : '', dwTxt(y.ganzi)].filter(Boolean).join(' · ');
+          return '<div class="dwv-yrow"><div class="dwv-yhead">'
+            + (yy ? '<span class="dwv-ybadge">' + yy + '년</span>' : '')
+            + (yy && yy === kstNow ? '<span class="dwv-ynow">올해</span>' : '')
+            + (meta ? '<span class="dwv-ymeta">' + esc(meta) + '</span>' : '')
+            + '</div><p>' + esc(dwTxt(y.text)) + '</p></div>';
+        }).join('')
+        + '</div></div>');
+    };
     if(dpick){
       /* 고른 10년 구간 하나만 — 전체 8구간 표와 다른 나이대는 그리지 않는다 */
       const p = dwList.find(x => +x.from === dpick) || { from:dpick, to:dpick + 9, ganzi:'', kr:'' };
@@ -3465,6 +3494,7 @@ function renderItemReport(code, data){
       dcard('이 10년의 흐름', rep.now, 'dwv-now');
       dcard('이 10년의 전환점', rep.change, 'dwv-change');
       dcard('다음 흐름으로 넘어가는 포인트', rep.next, 'dwv-next');
+      yearsCard();
       dcard('한마디', rep.advice, 'dwv-advice');
     }else{
       dcard('지금의 10년', rep.now, 'dwv-now');
@@ -3478,6 +3508,7 @@ function renderItemReport(code, data){
         dwv.push('<div class="dwv-card"><p class="dwv-note">성별을 받지 않아 나이 구간은 생략했어요. 결제 화면에서 성별을 고르면 대운수와 나이 구간까지 나와요.</p></div>');
       }
       dcard('대운이 바뀌는 때', rep.change, 'dwv-change');
+      yearsCard();
       dcard('한마디', rep.advice, 'dwv-advice');
     }
     if(dwv.length) parts.push('<div class="dwv">' + dwv.join('') + '</div>');
