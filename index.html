@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261221">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261221">
+<link rel="manifest" href="manifest.json?v=20261221">
 <title>소금당 素金堂 · 내 사주 1,000원</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
@@ -695,19 +698,27 @@
   .xslots{display:flex;flex-wrap:wrap;gap:4px}
   .xslot{width:26px;height:34px;border:1.2px dashed #DCD3C7;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#B7ABA0}
   .xslot.on{border-style:solid;border-color:#6B3F5E;background:#EAD7E4;color:#6B3F5E;font-weight:700}
-  /* 타로 10장 뽑기 — 78장 가로로 펼친 오버랩 덱(부드러운 가로 스와이프) · 단색 파스텔 + 순서 배지 */
-  /* 컨테이너만 가로 스크롤된다 · .extrain 좌우 패딩(13px)까지 꽉 채워 덱이 끝까지 이어져 보이게 */
-  .xfan{margin:9px -13px 0;padding:12px 13px 8px;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;min-width:0;max-width:100%;box-sizing:border-box}
-  .xfan::-webkit-scrollbar{display:none}
-  .xcard{flex:0 0 auto;width:46px;height:70px;margin-left:-22px;padding:0 0 0 1px;border:1.4px solid #D8C3D1;border-radius:9px;background:#F6EEF3;position:relative;display:flex;align-items:center;justify-content:flex-start;font-family:inherit;color:#9A748E;box-shadow:0 1px 0 rgba(107,63,94,.05);-webkit-tap-highlight-color:transparent;transition:transform .14s ease,background-color .14s ease,border-color .14s ease}
-  .xcard:first-child{margin-left:0}
-  /* 별·번호 배지는 가려지지 않는 왼쪽 기둥(24px) 안에 둔다 — 겹친 카드끼리 탭이 엉키지 않게 */
-  .xcard .xstar{display:inline-flex;align-items:center;justify-content:center;width:22px;font-size:12.5px;line-height:1;color:#9A748E}
-  .xcard .xnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#6B3F5E;color:#fff;font-size:12px;line-height:1;font-weight:800;letter-spacing:-.02em}
-  .xcard.on{border:2px solid #6B3F5E;background:#EAD7E4;box-shadow:0 2px 0 rgba(107,63,94,.18);transform:translateY(-6px)}
+  /* 타로 10장·속마음 7장 뽑기 — 78장을 3줄 × 26장으로 펼친 오버랩 덱 · 단색 파스텔 + 순서 배지 */
+  /* .extrain 좌우 패딩(13px)을 넘어 테두리 안쪽까지 꽉 채운다 · 가로 스크롤 없이 세로 3줄이 한 화면에 */
+  .xfan{margin:8px -13px 0;padding:12px 8px 4px;display:flex;flex-direction:column;gap:9px;min-width:0;box-sizing:border-box}
+  /* 한 줄 26장(0~25 · 26~51 · 52~77) — 앞 25칸은 균등 분할, 마지막 카드 칸만 카드 폭. 카드는 오른쪽으로 넘어 다음 카드 밑에 겹친다 */
+  .xrow-deck{display:grid;grid-template-columns:repeat(25,minmax(0,1fr)) var(--xw,32px);align-items:start;width:100%;min-width:0;padding-top:8px}
+  .xcard{width:var(--xw,32px);height:var(--xh,54px);margin:0;padding:0 0 0 1px;box-sizing:border-box;justify-self:start;border:1.3px solid #D8C3D1;border-radius:7px;background:#F6EEF3;position:relative;display:flex;align-items:center;justify-content:flex-start;font-family:inherit;color:#9A748E;box-shadow:0 1px 0 rgba(107,63,94,.05);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .14s ease,background-color .14s ease,border-color .14s ease}
+  /* 별은 가려지지 않는 왼쪽 기둥 안에 — 겹친 카드끼리 탭이 엉키지 않게 */
+  .xcard .xstar{display:inline-flex;align-items:center;justify-content:center;width:8px;margin-left:1px;font-size:8.5px;line-height:1;color:#9A748E}
+  /* 순서 번호 배지는 가려지지 않는 왼쪽 기둥 위로 띄운다 — 옆 카드가 같이 선택돼도 번호 가운데가 가리지 않게 */
+  .xcard .xnum{position:absolute;left:0;top:-8px;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#6B3F5E;color:#fff;font-size:9.5px;line-height:1;font-weight:800;letter-spacing:-.02em;box-shadow:0 0 0 1.5px #fff}
+  .xcard.on{border:1.5px solid #6B3F5E;background:#EAD7E4;transform:translateY(-6px)}
   .xcard:active{transform:translateY(-2px)}
-  .xcard:not(.on):disabled{opacity:.5}
+  .xcard.on:active{transform:translateY(-6px)}
+  .xcard:not(.on):disabled{opacity:.55}
   .xcard:focus-visible{outline:2px solid rgba(107,63,94,.5);outline-offset:1px}
+  @media (max-width:359px){
+    .xfan{padding-left:6px;padding-right:6px;gap:8px}
+    .xrow-deck{--xw:28px;--xh:48px;padding-top:7px}
+    .xcard .xstar{width:6.5px;margin-left:.5px;font-size:7.5px}
+    .xcard .xnum{width:14px;height:14px;top:-8px;font-size:9px}
+  }
 
   /* ---------- AI 풀이가 붙는 자리 ---------- */
   .ai-note{margin-top:11px;padding-top:10px;border-top:1px dotted #E3DCD2;font-size:14.5px;line-height:1.5;color:var(--ink2)}
@@ -1721,7 +1732,7 @@
           <span class="ico"><img src="assets/sogeumdang/tarot.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">04</span>지금 내 고민, 10장으로 끝장내기</span>
-            <span class="t2">78장 중 열 장, 한 편의 이야기</span>
+            <span class="t2">일·돈·인간관계·선택 고민 10장</span>
           </span>
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
@@ -1861,11 +1872,11 @@
         <div class="xrow" id="xTarotRow" hidden>
           <span class="flabel">큰 주제</span>
           <select class="xinput" id="inCat">
-            <option value="연애운">연애운</option>
-            <option value="직장운">직장운</option>
-            <option value="재물운">재물운</option>
-            <option value="이사운">이사운</option>
-            <option value="2027 신년운세">2027 신년운세</option>
+            <option value="일·직장">일·직장</option>
+            <option value="돈·재물">돈·재물</option>
+            <option value="인간관계">인간관계</option>
+            <option value="선택/진로">선택/진로</option>
+            <option value="기타 고민">기타 고민</option>
           </select>
           <input type="text" class="xinput" id="inQ" maxlength="60" placeholder="궁금한 것 한 줄 (선택)">
         </div>
@@ -1885,7 +1896,7 @@
           <div class="xchips" id="xDaewoonChips"></div>
         </div>
         <div class="xrow" id="xDrawRow" hidden>
-          <span class="flabel">카드 10장 뽑기 <em style="font-style:normal;color:#7A726B">· 78장 중 마음이 가는 10장을 눌러 주세요</em></span>
+          <span class="flabel" id="xDrawLabel">카드 <span id="xDrawNum">10</span>장 뽑기 <em style="font-style:normal;color:#7A726B">· 78장 중 마음이 가는 <span id="xDrawNum2">10</span>장을 눌러 주세요</em></span>
           <div class="xdraw">
             <div class="xslots" id="xSlots"></div>
             <div class="xfan" id="xFan"></div>
@@ -2702,7 +2713,7 @@ function productInput(code){
     if(dn) x.note = dn;
   }
   if(code === 'tarot10' || code === 'mind10'){ x.category = $('#inCat').value || ''; x.question = ($('#inQ').value || '').trim(); }
-  if(code === 'tarot10') x.picks = XSEL.picks.slice(0, X_DRAW_N);
+  if(code === 'tarot10' || code === 'mind10') x.picks = XSEL.picks.slice(0, xDrawGoal(code));
   if(code === 'sewoon_month') x.target_year = XSEL.year || X_YEAR_DEFAULT;
   if(code === 'daewoon' || code === 'base_2027') x.gender = genderValue();
   if(code === 'daewoon' && XSEL.age) x.daewoon_age = XSEL.age;
@@ -2717,7 +2728,24 @@ const X_YEARS = ['2026','2028','2029'];
 const X_YEAR_DEFAULT = 2028;
 const XSEL = { year:X_YEAR_DEFAULT, age:null, drawn:0, picks:[], purpose:'' };
 const X_PURPOSES = ['승진','취업','소개팅','계약','여행','시험'];
-const X_DRAW_N = 10, X_DRAW_CARDS = 78;
+const X_DRAW_CARDS = 78, X_DRAW_ROWS = 3, X_DRAW_PER_ROW = 26;   /* 78장 = 3줄 × 26장 */
+/* 손님이 직접 뽑는 장수 — 타로 10장(tarot10) 10장 · 상대 속마음(mind10) 7장 */
+function xDrawGoal(code){ return (code || state.itemCode) === 'mind10' ? 7 : 10; }
+function xDrawKor(n){ return n === 7 ? '일곱 장' : '열 장'; }
+/* 큰 주제 — 04 타로 10장은 일·돈·인간관계·선택/진로, 05 상대 속마음은 연애 전용으로 나눈다 */
+const X_CATS = {
+  tarot10: ['일·직장','돈·재물','인간관계','선택/진로','기타 고민'],
+  mind10: ['연애운','짝사랑·썸','사귀는 중','재회·연락','소개팅·첫만남']
+};
+/* 옛 주문·리포트의 주제가 지금 목록에 없으면 그 항목을 하나 끼워 그대로 다시 열 수 있게 한다 */
+function xCatSync(code, keep){
+  const sel = $('#inCat'); if(!sel) return;
+  code = code || state.itemCode;
+  const list = ((X_CATS[code] || X_CATS.tarot10) || []).slice();
+  if(keep && list.indexOf(keep) < 0) list.push(keep);
+  sel.innerHTML = list.map(v => '<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+  sel.value = (keep && list.indexOf(keep) >= 0) ? keep : (list[0] || '');
+}
 let XREOPEN = false;      /* 이미 열어 둔 리포트를 다시 여는지 */
 
 function xPurposeSync(){
@@ -2746,35 +2774,49 @@ function xDaewoonSync(){
   if(XSEL.age == null || !list.some(x => x.from === XSEL.age)) XSEL.age = curFrom;
   box.innerHTML = list.map(x => '<button type="button" class="xchip" data-x-age="'+x.from+'" aria-pressed="'+String(x.from === XSEL.age)+'">'+x.from+'~'+x.to+'세 · '+x.kr+'</button>').join('');
 }
-function xDrawNoteSync(){
+function xDrawNoteSync(n){
+  n = n || xDrawGoal();
   const slots = $('#xSlots'), note = $('#xDrawNote');
   if(slots) [...slots.children].forEach((s, k) => s.classList.toggle('on', k < XSEL.drawn));
-  if(note) note.textContent = XSEL.drawn >= X_DRAW_N
-    ? '열 장을 다 뽑았어요 · 이 열 장으로 풀이를 써요'
-    : XSEL.drawn + ' / ' + X_DRAW_N + '장 · 카드를 눌러 한 장씩 뽑아 주세요';
+  if(note) note.textContent = XSEL.drawn >= n
+    ? xDrawKor(n) + '을 다 뽑았어요 · 이 ' + xDrawKor(n) + '으로 풀이를 써요'
+    : XSEL.drawn + ' / ' + n + '장 · 카드를 눌러 한 장씩 뽑아 주세요';
 }
-function xDrawSync(){
+function xDrawSync(code){
+  code = code || state.itemCode;
+  const n = xDrawGoal(code);
   const slots = $('#xSlots'), fan = $('#xFan');
-  if(slots) slots.innerHTML = Array.from({length:X_DRAW_N}, (_, i) => '<span class="xslot'+(i < XSEL.drawn ? ' on' : '')+'">'+(i+1)+'</span>').join('');
+  const dn1 = $('#xDrawNum'), dn2 = $('#xDrawNum2');
+  if(dn1) dn1.textContent = String(n);
+  if(dn2) dn2.textContent = String(n);
+  if(slots) slots.innerHTML = Array.from({length:n}, (_, i) => '<span class="xslot'+(i < XSEL.drawn ? ' on' : '')+'">'+(i+1)+'</span>').join('');
   if(fan){
-    const sl = fan.scrollLeft;   /* 다시 그려도 보던 위치 그대로 */
-    fan.innerHTML = Array.from({length:X_DRAW_CARDS}, (_, i) => {
+    const full = XSEL.drawn >= n;
+    const card = i => {
       const pos = XSEL.picks.indexOf(i);
       const on = pos >= 0;
-      const full = XSEL.drawn >= X_DRAW_N;
       return '<button type="button" class="xcard'+(on ? ' on' : '')+'" data-x-draw="'+i+'" aria-pressed="'+String(on)+'" aria-label="'+(on ? (pos+1)+'번째로 뽑은 카드 · 다시 누르면 선택 해제' : (i+1)+'번째 카드 뽑기')+'"'+((!on && full) ? ' disabled' : '')+'>'+(on ? '<span class="xnum">'+(pos+1)+'</span>' : '<span class="xstar" aria-hidden="true">✦</span>')+'</button>';
-    }).join('');
-    fan.scrollLeft = sl;
+    };
+    let html = '';
+    for(let r = 0; r < X_DRAW_ROWS; r++){
+      html += '<div class="xrow-deck" data-x-deck-row="'+r+'">';
+      for(let i = r * X_DRAW_PER_ROW; i < (r + 1) * X_DRAW_PER_ROW; i++) html += card(i);
+      html += '</div>';
+    }
+    fan.innerHTML = html;
   }
-  xDrawNoteSync();
+  xDrawNoteSync(n);
 }
-/* 카드 한 장 뽑기 / 다시 누르면 선택 해제 — 순서 번호는 뽑은 순서대로 1~10 */
-function xDrawTap(i){
+/* 카드 한 장 뽑기 / 다시 누르면 선택 해제 — 순서 번호는 뽑은 순서대로 1~10(속마음 7장은 1~7) */
+function xDrawTap(i, code){
+  code = code || state.itemCode;
+  const n = xDrawGoal(code);
   const at = XSEL.picks.indexOf(i);
   if(at >= 0){ XSEL.picks.splice(at, 1); XSEL.drawn = XSEL.picks.length; }
-  else if(XSEL.picks.length < X_DRAW_N){ XSEL.picks.push(i); XSEL.drawn = XSEL.picks.length; }
+  else if(XSEL.picks.length < n){ XSEL.picks.push(i); XSEL.drawn = XSEL.picks.length; }
   else return;
-  xDrawSync();
+  if(XSEL.picks.length > n) XSEL.picks = XSEL.picks.slice(0, n);
+  xDrawSync(code);
 }
 /* 이전에 본 값(저장된 주문·리포트)을 그대로 채워 둔다 */
 function xPrefill(code, input){
@@ -2786,14 +2828,15 @@ function xPrefill(code, input){
     if($('#inDateNote')) $('#inDateNote').value = String(input.note || '');
   }
   if(code === 'tarot10' || code === 'mind10'){
-    if(input.category && $('#inCat')) $('#inCat').value = String(input.category);
+    if(input.category) xCatSync(code, String(input.category));   /* 옛 주제도 끼워 넣어 해시가 그대로 맞게 */
     if(input.question && $('#inQ')) $('#inQ').value = String(input.question);
   }
-  if(code === 'tarot10' && Array.isArray(input.picks)){
-    const ps = [];
-    input.picks.forEach(v => { const n = +v; if(Number.isInteger(n) && n >= 0 && n < X_DRAW_CARDS && ps.indexOf(n) < 0 && ps.length < X_DRAW_N) ps.push(n); });
-    XSEL.picks = ps; XSEL.drawn = ps.length;
-    xDrawSync();
+  if((code === 'tarot10' || code === 'mind10') && Array.isArray(input.picks)){
+    const goal = xDrawGoal(code), ps = [];
+    input.picks.forEach(v => { const k = +v; if(Number.isInteger(k) && k >= 0 && k < X_DRAW_CARDS && ps.indexOf(k) < 0 && ps.length < goal) ps.push(k); });
+    /* 속마음 7장은 7장이 꽉 찬 입력일 때만 이어 받는다 — 옛 입력(picks 없음/다른 길이)은 새로 뽑게 */
+    if(code !== 'mind10' || (input.picks.length === goal && ps.length === goal)){ XSEL.picks = ps; XSEL.drawn = ps.length; }
+    xDrawSync(code);
   }
   if(code === 'sewoon_month'){
     const ty = +input.target_year;
@@ -2826,7 +2869,7 @@ function applyExtraInputs(code){
   const map = [
     ['#xDateRow', code === 'date_reading'],
     ['#xTarotRow', code === 'tarot10' || code === 'mind10'],
-    ['#xDrawRow', code === 'tarot10'],
+    ['#xDrawRow', code === 'tarot10' || code === 'mind10'],
     ['#xYearRow', code === 'sewoon_month'],
     ['#xDaewoonRow', code === 'daewoon'],
     ['#xGenderRow', code === 'daewoon' || code === 'base_2027'],
@@ -2840,11 +2883,12 @@ function applyExtraInputs(code){
   });
   const box = $('#extraInfo');
   if(box) box.hidden = !any;
-  XSEL.drawn = 0; XSEL.picks = []; XSEL.purpose = '';
+  XSEL.drawn = 0; XSEL.picks = []; XSEL.purpose = '';   /* 상품을 바꾸면 앞 상품의 카드 선택을 끌고 오지 않는다 */
   if($('#inDateNote')) $('#inDateNote').value = '';
+  if($('#inQ')) $('#inQ').value = '';
   if(code === 'sewoon_month'){ XSEL.year = X_YEAR_DEFAULT; xYearSync(); }
   if(code === 'daewoon') xDaewoonSync();
-  if(code === 'tarot10') xDrawSync();
+  if(code === 'tarot10' || code === 'mind10'){ xCatSync(code); xDrawSync(code); }
   if(code === 'date_reading') xPurposeSync();
 }
 function fillPartnerSelects(){
@@ -4015,16 +4059,18 @@ function sgdNormBirth(b){
   return { y:y, m:m, d:d, h:h, cal:(b.calendar || b.cal) === 'lunar' ? 'lunar' : 'solar' };
 }
 function sgdStr(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
-/* 타로 10장 — 손님이 뽑은 자리(0~77 · 78장 덱) 10개. 서버 입력 표준화(canonicalInput)와 같은 규칙으로 맞춘다 */
-function sgdPicks(raw){
+/* 타로 10장·속마음 7장 — 손님이 뽑은 자리(0~77 · 78장 덱). 목표 장수(10 또는 7)와 딱 맞을 때만 쓴다.
+   서버 입력 표준화(canonicalInput)와 같은 규칙으로 맞춘다 — picks 없는 옛 주문·리포트는 해시에서 빼고 호환한다 */
+function sgdPicks(raw, n){
+  n = n || 10;
   if(!Array.isArray(raw)) return null;
   const out = [], seen = {};
   for(const v of raw){
-    const n = Number(v);
-    if(!Number.isInteger(n) || n < 0 || n >= 78 || seen[n]) return null;
-    seen[n] = 1; out.push(n);
+    const k = Number(v);
+    if(!Number.isInteger(k) || k < 0 || k >= 78 || seen[k]) return null;
+    seen[k] = 1; out.push(k);
   }
-  return out.length === 10 ? out : null;
+  return out.length === n ? out : null;
 }
 function sgdCanonical(code, input){
   input = input || {};
@@ -4038,7 +4084,10 @@ function sgdCanonical(code, input){
     if(dNote) c.note = dNote;
   }
   if(code === 'tarot10' || code === 'mind10'){ c.category = sgdStr(input.category, 40); c.question = sgdStr(input.question, 200); }
-  if(code === 'tarot10'){ const p = sgdPicks(input.picks); if(p) c.picks = p;   /* 뽑은 자리도 해시에 — 뽑은 10장이 그대로 풀이에 쓰인다 */ }
+  if(code === 'tarot10' || code === 'mind10'){
+    const p = sgdPicks(input.picks, xDrawGoal(code));
+    if(p) c.picks = p;   /* 뽑은 자리도 해시에 — 타로 10장은 10개, 속마음 7장은 7개일 때만 */
+  }
   if(code === 'compat'){ c.partner = input.partner ? sgdNormBirth(input.partner) : null; c.mode = input.partner ? 'saju' : 'tarot'; }
   if(code === 'sewoon_month'){ const ty = +input.target_year; c.year = (ty >= 2000 && ty <= 2100) ? ty : 2027; }
   if(code === 'daewoon' || code === 'base_2027'){
@@ -4725,8 +4774,8 @@ const UPSELL_ITEMS = [
     desc:'승진·취업·소개팅·계약·여행·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
   { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', salt:10, tc:'#5E8A4E',
     pl:'#EAF3DC', pt:'#6B8C4C',
-    hook:'지금 내 고민을 카드 10장으로 깊게',
-    desc:'78장 중 열 장을 뽑아 지금 고민을 <b>한 편의 이야기</b>로 풀어 드려요.' },
+    hook:'일·돈·인간관계·선택 고민 카드 10장',
+    desc:'78장 중 열 장을 뽑아 일·돈·인간관계·선택 고민을 <b>한 편의 이야기</b>로 풀어 드려요.' },
   { code:'daewoon', label:'내 인생 황금기는 언제 올까?', t:'평생 대운', salt:10, tc:'#5C82A6',
     pl:'#E3EEF8', pt:'#4C7089',
     hook:'내 인생 80년, 황금기와 전환점 10년',
@@ -5499,7 +5548,10 @@ function danjiInputFor(p, cell){
     if(sd.purpose) input.purpose = sd.purpose;
     if(sd.note) input.note = sd.note;
   }
-  if(code === 'tarot10' || code === 'mind10'){ input.category = sd.category || ''; input.question = sd.question || ''; }
+  if(code === 'tarot10' || code === 'mind10'){
+    input.category = sd.category || ''; input.question = sd.question || '';
+    if(Array.isArray(sd.picks)) input.picks = sd.picks;
+  }
   if(code === 'daewoon'){
     input.gender = sd.gender || p.gender || null;
     if(sd.daewoon_age) input.daewoon_age = sd.daewoon_age;
@@ -5816,7 +5868,7 @@ const PREP_SUB = {
   newyear_2027: '2027 정미년 총운·직장·연애·재물·건강·1~12월을 자세히 봐요.',
   date_reading: '볼 날짜와 그날의 상황을 골라 주세요.',
   tarot10: '큰 주제를 고르고 마음이 가는 카드를 열 장 뽑아 주세요.',
-  mind10: '궁금한 주제와 질문을 한 줄 적어 주세요 · 7장으로 3개월 흐름을 봐요.',
+  mind10: '큰 주제를 고르고 마음이 가는 카드 일곱 장을 뽑아 주세요 · 3개월 흐름을 봐요.',
   daewoon: '성별과 보고 싶은 10년 구간을 골라 주세요.',
   sewoon_month: '보고 싶은 연도를 골라 주세요 · 2026·2028·2029년 1~12월 흐름.',
   compat: '상대 생년월일시를 넣으면 두 사람 사주로 봐요 · 모르면 비워 두세요.'
@@ -5840,7 +5892,7 @@ function paySummaryText(code){
   }
   if(code === 'mind10'){
     const q = ($('#inQ').value || '').trim();
-    return [($('#inCat').value || '큰 주제'), q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
+    return [($('#inCat').value || '큰 주제'), '카드 7장 뽑기', q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
   }
   if(code === 'newyear_2027') return '2027 정미년 · 총운·4영역·1~12월';
   if(code === 'sewoon_month') return (XSEL.year || X_YEAR_DEFAULT) + '년 · 1~12월';
@@ -6145,7 +6197,7 @@ $('#extraInfo').addEventListener('click', function(e){
     return;
   }
   const d = t.closest('[data-x-draw]');
-  if(d){ xDrawTap(+d.getAttribute('data-x-draw'), d); return; }
+  if(d){ xDrawTap(+d.getAttribute('data-x-draw')); return; }
 });
 
 /* #sPrep 다음 — 필수 값을 확인하고 결제(또는 다시 보기·로그인)로 */
@@ -6157,7 +6209,7 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   readForm();
   const miss0 = birthMissingNote();
   if(miss0){ toast(miss0); return; }
-  if(code === 'tarot10' && XSEL.drawn < X_DRAW_N){ toast('카드를 열 장 뽑아 주세요'); return; }
+  if((code === 'tarot10' || code === 'mind10') && XSEL.drawn < xDrawGoal(code)){ toast('카드를 ' + xDrawKor(xDrawGoal(code)) + ' 뽑아 주세요'); return; }
   if(code === 'date_reading' && !$('#inDate').value){ toast('볼 날짜를 먼저 골라 주세요'); return; }
   if(code === 'compat'){ const missP = partnerMissingNote(); if(missP){ toast(missP); return; } }
   if((code === 'daewoon' || code === 'base_2027') && !genderValue()){ toast('성별을 골라 주세요'); return; }
@@ -6270,7 +6322,7 @@ $('#btnPay').addEventListener('click', async ()=>{
   readForm();
   const miss1 = birthMissingNote();
   if(miss1){ toast(miss1); return; }
-  if(_code === 'tarot10' && XSEL.drawn < X_DRAW_N){ toast('카드를 열 장 뽑아 주세요'); return; }
+  if((_code === 'tarot10' || _code === 'mind10') && XSEL.drawn < xDrawGoal(_code)){ toast('카드를 ' + xDrawKor(xDrawGoal(_code)) + ' 뽑아 주세요'); return; }
   if(_code === 'date_reading' && !$('#inDate').value){ toast('볼 날짜를 먼저 골라 주세요'); return; }
   if(_code === 'compat'){ const missP2 = partnerMissingNote(); if(missP2){ toast(missP2); return; } }
   if((_code === 'daewoon' || _code === 'base_2027') && !genderValue()){ toast('성별을 골라 주세요'); return; }
