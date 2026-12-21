@@ -1114,7 +1114,8 @@
   }
   #sItem.daily.daily-tarot .subhead .who{border-color:var(--mauve-b);color:var(--mauve-d)}
   #sItem.daily #itemBody{margin-top:12px}
-  #sItem.daily .daily-head{font-family:var(--hand);font-size:19px;font-weight:800;line-height:1.35;color:var(--amber-d);letter-spacing:.005em;margin-bottom:9px}
+  #sItem.daily .daily-wrap > .dbox:first-child{margin-top:0}
+  #sItem.daily .daily-head{font-family:var(--hand);font-size:19px;font-weight:800;line-height:1.35;color:var(--amber-d);letter-spacing:.005em;margin:0 0 9px}
   #sItem.daily .daily-head:empty{display:none}
   #sItem.daily.daily-tarot .daily-head{color:var(--mauve-d)}
   #sItem.daily .todayline b{color:var(--amber-d)}
@@ -1137,12 +1138,14 @@
   #sItem.daily .dtarot-art{flex:none}
   #sItem.daily .daily-foot{margin-top:14px;text-align:center;font-size:12px;line-height:1.5;color:#7A6A5C}
   #sItem.daily.daily-tarot .daily-foot{color:#7C6A7A}
-  /* 오늘의 사주 — 2박스 단색 파스텔(세이지 · 피치) + 라벨 알약 (그라데이션·형광펜 없음) */
+  /* 오늘의 사주 — 3박스 단색(흰 상단 요약 · 세이지 분야 · 피치 포인트) + 라벨 알약 (그라데이션·형광펜 없음) */
+  #sItem.daily.daily-saju #dTopBox{background:#FFFFFF;border-color:#E5DDD2}
   #sItem.daily.daily-saju #dAreaBox{background:#F3F8F5;border-color:#D6E7DD}
   #sItem.daily.daily-saju #dPointBox{background:#FDF3F1;border-color:#F1D8D2}
   #sItem.daily.daily-saju #dAreaBox .dbh{color:#3E7054}
   #sItem.daily.daily-saju #dPointBox .dbh{color:#A35043}
-  #sItem.daily.daily-saju .tp, #sItem.daily.daily-saju .tp2{align-items:center}
+  #sItem.daily.daily-saju .tp{align-items:center}
+  #sItem.daily.daily-saju .tp2{align-items:flex-start}
   #sItem.daily.daily-saju .tp span, #sItem.daily.daily-saju .tp2 span{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;height:22px;padding:0 8px;border-radius:99px;border:1px solid transparent;font-size:12px;line-height:1;font-weight:700;letter-spacing:.01em;white-space:nowrap}
   #sItem.daily.daily-saju #dAreaBox .tp2 span{width:44px;padding:0 4px}
   #sItem.daily.daily-saju #dAreaBox .tp2.s0 span{background:#FBEDEF;border-color:#F0D5DA;color:#9C5361}
@@ -3195,7 +3198,7 @@ function fillDailyBoxes(s){
   }).join('');
   box.hidden = !pairs.length;
 }
-/* 오늘의 운세(사주) 화면 채우기 — 오늘 일진·흐름과 2박스(분야·챙길 포인트). 시간대 필드는 받아도 무시한다 */
+/* 오늘의 운세(사주) 화면 채우기 — 3박스(상단 요약·분야·챙길 포인트). 시간대 필드는 받아도 무시한다 */
 function applyDaily(d){
   const s = (d && d.saju_result) || {};
   const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.textContent = String(v); };
@@ -5500,7 +5503,7 @@ function danjiCellClick(id){
 /* =========================================================
    오늘의 운세 — 내 소금단지 빙고 전용 풀페이지 (#sItem 재활용)
    · 빙고 칸을 누르면 #s1 로 가지 않고 이 화면을 연다 (← 내 소금단지 · 매일 0원)
-   · 오늘의 운세(사주): 오늘 일진·흐름 + 2박스(분야 · 챙길 포인트)
+   · 오늘의 운세(사주): 3박스(상단 요약 · 분야 · 챙길 포인트)
    · 오늘의 타로는 뺐다 — 매일 0원 칸은 오늘의 운세 하나뿐 (2026-12-19 8종 개편)
    ========================================================= */
 const DAILY_STORE_KEY = 'sgd_daily_page_v1';
@@ -5591,9 +5594,11 @@ function dailyBindRetry(fn){
 }
 function dailySajuShellHTML(){
   return '<div class="daily-wrap daily-saju-wrap">' +
-    '<h4 class="daily-head" id="dailySajuSub"></h4>' +
-    '<div class="todayline"><b id="dailyDate"></b><span id="dailyFlow"></span></div>' +
-    '<p class="tline" id="dailyLine"></p>' +
+    '<div class="dbox" id="dTopBox">' +
+      '<h4 class="daily-head" id="dailySajuSub"></h4>' +
+      '<div class="todayline"><b id="dailyDate"></b><span id="dailyFlow"></span></div>' +
+      '<p class="tline" id="dailyLine"></p>' +
+    '</div>' +
     '<div class="dbox" id="dAreaBox" hidden><div class="dbh">오늘의 분야별 운</div><div class="tpoints" id="dAreaRows"></div></div>' +
     '<div class="dbox point" id="dPointBox"><div class="dbh">오늘 챙길 포인트</div><div class="tpoints">' +
       '<div class="tp"><span>행운 포인트</span><em id="dailyLucky"></em></div>' +
