@@ -3159,7 +3159,7 @@ function applyBaseAI(rep){
 }
 /* 오늘의 사주 — 분야(4)를 작은 박스로 채운다. 옛 캐시에서 값이 비어 있으면 박스째 숨김.
    시간대 필드(morning·afternoon·evening·night·time 등)는 화면에 쓰지 않고 흘려보낸다(에러 없이 무시). */
-const DAILY_AREA = [['love','연애'],['work','직장'],['money','돈'],['health','몸']];
+const DAILY_AREA = [['love','연애'],['work','직장'],['money','돈'],['health','건강']];
 function fillDailyBoxes(s){
   s = s || {};
   const box = document.getElementById('dAreaBox'), rows = document.getElementById('dAreaRows');
