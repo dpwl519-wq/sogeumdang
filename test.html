@@ -230,6 +230,29 @@
   #s0{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   #s0 .foot{margin-top:8px}
 
+  /* ---------- 앱처럼 홈에 두기 — 단색 파스텔 풀폭 배너 (그라데이션·그림자 없음) ---------- */
+  .pwabn{margin:14px -20px 0;padding:11px 20px;background:#EFF4F9;border-top:1px solid #CCDCE9;border-bottom:1px solid #CCDCE9}
+  .pwabn .pwa-row{display:flex;align-items:center;gap:9px}
+  .pwabn .pwa-ico{flex:none;width:38px;height:38px;border-radius:11px;overflow:hidden;border:1px solid #CCDCE9;background:#fff}
+  .pwabn .pwa-ico img{display:block;width:100%;height:100%;object-fit:cover}
+  .pwabn .pwa-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .pwabn .pwa-tx b{font-family:var(--hand);font-size:14px;font-weight:700;line-height:1.3;letter-spacing:.005em;color:#2F4C61}
+  .pwabn .pwa-tx span{font-size:11.5px;line-height:1.4;color:#54718A;letter-spacing:-.005em;word-break:keep-all}
+  .pwabn .pwa-add{flex:none;height:34px;padding:0 12px;border-radius:11px;background:#446982;color:#fff;font-family:var(--hand);font-size:12.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+  .pwabn .pwa-add:active{transform:translateY(1px)}
+  .pwabn .pwa-x{flex:none;width:26px;height:26px;margin-left:-3px;border-radius:8px;font-size:18px;line-height:1;color:#7C93A5}
+  .pwabn .pwa-x:active{background:#DCE8F1}
+  .pwabn .pwa-guide{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #CCDCE9}
+  .pwabn .pwa-guide ol{display:flex;flex-direction:column;gap:7px}
+  .pwabn .pwa-guide li{display:grid;grid-template-columns:auto 1fr;column-gap:6px;font-size:12.5px;line-height:1.45;color:#2F4C61;letter-spacing:-.005em;word-break:keep-all}
+  .pwabn .pwa-guide .n{font-weight:700;color:#446982}
+  .pwabn .pwa-guide b{font-weight:700;color:#2F4C61}
+  @media (max-width:340px){
+    .pwabn{padding:11px 16px}
+    .pwabn .pwa-ico{width:34px;height:34px}
+    .pwabn .pwa-add{padding:0 10px;font-size:12px}
+  }
+
   /* ---------- report ---------- */
   .subhead{display:flex;align-items:center;gap:8px;margin:8px 0 1px}
   .back{
@@ -1409,18 +1432,27 @@
     background:var(--pill-bg);color:var(--pill-tx);
     font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
   }
-  #sDanji .djreward{
-    display:flex;align-items:center;gap:8px;margin:9px 16px 0;padding:8px 12px 8px 10px;
-    border-radius:12px;border:1px solid #EAE6E0;background:#fff;
+  /* 3×3 빙고 보상 바 — 1줄 +3알 · 올빙고 +5알 (최대 29알) · 받은 보상 / +N알 받기 (단색 파스텔) */
+  #sDanji .djbingo{
+    display:flex;align-items:center;gap:8px;margin:9px 16px 0;padding:9px 10px;
+    border-radius:12px;border:1px solid var(--gold-bd);background:var(--gold-bg);
   }
-  #sDanji .djgift{
-    flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold-bg);
+  #sDanji .djb-ico{
+    flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--gold-bd);
     display:grid;place-items:center;color:var(--gold-tx);
   }
-  #sDanji .djgift svg{width:13px;height:13px}
-  #sDanji .djreward p{flex:1;min-width:0;font-size:12px;line-height:1.4;color:var(--ink2);letter-spacing:-.005em}
-  #sDanji .djreward p b{color:var(--ink);font-weight:700}
-  #sDanji .djsoon{flex:none;font-size:11px;color:#9A928A;letter-spacing:.01em;white-space:nowrap}
+  #sDanji .djb-ico svg{width:14px;height:14px}
+  #sDanji .djb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  #sDanji .djb-tx b{font-size:12px;font-weight:700;line-height:1.4;color:#5F4308;letter-spacing:-.005em;word-break:keep-all}
+  #sDanji .djb-tx .djb-max{font-weight:400;color:var(--gold-tx)}
+  #sDanji .djb-got{font-size:11.5px;line-height:1.4;color:var(--gold-tx);letter-spacing:-.005em}
+  #sDanji .djb-got b{font-family:var(--hand);font-size:12.5px;font-weight:700;color:#5F4308}
+  #sDanji .djb-claim{
+    flex:none;height:34px;padding:0 12px;border-radius:11px;background:#8A6214;color:#fff;
+    font-family:var(--hand);font-size:13px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  }
+  #sDanji .djb-claim:active{transform:translateY(1px)}
+  #sDanji .djb-claim:disabled{opacity:.6}
   #sDanji .djmine{margin:12px 16px 0}
   #sDanji .djmhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
   #sDanji .djmhead h2{font-family:var(--hand);font-size:18px;font-weight:800;line-height:1.3;letter-spacing:.005em;color:var(--ink)}
@@ -1467,7 +1499,7 @@
     #sDanji .djboard{gap:6px;margin-left:12px;margin-right:12px}
     #sDanji .djcell{padding:8px 8px;min-height:104px}
     #sDanji .djcell.done .djttl{font-size:13px}
-    #sDanji .djlead,#sDanji .djprog,#sDanji .djreward,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet{margin-left:12px;margin-right:12px}
+    #sDanji .djlead,#sDanji .djprog,#sDanji .djbingo,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet{margin-left:12px;margin-right:12px}
     #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
     #sDanji .djilju{margin-left:12px;margin-right:12px;padding:11px 10px}
     #sDanji .djilju-main{gap:10px}
@@ -1658,6 +1690,24 @@
         <div class="note">기본 사주를 열면 <b>오늘의 운세</b>가 매일 0원</div>
       </div>
 
+      <section class="pwabn" id="pwaBanner" aria-label="소금당을 앱처럼 쓰기" hidden>
+        <div class="pwa-row">
+          <span class="pwa-ico" aria-hidden="true"><img src="icon-192.png" alt="" width="38" height="38"></span>
+          <div class="pwa-tx">
+            <b>소금당을 앱처럼 쓰기</b>
+            <span>홈 화면에 두면 한 번에 열려요</span>
+          </div>
+          <button type="button" class="pwa-add" id="pwaAdd" aria-expanded="false" aria-controls="pwaGuide">홈에 추가</button>
+          <button type="button" class="pwa-x" id="pwaClose" aria-label="앱 추가 안내 닫기">×</button>
+        </div>
+        <div class="pwa-guide" id="pwaGuide" hidden>
+          <ol>
+            <li><span class="n">1.</span><span>화면 아래 <b>공유 버튼 (□↑)</b>을 눌러 주세요</span></li>
+            <li><span class="n">2.</span><span>‘홈 화면에 추가’를 누르면 <b>소금이 아이콘</b>이 생겨요!</span></li>
+          </ol>
+        </div>
+      </section>
+
       <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
     </section>
 
@@ -1790,11 +1840,14 @@
         <div class="djpbar" id="djpbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="9칸 중 0칸 채움"><i id="djPfill"></i></div>
       </section>
       <div class="djboard" id="djBoard" role="group" aria-label="3×3 소금 빙고"></div>
-      <div class="djreward">
-        <span class="djgift" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
-        <p>1줄 빙고를 완성하면 <b>소금 5알 보너스!</b></p>
-        <span class="djsoon">곧 적용</span>
-      </div>
+      <section class="djbingo" id="djBingoBar" aria-label="빙고 보상">
+        <span class="djb-ico" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+        <div class="djb-tx">
+          <b>1줄 완성 +3알 · 올빙고 +5알 <span class="djb-max">(최대 29알)</span></b>
+          <span class="djb-got">받은 보상 <b id="djBonusNum">0</b> / 29알</span>
+        </div>
+        <button type="button" class="djb-claim" id="djClaimBtn" hidden>+0알 받기</button>
+      </section>
       <section class="djmine" aria-label="내가 열어 둔 리포트">
         <div class="djmhead">
           <h2>내가 열어 둔 리포트</h2>
@@ -3981,6 +4034,7 @@ function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('is-active', s.id===id));
   if(id !== 'sItem' && DAILY_VIEW.active) dailyPageClear();   /* 오늘의 운세 전용 페이지에서 나오면 원래 #sItem 모양으로 되돌린다 */
   if(id === 's1'){ refreshUpsell(); syncResetBtn(); }
+  if(id === 's0'){ try{ pwaRender(); }catch(_e){} }
   if(id === 'sDanji'){ openDanji(); }
   syncHeader(id);
   window.scrollTo(0,0);
@@ -5008,7 +5062,7 @@ const DANJI_CELLS = [
   { id:'daily_saju', code:'daily_saju',   title:'오늘의 운세',    lab:'매일 0원', pal:'coral', kind:'daily', mode:'saju' },
   { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item',  salt:6, label:'그 사람, 나한테 진심일까?' },
   { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item',  salt:10, label:'내 인생 황금기는 언제 올까?' },
-  { id:'sewoon',     code:'sewoon_month', title:'월별 세운',      lab:'심화',     pal:'sky',   kind:'item',  salt:10, label:'월별 세운' },
+  { id:'share',      code:'share',        title:'친구 공유',      lab:'미션',     pal:'sky',   kind:'share' },   /* 기존 8번 칸 '월별 세운' 자리 — sewoon_month 저장 리포트 호환 코드는 그대로 둔다 */
   { id:'compat',     code:'compat',       title:'우리 둘 궁합',   lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'우리 둘, 계속 만나도 될까?' }
 ];
 const DANJI_PAL = {
@@ -5021,6 +5075,181 @@ const DANJI_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,
 const DANJI_CODES = ['base_2027','newyear_2027','date_reading','tarot10','mind10','daewoon','sewoon_month','compat'];
 const DANJI_NAMES_KEY = 'sgd_danji_names';
 const DANJI = { model:null, userId:null, active:null, seq:0 };
+/* 빙고 보상 · 친구 공유 — Supabase Edge Function sogeumdang-bingo (실패해도 기존 빙고 화면은 그대로) */
+const BINGO_FN = 'sogeumdang-bingo';
+const BINGO = { status:null, userId:null, seq:0, busy:false, localShare:false };
+function bingoUrl(){
+  return ((CFG && CFG.FUNCTIONS_URL) || 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1') + '/' + BINGO_FN;
+}
+async function bingoCall(action){
+  if(!(SGD.on && SGD.sb && SGD.user)) return null;
+  const tok = await SGD.token();
+  if(!tok) return null;
+  const r = await fetch(bingoUrl(), {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'apikey':(CFG && CFG.SUPABASE_KEY) || '', 'Authorization':'Bearer ' + tok },
+    body: JSON.stringify({ action: action })
+  });
+  let j = null;
+  try{ j = await r.json(); }catch(_e){ j = null; }
+  if(!r.ok || !j || j.ok === false){
+    const e = new Error(String((j && (j.error || j.message)) || ('HTTP ' + r.status)));
+    e.status = r.status;
+    throw e;
+  }
+  return j;
+}
+function bingoClaimed(st){
+  if(!st) return 0;
+  if(Array.isArray(st.claimed_lines)) return st.claimed_lines.length * 3 + (st.all_claimed ? 5 : 0);
+  return Math.max(0, (Number(st.earned_salt) || 0) - (Number(st.claimable_salt) || 0));
+}
+function bingoShareDone(p){
+  return !!(p && p.self && (BINGO.localShare || (BINGO.status && BINGO.status.share_done)));
+}
+function bingoBalanceApply(j){
+  if(!j) return;
+  const cr = Number(j.credited_now) || 0;
+  const sb = (typeof j.balance === 'number' && isFinite(j.balance)) ? j.balance : null;
+  if(payBypassOn() || CFG.DEMO_MODE || WALLET.mode === 'local'){
+    if(cr > 0) localWalletSet(localWalletGet() + cr);
+    else syncWalletUI();
+    return;
+  }
+  if(sb != null){ WALLET.balance = sb; WALLET.loaded = true; walletCacheSave(sb); }
+  else if(cr > 0){ WALLET.balance = (WALLET.balance || 0) + cr; WALLET.loaded = true; walletCacheSave(WALLET.balance); }
+  syncWalletUI();
+}
+function renderBingo(){
+  const bar = $('#djBingoBar'); if(!bar) return;
+  const st = BINGO.status;
+  const claimed = bingoClaimed(st);
+  const claimable = (st && Number(st.claimable_salt)) || 0;
+  const num = $('#djBonusNum'); if(num) num.textContent = String(claimed);
+  const btn = $('#djClaimBtn');
+  if(btn){
+    if(claimable > 0){
+      btn.hidden = false; btn.disabled = !!BINGO.busy;
+      btn.textContent = '+' + claimable + '알 받기';
+      btn.setAttribute('aria-label', '빙고 보상 ' + claimable + '알 받기');
+    }else{
+      btn.hidden = true; btn.disabled = false;
+    }
+  }
+  bar.dataset.claimable = String(claimable);
+  bar.dataset.claimed = String(claimed);
+}
+async function refreshBingo(){
+  const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
+  if(BINGO.userId !== uid){ BINGO.status = null; BINGO.localShare = false; BINGO.userId = uid; }
+  if(!uid || CFG.DEMO_MODE || !SGD.sb){ renderBingo(); return; }
+  const seq = ++BINGO.seq;
+  try{
+    const j = await bingoCall('status');
+    if(seq !== BINGO.seq) return;
+    if(j){
+      const hadShare = !!(BINGO.status && BINGO.status.share_done);
+      BINGO.status = j;
+      if(typeof j.balance === 'number' && WALLET.mode === 'server' && !payBypassOn() && !CFG.DEMO_MODE){
+        WALLET.balance = j.balance; WALLET.loaded = true; walletCacheSave(j.balance); syncWalletUI();
+      }
+      if(!!j.share_done !== hadShare) renderDanji();
+    }
+  }catch(_e){ /* 조용히 무시 — 빙고 화면은 절대 깨지지 않는다 */ }
+  if(seq !== BINGO.seq) return;
+  renderBingo();
+}
+async function danjiClaim(){
+  if(BINGO.busy) return;
+  if(!(SGD.on && SGD.user)){ toast('로그인하면 빙고 보상을 받을 수 있어요'); return; }
+  BINGO.busy = true; renderBingo();
+  try{
+    const j = await bingoCall('claim');
+    if(j){
+      BINGO.status = j;
+      const cr = Number(j.credited_now) || 0;
+      bingoBalanceApply(j);
+      renderDanji();
+      if(cr > 0) toast('축하해요! 빙고 보상 +' + cr + '알 받았어요!');
+      else toast('받을 빙고 보상이 없어요');
+    }
+  }catch(_e){
+    toast('빙고 보상을 받지 못했어요 · 잠시 뒤에 다시 시도해 주세요');
+  }finally{
+    BINGO.busy = false; renderBingo();
+  }
+}
+async function danjiSharePost(){
+  if(BINGO.busy) return;
+  const real = !!(SGD.on && SGD.user && !SGD.isGuest());
+  if(!real){ toast('로그인하면 공유 도장과 소금알 보상이 저장돼요'); return; }
+  BINGO.busy = true;
+  try{
+    const j = await bingoCall('share');
+    if(j){
+      BINGO.status = j;
+      const cr = Number(j.credited_now) || 0;
+      const claimable = Number(j.claimable_salt) || 0;
+      bingoBalanceApply(j);
+      renderDanji();
+      if(cr > 0) toast('친구 공유 완료! 빙고 보상 +' + cr + '알 받았어요!');
+      else if(claimable > 0) toast('친구 공유 도장을 찍었어요! +' + claimable + '알 받을 수 있어요');
+      else toast('친구 공유 도장을 찍었어요!');
+    }
+  }catch(_e){
+    if(payBypassOn() || CFG.DEMO_MODE){
+      /* 로컬 테스트 모드에서 API 실패 — 이 기기에서만 도장을 보여 준다 */
+      BINGO.localShare = true; renderDanji();
+      toast('로그인하면 공유 도장과 소금알 보상이 저장돼요');
+    }else{
+      toast('공유 도장을 저장하지 못했어요 · 잠시 뒤에 다시 시도해 주세요');
+    }
+  }finally{
+    BINGO.busy = false; renderBingo();
+  }
+}
+async function danjiCopyLink(url){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(url); return true; }
+  }catch(_e){}
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = url; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(_e){ return false; }
+}
+async function danjiShare(){
+  if(BINGO.busy) return;
+  const shareUrl = 'https://sogeumdang.com/';
+  const shareData = { title:'소금당', text:'내 사주와 2027 신년운세, 타로까지 소금당에서 봐 보세요!', url:shareUrl };
+  let shared = false;
+  if(navigator.share){
+    try{ await navigator.share(shareData); shared = true; }
+    catch(err){
+      if(err && err.name === 'AbortError') return;   /* 사용자가 공유 시트를 닫았다 */
+      shared = false;
+    }
+  }
+  let copiedShown = false;
+  if(!shared){
+    await danjiCopyLink(shareUrl);
+    toast('링크를 복사했어요! 친구에게 보내 주세요');
+    copiedShown = true;
+  }
+  const real = !!(SGD.on && SGD.user && !SGD.isGuest());
+  if(!real){
+    if(copiedShown) setTimeout(function(){ toast('로그인하면 공유 도장과 소금알 보상이 저장돼요'); }, 2300);
+    else toast('로그인하면 공유 도장과 소금알 보상이 저장돼요');
+    return;
+  }
+  if(copiedShown) await new Promise(function(res){ setTimeout(res, 1200); });   /* 복사 안내를 잠깐 보여 준 뒤 저장 */
+  await danjiSharePost();
+}
+const _djClaimBtn = $('#djClaimBtn'); if(_djClaimBtn) _djClaimBtn.addEventListener('click', danjiClaim);
 const EL_SOUND = { 木:'목', 火:'화', 土:'토', 金:'금', 水:'수' };
 let LAST_DANJI_ILJU = null;
 function danjiIljuRender(p){
@@ -5360,6 +5589,7 @@ function openDanji(){
   if(DANJI.userId !== uid){ DANJI.model = null; DANJI.active = null; }
   if(DANJI.model) renderDanji();
   refreshDanji();
+  try{ refreshBingo(); }catch(_e){}   /* 빙고 보상 · 공유 도장 상태 (실패해도 조용히) */
 }
 async function refreshDanji(){
   const seq = ++DANJI.seq;
@@ -5440,23 +5670,27 @@ function renderDanji(){
       (on ? '<span class="pd" aria-hidden="true"></span>' : '') +
       '<b>' + esc(nm) + '</b>' + (on ? '<span class="dt">' + esc(dt) + '</span>' : '') + '</button>';
   }).join('') + '<button type="button" class="djpchip add" id="djAdd" role="tab" aria-selected="false"><span class="plus" aria-hidden="true">+</span>새 사람</button>';
+  renderBingo();
   if(!p){ danjiIljuRender(null); return; }
   danjiIljuRender(p);
-  const u = p.unlocked || {};
+  /* 공유 도장은 서버(sogeumdang-bingo)가 알려 준 share_done — '나' 칸에만 표시 */
+  const u = Object.assign({}, p.unlocked || {}, { share: bingoShareDone(p) });
   const filledCells = DANJI_CELLS.filter(c => u[c.id]);
+  const reportCells = filledCells.filter(c => c.kind !== 'share');
   const filled = filledCells.length;
   /* 3×3 빙고판 */
   $('#djBoard').innerHTML = DANJI_CELLS.map(cell => {
     const on = !!u[cell.id];
     const pal = DANJI_PAL[cell.pal];
     if(on){
-      return '<button type="button" class="djcell done" data-dj-cell="' + cell.id + '" style="--bg:' + pal.bg + ';--bd:' + pal.bd + ';--ac:' + pal.ac + ';--dot:' + pal.dot + '" aria-label="' + esc(cell.title) + ', 열람완료">' +
+      const doneWord = cell.kind === 'share' ? '공유 완료' : '열람완료';
+      return '<button type="button" class="djcell done" data-dj-cell="' + cell.id + '" style="--bg:' + pal.bg + ';--bd:' + pal.bd + ';--ac:' + pal.ac + ';--dot:' + pal.dot + '" aria-label="' + esc(cell.title) + ', ' + doneWord + '">' +
         '<span class="djctop"><span class="djlab">' + esc(cell.lab) + '</span></span>' +
         '<span class="djttl">' + esc(cell.title) + '</span>' +
-        '<span class="djstate"><svg><use href="#i-check"/></svg>열람완료</span>' +
+        '<span class="djstate"><svg><use href="#i-check"/></svg>' + doneWord + '</span>' +
         '</button>';
     }
-    const pill = cell.salt ? ('+ 소금 ' + cell.salt + '알') : '매일 0원';
+    const pill = cell.kind === 'share' ? '공유하고 도장' : (cell.salt ? ('+ 소금 ' + cell.salt + '알') : '매일 0원');
     return '<button type="button" class="djcell empty" data-dj-cell="' + cell.id + '" aria-label="' + esc(cell.title) + ', ' + esc(pill) + '">' +
       '<span class="djttl">' + esc(cell.title) + '</span><span class="djpill">' + esc(pill) + '</span></button>';
   }).join('');
@@ -5477,12 +5711,12 @@ function renderDanji(){
   $('#djPfill').style.width = (filled / 9 * 100) + '%';
   $('#djCnt').setAttribute('aria-label', '9칸 중 ' + filled + '칸 채움');
   $('#djCntNum').textContent = String(filled);
-  $('#djEmptyNote').hidden = filled !== 0;
-  $('#djMineMeta').textContent = filled + '개 · 다시 봐도 0원';
+  $('#djEmptyNote').hidden = reportCells.length !== 0;
+  $('#djMineMeta').textContent = reportCells.length + '개 · 다시 봐도 0원';
   const ml = $('#djMineList');
-  if(!filled){ ml.innerHTML = '<p class="djmnone">아직 열어 둔 리포트가 없어요</p>'; }
+  if(!reportCells.length){ ml.innerHTML = '<p class="djmnone">아직 열어 둔 리포트가 없어요</p>'; }
   else {
-    ml.innerHTML = filledCells.map(cell => {
+    ml.innerHTML = reportCells.map(cell => {
       const pal = DANJI_PAL[cell.pal];
       let extra = '';
       if(cell.id === 'base' || cell.id === 'newyear') extra = '· 2027';
@@ -5547,6 +5781,7 @@ function danjiCellClick(id){
   const cell = DANJI_CELLS.find(c => c.id === id);
   const p = danjiActivePerson();
   if(!cell || !p) return;
+  if(cell.kind === 'share'){ danjiShare(); return; }   /* 8번 칸 친구 공유 — 공유 시트/링크 복사 → 도장 */
   if(!(p.unlocked && p.unlocked[id])){ danjiStartLocked(cell, p); return; }
   if(cell.kind === 'base'){
     danjiPrepForm(p);
@@ -5764,6 +5999,7 @@ async function danjiAccountSwitch(){
     state.account = null;
     state.paidCodes = {};
     DANJI.model = null; DANJI.userId = null; DANJI.active = null;
+    BINGO.status = null; BINGO.userId = null; BINGO.localShare = false; BINGO.seq++;
     WALLET.loaded = false; loadWallet(true);
     try{ refreshSavedPicks(); }catch(_e){}
     const who = $('#whoChip'); if(who) who.innerHTML = '';
@@ -6382,6 +6618,105 @@ $$('#menuList .mcard').forEach(b=>{
   });
 });
 
+/* =========================================================
+   앱처럼 홈에 두기 — 단색 파스텔 풀폭 배너 (#s0 하단)
+   · 이미 홈 화면 앱(standalone)이면 숨김 · × 닫으면 7일 숨김
+   · Android(beforeinstallprompt)는 바로 설치 팝업 · iPhone Safari 는 배너 아래 인라인 2단계 안내
+   ========================================================= */
+const PWA = { prompt:null, installed:false, hideKey:'sgd_pwa_banner_hide_v1', hideDays:7 };
+window.addEventListener('beforeinstallprompt', function(e){
+  try{ e.preventDefault(); }catch(_e){}
+  PWA.prompt = e;
+  try{ pwaRender(); }catch(_e){}
+});
+window.addEventListener('appinstalled', function(){
+  PWA.installed = true; PWA.prompt = null;
+  const b = document.getElementById('pwaBanner'); if(b) b.hidden = true;
+});
+function pwaStandalone(){
+  try{ if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; }catch(_e){}
+  return navigator.standalone === true;
+}
+function pwaHidden(){
+  try{
+    const raw = localStorage.getItem(PWA.hideKey);
+    if(!raw) return false;
+    let v = null;
+    try{ v = JSON.parse(raw); }catch(_e){ v = Number(raw); }
+    const until = (v && typeof v === 'object') ? Number(v.until) : Number(v);
+    if(until && until > Date.now()) return true;
+    localStorage.removeItem(PWA.hideKey);
+  }catch(_e){}
+  return false;
+}
+function pwaIsIOS(){
+  const ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua)) return true;
+  return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+}
+function pwaIsIOSSafari(){
+  if(!pwaIsIOS()) return false;
+  const ua = navigator.userAgent || '';
+  if(/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|Whale|NAVER|DaumApps/i.test(ua)) return false;
+  return /Safari\//.test(ua);
+}
+function pwaMode(){
+  if(pwaIsIOS()) return pwaIsIOSSafari() ? 'ios' : 'ios-other';
+  if(PWA.prompt) return 'android';
+  if(/Android/i.test(navigator.userAgent || '')) return 'android-other';
+  return 'other';
+}
+function pwaGuideOpen(open){
+  const g = document.getElementById('pwaGuide');
+  const b = document.getElementById('pwaAdd');
+  if(!g) return;
+  g.hidden = !open;
+  if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function pwaRender(){
+  const bn = document.getElementById('pwaBanner');
+  if(!bn) return;
+  const show = !PWA.installed && !pwaStandalone() && !pwaHidden();
+  bn.hidden = !show;
+  if(show) bn.dataset.mode = pwaMode();
+  if(!show) pwaGuideOpen(false);
+}
+async function pwaAddClick(){
+  if(pwaIsIOS()){
+    if(pwaIsIOSSafari()){
+      const g = document.getElementById('pwaGuide');
+      pwaGuideOpen(!!(g && g.hidden));   /* 배너 아래로 인라인 2단계 안내 펼치기 (바텀시트 아님) */
+      return;
+    }
+    toast('Safari에서 열면 홈 화면에 추가할 수 있어요');
+    return;
+  }
+  if(PWA.prompt){
+    const p = PWA.prompt;
+    PWA.prompt = null;
+    try{
+      p.prompt();
+      const ch = (p.userChoice && typeof p.userChoice.then === 'function') ? await p.userChoice : null;
+      if(ch && ch.outcome === 'accepted'){
+        PWA.installed = true; pwaRender(); toast('홈 화면에 추가했어요!');
+      }else{
+        toast('브라우저 메뉴의 ‘홈 화면에 추가’를 눌러 주세요');
+      }
+    }catch(_e){
+      toast('브라우저 메뉴의 ‘홈 화면에 추가’를 눌러 주세요');
+    }
+    return;
+  }
+  toast('브라우저 메뉴의 ‘홈 화면에 추가’를 눌러 주세요');
+}
+function pwaCloseClick(){
+  try{ localStorage.setItem(PWA.hideKey, JSON.stringify({ until: Date.now() + PWA.hideDays * 86400000 })); }catch(_e){}
+  const bn = document.getElementById('pwaBanner'); if(bn) bn.hidden = true;
+  pwaGuideOpen(false);
+}
+const _pwaAdd = document.getElementById('pwaAdd'); if(_pwaAdd) _pwaAdd.addEventListener('click', pwaAddClick);
+const _pwaX = document.getElementById('pwaClose'); if(_pwaX) _pwaX.addEventListener('click', pwaCloseClick);
+
 /* toast */
 let toastT = null;
 function toast(msg){
@@ -6396,6 +6731,7 @@ function toast(msg){
    시작
    ========================================================= */
 (function init(){
+  try{ pwaRender(); }catch(_e){}
   fillYears(); fillMonths(); fillDays(); fillHours();
   fillPartnerSelects();
   $('#inDate').value = kstTomorrow();
