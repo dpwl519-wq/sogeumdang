@@ -714,6 +714,60 @@
   .irep .mrow .lab{flex:none;width:44px;color:var(--taupe-d);font-size:12.5px;padding-top:2px}
   .irep .note{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 
+  /* ---------- 2027 신년운세 결과 (#sItem · newyear_2027) — 단색 파스텔 리듬 ---------- */
+  .ny{margin-top:10px;display:flex;flex-direction:column;gap:12px}
+  .ny-kick{display:inline-block;font-size:11.5px;letter-spacing:.06em;font-weight:700}
+  .ny-hero{padding:16px 15px;border-radius:18px;background:#EAF1F8;border:1px solid #D3E1EE}
+  .ny-hero .ny-kick{color:#4D6E93}
+  .ny-verdict{margin-top:7px;font-family:var(--hand);font-size:21px;font-weight:800;line-height:1.42;color:#1F2C3D}
+  .ny-temp{padding:12px 14px;border-radius:16px;background:#F5F9FC;border:1px solid #DCE8F2}
+  .ny-temp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .ny-temp-lab{font-size:12px;letter-spacing:.06em;color:#4D6E93;font-weight:700}
+  .ny-temp-val{font-family:var(--hand);font-size:21px;font-weight:800;color:#2F4C6B}
+  .ny-temp-bar{height:7px;margin-top:8px;border-radius:99px;background:#E1EBF4;overflow:hidden}
+  .ny-temp-bar i{display:block;height:100%;border-radius:99px;background:#8FB0D0}
+  .ny-temp-steps{display:flex;gap:4px;margin-top:8px}
+  .ny-temp-steps span{flex:1;text-align:center;font-size:10.5px;line-height:1.3;padding:4px 1px;border-radius:8px;
+                      background:#EAF1F8;color:#7A93AC;border:1px solid transparent;white-space:nowrap}
+  .ny-temp-steps span.on{background:#FFFFFF;border-color:#9BB8D6;color:#2F4C6B;font-weight:700}
+  .ny-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+  .ny-card h4{margin:0;font-family:var(--hand);font-size:17px;font-weight:800;color:var(--ink);line-height:1.3}
+  .ny-card p{margin-top:7px;font-size:15px;line-height:1.62;color:var(--ink2);white-space:pre-line}
+  .ny-areas{display:flex;flex-direction:column;gap:9px}
+  .ny-area{padding:13px 14px;border-radius:16px}
+  .ny-area h4{display:flex;align-items:center;gap:6px;margin:0;font-family:var(--hand);font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.3}
+  .ny-area h4 i{flex:none;width:8px;height:8px;border-radius:50%}
+  .ny-area p{margin-top:6px;font-size:15px;line-height:1.6;color:var(--ink2);white-space:pre-line}
+  .ny-area.ny-work{background:#F0F4F8}
+  .ny-area.ny-love{background:#FAF0F2}
+  .ny-area.ny-money{background:#FBF5E8}
+  .ny-area.ny-health{background:#EEF4EF}
+  .ny-work h4 i{background:#6E93B8}
+  .ny-love h4 i{background:#C4889A}
+  .ny-money h4 i{background:#B59452}
+  .ny-health h4 i{background:#7BA085}
+  .ny-m2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ny-pick{padding:13px;border-radius:16px;min-width:0}
+  .ny-pick .ny-kick{margin-bottom:6px}
+  .ny-pick p{font-size:14px;line-height:1.55;color:var(--ink2);white-space:pre-line}
+  .ny-best{background:#EDF4EE}
+  .ny-best .ny-kick{color:#557A5E}
+  .ny-watch{background:#FDF0ED}
+  .ny-watch .ny-kick{color:#B06A5C}
+  .ny-year{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:14px 4px 4px}
+  .ny-sech{padding:0 11px;font-family:var(--hand);font-size:17px;font-weight:800;color:var(--ink);line-height:1.3}
+  .ny-mlist{margin-top:10px}
+  .ny-mrow{display:flex;gap:10px;padding:11px;border-top:1px solid var(--line2)}
+  .ny-mbadge{flex:none;width:38px;height:26px;display:grid;place-items:center;border-radius:9px;background:#EAF1F8;
+             color:#3F6288;font-family:var(--hand);font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em}
+  .ny-mtx{flex:1;min-width:0}
+  .ny-mtx b{display:block;font-family:var(--hand);font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.4}
+  .ny-mtx p{margin-top:4px;font-size:14px;line-height:1.58;color:var(--ink2);white-space:pre-line}
+  .ny-advice{padding:14px 15px;border-radius:16px;background:#F9F4EC;border:1px solid #EFE6D6}
+  .ny-advice h4{margin:0;font-family:var(--hand);font-size:17px;font-weight:800;color:var(--ink);line-height:1.3}
+  .ny-advice p{margin-top:7px;font-size:15px;line-height:1.6;color:var(--ink2);white-space:pre-line}
+  @media (max-width:339px){ .ny-m2{grid-template-columns:1fr} }
+
   /* ---------- v4 보강 시안에서 새로 붙는 조각 ---------- */
   .summ{border:1.6px solid var(--ink);border-radius:19px 17px 19px 18px;padding:12px;
         background:#FEF9F4;box-shadow:3px 3px 0 rgba(28,28,28,.06)}
@@ -2036,14 +2090,37 @@ const SY_2027 = {
     press:{ one:'몸이 먼저 신호를 보내는 해', text:'몸이 먼저 신호를 보내는 해예요. 잠을 줄이는 선택이 제일 먼저 문제가 되거든요. 어깨와 목의 긴장이 굳기 전에 풀어야 해요.', tip:'잠은 30분만 더 자도 달라요. 밤 12시 전에 눕는 것부터 시작하세요.' }
   }
 };
-const TEMP2027 = { same:70, out:74, in:78, give:64, press:60 };
-/* 흐름 온도 5단계 — 1 버티기 · 2 정리 · 3 균형 · 4 확장 · 5 정점 */
+/* 2027 정미년 흐름 온도 — 기본 65 · 최종 35~95
+   천간 丁(火) 관계 + 지지 未(土) 관계 + 일지↔未 합·충·형 + 원국 火·土 개수(0개 보완 · 4개 이상 과열) */
+const TEMP2027 = {
+  base:65, min:35, max:95,
+  gan:{ same:3, out:8, in:12, give:-4, press:-10 },   /* 천간 丁(火) */
+  zhi:{ same:2, out:5, in:5, give:-5, press:-5 },      /* 지지 未(土) */
+  hap:6, chung:-7, hyung:-7,                            /* 일지 합(午 육합 · 亥·卯 삼합) · 충(丑) · 형(戌) */
+  low:4, high:-4, lowN:0, highN:4                       /* 원국 火+土 0개 +4 · 4개 이상 -4 */
+};
+function calcTemp2027(M){
+  const dayEl = GAN_EL[M.day.s];
+  const rGan = elRel(dayEl, '火');   /* 2027 천간 丁 */
+  const rZhi = elRel(dayEl, '土');   /* 2027 지지 未 */
+  const b = ZHI[M.day.b];
+  const combKind = (b === '午' || b === '亥' || b === '卯') ? 'hap' : (b === '丑' ? 'chung' : (b === '戌' ? 'hyung' : ''));
+  const g = TEMP2027.gan[rGan] || 0;
+  const z = TEMP2027.zhi[rZhi] || 0;
+  const comb = combKind ? TEMP2027[combKind] : 0;
+  const hot = (M.count['火'] || 0) + (M.count['土'] || 0);
+  const cnt = hot <= TEMP2027.lowN ? TEMP2027.low : (hot >= TEMP2027.highN ? TEMP2027.high : 0);
+  const raw = TEMP2027.base + g + z + comb + cnt;
+  const val = Math.max(TEMP2027.min, Math.min(TEMP2027.max, raw));
+  return { val, raw, base:TEMP2027.base, dayEl, rGan, rZhi, b, g, z, comb, combKind, hot, cnt };
+}
+/* 흐름 온도 5단계 — 1 버티기(45 이하) · 2 정리(46~58) · 3 균형(59~71) · 4 확장(72~84) · 5 정점(85 이상) */
 const TEMP_STEP = ['버티기','정리','균형','확장','정점'];
 function tempStep(v){
-  if(v >= 76) return 5;
-  if(v >= 70) return 4;
-  if(v >= 66) return 3;
-  if(v >= 62) return 2;
+  if(v >= 85) return 5;
+  if(v >= 72) return 4;
+  if(v >= 59) return 3;
+  if(v >= 46) return 2;
   return 1;
 }
 const KW2027 = {
@@ -2897,6 +2974,70 @@ function dwTablePayload(dw){
       + '<span class="gz">'+esc(g)+'</span><span class="el">'+el+'</span>'+(now?'<span class="mk">지금</span>':'')+'</div>';
   }).join('') + '</div>';
 }
+/* 2027 신년운세 — 결과 상단 흐름온도 (사주 생년월일시를 알 때만 · 실패하면 생략) */
+function newyearTempHtml(saju){
+  try{
+    const b = (saju && saju.birth) || null;
+    if(!b) return '';
+    const y = +(b.year != null ? b.year : b.y), m = +(b.month != null ? b.month : b.m), d = +(b.day != null ? b.day : b.d);
+    if(!y || !m || !d) return '';
+    const rawH = (b.hour !== undefined) ? b.hour : b.h;
+    const h = (rawH === null || rawH === undefined || rawH === '') ? null : +rawH;
+    const M = manse(y, m, d, h);
+    const t = calcTemp2027(M);
+    const st = tempStep(t.val);
+    return '<div class="ny-temp">' +
+      '<div class="ny-temp-head"><span class="ny-temp-lab">2027년 흐름온도</span><span class="ny-temp-val">' + t.val + '°</span></div>' +
+      '<div class="ny-temp-bar"><i style="width:' + t.val + '%"></i></div>' +
+      '<div class="ny-temp-steps">' + TEMP_STEP.map((lab, i) => '<span class="' + (i + 1 === st ? 'on' : '') + '">' + (i + 1) + ' ' + lab + '</span>').join('') + '</div>' +
+    '</div>';
+  }catch(_e){ return ''; }
+}
+/* 2027 신년운세 결과 — 한 줄 결론 히어로 → 총운 → 4영역 파스텔 → 달 2장 → 1~12월 배지 리스트 → 마무리 */
+function newyearItemHtml(rep, saju){
+  rep = rep || {};
+  const txt = v => String(v == null ? '' : v).trim();
+  const areas = [
+    ['work', '직장 · 커리어', 'ny-work'],
+    ['love', '연애 · 인연', 'ny-love'],
+    ['money', '재물 · 지출', 'ny-money'],
+    ['health', '건강 · 멘탈', 'ny-health']
+  ].filter(([k]) => txt(rep[k]));
+  const mon = (rep.months || []).filter(m => m && (m.month || txt(m.title) || txt(m.text)));
+  let h = '<div class="ny">';
+  if(txt(rep.verdict)){
+    h += '<div class="ny-hero"><span class="ny-kick">2027 정미년 한 줄 결론</span><p class="ny-verdict">' + esc(txt(rep.verdict)) + '</p></div>';
+  }
+  h += newyearTempHtml(saju);
+  if(txt(rep.summary)){
+    h += '<div class="ny-card ny-sum"><h4>2027년 총운</h4><p>' + esc(txt(rep.summary)) + '</p></div>';
+  }
+  if(areas.length){
+    h += '<div class="ny-areas">' + areas.map(([k, title, cls]) =>
+      '<div class="ny-area ' + cls + '"><h4><i></i>' + title + '</h4><p>' + esc(txt(rep[k])) + '</p></div>'
+    ).join('') + '</div>';
+  }
+  if(txt(rep.best) || txt(rep.watch)){
+    h += '<div class="ny-m2">' +
+      (txt(rep.best) ? '<div class="ny-pick ny-best"><span class="ny-kick">힘 실을 달</span><p>' + esc(txt(rep.best)) + '</p></div>' : '') +
+      (txt(rep.watch) ? '<div class="ny-pick ny-watch"><span class="ny-kick">조심할 달</span><p>' + esc(txt(rep.watch)) + '</p></div>' : '') +
+    '</div>';
+  }
+  if(mon.length){
+    h += '<div class="ny-year"><div class="ny-sech">1월~12월 월별 흐름</div><div class="ny-mlist">' + mon.map(m => {
+      const mm = +m.month;
+      const badge = (mm >= 1 && mm <= 12) ? mm + '월' : '';
+      return '<div class="ny-mrow">' + (badge ? '<span class="ny-mbadge">' + badge + '</span>' : '') +
+        '<div class="ny-mtx">' + (txt(m.title) ? '<b>' + esc(txt(m.title)) + '</b>' : '') +
+        (txt(m.text) ? '<p>' + esc(txt(m.text)) + '</p>' : '') + '</div></div>';
+    }).join('') + '</div></div>';
+  }
+  if(txt(rep.advice)){
+    h += '<div class="ny-advice"><h4>한 해를 어떻게 쓸까</h4><p>' + esc(txt(rep.advice)) + '</p></div>';
+  }
+  h += '</div>';
+  return h;
+}
 function renderItemReport(code, data){
   const rep = data.report || {};
   const saju = data.saju || {};
@@ -2980,18 +3121,7 @@ function renderItemReport(code, data){
       sec('한마디', rep.advice);
     }
   }else if(code === 'newyear_2027'){
-    sec('2027 정미년 한 줄 결론', rep.verdict);
-    sec('2027년 총운', rep.summary);
-    sec('직장 · 커리어', rep.work);
-    sec('연애 · 인연', rep.love);
-    sec('재물 · 지출', rep.money);
-    sec('건강 · 멘탈', rep.health);
-    sec('가장 힘을 실어 볼 달', rep.best);
-    sec('가장 조심할 달', rep.watch);
-    (rep.months || []).forEach(m => {
-      parts.push('<div class="irep"><h4>' + m.month + '월 · ' + esc(m.title) + '</h4><p>' + esc(m.text) + '</p></div>');
-    });
-    sec('한 해를 어떻게 쓸까', rep.advice);
+    parts.push(newyearItemHtml(rep, saju));
   }else if(code === 'sewoon_month'){
     const yy = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.target_year) || X_YEAR_DEFAULT;
     sec(yy + '년 총평', rep.year);
@@ -4270,7 +4400,8 @@ function renderReport(){
   const emptyStatic = empties.length
     ? empties.map(k=>TEN_EMPTY[k]).join(' ')
     : '다섯 갈래가 모두 채워져 있어서 한쪽으로 치우치는 자리가 없어요. 대신 무기가 하나로 모이지 않으니, 한 가지를 골라 깊게 파는 쪽이 좋아요.';
-  const step5 = tempStep(TEMP2027[d27]);
+  const t27 = calcTemp2027(M);
+  const step5 = tempStep(t27.val);
   const dwStatic = daewoonStatic(dw, d27);
 
   const html =
@@ -4347,7 +4478,7 @@ function renderReport(){
         '</div>'+
         '<img src="assets/sogeumdang/newyear.webp" width="578" height="510" alt="">'+
       '</div>'+
-      '<div class="temp"><span class="tl">흐름 온도</span><span class="bar"><i style="width:'+TEMP2027[d27]+'%"></i></span><span class="val">'+TEMP2027[d27]+'°</span></div>'+
+      '<div class="temp"><span class="tl">흐름 온도</span><span class="bar"><i style="width:'+t27.val+'%"></i></span><span class="val">'+t27.val+'°</span></div>'+
       '<div class="temp5">'+TEMP_STEP.map((lab, i)=> '<span class="'+(i+1===step5?'on':'')+'">'+(i+1)+' '+lab+'</span>').join('')+'</div>'+
       '<div class="kw">'+KW2027[d27].map(k=>'<span>'+k+'</span>').join('')+'</div>'+
       '<p class="y27body">2027 정미년 — 천간 <b>丁</b>은 내 일간 '+GAN[M.day.s]+'('+ganKr+') 기준으로 <b>'+REL_WORD[d27]+'</b>이에요. '+
@@ -5376,6 +5507,7 @@ function openFlow(item, entry, opts){
   syncFlowCopy();
   if(flowEntry === 'header'){ loginFrom = 'header'; step('login'); return; }
   if(o.toPay){ step('pay'); return; }     /* 로그인·재열람 뒤처럼 값은 이미 골라진 상태 */
+  if(state.itemCode === 'newyear_2027'){ step('pay'); return; }   /* 고를 값이 없어 #sPrep 없이 바로 결제창 */
   step('prep');
 }
 function step(name){
@@ -5385,7 +5517,7 @@ function step(name){
   }
   if(name === 'pay'){
     payMode = 'product';
-    const lb = $('#payBackLabel'); if(lb) lb.textContent = '다시 고르기';
+    const lb = $('#payBackLabel'); if(lb) lb.textContent = state.itemCode === 'newyear_2027' ? flowBackLabel() : '다시 고르기';
     syncPaySummary();
     loadWallet().then(()=>{ if(isActive('sPay') && payMode === 'product') renderPayWallet(); });
     renderPayWallet();
@@ -5409,7 +5541,7 @@ $('#loginBack').addEventListener('click', ()=>{
 });
 $('#payBack').addEventListener('click', ()=>{
   if(payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
-  if(flowEntry === 'pay'){ step('prep'); return; }
+  if(flowEntry === 'pay' && state.itemCode !== 'newyear_2027'){ step('prep'); return; }
   show(flowFrom);
 });
 document.addEventListener('keydown', (e)=>{
@@ -5418,7 +5550,7 @@ document.addEventListener('keydown', (e)=>{
   if(!cur || !cur.classList.contains('flow')) return;
   if(cur.id === 'sItem'){ show(itemBackTo); return; }
   if(cur.id === 'sPay' && payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
-  if(cur.id === 'sPay' && flowEntry === 'pay'){ step('prep'); return; }
+  if(cur.id === 'sPay' && flowEntry === 'pay' && state.itemCode !== 'newyear_2027'){ step('prep'); return; }
   if(cur.id === 'sLogin' && loginFrom === 'prep'){ step('prep'); return; }
   if(cur.id === 'sLogin' && loginFrom === 'pay'){ step('pay'); return; }
   show(flowFrom);
