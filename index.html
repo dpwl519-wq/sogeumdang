@@ -1534,8 +1534,6 @@
       <h2 class="report-h"><b id="rName">소금이</b>님의 2027, 만세력부터 볼게요.</h2>
       <div class="report-meta">
         <p class="report-sub">기본 리포트 · 소금 10알로 열림</p>
-        <button type="button" class="reset-pill" id="resetReport" hidden
-                aria-label="테스트용 · 기록 지우고 새로 받기">🗑 새로 받기</button>
       </div>
       <div id="reportBody"></div>
     </section>
@@ -3459,7 +3457,7 @@ async function openMySaju(hello){
 function syncResetBtn(){
   const b = $('#resetReport');
   if(!b) return;
-  b.hidden = !payBypassOn();
+  b.hidden = true;
 }
 function resetLocalCaches(){
   try{ localStorage.removeItem(WAIT_KEY); }catch(_e){}
@@ -5843,7 +5841,7 @@ document.addEventListener('keydown', (e)=>{
   if(m && !m.hidden) closeBirthModal();
 });
 $('#qaDone').addEventListener('click', finishPay);
-$('#resetReport').addEventListener('click', resetReportTest);
+const _rb = $('#resetReport'); if(_rb) _rb.addEventListener('click', resetReportTest);
 
 /* 무료 테스트 모드 문구 — 결제가 없는데 '결제 완료'로 보이지 않게 */
 function showGuestButton(on){
