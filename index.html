@@ -1917,7 +1917,7 @@ window.SGD_CONFIG = Object.assign({
   FUNCTIONS_URL: 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1',
   PAY_REQUEST: 'payapp-request',
   READING: 'sogeumdang-reading-v3',
-  RETURN_URL: 'https://dpwl519-wq.github.io/sogeumdang/'
+  RETURN_URL: 'https://sogeumdang.com/'
 }, window.SGD_CONFIG || {});
 </script>
 <script>
@@ -5581,9 +5581,7 @@ function afterLogin(opts){
     WALLET.loaded = false; loadWallet(true);
     try{ refreshSavedPicks(); }catch(_e){}
     if(flowEntry === 'header' && !guest){
-      if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)){ openMySaju(true); }
-      else { toast('로그인했어요 · 아직 결제한 리포트가 없어요'); show('s0'); }
-      return;
+      toast('로그인했어요'); show('s0'); return;
     }
     if(flowEntry === 'header' && guest){ flowEntry = 'pay'; loginFrom = 'prep'; step('prep'); return; }
     step('pay');
@@ -6000,10 +5998,7 @@ function toast(msg){
     if(r.item) state.item = r.item;
     if(r.from) flowFrom = r.from;
     if(r.entry === 'header'){
-      /* 프로필의 has_paid_base 를 판단해야 하므로 이 경우에만 프로필 응답을 기다린다 */
-      if(SGD._profilePromise){ try{ await SGD._profilePromise; }catch(_e){} }
-      if(payBypassOn() || (SGD.profile && SGD.profile.has_paid_base)) openMySaju(true);
-      else show('s0');
+      toast('로그인했어요'); show('s0');
     }else if(r.prep){
       /* #sPrep 에서 로그인으로 넘어온 경우 — 고른 값 그대로 결제 화면부터 이어 간다 */
       openFlow(r.item || null, 'pay', { input:r.prep, toPay:true, from:r.from || 's0' });
