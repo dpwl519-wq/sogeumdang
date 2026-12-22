@@ -5837,25 +5837,35 @@ function danjiCurrentKey(){
 function danjiInputFor(p, cell){
   const code = cell.code;
   const ord = p.orders && p.orders[code];
-  if(ord && ord.input_data && ord.input_data.birth) return ord.input_data;
-  const sd = ((p.reports && p.reports[code]) || {}).saju_data || {};
-  const birth = { year:p.birth.y, month:p.birth.m, day:p.birth.d, hour:p.birth.h, calendar:p.birth.cal };
-  const input = { birth:birth };
+  const ordIn = (ord && ord.input_data && ord.input_data.birth) ? ord.input_data : null;
+  const rep = p.reports && p.reports[code];
+  const sd = (rep && rep.saju_data && Object.keys(rep.saju_data).length) ? rep.saju_data : null;
+  /* 리포트(saju_data)가 있으면 리포트를 먼저 — renderDanji() 카드 날짜(td)와 같은 출처를 쓴다.
+     리포트가 없을 때만 주문(input_data)으로 폴백하고, 리포트에 없는 선택값(대운 나이 등)은 주문에서 메운다 */
+  const input = Object.assign({}, ordIn || {});
+  input.birth = (sd && sd.birth) || input.birth || { year:p.birth.y, month:p.birth.m, day:p.birth.d, hour:(p.birth.h === undefined ? null : p.birth.h), calendar:p.birth.cal };
   if(code === 'date_reading'){
-    input.date = sd.target_date || kstTomorrow();
-    if(sd.purpose) input.purpose = sd.purpose;
-    if(sd.note) input.note = sd.note;
+    input.date = (sd && sd.target_date) || (ordIn && ordIn.date) || kstTomorrow();
+    const purpose = sd ? sd.purpose : (ordIn && ordIn.purpose);
+    const note = sd ? sd.note : (ordIn && ordIn.note);
+    if(purpose) input.purpose = purpose; else delete input.purpose;
+    if(note) input.note = note; else delete input.note;
   }
   if(code === 'tarot10' || code === 'mind10'){
-    input.category = sd.category || ''; input.question = sd.question || '';
-    if(Array.isArray(sd.picks)) input.picks = sd.picks;
+    input.category = (sd && sd.category) || (ordIn && ordIn.category) || '';
+    input.question = sd ? (sd.question || '') : ((ordIn && ordIn.question) || '');
+    if(sd && Array.isArray(sd.picks)) input.picks = sd.picks;
+    else if(!(ordIn && Array.isArray(ordIn.picks))) delete input.picks;
   }
   if(code === 'daewoon'){
-    input.gender = sd.gender || p.gender || null;
-    if(sd.daewoon_age) input.daewoon_age = sd.daewoon_age;
+    input.gender = (sd && sd.gender) || (ordIn && ordIn.gender) || p.gender || null;
+    if(sd && sd.daewoon_age) input.daewoon_age = sd.daewoon_age;
   }
-  if(code === 'compat') input.partner = (sd.partner && sd.partner.birth) ? sd.partner.birth : null;
-  if(code === 'base_2027') input.gender = p.gender || null;
+  if(code === 'compat'){
+    const sp = (sd && sd.partner && sd.partner.birth) ? sd.partner.birth : null;
+    input.partner = sp || ((sd && sd.partner !== undefined) ? null : ((ordIn && ordIn.partner) || null));
+  }
+  if(code === 'base_2027') input.gender = (sd && sd.gender) || (ordIn && ordIn.gender) || p.gender || null;
   return input;
 }
 function danjiStartLocked(cell, p){
