@@ -1719,7 +1719,13 @@
                     hour:(pv.birth_hour === undefined ? null : pv.birth_hour), calendar:pv.calendar_type })) hit = true;
               }catch(_e3){}
             }
-            if(hit){
+            /* [불러오기]는 로그인 상태에서만 — 기기에 저장된 세션(sgd.auth)이 있을 때만 첫 프레임에 미리 보여 준다 */
+            var signedLocal = false;
+            try{
+              var av = JSON.parse(localStorage.getItem('sgd.auth') || 'null');
+              signedLocal = !!(av && av.user && av.user.id);
+            }catch(_e4){}
+            if(hit && signedLocal){
               var btn = document.getElementById('savedPickBtn');
               if(btn) btn.hidden = false;
             }
@@ -4129,6 +4135,8 @@ function syncHeader(activeId){
   if(salt) salt.hidden = !headerSignedIn() || inFlow;
   syncDanjiAccount();
   syncWalletUI();
+  /* [불러오기] 노출은 로그인 상태를 따른다 — 로그인·로그아웃 즉시 반영 */
+  try{ renderSavedPicks(); }catch(_e){}
   try{ syncMenuDaily(); }catch(_e){}
 }
 function show(id){
@@ -5550,7 +5558,9 @@ function pickDelete(key){
 function renderSavedPicks(){
   const btn = $('#savedPickBtn'), list = $('#savedPickList');
   if(!btn || !list) return;
-  const items = PICK.items;
+  /* 비로그인 상태에서는 [불러오기]를 숨긴다 — 기록(sgd_recent_people_v1)은 지우지 않고 로그인하면 다시 보여 준다 */
+  const signedIn = (typeof headerSignedIn === 'function') ? headerSignedIn() : false;
+  const items = signedIn ? PICK.items : [];
   btn.hidden = !items.length;
   if(!items.length){
     PICK.open = false; PICK.active = null; list.hidden = true; list.innerHTML = '';
@@ -7046,6 +7056,8 @@ function toast(msg){
       const lg = $('#topLogin'); if(lg) lg.hidden = false;
       const ts = $('#topSalt'); if(ts) ts.hidden = true;
     }catch(_e){}
+    /* 세션을 확인하지 못했으면 비로그인으로 보고 [불러오기]를 숨긴다 */
+    try{ refreshSavedPicks(); }catch(_e){}
     return;
   }
 
