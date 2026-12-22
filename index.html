@@ -482,7 +482,7 @@
   .pane.center{text-align:center}
   .pane.start{justify-content:flex-start;padding:0 0 4px}
   .lgblock{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
-  .pane.center .logins,.pane.center .emailform,.lgblock .logins,.lgblock .emailform{width:100%;max-width:356px;margin-left:auto;margin-right:auto}
+  .pane.center .logins,.lgblock .logins{width:100%;max-width:356px;margin-left:auto;margin-right:auto}
   .masc{display:flex;justify-content:center;margin:0 0 2px}
   .masc .m{width:96px;height:96px;background:url("assets/sogeumdang/bell-sogeum.webp") center/contain no-repeat}
   .flow h3{font-family:var(--hand);font-size:23px;font-weight:700;line-height:1.38;margin-top:12px}
@@ -499,16 +499,6 @@
   .login svg{width:18px;height:18px;flex:none}
   .login.kakao{background:#FEE500;border-color:#FEE500;color:#191600;box-shadow:2.5px 2.5px 0 rgba(28,28,28,.10)}
 
-
-  .emailform{margin-top:12px;display:none;flex-direction:column;gap:7px}
-  .emailform.on{display:flex}
-  .emailform input{
-    height:46px;padding:0 13px;border:1.2px solid var(--line);border-radius:12px;
-    font-family:inherit;font-size:16px;color:var(--ink);width:100%;
-  }
-  .emailform input::placeholder{color:#9C958D;font-size:15px}
-  .emailform input:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
-  .emailform .btn{height:46px;font-size:15px;margin-top:2px}
 
   .flow .legal{margin-top:18px;text-align:center;font-size:12.5px;line-height:1.75;color:#6E6760}
   .flow .legal b{color:#635C55}
@@ -1760,7 +1750,7 @@
         </div>
       </section>
 
-      <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
+      <p class="foot">입력한 정보는 리포트에만 저장돼요 · 소금 10알 = 1,000원</p>
 
       <div class="inqfoot" id="inqFoot" aria-label="문의·환불 접수">
         <div class="infline">
@@ -1980,15 +1970,9 @@
         <p class="ssub" id="loginSub">리포트는 <b>결제한 계정에 저장</b>돼요. 내일 다시 열어도 그대로 있고, 매일 여는 <b>오늘의 운세</b>도 이 계정으로 열려요.</p>
         <div class="logins">
           <button class="login kakao" id="btnKakao"><svg><use href="#i-kakao"/></svg>카카오 로그인</button>
-          <button class="login" id="btnEmail"><svg style="color:var(--taupe-d)"><use href="#i-mail"/></svg>이메일로 로그인</button>
-        </div>
-        <div class="emailform" id="emailForm">
-          <input type="email" id="emailId" placeholder="이메일 주소" autocomplete="email" inputmode="email">
-          <input type="password" id="emailPw" placeholder="비밀번호 (시안 · 아무거나)">
-          <button class="btn" id="btnEmailGo"><span>이메일로 계속</span><svg class="arw" style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
-      <p class="legal">처음이면 자동으로 가입돼요 · 광고 메일은 보내지 않아요<br><b>소금으로 리포트를 열지 않으면 아무것도 저장되지 않아요</b></p>
+      <p class="legal">카카오로 3초 만에 시작해요 · 처음이면 자동으로 가입돼요<br><b>소금으로 리포트를 열지 않으면 아무것도 저장되지 않아요</b></p>
     </div>
   </section>
 
@@ -2194,11 +2178,11 @@
    · DEMO_MODE: false → 로그인·결제·리포트가 실제로 동작
    ========================================================= */
 window.SGD_CONFIG = Object.assign({
-  /* 라이브 — 실제 카카오/이메일 로그인 · Supabase · Gemini 로 동작한다 */
+  /* 라이브 — 실제 카카오 로그인 · Supabase · Gemini 로 동작한다 */
   DEMO_MODE: false,
   /* PAY_BYPASS: true → 페이앱을 부르지 않고 바로 리포트를 연다(무료 테스트 모드).
-     페이앱 키를 넣고 실제 결제로 돌릴 때는 false 로 바꾸면 그대로 유료 결제가 된다. */
-  PAY_BYPASS: true,
+     라이브는 실제 결제(페이앱)로 연다. */
+  PAY_BYPASS: false,
   /* RESET_DELETE: 테스트용 '새로 받기'가 서버(sgd_reports)의 내 리포트 행까지 지울지.
      라이브는 익명·로그인 롤에 DELETE 권한이 없어(401 · 42501 permission denied) 기본은 끔.
      나중에 삭제 정책을 열면 true 로 바꾸면 그때는 실제로 지운다. */
@@ -3159,7 +3143,7 @@ const SGD = {
     const { data, error } = await this.sb.auth.signInAnonymously();
     if(error){
       if(/anonymous/i.test(error.message || '') || error.code === 'anonymous_provider_disabled'){
-        throw new Error('로그인 없이 보기는 지금 준비 중이에요. 카카오나 이메일로 로그인해 주세요.');
+        throw new Error('로그인 없이 보기는 지금 준비 중이에요. 카카오로 로그인해 주세요.');
       }
       throw new Error(error.message || '게스트로 열지 못했어요.');
     }
@@ -3187,29 +3171,13 @@ const SGD = {
   async signInKakao(){
     /* 제공자 설정이 아직 오는 중이면 기다렸다가 확인한다 */
     if(this._settingsPromise){ try{ await this._settingsPromise; }catch(_e){} }
-    if(!this.kakao) throw new Error('카카오 로그인은 아직 준비 중이에요. 이메일로 로그인해 주세요.');
+    if(!this.kakao) throw new Error('카카오 로그인은 아직 준비 중이에요. 잠시 뒤 다시 시도해 주세요.');
     /* 돌아왔을 때 #sPrep 에서 고른 값(날짜·상황·메모·카드 등)을 그대로 이어 가려고 함께 저장한다 */
     let prep = null;
     try{ if(flowEntry === 'pay' && state.itemCode) prep = productInput(state.itemCode); }catch(_e){ prep = null; }
     sessionStorage.setItem('sgd_auth_resume', JSON.stringify({ item:state.item, from:flowFrom, entry:flowEntry, prep:prep }));
     const { error } = await this.sb.auth.signInWithOAuth({ provider:'kakao', options:{ redirectTo:CFG.RETURN_URL } });
     if(error) throw new Error(error.message);
-  },
-  async signInEmail(email, pw){
-    if(!pw || pw.length < 6) throw new Error('비밀번호는 6자 이상이어야 해요.');
-    let { data, error } = await this.sb.auth.signInWithPassword({ email:email, password:pw });
-    if(error && /invalid login credentials/i.test(error.message)){
-      const r = await this.sb.auth.signUp({ email:email, password:pw, options:{ data:{ nickname:dispName() } } });
-      if(r.error){
-        throw new Error(/already registered/i.test(r.error.message)
-          ? '이미 가입된 이메일이에요. 비밀번호를 확인해 주세요.'
-          : r.error.message);
-      }
-      data = r.data;
-    }else if(error){ throw new Error(error.message); }
-    if(!data || !data.session) throw new Error('메일함에서 확인 링크를 먼저 눌러 주세요.');
-    this.user = data.session.user;
-    await this.loadProfile();
   },
   async requestPay(productCode, input, method){
     const token = await this.token();
@@ -6388,7 +6356,6 @@ function openFlow(item, entry, opts){
   step('prep');
 }
 function step(name){
-  if(name === 'login') $('#emailForm').classList.remove('on');
   if(name === 'prep'){
     const lb = $('#prepBackLabel'); if(lb) lb.textContent = flowBackLabel();
   }
@@ -6462,25 +6429,6 @@ $('#btnKakao').addEventListener('click', async ()=>{
   }
   state.account = '카카오 계정 · ' + dispName() + '님';
   $('#whoChip').innerHTML = '<svg><use href="#i-kakao"/></svg>' + state.account;
-  afterLogin();
-});
-$('#btnEmail').addEventListener('click', ()=>{
-  $('#emailForm').classList.toggle('on');
-  if($('#emailForm').classList.contains('on')) $('#emailId').focus();
-});
-$('#btnEmailGo').addEventListener('click', async ()=>{
-  const em = ($('#emailId').value || '').trim();
-  if(!em || em.indexOf('@') < 0){ toast('이메일 주소를 확인해 주세요'); return; }
-  if(SGD.on){
-    const b = $('#btnEmailGo');
-    b.disabled = true;
-    try{ await SGD.signInEmail(em, ($('#emailPw').value || '')); afterLogin(); }
-    catch(e){ toast(e.message || '로그인하지 못했어요'); }
-    finally{ b.disabled = false; }
-    return;
-  }
-  state.account = '이메일 · ' + em;
-  $('#whoChip').innerHTML = '<svg><use href="#i-mail"/></svg>' + state.account;
   afterLogin();
 });
 
@@ -7030,10 +6978,8 @@ function toast(msg){
 
   /* 시안용 출구(결제 없이 완료 보기)는 실제 모드에서 숨긴다 */
   $$('.qanote').forEach(el => { el.hidden = true; });
-  const pw = $('#emailPw');
-  if(pw) pw.placeholder = '비밀번호 (6자 이상)';
   const foot = $('#s0 .foot');
-  if(foot && !payBypassOn()) foot.textContent = '입력한 정보는 리포트에만 저장 · 결제는 페이앱에서 처리돼요';
+  if(foot && !payBypassOn()) foot.textContent = '입력한 정보는 리포트에만 저장돼요 · 소금 10알 = 1,000원';
 
   applyBypassCopy();
 
