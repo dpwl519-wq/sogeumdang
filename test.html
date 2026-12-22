@@ -206,6 +206,8 @@
   .btn:disabled .bp{background:rgba(255,255,255,.7)}
   .cta .note{margin-top:4px;text-align:center;font-size:12.5px;line-height:1.45;color:#6E6760}
   .cta .note b{color:var(--taupe-d);box-shadow:inset 0 -6px 0 var(--peach-l)}
+  /* 하루 선착순 안내 — 얇은 단색 파스텔 배지 (그라데이션·그림자 없음) */
+  .cta .cap{display:table;margin:0 auto 7px;padding:2px 10px;border:1px solid #E4D5C7;border-radius:99px;background:var(--taupe-l);font-family:var(--sans);font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:.005em;color:var(--taupe-d);white-space:nowrap}
 
   /* ---------- 흑당관 배너 ---------- */
   .heuks{
@@ -630,7 +632,8 @@
   .toast{
     position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
     z-index:120;background:rgba(28,28,28,.94);color:#fff;font-size:13.5px;letter-spacing:.01em;
-    padding:9px 15px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;
+    padding:9px 15px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;
+    width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;
     box-shadow:0 8px 20px rgba(28,28,28,.22);
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -1718,6 +1721,7 @@
       </div>
 
       <div class="cta">
+        <div class="cap" id="s0Cap">하루 선착순 500명 · 정성껏 봐 드려요</div>
         <button class="btn" id="goPay"><span>메뉴 보러 가기</span></button>
         <div class="note">기본 사주를 열면 <b>오늘의 운세</b>가 매일 0원</div>
       </div>
@@ -4155,7 +4159,7 @@ function goReport(birth, gender, opts){
       if(j && j.report) applyBaseAI(j.report);
       show('s1');
     },
-    onFail:(err)=>{ show('s1'); if(err && (err.code === 'ai_daily_limit' || err.code === 'generating')) toast(sgdErrMsg(err)); }   /* 문장을 못 받아도 표는 보여 준다 */
+    onFail:(err)=>{ show('s1'); if(err && (err.code === 'ai_daily_limit' || err.code === 'generating' || err.code === 'ai_unavailable')) toast(sgdErrMsg(err)); }   /* 문장을 못 받아도 표는 보여 준다 */
   });
 }
 
@@ -4412,7 +4416,7 @@ async function sgdWaitReading(spec){
     if(!spec.fake) waitClear();
     WAIT.p = null; WAIT.state = 'idle'; WAIT.away = false;
     waitRender();
-    if(away){ toast(err ? ((err.code === 'ai_daily_limit' || err.code === 'generating') ? sgdErrMsg(err) : '소금이가 문장을 다 쓰지 못했어요 · 다시 열면 이어서 써요') : '이 리포트는 먼저 결제해야 열려요'); return; }
+    if(away){ toast(err ? ((err.code === 'ai_daily_limit' || err.code === 'generating' || err.code === 'ai_unavailable') ? sgdErrMsg(err) : '소금이가 문장을 다 쓰지 못했어요 · 다시 열면 이어서 써요') : '이 리포트는 먼저 결제해야 열려요'); return; }
     if(spec.onFail) spec.onFail(err, j);
     return;
   }
@@ -4430,6 +4434,8 @@ async function sgdWaitReading(spec){
   WAIT.p = null; WAIT.state = 'idle'; WAIT.away = false;
   waitRender();
   spec.onDone(j);
+  /* 새로 만든 풀이일 때만 완료 인사 — 저장된 리포트를 다시 열 때(cached)는 조용히 */
+  if(!spec.fake && j && j.cached === false) toast('소금이가 따끈따끈한 풀이를 준비했어요!');
 }
 
 /* 배너에서 '바로 보기' — 저장된 리포트를 0원으로 연다 */
@@ -6474,11 +6480,12 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   step('login');
 });
 
-/* 서버 에러 코드 → 손님 문구. 새 일일 한도·생성 중 코드는 서버 message 대신 이 안내를 쓴다 */
+/* 서버 에러 코드 → 손님 문구. 새 일일 한도·생성 중·생성 실패 코드는 서버 message 대신 이 안내를 쓴다 */
 function sgdErrMsg(e, fallback){
   const code = e && e.code;
-  if(code === 'ai_daily_limit') return '오늘 소금당 풀이 한도가 다 찼어요. 내일 다시 들러 주세요. (소금은 차감되지 않았어요)';
-  if(code === 'generating') return '이미 풀이를 준비 중이에요. 잠시 후 다시 확인해 주세요.';
+  if(code === 'ai_daily_limit') return '오늘 소금이가 준비한 풀이가 모두 소진됐어요. 내일 다시 만나요! (소금은 차감되지 않았어요)';
+  if(code === 'generating') return '소금이가 정성껏 사주를 풀고 있어요. 잠시만 기다려 주세요.';
+  if(code === 'ai_unavailable') return '소금이가 잠시 길을 잃었어요. 소금 차감 없이 다시 풀어드릴게요.';
   return (e && e.message) || fallback || '';
 }
 /* ---------- 소금 충전 · 바로 차감 ---------- */
