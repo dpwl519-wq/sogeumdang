@@ -5189,8 +5189,8 @@ function bingoClaimed(st){
   if(Array.isArray(st.claimed_lines)) return st.claimed_lines.length * 3 + (st.all_claimed ? 5 : 0);
   return Math.max(0, (Number(st.earned_salt) || 0) - (Number(st.claimable_salt) || 0));
 }
-function bingoShareDone(p){
-  return !!(p && p.self && (BINGO.localShare || (BINGO.status && BINGO.status.share_done)));
+function bingoShareDone(){
+  return !!(BINGO.localShare || (BINGO.status && BINGO.status.share_done));
 }
 function bingoBalanceApply(j){
   if(!j) return;
@@ -5251,7 +5251,7 @@ async function danjiClaim(){
   try{
     const j = await bingoCall('claim');
     if(j){
-      BINGO.status = j;
+      BINGO.status = j; BINGO.seq++;
       const cr = Number(j.credited_now) || 0;
       bingoBalanceApply(j);
       renderDanji();
@@ -5272,7 +5272,7 @@ async function danjiSharePost(){
   try{
     const j = await bingoCall('share');
     if(j){
-      BINGO.status = j;
+      BINGO.status = j; BINGO.seq++;
       const cr = Number(j.credited_now) || 0;
       const claimable = Number(j.claimable_salt) || 0;
       bingoBalanceApply(j);
@@ -5621,9 +5621,9 @@ function danjiNewPerson(map, birth){
 }
 function danjiBaseMap(formBirth, selfKey){
   const map = {};
-  const me = danjiNewPerson(map, formBirth);
-  if(me) me.self = true;
   const pb = danjiProfileBirth();
+  const me = danjiNewPerson(map, formBirth || pb);
+  if(me) me.self = true;
   if(pb) danjiNewPerson(map, pb);
   const names = danjiNames();
   Object.keys(map).forEach(k => { const p = map[k]; if(names[k]){ p.name = names[k]; p.hasName = true; } });
@@ -5680,7 +5680,8 @@ async function refreshDanji(){
   const seq = ++DANJI.seq;
   const sec = $('#sDanji'); if(sec) sec.dataset.ready = '0';
   const formBirth = danjiCurrentBirth();
-  const selfKey = birthKeyOf(formBirth);
+  const pbSelf = danjiProfileBirth();
+  const selfKey = birthKeyOf(formBirth) || (pbSelf ? birthKeyOf(pbSelf) : '');
   const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
   const seeded = danjiBaseMap(formBirth, selfKey);
   if((!DANJI.model || DANJI.userId !== uid) && selfKey){
