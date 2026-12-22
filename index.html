@@ -704,6 +704,14 @@
   #sItem .pane h3{margin-top:4px}
   #sPrep .prepfoot{margin-top:auto;padding-top:14px}
   #sPrep .btn.pay{height:52px;margin-top:0}
+  /* 04·05 #sPrep 상단 — 저장된 리포트가 있으면 결제 없이 바로 다시 보기 (단색 파스텔) */
+  .prep-old{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px 11px 10px 14px;border:1.3px solid var(--pbd,#D3E5DA);border-radius:14px;background:var(--pbg,#F0F6F2);text-align:left;min-width:0}
+  .prep-old:active{filter:brightness(.98)}
+  .prep-old .po-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .prep-old .po-k{font-size:11.5px;line-height:1.3;letter-spacing:.02em;color:var(--pac,#3E6B52)}
+  .prep-old .po-q{font-size:14px;line-height:1.4;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prep-old .po-go{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:99px;background:var(--white);color:var(--pac,#3E6B52);font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 0 0 1px var(--pbd,#D3E5DA)}
+  @media (max-width:359px){ .prep-old{padding:9px 9px 9px 12px;gap:8px} .prep-old .po-go{height:30px;padding:0 9px;font-size:12px} .prep-old .po-q{font-size:13.5px} }
   .extrain{margin-top:14px;padding:13px 13px;border:1.3px solid var(--line);border-radius:16px;background:var(--white);min-width:0;max-width:100%;box-sizing:border-box}
   .extrain .xrow{margin-top:14px;min-width:0;max-width:100%;box-sizing:border-box}
   .extrain .xrow:first-child{margin-top:0}
@@ -1809,7 +1817,7 @@
     <section class="screen" id="s2">
       <div class="subhead">
         <button class="back" id="backReport"><svg><use href="#i-back"/></svg><span id="backReportLabel">내 사주</span></button>
-        <span class="who">그날 3알 · 속마음 6알 · 나머지 10알</span>
+        <span class="who">그날 3알 · 타로·속마음 5알 · 나머지 10알</span>
       </div>
       <h2 class="menu-h">필요할 때만,<br>한 번씩 열어요.</h2>
       <p class="sub">기본 사주부터 타로·궁합까지, 필요한 것만 골라 열어요.</p>
@@ -1857,7 +1865,7 @@
             <span class="t1"><span class="nn">04</span>지금 내 고민, 10장으로 끝장내기</span>
             <span class="t2">일·돈·인간관계·선택 고민 10장<br>사주와 함께 읽어요</span>
           </span>
-          <span class="pr"><b>소금 10알</b><i>1회</i></span>
+          <span class="pr"><b>소금 5알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="그 사람, 나한테 진심일까?">
@@ -1866,7 +1874,7 @@
             <span class="t1"><span class="nn">05</span>그 사람, 나한테 진심일까?</span>
             <span class="t2">연애 속마음 7장 · 3개월 흐름<br>사주와 카드로 봐요</span>
           </span>
-          <span class="pr"><b>소금 6알</b><i>1회</i></span>
+          <span class="pr"><b>소금 5알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="내 인생 황금기는 언제 올까?">
@@ -2015,6 +2023,13 @@
     <div class="pane prep">
       <h3 id="prepTitle">그날, 나한테 무슨 일이?</h3>
       <p class="ssub" id="prepSub">볼 날짜와 그날의 상황을 골라 주세요.</p>
+      <button type="button" class="prep-old" id="prepOldBtn" hidden>
+        <span class="po-tx">
+          <span class="po-k" id="prepOldK">최근에 본 리포트</span>
+          <span class="po-q" id="prepOldQ"></span>
+        </span>
+        <span class="po-go">기존 내용 보기 →</span>
+      </button>
       <div class="extrain" id="extraInfo" hidden>
         <div class="xrow" id="xDateRow" hidden>
           <span class="flabel">볼 날짜 <em style="font-style:normal;color:#7A726B">· 소개팅·계약·시험 같은 중요한 날</em></span>
@@ -2759,10 +2774,10 @@ const ITEM_CODE = {
 };
 /* =========================================================
    소금 지갑 — 10알 = 1,000원 · 충전 팩 3종(10·30·50알)
-   · 그날의 운세(date_reading) 3알 · 상대 속마음(mind10) 6알 · 나머지 6종 10알
+   · 그날의 운세(date_reading) 3알 · 타로 10장(tarot10)·속마음(mind10) 5알 · 나머지 5종 10알
    · PAY_BYPASS(무료 테스트)에서는 이 기기의 테스트 지갑(localStorage)으로 충전·차감을 그대로 해 본다
    ========================================================= */
-const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:10, mind10:6, daewoon:10, sewoon_month:10, compat:10 };
+const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:5, mind10:5, daewoon:10, sewoon_month:10, compat:10 };
 const CHARGE_PACKS = [
   { code:'salt_10', salt:10, won:1000 },
   { code:'salt_30', salt:30, won:2700 },
@@ -2966,6 +2981,14 @@ function xDrawSync(code){
   }
   xDrawNoteSync(n);
 }
+/* 04 타로 10장 · 05 상대 속마음 진입 시 무조건 새로 — 큰 주제 첫 기본값 · 질문 빈칸 · 뽑은 카드 0장(덱 선택 UI도 모두 해제) */
+function xTarotReset(code){
+  code = code || state.itemCode;
+  XSEL.picks = []; XSEL.drawn = 0;
+  const q = $('#inQ'); if(q) q.value = '';
+  xCatSync(code);
+  xDrawSync(code);
+}
 /* 카드 한 장 뽑기 / 다시 누르면 선택 해제 — 순서 번호는 뽑은 순서대로 1~10(속마음 7장은 1~7) */
 function xDrawTap(i, code){
   code = code || state.itemCode;
@@ -3051,6 +3074,69 @@ function applyExtraInputs(code){
   if(code === 'tarot10' || code === 'mind10'){ xCatSync(code); xDrawSync(code); }
   if(code === 'date_reading') xPurposeSync();
 }
+/* ---------- #sPrep 상단 — 저장된 04·05 리포트가 있으면 결제 없이 바로 다시 열기 ---------- */
+const PREP_OLD = { seq:0, code:null, row:null };
+function prepOldMsg(row){
+  const sd = (row && row.saju_data) || {};
+  const cat = String(sd.category || '').trim();
+  const q = String(sd.question || '').trim();
+  return [cat, q ? '“' + q + '”' : ''].filter(Boolean).join(' · ') || '저장된 리포트';
+}
+function prepOldDate(v){
+  const t = Date.parse(v || '');
+  if(!t) return '';
+  const d = new Date(t + 9*3600*1000);
+  return (d.getUTCMonth() + 1) + '.' + d.getUTCDate();
+}
+function prepOldInput(code, row){
+  const sd = (row && row.saju_data) || {};
+  const input = {};
+  if(sd.birth) input.birth = sd.birth;
+  if(code === 'tarot10' || code === 'mind10'){
+    input.category = String(sd.category || '');
+    input.question = String(sd.question || '');
+    if(Array.isArray(sd.picks)) input.picks = sd.picks.slice();
+  }
+  return input;
+}
+function renderPrepOld(){
+  const btn = $('#prepOldBtn'); if(!btn) return;
+  const code = state.itemCode;
+  const ok = !!PREP_OLD.row && PREP_OLD.code === code && (code === 'tarot10' || code === 'mind10');
+  btn.hidden = !ok;
+  if(!ok) return;
+  const when = prepOldDate(PREP_OLD.row.created_at);
+  const k = $('#prepOldK'); if(k) k.textContent = '최근에 본 리포트' + (when ? ' · ' + when : '');
+  const q = $('#prepOldQ'); if(q) q.textContent = prepOldMsg(PREP_OLD.row);
+  btn.style.setProperty('--pbg', code === 'mind10' ? '#FBF4E5' : '#F0F6F2');
+  btn.style.setProperty('--pbd', code === 'mind10' ? '#EEDFC6' : '#D3E5DA');
+  btn.style.setProperty('--pac', code === 'mind10' ? '#8A6214' : '#3E6B52');
+  btn.setAttribute('aria-label', '기존 내용 보기, ' + prepOldMsg(PREP_OLD.row) + ', 결제 없이 다시 열기');
+}
+async function loadPrepOld(code){
+  const seq = ++PREP_OLD.seq;
+  PREP_OLD.code = code; PREP_OLD.row = null;
+  renderPrepOld();
+  if(!(SGD.on && SGD.user && SGD.sb)) return;
+  try{
+    const { data, error } = await SGD.sb.from('sgd_reports')
+      .select('id,input_hash,saju_data,created_at')
+      .eq('user_id', SGD.user.id).eq('product_code', code)
+      .order('created_at', { ascending:false }).limit(1);
+    if(seq !== PREP_OLD.seq) return;
+    if(error || !data || !data.length) return;
+    PREP_OLD.row = data[0];
+    renderPrepOld();
+  }catch(_e){}
+}
+function openPrepOld(){
+  const row = PREP_OLD.row;
+  const code = state.itemCode;
+  if(!row || !state.item || !(code === 'tarot10' || code === 'mind10')) return;
+  openItemReport(state.item, { input: prepOldInput(code, row), backTo: 'sPrep' });
+}
+const _prepOldBtn = $('#prepOldBtn');
+if(_prepOldBtn) _prepOldBtn.addEventListener('click', openPrepOld);
 function fillPartnerSelects(){
   let y = '<option value="">년</option>';
   for(let v=2026; v>=1955; v--) y += '<option value="'+v+'">'+v+'년</option>';
@@ -3777,7 +3863,7 @@ async function openItemReport(label, opts){
   if(DAILY_VIEW.active) dailyPageClear();
   itemBackTo = o.backTo || 's2';
   const ib = $('#itemBack');
-  if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>' + (itemBackTo === 'sDanji' ? '소금단지' : '메뉴');
+  if(ib) ib.innerHTML = '<svg><use href="#i-back"/></svg>' + (itemBackTo === 'sDanji' ? '소금단지' : itemBackTo === 'sPrep' ? '이전' : '메뉴');
   const code = ITEM_CODE[label] || 'base_2027';
   $('#itemTitle').textContent = label;
   $('#itemSub').textContent = (ITEM_TAG[code] ? ITEM_TAG[code] + ' · ' : '') + (payBypassOn() ? '무료 테스트로 열었어요 · 다시 열어도 그대로예요.' : '소금으로 열림 · 다시 열어도 소금을 또 빼지 않아요.');
@@ -4957,7 +5043,7 @@ const UPSELL_ITEMS = [
     pl:'#FDE7E4', pt:'#B25F55',
     hook:'소개팅·면접·계약·여행, 하루가 걸린 날',
     desc:'승진·취업·소개팅·계약·여행·시험처럼 하루가 걸린 날, <b>그날의 흐름</b>을 짚어 드려요.' },
-  { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', salt:10, tc:'#5E8A4E',
+  { code:'tarot10', label:'지금 내 고민, 10장으로 끝장내기', t:'심화 타로 10장', salt:5, tc:'#5E8A4E',
     pl:'#EAF3DC', pt:'#6B8C4C',
     hook:'일·돈·인간관계·선택 고민 카드 10장 · 내 사주와 함께',
     desc:'78장 중 열 장을 뽑아 일·돈·인간관계·선택 고민을 <b>내 사주와 함께</b> 한 편의 이야기로 풀어 드려요.' },
@@ -4965,10 +5051,10 @@ const UPSELL_ITEMS = [
     pl:'#E3EEF8', pt:'#4C7089',
     hook:'내 인생 80년, 황금기와 전환점 10년',
     desc:'여덟 구간 중 지금 10년과 다음 10년, <b>흐름이 바뀌는 해</b>를 짚어 드려요.' },
-  { code:'mind10', label:'그 사람, 나한테 진심일까?', t:'상대 속마음', salt:6, tc:'#A8793E',
+  { code:'mind10', label:'그 사람, 나한테 진심일까?', t:'상대 속마음', salt:5, tc:'#A8793E',
     pl:'#FBEBD8', pt:'#A8793E',
     hook:'7장 카드와 내 사주로 그 사람의 마음 · 3개월',
-    badge:'가볍게 6알', bb:'#FBEBD8', bt:'#A8793E',
+    badge:'가볍게 5알', bb:'#FBEBD8', bt:'#A8793E',
     desc:'그 사람이 나를 보는 마음이 <b>지금 어디쯤</b>인지 — 7장 카드와 내 사주로 함께 읽어 3개월 흐름까지 짚어 드려요.' },
   { code:'compat', label:'우리 둘, 계속 만나도 될까?', t:'우리 둘 궁합', salt:10, tc:'#7B6BA8',
     pl:'#EDE7F6', pt:'#7B6BA8',
@@ -5024,10 +5110,12 @@ function refreshUpsell(){
   if(box) box.outerHTML = upsellHTML();
 }
 function openLockedItem(label){
-  /* 메뉴 8종 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
-  if(SGD.on && ITEM_CODE[label]){
+  /* 메뉴 8종 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다.
+     04·05는 늘 새로 시작하고, 지난 리포트는 #sPrep 상단 '기존 내용 보기 →'로 연다 */
+  const lockCode = ITEM_CODE[label];
+  if(SGD.on && lockCode && lockCode !== 'tarot10' && lockCode !== 'mind10'){
     try{
-      SGD.paidInput(ITEM_CODE[label]).then(function(bought){
+      SGD.paidInput(lockCode).then(function(bought){
         if(bought) openFlow(label, 'pay', { reopen:true, input:bought });
         else openFlow(label, 'pay');
       }).catch(function(){ openFlow(label, 'pay'); });
@@ -5211,9 +5299,9 @@ const DANJI_CELLS = [
   { id:'base',       code:'base_2027',    title:'기본 사주',      lab:'기본',     pal:'gold',  kind:'base',  salt:10 },
   { id:'newyear',    code:'newyear_2027', title:'2027 신년운세',  lab:'신년',     pal:'sky',   kind:'item',  salt:10, label:'2027 신년운세' },
   { id:'date',       code:'date_reading', title:'그날의 운세',    lab:'날짜별',   pal:'mauve', kind:'item',  salt:3,  label:'그날, 나한테 무슨 일이?' },
-  { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'지금 내 고민, 10장으로 끝장내기' },
+  { id:'tarot10',    code:'tarot10',      title:'심화 타로 10장', lab:'심화',     pal:'gold',  kind:'item',  salt:5,  label:'지금 내 고민, 10장으로 끝장내기' },
   { id:'daily_saju', code:'daily_saju',   title:'오늘의 운세',    lab:'매일 0원', pal:'coral', kind:'daily', mode:'saju' },
-  { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item',  salt:6, label:'그 사람, 나한테 진심일까?' },
+  { id:'mind10',     code:'mind10',       title:'상대 속마음',    lab:'심화',     pal:'mauve', kind:'item',  salt:5, label:'그 사람, 나한테 진심일까?' },
   { id:'daewoon',    code:'daewoon',      title:'평생 대운',      lab:'심화',     pal:'coral', kind:'item',  salt:10, label:'내 인생 황금기는 언제 올까?' },
   { id:'share',      code:'share',        title:'친구 공유',      lab:'미션',     pal:'sky',   kind:'share' },   /* 기존 8번 칸 '월별 세운' 자리 — sewoon_month 저장 리포트 호환 코드는 그대로 둔다 */
   { id:'compat',     code:'compat',       title:'우리 둘 궁합',   lab:'심화',     pal:'gold',  kind:'item',  salt:10, label:'우리 둘, 계속 만나도 될까?' }
@@ -5959,6 +6047,8 @@ function danjiCellClick(id){
     return;
   }
   danjiPrepForm(p);
+  /* 04·05는 소금단지에서도 늘 새로 시작 — 지난 리포트는 #sPrep 상단 '기존 내용 보기 →'로 */
+  if(cell.code === 'tarot10' || cell.code === 'mind10'){ openFlow(cell.label, 'pay', { keepForm:true }); return; }
   openFlow(cell.label, 'pay', { reopen:true, input: danjiInputFor(p, cell), keepForm:true });
 }
 
@@ -6432,10 +6522,16 @@ function openFlow(item, entry, opts){
   loginFrom = flowEntry === 'header' ? 'header' : 'prep';
   state.item = item || null;
   state.itemCode = item ? (ITEM_CODE[item] || null) : 'base_2027';
-  XREOPEN = !!o.reopen;                 /* 이미 열어 둔 리포트 — 결제 없이 보고 싶은 값만 다시 고른다 */
-  if(o.input && o.input.birth && !o.keepForm) syncFormToBirth(o.input.birth);
+  /* 04 타로 10장 · 05 상대 속마음 — 진입할 때마다 무조건 새로 시작(주제 첫 기본값 · 질문 빈칸 · 카드 0장).
+     지난 리포트는 #sPrep 상단 '기존 내용 보기 →'로 결제 없이 연다.
+     로그인 복귀·잠금 해제 뒤처럼 흐름을 이어 가는 경우(toPay + input)만 고른 값을 그대로 살린다. */
+  const tarotFresh = (state.itemCode === 'tarot10' || state.itemCode === 'mind10');
+  const keepTarotPrep = !!(tarotFresh && o.toPay && o.input);
+  XREOPEN = !!o.reopen && !tarotFresh;   /* 이미 열어 둔 리포트 — 결제 없이 보고 싶은 값만 다시 고른다 */
+  if(o.input && o.input.birth && !o.keepForm && !(tarotFresh && !keepTarotPrep)) syncFormToBirth(o.input.birth);
   applyExtraInputs(state.itemCode);
-  if(o.input) xPrefill(state.itemCode, o.input);
+  if(tarotFresh) xTarotReset(state.itemCode);
+  if(o.input && (!tarotFresh || keepTarotPrep)) xPrefill(state.itemCode, o.input);
   syncFlowCopy();
   if(flowEntry === 'header'){ loginFrom = 'header'; loginNext = null; step('login'); return; }
   if(!headerSignedIn()){
@@ -6460,6 +6556,9 @@ function step(name){
   }
   if(name === 'prep'){
     const lb = $('#prepBackLabel'); if(lb) lb.textContent = flowBackLabel();
+    /* 04·05 — 이 계정에 저장된 리포트가 있으면 상단에 '기존 내용 보기 →' 카드를 띄운다(없으면 숨김) */
+    if(state.itemCode === 'tarot10' || state.itemCode === 'mind10') loadPrepOld(state.itemCode);
+    else { PREP_OLD.seq++; PREP_OLD.code = null; PREP_OLD.row = null; renderPrepOld(); }
   }
   if(name === 'pay'){
     payMode = 'product';
@@ -6830,12 +6929,14 @@ $$('#menuList .mcard').forEach(b=>{
   b.addEventListener('click', async ()=>{
     if(b.dataset.daily){ menuDailyClick(); return; }
     if(b.dataset.base){ openBaseFromMenu(); return; }
-    /* 메뉴판에서도 여덟 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 */
+    /* 메뉴판에서도 여덟 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 (04·05는 늘 새로) */
     if(SGD.on){
       const code = ITEM_CODE[b.dataset.item];
-      let bought = null;
-      try{ bought = await SGD.paidInput(code); }catch(_e){ bought = null; }
-      if(bought){ openFlow(b.dataset.item, 'pay', { reopen:true, input:bought }); return; }
+      if(code !== 'tarot10' && code !== 'mind10'){
+        let bought = null;
+        try{ bought = await SGD.paidInput(code); }catch(_e){ bought = null; }
+        if(bought){ openFlow(b.dataset.item, 'pay', { reopen:true, input:bought }); return; }
+      }
     }
     openFlow(b.dataset.item, 'pay');
   });
