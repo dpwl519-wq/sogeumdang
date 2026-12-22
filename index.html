@@ -545,7 +545,6 @@
   .pm[aria-pressed="true"]{border-color:var(--ink);background:#FFFCF9;box-shadow:2px 2px 0 rgba(28,28,28,.05)}
   .pm .mk{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700}
   .pm .mk.n{background:#03C75A;color:#fff}
-  .pm .mk.t{background:#0064FF;color:#fff}
   .pm .mk.c{background:#F0EDE7;color:var(--ink2)}
   .pm .mk.c svg{width:15px;height:15px}
   .pm .nm{flex:1;font-size:15px;color:var(--ink)}
@@ -2119,11 +2118,6 @@
           <span class="nm">네이버페이<i>네이버 계정으로 결제</i></span>
           <span class="rd"></span>
         </button>
-        <button class="pm" data-pm="toss" aria-pressed="false">
-          <span class="mk t">T</span>
-          <span class="nm">토스페이<i>토스 계정으로 간편결제</i></span>
-          <span class="rd"></span>
-        </button>
         <button class="pm" data-pm="card" aria-pressed="false">
           <span class="mk c"><svg><use href="#i-card"/></svg></span>
           <span class="nm">신용·체크카드<i>다른 카드로 결제</i></span>
@@ -3216,8 +3210,8 @@ const SGD = {
     if(!this.kakao) throw new Error('카카오 로그인은 아직 준비 중이에요. 잠시 뒤 다시 시도해 주세요.');
     /* 돌아왔을 때 #sPrep 에서 고른 값(날짜·상황·메모·카드 등)을 그대로 이어 가려고 함께 저장한다 */
     let prep = null;
-    try{ if(flowEntry === 'pay' && state.itemCode) prep = productInput(state.itemCode); }catch(_e){ prep = null; }
-    sessionStorage.setItem('sgd_auth_resume', JSON.stringify({ item:state.item, from:flowFrom, entry:flowEntry, prep:prep }));
+    try{ if(flowEntry === 'pay' && state.itemCode && loginNext !== 'prep') prep = productInput(state.itemCode); }catch(_e){ prep = null; }
+    sessionStorage.setItem('sgd_auth_resume', JSON.stringify({ item:state.item, from:flowFrom, entry:flowEntry, prep:prep, next:loginNext }));
     const { error } = await this.sb.auth.signInWithOAuth({ provider:'kakao', options:{ redirectTo:CFG.RETURN_URL } });
     if(error) throw new Error(error.message);
   },
@@ -6113,10 +6107,7 @@ function dailyPageClear(){
 }
 $('#topDanji').addEventListener('click', ()=> show('sDanji'));
 $('#topSalt').addEventListener('click', ()=> openCharge((document.querySelector('.screen.is-active') || {}).id || 's0'));
-$('#djChargeBtn').addEventListener('click', ()=>{
-  if(SGD.on && !SGD.user){ toast('로그인하면 소금을 충전할 수 있어요'); openFlow(null, 'header'); return; }
-  openCharge('sDanji');
-});
+$('#djChargeBtn').addEventListener('click', ()=>{ openCharge('sDanji'); });
 $('#djBack').addEventListener('click', ()=> show('s0'));
 $('#djPeople').addEventListener('click', function(e){
   const t = e.target; if(!t || !t.closest) return;
@@ -6172,7 +6163,8 @@ async function danjiAccountSwitch(){
    ========================================================= */
 let flowFrom = 's0';      /* 돌아갈 화면 */
 let flowEntry = 'pay';    /* pay: 결제하러 온 사람 / header: 재방문 로그인 */
-let loginFrom = 'header'; /* #sLogin 에서 뒤로 갔을 때 돌아갈 곳: prep | header */
+let loginFrom = 'header'; /* #sLogin 에서 뒤로 갔을 때 돌아갈 곳: prep | pay | flow | header */
+let loginNext = null;     /* 로그인을 마치면 이어 갈 곳: prep | pay | charge (null → 결제 화면) */
 let menuFrom = 's1';      /* #s2 메뉴판에 온 곳: s0 | s1 — 뒤로가기 버튼이 따라 바뀐다 */
 /* 00 오늘의 운세 — 로그인한 일반 계정(비익명)이면 누구나 매일 0원 */
 function menuDailyOpen(){
@@ -6393,13 +6385,21 @@ function renderPayWallet(){
 
 /* 헤더 잔액 알약 · 소금단지 [충전하기] — 충전만 하는 화면 */
 function openCharge(from){
-  if(SGD.on && !SGD.user){ toast('로그인하면 소금을 충전할 수 있어요'); openFlow(null, 'header'); return; }
   const cur = document.querySelector('.screen.is-active');
   chargeBackTo = from || (cur && cur.id && !cur.classList.contains('flow') ? cur.id : 's0');
   if(chargeBackTo === 'sPay' || chargeBackTo === 'sDone') chargeBackTo = 's0';
   payMode = 'charge';
   flowFrom = chargeBackTo;
   state.item = null; state.itemCode = null; XREOPEN = false;
+  if(!headerSignedIn()){
+    /* 비로그인 — 충전 화면(#sPay) 대신 바로 카카오 로그인 화면(#sLogin)부터. 로그인을 마치면 충전 화면으로 이어 간다 */
+    loginFrom = 'flow';
+    loginNext = 'charge';
+    flowEntry = 'pay';
+    toast('로그인하면 소금을 충전할 수 있어요');
+    step('login');
+    return;
+  }
   const lb = $('#payBackLabel'); if(lb) lb.textContent = flowBackLabel();
   const wc = $('#whoChip');
   if(wc && SGD.on && SGD.user){ wc.hidden = false; wc.innerHTML = '<svg><use href="#' + SGD.accountIcon() + '"/></svg>' + (state.account || SGD.accountLabel()); }
@@ -6423,12 +6423,27 @@ function openFlow(item, entry, opts){
   applyExtraInputs(state.itemCode);
   if(o.input) xPrefill(state.itemCode, o.input);
   syncFlowCopy();
-  if(flowEntry === 'header'){ loginFrom = 'header'; step('login'); return; }
+  if(flowEntry === 'header'){ loginFrom = 'header'; loginNext = null; step('login'); return; }
+  if(!headerSignedIn()){
+    /* 비로그인 — 빈 결제 화면(#sPay)까지 가지 않고 바로 카카오 로그인 화면(#sLogin)부터.
+       로그인을 마치면 하던 흐름(#sPrep 또는 고를 값이 없는 #sPay)으로 이어 간다 */
+    loginFrom = 'flow';
+    loginNext = (o.toPay || state.itemCode === 'newyear_2027') ? 'pay' : 'prep';
+    step('login');
+    return;
+  }
   if(o.toPay){ step('pay'); return; }     /* 로그인·재열람 뒤처럼 값은 이미 골라진 상태 */
   if(state.itemCode === 'newyear_2027'){ step('pay'); return; }   /* 고를 값이 없어 #sPrep 없이 바로 결제창 */
   step('prep');
 }
 function step(name){
+  if(name === 'pay' && !headerSignedIn()){
+    /* 비로그인 상태로는 결제 화면(#sPay)에 들어가지 않는다 — 어떤 경로로 와도 카카오 로그인 먼저 */
+    loginFrom = 'flow';
+    loginNext = (payMode === 'charge') ? 'charge' : 'pay';
+    step('login');
+    return;
+  }
   if(name === 'prep'){
     const lb = $('#prepBackLabel'); if(lb) lb.textContent = flowBackLabel();
   }
@@ -6453,7 +6468,7 @@ $('#topLogin').addEventListener('click', ()=>{
 $('#prepBack').addEventListener('click', ()=> show(flowFrom));
 $('#loginBack').addEventListener('click', ()=>{
   if(loginFrom === 'prep'){ step('prep'); return; }
-  if(loginFrom === 'pay'){ step('pay'); return; }
+  if(loginFrom === 'pay'){ show(flowFrom); return; }   /* 비로그인 결제 화면(#sPay)은 거치지 않는다 */
   show(flowFrom);
 });
 $('#payBack').addEventListener('click', ()=>{
@@ -6469,7 +6484,7 @@ document.addEventListener('keydown', (e)=>{
   if(cur.id === 'sPay' && payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
   if(cur.id === 'sPay' && flowEntry === 'pay' && state.itemCode !== 'newyear_2027'){ step('prep'); return; }
   if(cur.id === 'sLogin' && loginFrom === 'prep'){ step('prep'); return; }
-  if(cur.id === 'sLogin' && loginFrom === 'pay'){ step('pay'); return; }
+  if(cur.id === 'sLogin' && loginFrom === 'pay'){ show(flowFrom); return; }
   show(flowFrom);
 });
 
@@ -6481,17 +6496,23 @@ function afterLogin(){
     loadPaidCodes();
     WALLET.loaded = false; loadWallet(true);
     try{ refreshSavedPicks(); }catch(_e){}
+    if(loginNext === 'charge'){ loginNext = null; openCharge(chargeBackTo || flowFrom); return; }
+    if(loginNext === 'prep'){ loginNext = null; step('prep'); return; }
     if(flowEntry === 'header'){
       toast('로그인했어요'); show('s0'); return;
     }
+    loginNext = null;
     step('pay');
     return;
   }
+  if(loginNext === 'charge'){ loginNext = null; openCharge(chargeBackTo || flowFrom); return; }
+  if(loginNext === 'prep'){ loginNext = null; step('prep'); return; }
   if(flowEntry === 'header'){
     goReport();
     toast('로그인했어요 · 저장된 리포트를 열었어요');
     return;
   }
+  loginNext = null;
   step('pay');
 }
 $('#btnKakao').addEventListener('click', async ()=>{
@@ -6560,6 +6581,7 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   }
   if(payBypassOn() || headerSignedIn()){ step('pay'); return; }
   loginFrom = 'prep';
+  loginNext = 'pay';
   step('login');
 });
 
@@ -6602,7 +6624,7 @@ async function doCharge(b, ctx){
   const lbl = b.querySelector('span'); const orig = lbl.textContent;
   if(bypass || CFG.DEMO_MODE){
     /* 무료 테스트 — 페이앱 없이 이 기기 테스트 지갑에 바로 충전 */
-    if(SGD.on && !SGD.user){ loginFrom = 'pay'; step('login'); toast('충전할 계정으로 로그인해 주세요'); return; }
+    if(SGD.on && !SGD.user){ loginFrom = 'flow'; loginNext = 'charge'; step('login'); toast('충전할 계정으로 로그인해 주세요'); return; }
     if(SGD.on){ try{ await SGD.saveProfile(); }catch(_e){} }
     localWalletSet((WALLET.balance || 0) + pack.salt);
     if(ctx && ctx.autoSpend){
@@ -6622,7 +6644,7 @@ async function doCharge(b, ctx){
   }
   b.disabled = true; lbl.textContent = '결제창 여는 중…';
   try{
-    if(!(SGD.on && SGD.user)){ b.disabled = false; lbl.textContent = orig; loginFrom = 'pay'; step('login'); toast('충전할 계정으로 로그인해 주세요'); return; }
+    if(!(SGD.on && SGD.user)){ b.disabled = false; lbl.textContent = orig; loginFrom = 'flow'; loginNext = 'charge'; step('login'); toast('충전할 계정으로 로그인해 주세요'); return; }
     try{ await SGD.saveProfile(); }catch(_e){}
     const j = await SGD.requestPay(pack.code, {}, currentMethod());
     if(j.bypass || j.credited){
@@ -6660,6 +6682,14 @@ $$('#chargePacks .pack').forEach(p => {
 $('#btnPay').addEventListener('click', async ()=>{
   const b = $('#btnPay');
   if(b.disabled) return;
+  if(!headerSignedIn()){
+    /* 비로그인 — 결제·충전 화면(#sPay)에 들어와 있더라도 누르는 즉시 카카오 로그인 화면(#sLogin)부터 */
+    loginFrom = 'flow';
+    loginNext = (payMode === 'charge') ? 'charge' : 'pay';
+    step('login');
+    toast(payMode === 'charge' ? '로그인하면 소금을 충전할 수 있어요' : '로그인하면 소금으로 열 수 있어요');
+    return;
+  }
   if(payMode === 'charge'){ await doCharge(b, null); return; }
   const _code = currentProductCode();
   /* 상품별 선택을 마쳐야 열린다 — 생년월일시·타로 10장·그날의 운세 날짜 */
@@ -6684,7 +6714,7 @@ $('#btnPay').addEventListener('click', async ()=>{
   const need = saltCostOf(_code);
   if(payBypassOn() || CFG.DEMO_MODE){
     /* 무료 테스트 — 이 기기 테스트 지갑에서 충전·차감 */
-    if(SGD.on && !SGD.user){ loginFrom = 'pay'; step('login'); toast('리포트를 저장할 계정으로 로그인해 주세요'); return; }
+    if(SGD.on && !SGD.user){ loginFrom = 'flow'; loginNext = 'pay'; step('login'); toast('리포트를 저장할 계정으로 로그인해 주세요'); return; }
     if((WALLET.balance || 0) >= need){
       if(SGD.on){ try{ await SGD.saveProfile(); }catch(_e){} }
       localWalletSet(WALLET.balance - need);
@@ -6695,7 +6725,7 @@ $('#btnPay').addEventListener('click', async ()=>{
     await doCharge(b, { autoSpend:true, productCode:_code, input:productInput(_code) });
     return;
   }
-  if(!(SGD.on && SGD.user)){ loginFrom = 'pay'; step('login'); toast('로그인하면 소금으로 열 수 있어요'); return; }
+  if(!(SGD.on && SGD.user)){ loginFrom = 'flow'; loginNext = 'pay'; step('login'); toast('로그인하면 소금으로 열 수 있어요'); return; }
   if((WALLET.balance || 0) >= need){ await doSpend(b, _code); return; }
   await doCharge(b, { autoSpend:true, productCode:_code, input:productInput(_code) });
 });
@@ -7090,7 +7120,13 @@ function toast(msg){
     try{ r = JSON.parse(resumed) || {}; }catch(_e){}
     if(r.item) state.item = r.item;
     if(r.from) flowFrom = r.from;
-    if(r.entry === 'header'){
+    if(r.next === 'charge'){
+      /* 충전하러 로그인한 경우 — 충전 화면으로 이어 간다 */
+      openCharge(r.from || 's0');
+    }else if(r.next === 'prep'){
+      /* 메뉴에서 바로 로그인한 경우 — #sPrep(고를 값)부터 이어 간다 */
+      openFlow(r.item || null, 'pay', { from:r.from || 's0' });
+    }else if(r.entry === 'header'){
       toast('로그인했어요'); show('s0');
     }else if(r.prep){
       /* #sPrep 에서 로그인으로 넘어온 경우 — 고른 값 그대로 결제 화면부터 이어 간다 */
