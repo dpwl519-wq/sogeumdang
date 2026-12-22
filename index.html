@@ -1723,7 +1723,7 @@
           <span class="flabel">내 생년월일</span>
           <div class="seg" id="calSeg" role="group" aria-label="달력 구분">
             <button data-cal="solar" aria-pressed="true">양력</button>
-            <button data-cal="lunar" aria-pressed="false">음력</button>
+            <button data-cal="lunar" aria-pressed="false" hidden>음력</button>
           </div>
         </div>
         <div class="fields">
@@ -2718,7 +2718,7 @@ function daewoonStatic(dw, d27){
 const $  = (s, r)=> (r||document).querySelector(s);
 const $$ = (s, r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
 const JISIN = [
-  {v:0, n:'자시', r:'23:00~00:59'}, {v:2, n:'축시', r:'01:00~02:59'},
+  {v:0, n:'자시', r:'00:00~00:59'}, {v:23, n:'자시', r:'23:00~23:59'}, {v:2, n:'축시', r:'01:00~02:59'},
   {v:4, n:'인시', r:'03:00~04:59'}, {v:6, n:'묘시', r:'05:00~06:59'},
   {v:8, n:'진시', r:'07:00~08:59'}, {v:10, n:'사시', r:'09:00~10:59'},
   {v:12, n:'오시', r:'11:00~12:59'}, {v:14, n:'미시', r:'13:00~14:59'},
@@ -2832,6 +2832,7 @@ function partnerBirth(){
   const y = +($('#py').value || 0), m = +($('#pm').value || 0), d = +($('#pd').value || 0);
   const hv = $('#ph') ? $('#ph').value : '';
   const hour = (hv === '' || hv === null || hv === undefined) ? null : +hv;
+  if (d > daysIn(y || 2000, m || 1)) return null;
   return (y && m && d) ? { year:y, month:m, day:d, hour:hour, calendar:'solar' } : null;
 }
 /* 궁합 상대 생년월일이 반만 골라졌는지 — 년·월·일 중 하나라도 골랐거나 시만 골랐으면 조용히 카드 모드로 넘기지 않고 안내한다 */
@@ -2996,6 +2997,7 @@ function xPrefill(code, input){
     const pd = (p.day !== undefined && p.day !== null) ? p.day : p.d;
     if($('#py')) $('#py').value = py ? String(py) : '';
     if($('#pm')) $('#pm').value = pm ? String(pm) : '';
+    fillPartnerDays();
     if($('#pd')) $('#pd').value = pd ? String(pd) : '';
     if($('#ph')){
       const hh = (p.hour !== undefined && p.hour !== null) ? p.hour : p.h;
@@ -3037,12 +3039,20 @@ function fillPartnerSelects(){
   let m = '<option value="">월</option>';
   for(let v=1; v<=12; v++) m += '<option value="'+v+'">'+v+'월</option>';
   $('#pm').innerHTML = m;
-  let d = '<option value="">일</option>';
-  for(let v=1; v<=31; v++) d += '<option value="'+v+'">'+v+'일</option>';
-  $('#pd').innerHTML = d;
+  fillPartnerDays();
   let h = '<option value="">모름</option>';
   JISIN.forEach(j => { h += '<option value="'+j.v+'">'+j.n+' ('+j.r+')</option>'; });
   $('#ph').innerHTML = h;
+}
+/* 상대 생일 '일' — 고른 해·달의 말일까지만 채운다(2월 31일 같은 날짜 방지). 고른 일이 말일을 넘으면 비운다 */
+function fillPartnerDays(){
+  const y = +($('#py').value || 2000), m = +($('#pm').value || 1);
+  const last = daysIn(y, m);
+  const keep = +($('#pd').value || 0);
+  let d = '<option value="">일</option>';
+  for(let v=1; v<=last; v++) d += '<option value="'+v+'">'+v+'일</option>';
+  $('#pd').innerHTML = d;
+  $('#pd').value = (keep && keep <= last) ? String(keep) : '';
 }
 
 /* 내 정보 캐시 — 첫 프레임 [불러오기]에 '내 정보'를 바로 띄우기 위한 기기 저장(sgd_wallet_cache_v1과 같은 방식) */
@@ -3766,7 +3776,7 @@ async function openItemReport(label, opts){
       body.innerHTML = renderItemReport(code, j);
       markItemSeen(code); refreshUpsell();
     }catch(e){
-      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + esc(e.message || '리포트를 열지 못했어요.') + '</p>';
+      body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + esc(sgdErrMsg(e, '리포트를 열지 못했어요.')) + '</p>';
     }
     return;
   }
@@ -3777,7 +3787,7 @@ async function openItemReport(label, opts){
       /* 결제가 필요한 경우(!err && j === null)에만 잠금 안내 — 다른 날짜·연도·대운 구간은 따로 열린다 */
       if(!err && j === null && typeof o.onLocked === 'function'){ o.onLocked(); return; }
       const failMsg = err
-        ? esc((err && err.message) || '리포트를 열지 못했어요.')
+        ? esc(sgdErrMsg(err, '리포트를 열지 못했어요.'))
         : '이 상품을 먼저 결제해 주세요 · 다른 날짜·연도는 따로 열려요.';
       body.innerHTML = '<p style="margin-top:16px;font-size:14.5px;line-height:1.8;color:#5F5851">' + failMsg + '</p>'
         + (err ? '<button type="button" class="btn" id="itemRetry" style="margin-top:14px"><span>다시 시도</span></button>' : '');
@@ -3829,7 +3839,7 @@ async function handlePaymentReturn(){
             if(item) openItemReport(item, Object.assign({ input }, flowFrom === 'sDanji' ? { backTo:'sDanji' } : {}));
             else { goReport(spendInput && spendInput.birth ? birthToForm(spendInput.birth) : undefined, spendInput && spendInput.gender); }
           }catch(e){
-            toast((e && e.message) || '충전했지만 열지 못했어요 · 소금은 지갑에 남아 있어요');
+            toast(sgdErrMsg(e, '충전했지만 열지 못했어요 · 소금은 지갑에 남아 있어요'));
             if(e && e.code === 'insufficient_salt'){ show('sPay'); renderPayWallet(); return; }
             show('s0');
           }
@@ -3905,7 +3915,7 @@ function whoText(){
 function syncCalHint(){
   const el = $('#calHint'); if(!el) return;
   el.innerHTML = state.cal==='lunar'
-    ? '음력은 양력으로 바꿔 계산해요 · 윤달은 그때 골라 주세요. <b style="color:#C0A48E">(시안은 양력으로 계산)</b>'
+    ? '음력은 양력으로 바꿔 골라 주세요.'
     : '양력 그대로 계산해요 · 연주는 <b>입춘</b>, 월주는 <b>절입 시각</b>으로 나눠요.';
 }
 
@@ -4157,7 +4167,7 @@ function goReport(birth, gender, opts){
       if(j && j.report) applyBaseAI(j.report);
       show('s1');
     },
-    onFail:()=>{ show('s1'); }   /* 문장을 못 받아도 표는 보여 준다 */
+    onFail:(err)=>{ show('s1'); if(err && (err.code === 'ai_daily_limit' || err.code === 'generating')) toast(sgdErrMsg(err)); }   /* 문장을 못 받아도 표는 보여 준다 */
   });
 }
 
@@ -4414,7 +4424,7 @@ async function sgdWaitReading(spec){
     if(!spec.fake) waitClear();
     WAIT.p = null; WAIT.state = 'idle'; WAIT.away = false;
     waitRender();
-    if(away){ toast(err ? '소금이가 문장을 다 쓰지 못했어요 · 다시 열면 이어서 써요' : '이 리포트는 먼저 결제해야 열려요'); return; }
+    if(away){ toast(err ? ((err.code === 'ai_daily_limit' || err.code === 'generating') ? sgdErrMsg(err) : '소금이가 문장을 다 쓰지 못했어요 · 다시 열면 이어서 써요') : '이 리포트는 먼저 결제해야 열려요'); return; }
     if(spec.onFail) spec.onFail(err, j);
     return;
   }
@@ -4498,6 +4508,13 @@ $('#backReport').addEventListener('click', ()=> show(menuFrom === 's0' ? 's0' : 
 /* ---------- 폼 이벤트 ---------- */
 $$('#calSeg button').forEach(b=>{
   b.addEventListener('click', ()=>{
+    if(b.dataset.cal === 'lunar'){   /* 음력 변환 전까지 — 양력으로 유지하고 안내만 */
+      state.cal = 'solar';
+      $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.cal === 'solar')));
+      syncCalHint();
+      toast('음력은 양력으로 바꿔 골라 주세요.');
+      return;
+    }
     state.cal = b.dataset.cal;
     $$('#calSeg button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
     syncCalHint();
@@ -4508,6 +4525,8 @@ $('#by').addEventListener('change', ()=>{ fillDays(); readForm(); pickClearActiv
 $('#bm').addEventListener('change', ()=>{ fillDays(); readForm(); pickClearActive(); });
 $('#bd').addEventListener('change', ()=>{ readForm(); pickClearActive(); });
 $('#thour').addEventListener('change', ()=>{ readForm(); pickClearActive(); });
+$('#py').addEventListener('change', fillPartnerDays);
+$('#pm').addEventListener('change', fillPartnerDays);
 $('#userName').addEventListener('input', ()=>{ readForm(); pickClearActive(); });
 $('#noTime').addEventListener('click', ()=>{
   state.noTime = !state.noTime;
@@ -6032,7 +6051,7 @@ function dailyRenderSaju(p, seq){
     applyDaily({ saju_result: daily.saju_result });
   }).catch(err => {
     if(seq !== DAILY_VIEW.seq) return;
-    body.innerHTML = dailyFailHTML((err && err.message) || '오늘의 운세를 불러오지 못했어요.');
+    body.innerHTML = dailyFailHTML(sgdErrMsg(err, '오늘의 운세를 불러오지 못했어요.'));
     dailyBindRetry(()=> dailyRenderSaju(p, seq));
   });
 }
@@ -6495,6 +6514,7 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   const code = currentProductCode();
   /* 필수 값 확인 — 생년월일시·타로 10장·그날의 운세 날짜 */
   readForm();
+  if(state.cal === 'lunar'){ toast('음력은 양력으로 바꿔 골라 주세요.'); return; }
   const miss0 = birthMissingNote();
   if(miss0){ toast(miss0); return; }
   if((code === 'tarot10' || code === 'mind10') && XSEL.drawn < xDrawGoal(code)){ toast('카드를 ' + xDrawKor(xDrawGoal(code)) + ' 뽑아 주세요'); return; }
@@ -6515,6 +6535,13 @@ $('#btnPrepNext').addEventListener('click', async ()=>{
   step('login');
 });
 
+/* 서버 에러 코드 → 손님 문구. 새 일일 한도·생성 중 코드는 서버 message 대신 이 안내를 쓴다 */
+function sgdErrMsg(e, fallback){
+  const code = e && e.code;
+  if(code === 'ai_daily_limit') return '오늘 소금당 풀이 한도가 다 찼어요. 내일 다시 들러 주세요. (소금은 차감되지 않았어요)';
+  if(code === 'generating') return '이미 풀이를 준비 중이에요. 잠시 후 다시 확인해 주세요.';
+  return (e && e.message) || fallback || '';
+}
 /* ---------- 소금 충전 · 바로 차감 ---------- */
 async function doSpend(b, code){
   const need = saltCostOf(code);
@@ -6535,7 +6562,7 @@ async function doSpend(b, code){
       walletCacheSave(WALLET.balance);
       renderPayWallet();
     }
-    toast((e && e.message) || '소금으로 열지 못했어요.');
+    toast(sgdErrMsg(e, '소금으로 열지 못했어요.'));
   }finally{
     b.disabled = false; lbl.textContent = orig;
   }
@@ -6589,7 +6616,7 @@ async function doCharge(b, ctx){
     if(j.payurl){ location.href = j.payurl; return; }
     throw new Error('결제창 주소를 받지 못했어요.');
   }catch(e){
-    toast((e && e.message) || '충전을 시작하지 못했어요.');
+    toast(sgdErrMsg(e, '충전을 시작하지 못했어요.'));
   }finally{
     b.disabled = false; lbl.textContent = orig;
   }
@@ -6608,6 +6635,7 @@ $('#btnPay').addEventListener('click', async ()=>{
   const _code = currentProductCode();
   /* 상품별 선택을 마쳐야 열린다 — 생년월일시·타로 10장·그날의 운세 날짜 */
   readForm();
+  if(state.cal === 'lunar'){ toast('음력은 양력으로 바꿔 골라 주세요.'); return; }
   const miss1 = birthMissingNote();
   if(miss1){ toast(miss1); return; }
   if((_code === 'tarot10' || _code === 'mind10') && XSEL.drawn < xDrawGoal(_code)){ toast('카드를 ' + xDrawKor(xDrawGoal(_code)) + ' 뽑아 주세요'); return; }
