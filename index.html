@@ -4437,7 +4437,7 @@ async function sgdWaitReading(spec){
     if(!spec.fake) waitSave(p);
     WAIT.p = p; WAIT.state = 'done';
     waitRender();
-    if(!isActive('s0')) toast('사주가 완성됐어요 · 첫 화면에서 바로 볼 수 있어요');
+    if(!isActive('s0')) toast((!spec.fake && j && j.cached === false) ? '소금이가 따끈따끈한 풀이를 준비했어요! · 첫 화면에서 바로 볼 수 있어요' : '사주가 완성됐어요 · 첫 화면에서 바로 볼 수 있어요');
     return;
   }
   ldFinish();
