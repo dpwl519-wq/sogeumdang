@@ -113,7 +113,7 @@
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
   /* ---------- home · hero ---------- */
-  .hero{position:relative;margin:0 -20px 0;padding:0 0 8px}
+  .hero{position:relative;margin:0 -20px 0;padding:0}
   .hero .frame{position:relative;height:230px;overflow:hidden;border-radius:0 0 22px 22px;background:#F3EDE6}
   .hero .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
   .hero .tag{
@@ -237,7 +237,7 @@
   #s0 .foot{margin-top:8px}
 
   /* ---------- 앱처럼 홈에 두기 — 단색 파스텔 풀폭 배너 (그라데이션·그림자 없음) ---------- */
-  .pwabn{margin:14px -20px 0;padding:11px 20px;background:#EFF4F9;border-top:1px solid #CCDCE9;border-bottom:1px solid #CCDCE9}
+  .pwabn{margin:10px -20px;padding:11px 20px;background:#EFF4F9;border-top:1px solid #CCDCE9;border-bottom:1px solid #CCDCE9}
   .pwabn .pwa-row{display:flex;align-items:center;gap:9px}
   .pwabn .pwa-ico{flex:none;width:38px;height:38px;border-radius:11px;overflow:hidden;border:1px solid #CCDCE9;background:#fff}
   .pwabn .pwa-ico img{display:block;width:100%;height:100%;object-fit:cover}
@@ -533,6 +533,7 @@
   .pm[aria-pressed="true"]{border-color:var(--ink);background:#FFFCF9;box-shadow:2px 2px 0 rgba(28,28,28,.05)}
   .pm .mk{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700}
   .pm .mk.n{background:#03C75A;color:#fff}
+  .pm .mk.t{background:#0064FF;color:#fff}
   .pm .mk.c{background:#F0EDE7;color:var(--ink2)}
   .pm .mk.c svg{width:15px;height:15px}
   .pm .nm{flex:1;font-size:15px;color:var(--ink)}
@@ -667,7 +668,6 @@
 
   @media (max-width:389px){
     .hero .frame{height:210px}
-    .hero{padding-bottom:12px}
     h1{font-size:24px}
     .hero .bubble{font-size:14.5px}
     .report-h{font-size:18.5px}
@@ -1514,8 +1514,6 @@
   .inqfoot .infline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 7px}
   .inqfoot .inlink{padding:4px 2px;font-size:12px;font-weight:700;color:var(--taupe-d);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D9CFC4;letter-spacing:.01em}
   .inqfoot .inlink:active{color:var(--ink)}
-  .inqfoot .indot{color:#C9C2BA}
-  .inqfoot .inmail{font-size:11.5px;color:#6E6760;text-decoration:none}
   .inqfoot .innote{display:block;margin-top:1px;font-size:11px;line-height:1.5;color:#8A837B}
 
   /* ---------- 문의·환불 접수 (#sInquiry, 풀페이지) ---------- */
@@ -1536,7 +1534,6 @@
   .inqinput:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
   .inqcount{align-self:flex-end;margin:4px 2px 0 0;font-size:11.5px;color:#9A928A}
   .inqpolicy{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--paper);border:1px dashed #E3DCD2;font-size:12px;line-height:1.6;color:#6E6760}
-  .inqpolicy b{color:var(--ink2)}
   .inqmsg{margin-top:10px;padding:10px 12px;border-radius:11px;background:#FBEDEA;color:#B4432F;font-size:13px;line-height:1.5}
   #sInquiry .btn.pay{height:52px;margin-top:12px}
   #sInquiry .btn.pay:disabled{background:#E6E2DB;color:#6E6760}
@@ -1627,6 +1624,24 @@
         </div>
         <figcaption class="bubble">안녕하세요, <b>소금당</b>이에요 <svg style="width:12px;height:12px;display:inline-block;vertical-align:-2px;color:var(--taupe)"><use href="#i-paw"/></svg><br>이름은 리포트에, 생년월일은 <b>사주</b>에만 쓸게요.</figcaption>
       </figure>
+
+      <section class="pwabn" id="pwaBanner" aria-label="소금당을 앱처럼 쓰기" hidden>
+        <div class="pwa-row">
+          <span class="pwa-ico" aria-hidden="true"><img src="icon-192.png" alt="" width="38" height="38"></span>
+          <div class="pwa-tx">
+            <b>소금당을 앱처럼 쓰기</b>
+            <span>홈 화면에 두면 한 번에 열려요</span>
+          </div>
+          <button type="button" class="pwa-add" id="pwaAdd" aria-expanded="false" aria-controls="pwaGuide">홈에 추가</button>
+          <button type="button" class="pwa-x" id="pwaClose" aria-label="앱 추가 안내 닫기">×</button>
+        </div>
+        <div class="pwa-guide" id="pwaGuide" hidden>
+          <ol>
+            <li><span class="n">1.</span> 화면 아래 <b>공유 버튼 (□↑)</b>을 눌러 주세요</li>
+            <li><span class="n">2.</span> ‘홈 화면에 추가’를 누르면 <b>소금이 아이콘</b>이 생겨요!</li>
+          </ol>
+        </div>
+      </section>
 
       <h1>내 사주로, 2027년까지.</h1>
       <p class="sub">만세력 팔자와 내년 큰 흐름을 <b>소금 10알</b>로 한 번에 봐요.</p>
@@ -1738,33 +1753,13 @@
         <div class="note">기본 사주를 열면 <b>오늘의 운세</b>가 매일 0원</div>
       </div>
 
-      <section class="pwabn" id="pwaBanner" aria-label="소금당을 앱처럼 쓰기" hidden>
-        <div class="pwa-row">
-          <span class="pwa-ico" aria-hidden="true"><img src="icon-192.png" alt="" width="38" height="38"></span>
-          <div class="pwa-tx">
-            <b>소금당을 앱처럼 쓰기</b>
-            <span>홈 화면에 두면 한 번에 열려요</span>
-          </div>
-          <button type="button" class="pwa-add" id="pwaAdd" aria-expanded="false" aria-controls="pwaGuide">홈에 추가</button>
-          <button type="button" class="pwa-x" id="pwaClose" aria-label="앱 추가 안내 닫기">×</button>
-        </div>
-        <div class="pwa-guide" id="pwaGuide" hidden>
-          <ol>
-            <li><span class="n">1.</span> 화면 아래 <b>공유 버튼 (□↑)</b>을 눌러 주세요</li>
-            <li><span class="n">2.</span> ‘홈 화면에 추가’를 누르면 <b>소금이 아이콘</b>이 생겨요!</li>
-          </ol>
-        </div>
-      </section>
-
       <p class="foot">입력한 정보는 기기에만 저장 · 지금은 디자인 시안이라 결제되지 않아요</p>
 
       <div class="inqfoot" id="inqFoot" aria-label="문의·환불 접수">
         <div class="infline">
           <button type="button" class="inlink" id="inqOpen">문의·환불 접수</button>
-          <span class="indot" aria-hidden="true">·</span>
-          <a class="inmail" href="mailto:kej89558@naver.com">kej89558@naver.com</a>
         </div>
-        <span class="innote">디지털 리포트 열람 후에는 환불이 어려워요</span>
+        <span class="innote">궁금한 점은 ‘문의·환불 접수’로 남겨 주세요 · 디지털 리포트 열람 후에는 환불이 어려워요</span>
       </div>
     </section>
 
@@ -1942,7 +1937,7 @@
         <label class="flabel" for="inqMessage">문의 내용</label>
         <textarea class="inqinput" id="inqMessage" maxlength="1000" placeholder="궁금한 점이나 환불 요청 내용을 적어 주세요 (5자 이상)"></textarea>
         <span class="inqcount" id="inqCount">0 / 1000</span>
-        <div class="inqpolicy">디지털 리포트 열람 후에는 환불이 어려워요 · 문의 <b>kej89558@naver.com</b></div>
+        <div class="inqpolicy">디지털 리포트 열람 후에는 환불이 어려워요 · 문의·환불은 아래 ‘접수하기’로 남겨 주세요</div>
         <div class="inqmsg" id="inqMsg" role="alert" hidden></div>
         <button type="submit" class="btn pay" id="inqSubmit"><span>접수하기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
       </form>
@@ -2096,6 +2091,11 @@
         <button class="pm" data-pm="naver" aria-pressed="true">
           <span class="mk n">N</span>
           <span class="nm">네이버페이<i>네이버 계정으로 결제</i></span>
+          <span class="rd"></span>
+        </button>
+        <button class="pm" data-pm="toss" aria-pressed="false">
+          <span class="mk t">T</span>
+          <span class="nm">토스페이<i>토스 계정으로 간편결제</i></span>
           <span class="rd"></span>
         </button>
         <button class="pm" data-pm="card" aria-pressed="false">
@@ -6736,7 +6736,7 @@ $$('#menuList .mcard').forEach(b=>{
 });
 
 /* =========================================================
-   앱처럼 홈에 두기 — 단색 파스텔 풀폭 배너 (#s0 하단)
+   앱처럼 홈에 두기 — 단색 파스텔 풀폭 배너 (#s0 히어로 아래)
    · 이미 홈 화면 앱(standalone)이면 숨김 · × 닫으면 7일 숨김
    · Android(beforeinstallprompt)는 바로 설치 팝업 · iPhone Safari 는 배너 아래 인라인 2단계 안내
    ========================================================= */
