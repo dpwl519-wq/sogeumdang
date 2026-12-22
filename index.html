@@ -540,7 +540,6 @@
   }
   .pm[aria-pressed="true"]{border-color:var(--ink);background:#FFFCF9;box-shadow:2px 2px 0 rgba(28,28,28,.05)}
   .pm .mk{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700}
-  .pm .mk.k{background:#FEE500;color:#191600}
   .pm .mk.n{background:#03C75A;color:#fff}
   .pm .mk.c{background:#F0EDE7;color:var(--ink2)}
   .pm .mk.c svg{width:15px;height:15px}
@@ -2107,12 +2106,7 @@
       </div>
 
       <div class="methods" id="methods">
-        <button class="pm" data-pm="kakao" aria-pressed="true">
-          <span class="mk k">K</span>
-          <span class="nm">카카오페이<i>카카오톡으로 간편결제</i></span>
-          <span class="rd"></span>
-        </button>
-        <button class="pm" data-pm="naver" aria-pressed="false">
+        <button class="pm" data-pm="naver" aria-pressed="true">
           <span class="mk n">N</span>
           <span class="nm">네이버페이<i>네이버 계정으로 결제</i></span>
           <span class="rd"></span>
@@ -2818,7 +2812,7 @@ function esc(s){
 }
 function currentMethod(){
   const b = $$('.pm').find(x => x.getAttribute('aria-pressed') === 'true');
-  return b ? b.dataset.pm : 'kakao';
+  return b ? b.dataset.pm : 'naver';
 }
 function kstTomorrow(){
   const t = new Date(Date.now() + 9*3600*1000 + 86400000);
