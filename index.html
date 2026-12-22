@@ -574,6 +574,9 @@
   .pack b{font-family:var(--hand);font-size:17px;font-weight:700;color:var(--ink)}
   .pack span{font-size:12.5px;color:var(--ink2)}
   .pack i{font-style:normal;font-size:10.5px;color:#8A837B;letter-spacing:-.01em}
+  .pack span.pr{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;flex-wrap:wrap;row-gap:0}
+  .pack span.pr s{font-size:9.5px;font-weight:400;color:#A39C94;text-decoration:line-through;text-decoration-thickness:1px;letter-spacing:-.02em}
+  .pack i.off{color:#8A6214;font-weight:700}
   .pack[aria-pressed="true"]{border-color:var(--ink);background:#FFFCF9;box-shadow:2px 2px 0 rgba(28,28,28,.06)}
   .pack[aria-pressed="true"] b{color:#8A6214}
   .pack:active{transform:translateY(1px)}
@@ -582,6 +585,8 @@
     .pack{padding:7px 2px;min-height:74px}
     .pack b{font-size:15.5px}
     .pack span{font-size:11.5px}
+    .pack span.pr{gap:2px}
+    .pack span.pr s{font-size:8.5px}
     .pack i{font-size:9.5px}
   }
   .flow .btn.pay{height:52px;margin-top:16px}
@@ -2102,13 +2107,13 @@
       <!-- 충전 팩 3종 — 잔액이 부족하거나 충전만 할 때 -->
       <div class="packs" id="chargePacks" role="group" aria-label="소금 충전 팩" hidden>
         <button type="button" class="pack" data-pack="salt_10" aria-pressed="true">
-          <b>10알</b><span>1,000원</span><i>가볍게 한 번</i>
+          <b>10알</b><span class="pr">1,000원</span><i>가볍게 한 번</i>
         </button>
         <button type="button" class="pack" data-pack="salt_30" aria-pressed="false">
-          <b>30알</b><span>3,000원</span><i>세 번 볼 때</i>
+          <b>30알</b><span class="pr">2,700원<s>3,000원</s></span><i class="off">300원 할인</i>
         </button>
         <button type="button" class="pack" data-pack="salt_50" aria-pressed="false">
-          <b>50알</b><span>5,000원</span><i>두고두고</i>
+          <b>50알</b><span class="pr">4,400원<s>5,000원</s></span><i class="off">600원 할인</i>
         </button>
       </div>
 
@@ -2758,8 +2763,8 @@ const ITEM_CODE = {
 const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:10, mind10:6, daewoon:10, sewoon_month:10, compat:10 };
 const CHARGE_PACKS = [
   { code:'salt_10', salt:10, won:1000 },
-  { code:'salt_30', salt:30, won:3000 },
-  { code:'salt_50', salt:50, won:5000 }
+  { code:'salt_30', salt:30, won:2700 },
+  { code:'salt_50', salt:50, won:4400 }
 ];
 const TEST_WALLET_KEY = 'sgd_test_wallet_v1';
 const WALLET_CACHE_KEY = 'sgd_wallet_cache_v1';
