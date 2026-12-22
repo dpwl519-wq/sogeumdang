@@ -190,6 +190,10 @@
   .loadbtn[aria-expanded="true"]::after{margin-top:2px;transform:rotate(-135deg)}
   .loadbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .loadbtn:active{opacity:.75}
+  /* 첫 화면 입력칸 초기화 — 단색 아웃라인 미니 버튼 */
+  .formacts{display:flex;align-items:center;gap:5px}
+  .resetbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:var(--white);color:var(--ink2);font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap}
+  .resetbtn:active{background:var(--line2);opacity:.8}
   .loadlist{margin:0 0 8px;padding:4px;border:1.2px solid var(--line);border-radius:12px;background:#FDFBF8}
   .loadrow{display:flex;align-items:center;gap:2px}
   .loaditem{flex:1;min-width:0;display:flex;align-items:center;height:36px;padding:0 9px;border-radius:9px;text-align:left;white-space:nowrap;overflow:hidden;font-size:13px;color:var(--ink2)}
@@ -1661,7 +1665,10 @@
       <div class="form">
         <div class="frow formtop">
           <span class="flabel">이름 또는 닉네임</span>
-          <button type="button" class="loadbtn" id="savedPickBtn" aria-expanded="false" aria-pressed="false" aria-controls="savedPickList" hidden>불러오기</button>
+          <span class="formacts">
+            <button type="button" class="loadbtn" id="savedPickBtn" aria-expanded="false" aria-pressed="false" aria-controls="savedPickList" hidden>불러오기</button>
+            <button type="button" class="resetbtn" id="formReset" aria-label="입력한 이름·생년월일·태어난 시간을 모두 비우기">초기화</button>
+          </span>
         </div>
         <div class="loadlist" id="savedPickList" aria-label="저장된 사주 불러오기" hidden></div>
         <script>
@@ -2070,7 +2077,7 @@
       <span class="who" id="payWho">소금 지갑</span>
     </div>
     <div class="pane">
-      <h3 id="payTitle">소금 10알으로 열까요?</h3>
+      <h3 id="payTitle">소금 10알로 열까요?</h3>
       <p class="ssub" id="paySub">가진 소금으로 바로 열려요.</p>
       <span class="whochip" id="whoChip"><svg><use href="#i-kakao"/></svg>카카오 계정 · 소금이님</span>
       <div class="item" id="payItemBox">
@@ -2118,7 +2125,7 @@
         </button>
       </div>
       <p class="payapp" id="payNote"><svg><use href="#i-lock"/></svg><span id="payNoteTx">페이앱(PayApp) 결제창에서 안전하게 결제돼요 · 소금 10알 = 1,000원</span></p>
-      <button class="btn pay" id="btnPay"><span>소금 10알으로 바로 열기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
+      <button class="btn pay" id="btnPay"><span>소금 10알로 바로 열기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
       <div class="qanote"><button class="qabtn" id="qaDone">시안 · 결제 완료로 보기</button></div>
     </div>
   </section>
@@ -3149,16 +3156,22 @@ const SGD = {
     const meta = this.user.app_metadata || {};
     return !!(this.user.is_anonymous || meta.provider === 'anonymous' || (meta.providers || []).indexOf('anonymous') >= 0);
   },
+  isKakaoAccount(){
+    const u = this.user;
+    if(!u) return false;
+    const meta = u.app_metadata || {};
+    const providers = Array.isArray(meta.providers) ? meta.providers : [];
+    return meta.provider === 'kakao' || providers.includes('kakao') ||
+      (Array.isArray(u.identities) && u.identities.some(i => i && i.provider === 'kakao'));
+  },
   accountLabel(){
     const nick = (this.profile && this.profile.nickname) || dispName();
     if(this.isGuest()) return '게스트 · ' + nick + '님';
-    const provider = this.user && this.user.app_metadata && this.user.app_metadata.provider;
-    return (provider === 'kakao' ? '카카오' : '이메일') + ' 계정 · ' + nick + '님';
+    return (this.isKakaoAccount() ? '카카오' : '이메일') + ' 계정 · ' + nick + '님';
   },
   accountIcon(){
     if(this.isGuest()) return 'i-paw';
-    const provider = this.user && this.user.app_metadata && this.user.app_metadata.provider;
-    return provider === 'kakao' ? 'i-kakao' : 'i-mail';
+    return this.isKakaoAccount() ? 'i-kakao' : 'i-mail';
   },
   /* 로그인 없이 바로 보기 — Supabase 익명 계정을 만든다(기기 브라우저에 세션이 남는다) */
   async signInGuest(){
@@ -4534,6 +4547,11 @@ $('#noTime').addEventListener('click', ()=>{
   $('#thour').disabled = state.noTime;
   readForm();
   pickClearActive();
+});
+$('#formReset').addEventListener('click', ()=>{
+  /* 이름·생년월일·시간·달력 구분을 빈 칸으로 — 로그인 세션·저장된 리포트·기기 기록은 건드리지 않는다 */
+  pickClearForm();
+  toast('입력 내용을 비웠어요');
 });
 
 /* =========================================================
@@ -6334,7 +6352,7 @@ function renderPayWallet(){
   $('#payItemPrice').textContent = '소금 ' + need + '알';
 
   if(bal >= need){
-    title.textContent = '소금 ' + need + '알으로 열까요?';
+    title.textContent = '소금 ' + need + '알로 열까요?';
     sub.textContent = bypass
       ? '무료 테스트 지갑에서 ' + need + '알을 빼고 바로 열어요.'
       : '가진 소금으로 바로 열려요 · 결제창 없이 차감돼요.';
