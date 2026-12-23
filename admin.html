@@ -166,6 +166,8 @@
   }
   .badge.anon{background:#EFEDE9;color:var(--muted)}
   .badge.mail{background:var(--taupe-l);color:var(--taupe-d)}
+  .badge.kakao{background:#FBE7A2;color:#5A4500}
+  .badge.prov{background:var(--taupe-l);color:var(--taupe-d)}
   .umeta{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ubal{flex:none;font-family:var(--hand);font-size:17px;font-weight:700;white-space:nowrap;color:var(--ink)}
   .ubal small{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);margin-left:1px}
@@ -549,15 +551,35 @@
     return (typeof m === 'object') ? m : {};
   }
   function reasonLabel(r){ return REASON_LABEL[r] || r || '기타'; }
+  function authNameOf(u){ return String((u && u.auth_name) || '').trim(); }
+  function providerOf(u){ return String((u && u.provider) || '').trim().toLowerCase(); }
+  function isKakaoUser(u){ return providerOf(u) === 'kakao'; }
+  function providerLabel(p){
+    if(p === 'kakao') return '카카오';
+    if(p === 'email') return '이메일';
+    if(p === 'google') return '구글';
+    if(p === 'apple') return '애플';
+    if(p === 'anonymous') return '익명';
+    return p ? String(p) : '';
+  }
+  /* 표시 이름 — 카카오 닉네임(auth_name) 먼저, 없으면 사주 이름(name) */
   function displayName(u){
+    var an = authNameOf(u);
+    if(an) return an;
     var n = String((u && u.name) || '').trim();
     if(n) return n;
     return (u && u.is_anonymous) ? '게스트' : '이름 없음';
   }
   function optionLabel(u){
     var nm = displayName(u);
-    if(u.is_anonymous) return nm + ' · 익명';
-    return nm + (u.email ? ' · ' + u.email : '');
+    var an = authNameOf(u);
+    var sn = String((u && u.name) || '').trim();
+    if(u && u.is_anonymous) return nm + ' · 익명';
+    var bits = [nm];
+    if(an && sn && an !== sn) bits.push('사주: ' + sn);
+    if(isKakaoUser(u)) bits.push('카카오');
+    if(u && u.email) bits.push(String(u.email));
+    return bits.join(' · ');
   }
 
   function mkErr(message, code, status, body){
@@ -856,23 +878,33 @@
     var id = String(u.user_id || '');
     var open = S.openId === id;
     var nm = displayName(u);
+    var profName = String(u.name || '').trim();
+    var an = authNameOf(u);
     var isAnon = !!u.is_anonymous;
+    var prov = providerOf(u);
+    var isKakao = prov === 'kakao';
     var bal = Number(u.balance);
     if(!isFinite(bal)) bal = 0;
     var metaBits = [];
-    if(!isAnon && u.email) metaBits.push(String(u.email));
-    else if(isAnon) metaBits.push('익명 계정');
-    else metaBits.push('이메일 없음');
+    if(isAnon) metaBits.push('익명 계정');
+    else if(u.email) metaBits.push(String(u.email));
+    else if(!isKakao) metaBits.push('이메일 없음');
+    if(!isAnon && an && profName && an !== profName) metaBits.push('사주: ' + profName);
     var joined = fmtDate(u.created_at);
     if(joined) metaBits.push('가입 ' + joined);
+
+    var badge = '';
+    if(isAnon) badge = '<em class="badge anon">익명</em>';
+    else if(isKakao) badge = '<em class="badge kakao">카카오</em>';
+    else if(u.email || prov === 'email') badge = '<em class="badge mail">이메일</em>';
+    else if(prov) badge = '<em class="badge prov">' + esc(providerLabel(prov)) + '</em>';
 
     return '' +
       '<li class="ucard" data-id="' + esc(id) + '">' +
         '<button type="button" class="uhead" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="adj-' + esc(id) + '">' +
           '<span class="uava' + (isAnon ? ' anon' : '') + '" aria-hidden="true">' + esc(nm.charAt(0) || '?') + '</span>' +
           '<span class="umain">' +
-            '<span class="uname"><b>' + esc(nm) + '</b>' +
-              (isAnon ? '<em class="badge anon">익명</em>' : '<em class="badge mail">이메일</em>') +
+            '<span class="uname"><b>' + esc(nm) + '</b>' + badge +
             '</span>' +
             '<span class="umeta">' + esc(metaBits.join(' · ')) + '</span>' +
           '</span>' +
@@ -1134,14 +1166,26 @@
     var cls = d >= 0 ? 'plus' : 'minus';
     var amt = (d > 0 ? '+' : '') + d + '알';
     var nm = String(t.name || '').trim();
+    var an = String(t.auth_name || '').trim();
     var email = String(t.email || '');
-    var who = nm || email || '익명 회원';
+    var isAnon = t.is_anonymous === true;
+    var prov = String(t.provider || '').trim().toLowerCase();
+    var who;
+    var parts = [];
+    if(isAnon){
+      who = an || nm || '익명 회원';
+      parts.push('익명');
+    }else{
+      who = an || nm || email || '이름 없음';
+      if(an && nm && an !== nm) parts.push(esc('사주: ' + nm));
+      if(prov === 'kakao') parts.push('카카오');
+      else if(prov && prov !== 'email') parts.push(esc(providerLabel(prov)));
+      if(email && email !== who) parts.push(esc(email));
+      else if(!email && prov !== 'kakao') parts.push('이메일 없음');
+    }
     var m = metaObj(t.meta);
     var memo = m && m.memo ? String(m.memo) : '';
 
-    var parts = [];
-    if(nm && email) parts.push(esc(email));
-    else if(nm && !email) parts.push('익명');
     parts.push(esc(fmtTime(t.created_at)));
     parts.push(esc(reasonLabel(t.reason)));
     if(memo) parts.push(esc(memo));
