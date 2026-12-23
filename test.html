@@ -1532,6 +1532,12 @@
     margin:10px 16px calc(12px + env(safe-area-inset-bottom));
     text-align:center;font-size:11px;line-height:1.5;color:#9A928A;letter-spacing:.01em;
   }
+  /* 3×3 빙고판 아래 — 친구 초대 안내 한 줄 (단색 · 깔끔) */
+  #sDanji .djref{
+    margin:8px 16px 0;text-align:center;
+    font-size:11.5px;line-height:1.45;color:#8A7462;letter-spacing:-.005em;word-break:keep-all;
+  }
+  #sDanji .djref b{font-weight:700;color:var(--ink2)}
   @media (max-width:340px){
     #sDanji .djhead{padding-left:12px;padding-right:12px;gap:5px}
     #sDanji .djtitle{font-size:17px}
@@ -1540,7 +1546,7 @@
     #sDanji .djboard{gap:6px;margin-left:12px;margin-right:12px}
     #sDanji .djcell{padding:8px 8px;min-height:104px}
     #sDanji .djcell.done .djttl{font-size:13px}
-    #sDanji .djlead,#sDanji .djprog,#sDanji .djbingo,#sDanji .djmine,#sDanji .djinq,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet{margin-left:12px;margin-right:12px}
+    #sDanji .djlead,#sDanji .djprog,#sDanji .djbingo,#sDanji .djmine,#sDanji .djinq,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet,#sDanji .djref{margin-left:12px;margin-right:12px}
     #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
     #sDanji .djilju{margin-left:12px;margin-right:12px;padding:11px 10px}
     #sDanji .djilju-main{gap:10px}
@@ -1956,6 +1962,7 @@
         <div class="djpbar" id="djpbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="9칸 중 0칸 채움"><i id="djPfill"></i></div>
       </section>
       <div class="djboard" id="djBoard" role="group" aria-label="3×3 소금 빙고"></div>
+      <p class="djref" id="djRefNote">초대 가입 시 <b>둘 다 +1알</b> (최대 10명)</p>
       <section class="djbingo" id="djBingoBar" aria-label="빙고 보상">
         <span class="djb-ico" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
         <div class="djb-tx">
@@ -2833,7 +2840,7 @@ const TEST_WALLET_KEY = 'sgd_test_wallet_v1';
 const WALLET_CACHE_KEY = 'sgd_wallet_cache_v1';
 /* 첫 프레임 프리체크가 읽은 값 — 헤더에 캐시 잔액을 이미 보여 줬는지 */
 const WALLET_PRE = (window.__sgdPre && window.__sgdPre.signedIn && window.__sgdPre.balance != null) ? window.__sgdPre : null;
-const WALLET = { balance: WALLET_PRE ? WALLET_PRE.balance : 0, loaded:false, preloaded:!!WALLET_PRE, pack:'salt_10', mode:'server' };
+const WALLET = { balance: WALLET_PRE ? WALLET_PRE.balance : 0, loaded:false, preloaded:!!WALLET_PRE, pack:'salt_10', mode:'server', seq:0 };
 let payMode = 'product';   /* product: 상품을 소금으로 열기 · charge: 소금 충전만 */
 let chargeBackTo = 's0';
 let LAST_PAY_INFO = null;  /* 마지막 차감 결과 { salt, balance } — 완료 화면 문구에 쓴다 */
@@ -2860,9 +2867,11 @@ async function loadWallet(force){
     let ok = false;
     if(SGD.on && SGD.user && SGD.sb){
       const uid = SGD.user.id;
+      const reqSeq = ++WALLET.seq;
       try{
         const { data, error } = await SGD.sb.from('sgd_wallets').select('balance').eq('user_id', uid).maybeSingle();
         if(!SGD.on || !SGD.user || SGD.user.id !== uid) return WALLET.balance;   /* 응답 사이 로그아웃·계정 전환 */
+        if(WALLET.seq !== reqSeq) return WALLET.balance;   /* 응답 사이 초대 보상 등으로 잔액이 갱신됐으면 덮어쓰지 않는다 */
         if(!error){ WALLET.balance = (data && Number.isFinite(+data.balance)) ? +data.balance : 0; ok = true; }
       }catch(_e){}
     } else WALLET.balance = 0;
@@ -5363,18 +5372,18 @@ const DANJI_NAMES_KEY = 'sgd_danji_names';
 const DANJI = { model:null, userId:null, active:null, seq:0 };
 /* 빙고 보상 · 친구 공유 — Supabase Edge Function sogeumdang-bingo (실패해도 기존 빙고 화면은 그대로) */
 const BINGO_FN = 'sogeumdang-bingo';
-const BINGO = { status:null, userId:null, seq:0, busy:false, localShare:false };
+const BINGO = { status:null, userId:null, seq:0, busy:false, localShare:false, refCode:null, refUsed:0, refCap:10 };
 function bingoUrl(){
   return ((CFG && CFG.FUNCTIONS_URL) || 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1') + '/' + BINGO_FN;
 }
-async function bingoCall(action){
+async function bingoCall(action, extra){
   if(!(SGD.on && SGD.sb && SGD.user)) return null;
   const tok = await SGD.token();
   if(!tok) return null;
   const r = await fetch(bingoUrl(), {
     method:'POST',
     headers:{ 'Content-Type':'application/json', 'apikey':(CFG && CFG.SUPABASE_KEY) || '', 'Authorization':'Bearer ' + tok },
-    body: JSON.stringify({ action: action })
+    body: JSON.stringify(Object.assign({ action: action }, extra || {}))
   });
   let j = null;
   try{ j = await r.json(); }catch(_e){ j = null; }
@@ -5402,9 +5411,72 @@ function bingoBalanceApply(j){
     else syncWalletUI();
     return;
   }
-  if(sb != null){ WALLET.balance = sb; WALLET.loaded = true; walletCacheSave(sb); }
-  else if(cr > 0){ WALLET.balance = (WALLET.balance || 0) + cr; WALLET.loaded = true; walletCacheSave(WALLET.balance); }
+  if(sb != null){ WALLET.seq = (WALLET.seq || 0) + 1; WALLET.balance = sb; WALLET.loaded = true; walletCacheSave(sb); }
+  else if(cr > 0){ WALLET.seq = (WALLET.seq || 0) + 1; WALLET.balance = (WALLET.balance || 0) + cr; WALLET.loaded = true; walletCacheSave(WALLET.balance); }
   syncWalletUI();
+}
+/* ---------- 친구 초대(?ref=) 보상 — 초대한 사람 +1알 · 신규 카카오 친구 +1알 (최대 10명) ---------- */
+const REF_PENDING_KEY = 'sgd_pending_ref_v1';
+const REF_CODE_RE = /^[a-z0-9]{6,16}$/;
+const REF_URL = 'https://sogeumdang.com/?ref=';
+const REF_DONE_MSG = '친구 초대 완료! 둘 다 소금 +1알 받았어요 🎉';
+function refNormCode(v){
+  const c = String(v || '').trim().toLowerCase();
+  return REF_CODE_RE.test(c) ? c : '';
+}
+function refPendingGet(){
+  try{ return refNormCode(localStorage.getItem(REF_PENDING_KEY)); }catch(_e){ return ''; }
+}
+function refPendingClear(){
+  try{ localStorage.removeItem(REF_PENDING_KEY); }catch(_e){}
+}
+function refCaptureFromUrl(){
+  try{
+    const u = new URL(location.href);
+    const raw = u.searchParams.get('ref');
+    if(raw === null) return;
+    const code = refNormCode(raw);
+    if(code){ try{ localStorage.setItem(REF_PENDING_KEY, code); }catch(_e){} }
+    /* 주소창에서는 ref 파라미터만 지운다 — 다른 파라미터·해시는 그대로 */
+    u.searchParams.delete('ref');
+    const qs = u.searchParams.toString();
+    try{ history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash); }catch(_e){}
+  }catch(_e){}
+}
+function refRealUser(){
+  return !!(SGD.on && SGD.sb && SGD.user && !SGD.isGuest());
+}
+async function refMyCode(){
+  if(!refRealUser()) return '';
+  try{
+    const j = await bingoCall('ref_code');
+    const code = refNormCode(j && j.code);
+    if(code){ BINGO.refCode = code; BINGO.refUsed = Number(j.used) || 0; BINGO.refCap = Number(j.cap) || 10; }
+    return code;
+  }catch(_e){ return ''; }
+}
+async function refClaimPending(){
+  const code = refPendingGet();
+  if(!code) return null;
+  if(!refRealUser()) return null;   /* 비로그인·게스트 → 카카오 로그인 뒤 다시 시도 */
+  try{
+    const j = await bingoCall('ref_claim', { code: code });
+    if(!j) return null;
+    refPendingClear();
+    if(j.claimed === true){
+      bingoBalanceApply({ balance: j.balance });
+      syncWalletUI();
+      toast(REF_DONE_MSG);
+    }else if(j.reason === 'cap_reached'){
+      toast('이 초대 링크는 초대 가능 인원(10명)이 다 찼어요');
+    }
+    /* already_claimed · not_new · self · invalid → 조용히 넘어간다 (에러 스팸 금지) */
+    return j;
+  }catch(e){
+    /* 일시 오류(5xx·429·401)는 pending 을 남겨 다음 진입에 다시 시도, 나머지 4xx 는 정리 */
+    if(e && e.status && e.status !== 401 && e.status !== 429 && e.status < 500) refPendingClear();
+    return null;
+  }
 }
 function renderBingo(){
   const bar = $('#djBingoBar'); if(!bar) return;
@@ -5427,9 +5499,10 @@ function renderBingo(){
 }
 async function refreshBingo(){
   const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
-  if(BINGO.userId !== uid){ BINGO.status = null; BINGO.localShare = false; BINGO.userId = uid; }
+  if(BINGO.userId !== uid){ BINGO.status = null; BINGO.localShare = false; BINGO.refCode = null; BINGO.refUsed = 0; BINGO.userId = uid; }
   if(!uid || CFG.DEMO_MODE || !SGD.sb){ renderBingo(); return; }
   const seq = ++BINGO.seq;
+  if(refRealUser() && !BINGO.refCode){ try{ refMyCode(); }catch(_e){} }   /* 공유할 내 초대 링크 미리 받아 둔다 (실패해도 조용히) */
   try{
     const j = await bingoCall('status');
     if(seq !== BINGO.seq) return;
@@ -5510,8 +5583,13 @@ async function danjiCopyLink(url){
 }
 async function danjiShare(){
   if(BINGO.busy) return;
-  const shareUrl = 'https://sogeumdang.com/';
-  const shareData = { title:'소금당', text:'내 사주와 2027 신년운세, 타로까지 소금당에서 봐 보세요!', url:shareUrl };
+  let shareUrl = 'https://sogeumdang.com/';
+  if(refRealUser()){
+    const myCode = BINGO.refCode || await refMyCode();
+    if(myCode) shareUrl = REF_URL + encodeURIComponent(myCode);
+  }
+  const invite = shareUrl.indexOf('?ref=') >= 0;
+  const shareData = { title:'소금당', text:'내 사주와 2027 신년운세, 타로까지 소금당에서 봐 보세요!' + (invite ? ' 초대 링크로 가입하면 둘 다 소금 +1알!' : ''), url:shareUrl };
   let shared = false;
   if(navigator.share){
     try{ await navigator.share(shareData); shared = true; }
@@ -6297,7 +6375,7 @@ async function danjiAccountSwitch(){
     state.account = null;
     state.paidCodes = {};
     DANJI.model = null; DANJI.userId = null; DANJI.active = null;
-    BINGO.status = null; BINGO.userId = null; BINGO.localShare = false; BINGO.seq++;
+    BINGO.status = null; BINGO.userId = null; BINGO.localShare = false; BINGO.refCode = null; BINGO.refUsed = 0; BINGO.seq++;
     INQ_MINE.seq++; INQ_MINE.userId = null; INQ_MINE.list = null; INQ_MINE.err = ''; INQ_MINE.loading = false; INQ.scrollWrite = false;
     WALLET.loaded = false; loadWallet(true);
     try{ refreshSavedPicks(); }catch(_e){}
@@ -7357,6 +7435,8 @@ function toast(msg){
 
 /* 실제 모드 준비 — 시안(DEMO_MODE=true)이면 아무 것도 하지 않는다 */
 (async function boot(){
+  /* 초대 링크(?ref=)로 들어왔으면 코드를 저장하고 주소창을 정리한다 */
+  try{ refCaptureFromUrl(); }catch(_e){}
   /* 첫 프레임 — 서버 세션을 기다리기 전에 이 기기의 최근 기록으로 [불러오기]를 먼저 그린다 */
   try{ refreshSavedPicks(); }catch(_e){}
   await SGD.init();
@@ -7393,6 +7473,9 @@ function toast(msg){
     loadWallet(true);
     try{ refreshSavedPicks(); }catch(_e){}
   }
+
+  /* 초대 링크로 새로 로그인했으면 보상 받기 (조용히 · 실패해도 화면 흐름은 그대로) */
+  if(SGD.user) refClaimPending();
 
   /* 카카오 로그인에서 돌아온 경우 — 하던 결제로 이어 준다 */
   const resumed = sessionStorage.getItem('sgd_auth_resume');
