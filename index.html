@@ -1514,6 +1514,35 @@
   }
   #sDanji .djgo svg{width:12px;height:12px}
   #sDanji .djmnone{margin:0;padding:14px;text-align:center;font-size:12.5px;line-height:1.45;color:#9A928A}
+  /* 소금단지 안 — 문의·환불 내역 · 답변 확인 */
+  #sDanji .djinq{margin:12px 16px 0}
+  #sDanji .djinq-btn{
+    display:flex;align-items:center;gap:10px;width:100%;padding:12px 12px 12px 13px;
+    background:var(--paper);border:1px solid #EAE4DB;border-radius:14px;text-align:left;
+  }
+  #sDanji .djinq-btn:active{background:#F7F4EF}
+  #sDanji .djinq-ico{
+    flex:none;display:flex;align-items:center;justify-content:center;
+    width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #EAE4DB;color:var(--taupe-d);
+  }
+  #sDanji .djinq-ico svg{width:15px;height:15px}
+  #sDanji .djinq-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  #sDanji .djinq-tx b{
+    display:block;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--ink);
+    letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #sDanji .djinq-tx b i{font-style:normal;font-weight:400;font-size:11px;color:#9A928A;letter-spacing:.01em;margin-left:4px}
+  #sDanji .djinq-sub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:16px}
+  #sDanji .djinq-sub > span:first-child{font-size:11.5px;line-height:1.4;color:#8A837B;letter-spacing:-.005em}
+  #sDanji .djinq-badges{display:inline-flex;align-items:center;gap:4px}
+  #sDanji .djinq-badge{
+    display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:99px;
+    font-size:10.5px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;
+  }
+  #sDanji .djinq-badge.reply{background:#FBEAE4;color:#A44E3B}
+  #sDanji .djinq-badge.wait{background:#F3EEE7;color:#7C6B58}
+  #sDanji .djinq-cv{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;color:#B3A99E}
+  #sDanji .djinq-cv svg{width:13px;height:13px}
   #sDanji .djacct{
     margin:14px 16px 0;display:flex;flex-direction:column;align-items:center;
     gap:2px;min-height:18px;
@@ -1537,7 +1566,7 @@
     #sDanji .djboard{gap:6px;margin-left:12px;margin-right:12px}
     #sDanji .djcell{padding:8px 8px;min-height:104px}
     #sDanji .djcell.done .djttl{font-size:13px}
-    #sDanji .djlead,#sDanji .djprog,#sDanji .djbingo,#sDanji .djmine,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet{margin-left:12px;margin-right:12px}
+    #sDanji .djlead,#sDanji .djprog,#sDanji .djbingo,#sDanji .djmine,#sDanji .djinq,#sDanji .djacct,#sDanji .djfoot,#sDanji .djempty,#sDanji .djwallet{margin-left:12px;margin-right:12px}
     #sDanji .djpeople{margin:0;padding-left:12px;padding-right:12px}
     #sDanji .djilju{margin-left:12px;margin-right:12px;padding:11px 10px}
     #sDanji .djilju-main{gap:10px}
@@ -1577,9 +1606,32 @@
   #sInquiry .btn.pay:disabled{background:#E6E2DB;color:#6E6760}
   #sInquiry .done{padding-top:24px}
   #sInquiry .done .inqnum{margin-top:6px;font-size:12px;color:#8A837B}
+  /* 내 문의·답변 (#sInquiry) */
+  .inqmine{display:flex;flex-direction:column}
+  .inqmine-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 8px}
+  #sInquiry .inqmine-h h3{margin-top:0;font-size:19px}
+  .inqmine-h > span{font-size:11.5px;color:#9A928A;letter-spacing:.01em;white-space:nowrap}
+  .inqmine-list{display:flex;flex-direction:column;gap:8px}
+  .inquiry{padding:12px 13px 13px;border:1px solid #EAE6E0;border-radius:14px;background:#fff}
+  .inquiry-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .inqstate{flex:none;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:700;line-height:1;letter-spacing:-.01em}
+  .inqstate.inq-done{background:var(--taupe-l);color:var(--taupe-d)}
+  .inqstate.inq-wait{background:#FBEAE4;color:var(--coral-d)}
+  .inqkind{flex:none;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:99px;background:var(--paper);border:1px solid var(--line2);font-size:11px;line-height:1;color:#6E6760}
+  .inqwhen{margin-left:auto;font-size:11px;color:#9A928A;letter-spacing:.005em;white-space:nowrap}
+  .inquirytx{margin-top:8px;font-size:13.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .inqreply{margin-top:10px;padding:10px 12px 11px;border-radius:11px;background:var(--taupe-l);border:1px solid #E9DCCE}
+  .inqreply-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .inqreply-h b{font-family:var(--hand);font-size:12.5px;font-weight:700;line-height:1.3;color:var(--taupe-d);letter-spacing:.01em}
+  .inqreply-h i{font-style:normal;font-size:10.5px;color:#9C8C7D;letter-spacing:.005em;white-space:nowrap}
+  .inqreply p{margin-top:5px;font-size:13.5px;line-height:1.65;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .inqmine-note{margin:0;padding:15px 14px;border:1px dashed #E3DCD2;border-radius:13px;background:var(--paper);text-align:center;font-size:13px;line-height:1.55;color:#6E6760;letter-spacing:-.005em}
+  .inqmine-retry{display:inline-block;margin-top:5px;padding:3px 4px;font-size:12px;font-weight:700;color:var(--taupe-d);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D9CFC4}
+  #sInquiry .pane h3.inqwh{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);scroll-margin-top:64px}
   @media (max-width:359px){
     .inqcats{gap:5px}
     .inqcats button{font-size:12.5px;height:42px}
+    .inqmine-h h3{font-size:18px}
   }
 </style>
 </head>
@@ -1951,6 +2003,19 @@
         </div>
         <div class="djmlist" id="djMineList"></div>
       </section>
+      <section class="djinq" aria-label="문의·환불 내역">
+        <button type="button" class="djinq-btn" id="djInqBtn">
+          <span class="djinq-ico" aria-hidden="true"><svg><use href="#i-mail"/></svg></span>
+          <span class="djinq-tx">
+            <b>문의·환불 내역 <i>답변 확인</i></b>
+            <span class="djinq-sub">
+              <span id="djInqMeta">로그인하면 답변을 확인할 수 있어요</span>
+              <span class="djinq-badges" id="djInqBadges"></span>
+            </span>
+          </span>
+          <span class="djinq-cv" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </button>
+      </section>
       <div class="djacct">
         <span class="djacctwho" id="djAcctWho"></span>
         <button type="button" class="djacctbtn" id="djLogout">계정 전환 · 로그아웃</button>
@@ -1966,7 +2031,14 @@
       <span class="who">문의·환불 접수</span>
     </div>
     <div class="pane">
-      <h3>어떤 도움이 필요하세요?</h3>
+      <section class="inqmine" id="inqMine" aria-label="내 문의·답변">
+        <div class="inqmine-h">
+          <h3>내 문의·답변</h3>
+          <span id="inqMineMeta"></span>
+        </div>
+        <div class="inqmine-list" id="inqMineList"></div>
+      </section>
+      <h3 class="inqwh" id="inqWrite">어떤 도움이 필요하세요?</h3>
       <p class="ssub">접수해 주시면 확인 후 회신 이메일로 답변드려요.</p>
       <form class="inqform" id="inqForm" novalidate>
         <span class="flabel" id="inqCatLabel">문의 유형</span>
@@ -5833,6 +5905,7 @@ function openDanji(){
   if(DANJI.model) renderDanji();
   refreshDanji();
   try{ refreshBingo(); }catch(_e){}   /* 빙고 보상 · 공유 도장 상태 (실패해도 조용히) */
+  try{ refreshMyInquiries(); }catch(_e){}   /* 내 문의·답변 배지 (실패해도 조용히) */
 }
 async function refreshDanji(){
   const seq = ++DANJI.seq;
@@ -6253,6 +6326,7 @@ async function danjiAccountSwitch(){
     state.paidCodes = {};
     DANJI.model = null; DANJI.userId = null; DANJI.active = null;
     BINGO.status = null; BINGO.userId = null; BINGO.localShare = false; BINGO.seq++;
+    INQ_MINE.seq++; INQ_MINE.userId = null; INQ_MINE.list = null; INQ_MINE.err = ''; INQ_MINE.loading = false; INQ.scrollWrite = false;
     WALLET.loaded = false; loadWallet(true);
     try{ refreshSavedPicks(); }catch(_e){}
     const who = $('#whoChip'); if(who) who.innerHTML = '';
@@ -7045,9 +7119,147 @@ const _pwaX = document.getElementById('pwaClose'); if(_pwaX) _pwaX.addEventListe
    문의·환불 접수 (#sInquiry) — 전체 화면 · 공개 접수 함수 sogeumdang-inquiry
    ========================================================= */
 const INQUIRY_FN = 'sogeumdang-inquiry';
-const INQ = { from:'s0', category:'', sending:false };
+const INQ = { from:'s0', category:'', sending:false, scrollWrite:false };
 function inquiryUrl(){
   return ((CFG && CFG.FUNCTIONS_URL) || 'https://pyelrhjhsvltayheqgbj.supabase.co/functions/v1') + '/' + INQUIRY_FN;
+}
+/* 내 문의·답변 — 로그인한 본인의 문의와 소금당 답변 (sogeumdang-inquiry action:'list') */
+const INQ_MINE = { list:null, userId:null, seq:0, loading:false, err:'' };
+const INQ_CAT_KR = { refund:'결제/환불', payment:'결제/환불', report:'이용 오류', etc:'기타' };
+function inqCatKR(c){ return INQ_CAT_KR[c] || '기타'; }
+function inqWhen(iso){
+  if(!iso) return '';
+  const t = new Date(iso);
+  if(isNaN(t.getTime())) return '';
+  const k = new Date(t.getTime() + 9*3600*1000);
+  const p = n => String(n).padStart(2, '0');
+  return k.getUTCFullYear() + '.' + p(k.getUTCMonth() + 1) + '.' + p(k.getUTCDate()) + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes());
+}
+function inqMineCounts(list){
+  let replied = 0, wait = 0;
+  (list || []).forEach(q => {
+    if(!q) return;
+    if(q.status === 'done' || String(q.reply_text || '').trim()) replied++; else wait++;
+  });
+  return { replied:replied, wait:wait, total:(list || []).length };
+}
+function inqMineLoggedIn(){ return !!(SGD.on && SGD.sb && SGD.user); }
+async function inqListCall(){
+  if(!inqMineLoggedIn()) return null;
+  const tok = await SGD.token();
+  if(!tok) return null;
+  const r = await fetch(inquiryUrl(), {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'apikey':(CFG && CFG.SUPABASE_KEY) || '', 'Authorization':'Bearer ' + tok },
+    body: JSON.stringify({ action:'list' })
+  });
+  let j = null;
+  try{ j = await r.json(); }catch(_e){ j = null; }
+  if(!r.ok || !j || j.ok !== true){
+    const e = new Error(String((j && (j.message || j.error)) || ('문의 내역을 불러오지 못했어요 · HTTP ' + r.status)));
+    e.status = r.status;
+    throw e;
+  }
+  return Array.isArray(j.inquiries) ? j.inquiries : [];
+}
+function inqMineCardHTML(q){
+  const done = !!(q && q.status === 'done');
+  const reply = String((q && q.reply_text) || '').trim();
+  const when = inqWhen(q && q.created_at);
+  const repAt = (q && q.replied_at) ? inqWhen(q.replied_at) : '';
+  const cat = inqCatKR(q && q.category);
+  return '<article class="inquiry' + (done ? ' is-done' : ' is-wait') + '" data-inq-id="' + esc(String((q && q.id) || '')) + '">' +
+    '<div class="inquiry-top">' +
+      '<span class="inqstate ' + (done ? 'inq-done' : 'inq-wait') + '">' + (done ? '답변 완료' : '확인 중') + '</span>' +
+      '<span class="inqkind">' + esc(cat) + '</span>' +
+      (when ? '<span class="inqwhen">' + esc(when) + '</span>' : '') +
+    '</div>' +
+    '<p class="inquirytx">' + esc(String((q && q.message) || '')) + '</p>' +
+    (reply
+      ? '<div class="inqreply">' +
+          '<div class="inqreply-h"><b>소금당 답변</b>' + (repAt ? '<i>답변 보냄 · ' + esc(repAt) + '</i>' : '') + '</div>' +
+          '<p>' + esc(reply) + '</p>' +
+        '</div>'
+      : '') +
+    '</article>';
+}
+function renderMyInquiries(){
+  const box = document.getElementById('inqMineList'), meta = document.getElementById('inqMineMeta');
+  if(!box) return;
+  if(!inqMineLoggedIn()){
+    if(meta) meta.textContent = '';
+    box.innerHTML = '<p class="inqmine-note">로그인하면 내 문의와 답변을 볼 수 있어요</p>';
+    return;
+  }
+  if(INQ_MINE.loading && INQ_MINE.list === null){
+    if(meta) meta.textContent = '';
+    box.innerHTML = '<p class="inqmine-note">문의 내역을 불러오는 중…</p>';
+    return;
+  }
+  if(INQ_MINE.err && INQ_MINE.list === null){
+    if(meta) meta.textContent = '';
+    box.innerHTML = '<p class="inqmine-note">문의 내역을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.<br><button type="button" class="inqmine-retry" data-inq-retry="1">다시 불러오기</button></p>';
+    return;
+  }
+  const list = Array.isArray(INQ_MINE.list) ? INQ_MINE.list : [];
+  const c = inqMineCounts(list);
+  if(meta) meta.textContent = c.total ? ('답변 ' + c.replied + '건 · 확인 중 ' + c.wait + '건') : '0건';
+  box.innerHTML = list.length ? list.map(inqMineCardHTML).join('') : '<p class="inqmine-note">아직 남긴 문의가 없어요</p>';
+}
+function renderDanjiInqLink(){
+  const meta = document.getElementById('djInqMeta'), badges = document.getElementById('djInqBadges');
+  if(!meta || !badges) return;
+  if(!inqMineLoggedIn()){
+    meta.textContent = '로그인하면 답변을 확인할 수 있어요';
+    badges.innerHTML = '';
+    return;
+  }
+  if(INQ_MINE.loading && INQ_MINE.list === null){
+    meta.textContent = '문의 내역을 불러오는 중…';
+    badges.innerHTML = '';
+    return;
+  }
+  if(INQ_MINE.err && INQ_MINE.list === null){
+    meta.textContent = '문의 내역을 불러오지 못했어요';
+    badges.innerHTML = '';
+    return;
+  }
+  const c = inqMineCounts(INQ_MINE.list || []);
+  meta.textContent = c.total ? ('내 문의 ' + c.total + '건') : '남긴 문의가 아직 없어요';
+  badges.innerHTML = (c.replied > 0 ? '<span class="djinq-badge reply">답변 ' + c.replied + '</span>' : '') +
+    (c.wait > 0 ? '<span class="djinq-badge wait">확인 중 ' + c.wait + '</span>' : '');
+}
+function inqScrollWriteIfNeeded(){
+  if(!INQ.scrollWrite) return;
+  INQ.scrollWrite = false;
+  const active = document.querySelector('.screen.is-active');
+  if(!active || active.id !== 'sInquiry') return;
+  const w = document.getElementById('inqWrite');
+  if(w && w.scrollIntoView){ try{ w.scrollIntoView({ block:'start' }); }catch(_e){} }
+}
+async function refreshMyInquiries(){
+  const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
+  if(INQ_MINE.userId !== uid){ INQ_MINE.userId = uid; INQ_MINE.list = null; INQ_MINE.err = ''; }
+  const seq = ++INQ_MINE.seq;
+  if(!uid || CFG.DEMO_MODE || !SGD.sb){
+    INQ_MINE.loading = false; INQ_MINE.err = '';
+    renderMyInquiries(); renderDanjiInqLink();
+    inqScrollWriteIfNeeded();
+    return;
+  }
+  INQ_MINE.loading = true; INQ_MINE.err = '';
+  renderMyInquiries(); renderDanjiInqLink();
+  try{
+    const list = await inqListCall();
+    if(seq !== INQ_MINE.seq) return;
+    INQ_MINE.list = Array.isArray(list) ? list : [];
+  }catch(e){
+    if(seq !== INQ_MINE.seq) return;
+    INQ_MINE.err = (e && e.message) ? e.message : '문의 내역을 불러오지 못했어요.';
+  }
+  INQ_MINE.loading = false;
+  renderMyInquiries(); renderDanjiInqLink();
+  inqScrollWriteIfNeeded();
 }
 function inqContactOk(v){
   const s = String(v || '').trim();
@@ -7078,11 +7290,17 @@ function inqReset(){
   const btn = document.getElementById('inqSubmit');
   if(btn){ btn.disabled = false; const sp = btn.querySelector('span'); if(sp) sp.textContent = '접수하기'; }
 }
-function openInquiry(){
+function openInquiry(mode){
   const cur = document.querySelector('.screen.is-active');
   if(cur && cur.id !== 'sInquiry') INQ.from = cur.id;
   inqReset();
   show('sInquiry');
+  INQ.scrollWrite = (mode === 'write');
+  try{ refreshMyInquiries(); }catch(_e){}
+  if(INQ.scrollWrite){
+    const w = document.getElementById('inqWrite');
+    if(w && w.scrollIntoView){ try{ w.scrollIntoView({ block:'start' }); }catch(_e){} }
+  }
 }
 function closeInquiry(){
   const back = (INQ.from && INQ.from !== 'sInquiry') ? INQ.from : 's0';
@@ -7132,7 +7350,10 @@ async function submitInquiry(ev){
     if(tx) tx.textContent = '확인 후 ' + contact + '으로 답변드릴게요.';
     const num = document.getElementById('inqDoneNum');
     if(num) num.textContent = '접수 번호 · ' + String(j.id || '').slice(0, 8);
-    window.scrollTo(0, 0);
+    const wr = document.getElementById('inqWrite');
+    if(wr && wr.scrollIntoView){ try{ wr.scrollIntoView({ block:'start' }); }catch(_e){ window.scrollTo(0, 0); } }
+    else window.scrollTo(0, 0);
+    try{ refreshMyInquiries(); }catch(_e){}
   }catch(e){
     inqErr((e && e.message) ? e.message : '접수하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
   }finally{
@@ -7141,7 +7362,7 @@ async function submitInquiry(ev){
     if(label) label.textContent = '접수하기';
   }
 }
-const _inqOpen = document.getElementById('inqOpen'); if(_inqOpen) _inqOpen.addEventListener('click', openInquiry);
+const _inqOpen = document.getElementById('inqOpen'); if(_inqOpen) _inqOpen.addEventListener('click', function(){ openInquiry('write'); });
 const _inqBack = document.getElementById('inqBack'); if(_inqBack) _inqBack.addEventListener('click', closeInquiry);
 const _inqDoneBack = document.getElementById('inqDoneBack'); if(_inqDoneBack) _inqDoneBack.addEventListener('click', closeInquiry);
 const _inqCats = document.getElementById('inqCats');
@@ -7161,6 +7382,12 @@ if(_inqMsgInput) _inqMsgInput.addEventListener('input', function(){
 const _inqContactInput = document.getElementById('inqContact');
 if(_inqContactInput) _inqContactInput.addEventListener('input', function(){ inqErr(''); });
 const _inqForm = document.getElementById('inqForm'); if(_inqForm) _inqForm.addEventListener('submit', submitInquiry);
+const _djInqBtn = document.getElementById('djInqBtn'); if(_djInqBtn) _djInqBtn.addEventListener('click', function(){ openInquiry(); });
+const _inqMineList = document.getElementById('inqMineList');
+if(_inqMineList) _inqMineList.addEventListener('click', function(ev){
+  const t = ev.target && ev.target.closest ? ev.target.closest('[data-inq-retry]') : null;
+  if(t) refreshMyInquiries();
+});
 
 /* toast */
 let toastT = null;

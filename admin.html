@@ -269,6 +269,18 @@
   .iq-go.reopen{background:var(--white);color:var(--ink2);border:1.2px solid var(--line)}
   .iq-go:active{opacity:.86}
   .iq-go:disabled{background:#E6E2DB;color:#6E6760;border-color:#E6E2DB;cursor:default}
+  .iq-fieldlab{display:block;margin:0 2px -2px;font-size:11.5px;font-weight:700;line-height:1.4;color:var(--taupe-d);letter-spacing:.01em}
+  .iq-fieldlab small{display:inline;margin-left:4px;font-weight:400;font-size:11px;color:#9C8D7E}
+  .iq-reply{
+    width:100%;min-height:92px;padding:10px 12px;border:1.2px solid var(--line);border-radius:11px;
+    background:var(--white);font-family:inherit;font-size:15px;line-height:1.55;color:var(--ink);resize:vertical;
+  }
+  .iq-reply::placeholder{color:#9C958D;font-size:13.5px}
+  .iq-reply:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
+  .iq-replied{font-size:11px;line-height:1.45;color:#9C8C7D;letter-spacing:.005em}
+  .iq-actions{display:flex;gap:7px}
+  .iq-actions .iq-go{width:auto;flex:1;min-width:0}
+  .iq-actions .iq-go.reopen{width:auto;flex:none;padding:0 14px}
   .iq-err{margin-top:2px;font-size:12.5px;color:var(--minus);line-height:1.45}
 
   /* ---------- 토스트 ---------- */
@@ -474,6 +486,7 @@
     inqQueued: false,
     inqErr: '',
     inqNotes: {},
+    inqReplies: {},
     inqBusy: {},
     inqErrById: {}
   };
@@ -732,7 +745,7 @@
     S.openId = null; S.adj = null;
     S.tx = []; S.txUser = null; S.txUserLabel = ''; S.txErr = ''; S.txLoaded = false;
     S.inq = []; S.inqOpenCount = 0; S.inqTotal = 0; S.inqErr = ''; S.inqLoaded = false;
-    S.loadingInq = false; S.inqQueued = false; S.inqNotes = {}; S.inqBusy = {}; S.inqErrById = {};
+    S.loadingInq = false; S.inqQueued = false; S.inqNotes = {}; S.inqReplies = {}; S.inqBusy = {}; S.inqErrById = {};
     renderInqBadge();
     $('meEmail').textContent = '';
     $('q').value = '';
@@ -771,7 +784,7 @@
     S.openId = null; S.adj = null;
     S.tx = []; S.txUser = null; S.txUserLabel = ''; S.txErr = ''; S.txLoaded = false; S.loadingTx = false; S.txQueued = false;
     S.inq = []; S.inqOpenCount = 0; S.inqTotal = 0; S.inqErr = ''; S.inqLoaded = false; S.loadingInq = false; S.inqQueued = false;
-    S.inqNotes = {}; S.inqBusy = {}; S.inqErrById = {};
+    S.inqNotes = {}; S.inqReplies = {}; S.inqBusy = {}; S.inqErrById = {};
     renderTabs();
     renderUsers();
     syncTxFilter();
@@ -1217,6 +1230,7 @@
     var id = String(q.id || '');
     var done = q.status === 'done';
     var note = (S.inqNotes[id] !== undefined) ? S.inqNotes[id] : (q.admin_note || '');
+    var reply = (S.inqReplies[id] !== undefined) ? S.inqReplies[id] : (q.reply_text || '');
     var busy = !!S.inqBusy[id];
     var err = S.inqErrById[id] || '';
     var who = '';
@@ -1228,6 +1242,7 @@
     }
     var meta = ['작성 ' + fmtTime(q.created_at)];
     if(q.resolved_at) meta.push('완료 ' + fmtTime(q.resolved_at));
+    var primary = done ? '답변 수정' : '답변 저장 · 처리 완료';
     return '' +
       '<li class="iqcard' + (done ? ' done' : '') + '" data-inq="' + esc(id) + '">' +
         '<div class="iqtop">' +
@@ -1239,8 +1254,15 @@
         '<div class="iqcontact">회신 · <b>' + esc(q.contact || '') + '</b>' + who + '</div>' +
         '<p class="iqmsg">' + esc(q.message || '') + '</p>' +
         '<div class="iqform">' +
-          '<input type="text" class="iq-note" maxlength="1000" placeholder="메모 (선택) — 처리 내용을 적어 두세요" aria-label="문의 메모" value="' + esc(note) + '"' + (busy ? ' disabled' : '') + '>' +
-          '<button type="button" class="iq-go' + (done ? ' reopen' : '') + '" data-inq-act="' + (done ? 'open' : 'done') + '" data-id="' + esc(id) + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '처리 중…' : (done ? '다시 열기' : '처리 완료')) + '</button>' +
+          (q.replied_at ? '<div class="iq-replied">답변 보냄 · ' + esc(fmtTime(q.replied_at)) + '</div>' : '') +
+          '<label class="iq-fieldlab">답변 <small>손님 소금단지에 보여요</small></label>' +
+          '<textarea class="iq-reply" maxlength="2000" placeholder="손님 소금단지에 보일 답변을 적어 주세요" aria-label="손님에게 보일 답변"' + (busy ? ' disabled' : '') + '>' + esc(reply) + '</textarea>' +
+          '<label class="iq-fieldlab">내부 메모 (손님에게 안 보임)</label>' +
+          '<input type="text" class="iq-note" maxlength="1000" placeholder="처리 내용을 적어 두세요 (선택)" aria-label="내부 메모 (손님에게 안 보임)" value="' + esc(note) + '"' + (busy ? ' disabled' : '') + '>' +
+          '<div class="iq-actions">' +
+            '<button type="button" class="iq-go" data-inq-act="done" data-id="' + esc(id) + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '처리 중…' : primary) + '</button>' +
+            (done ? '<button type="button" class="iq-go reopen" data-inq-act="open" data-id="' + esc(id) + '"' + (busy ? ' disabled' : '') + '>다시 열기</button>' : '') +
+          '</div>' +
           (err ? '<div class="iq-err" role="alert">' + esc(err) + '</div>' : '') +
         '</div>' +
         '<div class="iqmeta">' + esc(meta.join(' · ')) + '</div>' +
@@ -1252,12 +1274,13 @@
     for(var i=0;i<S.inq.length;i++) if(S.inq[i].id === id){ q = S.inq[i]; break; }
     if(!q) return;
     var note = (S.inqNotes[id] !== undefined) ? S.inqNotes[id] : (q.admin_note || '');
+    var reply = (S.inqReplies[id] !== undefined) ? S.inqReplies[id] : (q.reply_text || '');
     S.inqBusy[id] = true;
     S.inqErrById[id] = '';
     renderInq();
 
     var res = null, err = null;
-    try{ res = await callAdmin('inquiry_resolve', { id: id, status: status, admin_note: note }); }catch(e){ err = e; }
+    try{ res = await callAdmin('inquiry_resolve', { id: id, status: status, admin_note: note, reply_text: reply }); }catch(e){ err = e; }
     S.inqBusy[id] = false;
 
     if(err){
@@ -1274,8 +1297,11 @@
     }else{
       q.status = status;
       q.admin_note = note;
+      q.reply_text = reply;
+      q.replied_at = (status === 'done') ? new Date().toISOString() : q.replied_at;
     }
     delete S.inqNotes[id];
+    delete S.inqReplies[id];
     if(prev === 'open' && status === 'done') S.inqOpenCount = Math.max(0, S.inqOpenCount - 1);
     if(prev === 'done' && status === 'open') S.inqOpenCount = S.inqOpenCount + 1;
     S.inq.sort(function(a, b){
@@ -1284,7 +1310,7 @@
       return Date.parse(b.created_at) - Date.parse(a.created_at);
     });
     renderInq();
-    toast(status === 'done' ? '처리 완료로 바꿨어요' : '다시 대기로 열었어요');
+    toast(status === 'done' ? (prev === 'done' ? '답변을 수정했어요' : '답변을 저장하고 처리 완료했어요') : '다시 대기로 열었어요');
   }
 
   /* =====================================================
@@ -1306,10 +1332,12 @@
 
     var iqList = $('inqList');
     iqList.addEventListener('input', function(ev){
-      if(ev.target && ev.target.classList && ev.target.classList.contains('iq-note')){
-        var card = ev.target.closest ? ev.target.closest('.iqcard') : null;
-        if(card) S.inqNotes[card.getAttribute('data-inq')] = ev.target.value;
-      }
+      if(!ev.target || !ev.target.classList) return;
+      var card = ev.target.closest ? ev.target.closest('.iqcard') : null;
+      if(!card) return;
+      var id = card.getAttribute('data-inq');
+      if(ev.target.classList.contains('iq-note')) S.inqNotes[id] = ev.target.value;
+      if(ev.target.classList.contains('iq-reply')) S.inqReplies[id] = ev.target.value;
     });
     iqList.addEventListener('click', function(ev){
       var b = ev.target && ev.target.closest ? ev.target.closest('.iq-go') : null;
