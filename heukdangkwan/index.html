@@ -326,7 +326,7 @@
   .walletbal span{font-size:12px;color:var(--c55)}
   #chargeWallet .btn{margin-top:12px}
 
-  /* ============ 내 소금단지 (풀페이지) ============ */
+  /* ============ 내 설탕단지 (풀페이지) ============ */
   .dj-who{display:flex;align-items:center;gap:11px}
   .dj-face{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;border:1px solid var(--line2);background:var(--bg2);font-family:var(--disp);font-size:19px;color:var(--gold2)}
   .dj-who b{display:block;font-size:16px;font-weight:700;color:var(--cream);line-height:1.3}
@@ -429,7 +429,7 @@
     <span class="topright">
       <button class="salt" type="button" id="topSalt" hidden aria-label="소금 지갑"><i></i><b id="topSaltNum">0</b>알</button>
       <button class="toplogin" type="button" id="topLogin" hidden>로그인</button>
-      <button class="toplogin" type="button" id="topDanji">내 소금단지</button>
+      <button class="toplogin" type="button" id="topDanji">내 설탕단지</button>
     </span>
   </header>
 
@@ -661,11 +661,11 @@
       <footer class="mfoot">소금당과 로그인·지갑을 함께 써요</footer>
     </section>
 
-    <!-- ================= 내 소금단지 (풀페이지) ================= -->
+    <!-- ================= 내 설탕단지 (풀페이지) ================= -->
     <section class="view" id="hDanji" hidden>
       <div class="pagebar">
         <button class="back" type="button" id="danjiBack">← 뒤로</button>
-        <span class="pg">MY SALT GARDEN · 내 소금단지</span>
+        <span class="pg">MY SUGAR JAR · 내 설탕단지</span>
       </div>
       <div id="danjiBody"></div>
     </section>
@@ -2509,7 +2509,7 @@ function renderCharge(){
   $('goSogeumCharge').setAttribute('href', CFG.SOGUM_URL);
 }
 
-/* ---------- 내 소금단지 (흑당관 전용 풀페이지 — 바텀시트·모달 없음) ---------- */
+/* ---------- 내 설탕단지 (흑당관 전용 풀페이지 — 바텀시트·모달 없음) ---------- */
 function renderDanji(){
   const signed = isSignedIn();
   const nm = signed ? nickName() : '';
@@ -2519,8 +2519,8 @@ function renderDanji(){
   if(!root) return;
   root.innerHTML = `
     <div class="mhead">
-      <p class="eyebrow">MY SALT GARDEN · 내 소금단지</p>
-      <h1>${signed ? esc(nm) + '님의<br>소금단지.' : '내 소금단지.'}</h1>
+      <p class="eyebrow">MY SUGAR JAR · 내 설탕단지</p>
+      <h1>${signed ? esc(nm) + '님의<br>설탕단지.' : '내 설탕단지.'}</h1>
       <p class="lead">소금당과 같은 아이디, 같은 소금 지갑을 써요. 흑당관 기록과 자매 서비스 안내를 여기서 한눈에 봐요.</p>
     </div>
 
