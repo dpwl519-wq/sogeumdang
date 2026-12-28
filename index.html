@@ -177,6 +177,8 @@
   .sel select:focus{outline:2px solid rgba(184,156,135,.5);outline-offset:1px}
   .hint{margin:0 2px 7px;font-size:12.5px;line-height:1.45;color:#6E6760}
   .hint b{color:var(--taupe-d)}
+  p.siHint{font-size:11px;line-height:1.4;letter-spacing:-.01em;color:#7A726B;word-break:keep-all}
+  @media (max-width:359px){ p.siHint .siMore{display:none} }
   .check{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
   .check .bx{display:grid;place-items:center;width:15px;height:15px;border:1.2px solid var(--line);border-radius:5px;background:var(--white)}
   .check .bx svg{width:9px;height:9px;color:#fff;opacity:0}
@@ -721,6 +723,8 @@
   .extrain .fields-hour{margin-bottom:0}
   .xchips.xpurpose{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-width:0;max-width:100%}
   .xchips.xpurpose .xchip{padding:9px 4px;text-align:center;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xchips.xcats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-width:0;max-width:100%}
+  .xchips.xcats .xchip{padding:9px 4px;text-align:center;min-width:0;max-width:100%;white-space:nowrap}
   .paysum{margin-top:10px;padding:9px 12px;border-radius:11px;background:var(--paper);border:1px solid var(--line2);font-size:13px;line-height:1.45;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .paysum[hidden]{display:none}
   .paysum b{color:var(--taupe-d);font-weight:700;margin-right:5px}
@@ -1867,6 +1871,7 @@
         <div class="fields">
           <div class="sel"><select id="thour" aria-label="태어난 시간"></select></div>
         </div>
+        <p class="hint siHint" id="siHint">한국(서울) -30분 보정 기준<span class="siMore"> · 경계 시간은 시진 표기를 확인해 주세요</span></p>
       </div>
 
       <div class="cta">
@@ -2153,6 +2158,7 @@
             <option value="선택/진로">선택/진로</option>
             <option value="기타 고민">기타 고민</option>
           </select>
+          <div class="xchips xcats" id="xCatChips" role="group" aria-label="연애 주제" hidden></div>
           <label class="flabel xflabel2" for="inQ">궁금한 질문 <em style="font-style:normal;color:#7A726B">· 구체적으로 적어 주세요</em></label>
           <input type="text" class="xinput" id="inQ" maxlength="60" placeholder="예: 이직해도 될까요?">
           <p class="xnote" id="inQNote">질문이 선명할수록 총평이 또렷하게 나와요.</p>
@@ -2190,6 +2196,7 @@
           <div class="fields fields-hour">
             <div class="sel"><select id="ph" aria-label="상대 태어난 시"></select></div>
           </div>
+          <p class="xnote siHint" id="phHint">한국(서울) -30분 보정 기준<span class="siMore"> · 경계 시간은 시진 표기를 확인해 주세요</span></p>
         </div>
       </div>
       <div class="prepfoot">
@@ -2850,13 +2857,15 @@ function daewoonStatic(dw, d27){
    ========================================================= */
 const $  = (s, r)=> (r||document).querySelector(s);
 const $$ = (s, r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
+/* 시진 표기 구간 — 한국(서울) 표준시에서 -30분(진태양시) 보정한 시각 기준.
+   v(값)는 기존 그대로: 0/23 자시 · 2 축시 · 4 인시 · 6 묘시 · 8 진시 · 10 사시 · 12 오시 · 14 미시 · 16 신시 · 18 유시 · 20 술시 · 22 해시 */
 const JISIN = [
-  {v:0, n:'자시', r:'00:00~00:59'}, {v:23, n:'자시', r:'23:00~23:59'}, {v:2, n:'축시', r:'01:00~02:59'},
-  {v:4, n:'인시', r:'03:00~04:59'}, {v:6, n:'묘시', r:'05:00~06:59'},
-  {v:8, n:'진시', r:'07:00~08:59'}, {v:10, n:'사시', r:'09:00~10:59'},
-  {v:12, n:'오시', r:'11:00~12:59'}, {v:14, n:'미시', r:'13:00~14:59'},
-  {v:16, n:'신시', r:'15:00~16:59'}, {v:18, n:'유시', r:'17:00~18:59'},
-  {v:20, n:'술시', r:'19:00~20:59'}, {v:22, n:'해시', r:'21:00~22:59'}
+  {v:0, n:'자시', r:'00:00~01:29'}, {v:23, n:'자시', r:'23:30~23:59'}, {v:2, n:'축시', r:'01:30~03:29'},
+  {v:4, n:'인시', r:'03:30~05:29'}, {v:6, n:'묘시', r:'05:30~07:29'},
+  {v:8, n:'진시', r:'07:30~09:29'}, {v:10, n:'사시', r:'09:30~11:29'},
+  {v:12, n:'오시', r:'11:30~13:29'}, {v:14, n:'미시', r:'13:30~15:29'},
+  {v:16, n:'신시', r:'15:30~17:29'}, {v:18, n:'유시', r:'17:30~19:29'},
+  {v:20, n:'술시', r:'19:30~21:29'}, {v:22, n:'해시', r:'21:30~23:29'}
 ];
 const state = { cal:'solar', noTime:false, hour:null, y:0, m:0, d:0, name:'', gender:'f', item:null, itemCode:null, account:null, baseBirth:null, paidCodes:{} };
 
@@ -3010,7 +3019,7 @@ function xDrawKor(n){ return n === 7 ? '일곱 장' : '열 장'; }
 /* 큰 주제 — 04 타로 10장은 일·돈·인간관계·선택/진로, 05 상대 속마음은 연애 전용으로 나눈다 */
 const X_CATS = {
   tarot10: ['일·직장','돈·재물','인간관계','선택/진로','기타 고민'],
-  mind10: ['연애운','짝사랑·썸','사귀는 중','재회·연락','소개팅·첫만남']
+  mind10: ['짝사랑','썸','연인','재회','소개팅','솔로']
 };
 /* 궁금한 질문 입력 예시 — 04는 일·돈·관계·선택, 05는 연애 전용 */
 const X_Q_PLACEHOLDER = {
@@ -3027,6 +3036,27 @@ function xCatSync(code, keep){
   sel.value = (keep && list.indexOf(keep) >= 0) ? keep : (list[0] || '');
   const q = $('#inQ');
   if(q) q.placeholder = X_Q_PLACEHOLDER[code] || X_Q_PLACEHOLDER.tarot10;
+  /* 05 상대 속마음 — 연애 주제는 콤보박스 대신 칩 6개(짝사랑·썸·연인·재회·소개팅·솔로)로 펼쳐 보여 준다.
+     #inCat select 는 숨겨 두되 값(.value)은 그대로 들고 있어 전송·캐시·옛 category('연애운' 등) 값 호환이 유지된다 */
+  const box = $('#xCatChips');
+  const mind = code === 'mind10';
+  if(box){
+    box.hidden = !mind;
+    if(mind){
+      box.innerHTML = X_CATS.mind10.map(v => '<button type="button" class="xchip" data-x-cat="'+esc(v)+'" aria-pressed="'+String(sel.value === v)+'">'+esc(v)+'</button>').join('');
+    }else{
+      box.innerHTML = '';
+    }
+  }
+  sel.hidden = mind;
+}
+/* 05 상대 속마음 — 칩을 누르면 #inCat.value 와 칩 활성 표시를 함께 맞춘다 */
+function xCatPress(v){
+  const sel = $('#inCat'); if(!sel) return;
+  if(!Array.prototype.some.call(sel.options, o => o.value === v)) return;
+  sel.value = v;
+  const box = $('#xCatChips');
+  if(box) $$('.xchip', box).forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-x-cat') === v)));
 }
 let XREOPEN = false;      /* 이미 열어 둔 리포트를 다시 여는지 */
 
@@ -3325,6 +3355,82 @@ const SGD = {
       this._profilePromise = this.user ? this.loadProfile() : Promise.resolve(null);
       this._settingsPromise = this.loadAuthSettings();
     }catch(e){ console.warn('SGD init', e); this.on = false; }
+  },
+  /* ---------- 세션 다시 맞추기 — bfcache 복원 · 탭 복귀 · 인증 상태 변화 ----------
+     iPhone Safari 가 뒤로가기로 로그인 전 스냅샷을 되살리거나, 카톡·페이앱에서 돌아왔을 때
+     SGD.user·헤더·지갑·프로필·결제 목록이 옛 상태로 남지 않도록 세션을 다시 읽어 맞춘다 */
+  _resyncT:null, _resyncBusy:false, _resyncAgain:false, _lifeBound:false, _booted:false,
+  scheduleResync(reason, delay){
+    if(!this.on || !this.sb) return;
+    try{
+      if(this._resyncT) clearTimeout(this._resyncT);
+      this._resyncT = setTimeout(()=>{ this._resyncT = null; this.resyncSession(reason); }, (delay == null ? 0 : delay));
+    }catch(_e){}
+  },
+  async resyncSession(reason){
+    if(!this.on || !this.sb) return this.user;
+    if(this._resyncBusy){ this._resyncAgain = true; return this.user; }
+    this._resyncBusy = true;
+    try{
+      let sessUser = null;
+      try{
+        const { data } = await this.sb.auth.getSession();
+        sessUser = (data && data.session && data.session.user) || null;
+      }catch(_e){ return this.user; }
+      if(!sessUser){
+        /* 세션이 실제로 사라졌을 때만 로그인 전 상태로 되돌린다 — 정상 로그아웃 버튼은 그대로 동작 */
+        if(this.user || state.account){
+          this.user = null; this.profile = null; this._profileFromCache = false;
+          state.account = null; state.paidCodes = {};
+          WALLET.balance = 0; WALLET.loaded = false;
+          walletCacheClear(); profileCacheClear();
+          DANJI.model = null; DANJI.userId = null; DANJI.active = null;
+          BINGO.status = null; BINGO.userId = null; BINGO.seq++;
+          INQ_MINE.seq++; INQ_MINE.userId = null; INQ_MINE.list = null; INQ_MINE.err = ''; INQ_MINE.loading = false;
+          const who = $('#whoChip'); if(who) who.innerHTML = '';
+          syncHeader();
+          try{ refreshSavedPicks(); }catch(_e){}
+        }
+        return null;
+      }
+      const prev = this.user;
+      const changed = !prev || prev.id !== sessUser.id;
+      this.user = sessUser;
+      if(changed){
+        this.profile = null; this._profileFromCache = false;
+        const pc = profileCacheRead(sessUser.id);
+        if(pc){ this.profile = pc; this._profileFromCache = true; }
+      }
+      state.account = this.accountLabel();
+      const chip = $('#whoChip');
+      if(chip) chip.innerHTML = '<svg><use href="#' + this.accountIcon() + '"/></svg>' + state.account;
+      syncHeader();
+      try{ refreshSavedPicks(); }catch(_e){}
+      this._profilePromise = this.loadProfile();
+      loadPaidCodes();
+      loadWallet(true);
+      return this.user;
+    }finally{
+      this._resyncBusy = false;
+      if(this._resyncAgain){ this._resyncAgain = false; this.scheduleResync('again', 0); }
+    }
+  },
+  bindLifecycle(){
+    if(this._lifeBound || !this.on || !this.sb) return;
+    this._lifeBound = true;
+    /* iPhone Safari bfcache 복원 — 로그인 전 스냅샷이 되살아나면 세션을 다시 읽어 헤더·지갑을 맞춘다 */
+    window.addEventListener('pageshow', (e)=>{ if(e && e.persisted) this.scheduleResync('pageshow', 0); });
+    /* 카톡·페이앱·다른 탭에서 돌아왔을 때 */
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.visibilityState === 'visible' && this._booted) this.scheduleResync('visibility', 0);
+    });
+    /* Supabase 세션 갱신·로그인·로그아웃 — 콜백 안에서 supabase 를 바로 부르지 않고 예약만 한다 */
+    try{
+      this.sb.auth.onAuthStateChange((event)=>{
+        if(event === 'INITIAL_SESSION') return;
+        this.scheduleResync('auth:' + event, 0);
+      });
+    }catch(_e){}
   },
   /* 로그인 제공자 상태 — 카카오 로그인이 켜져 있는지 확인한다 */
   async loadAuthSettings(){
@@ -3835,7 +3941,7 @@ function renderItemReport(code, data){
     t.push('</div>');
     parts.push(t.join(''));
   }else if(code === 'mind10'){
-    /* 속마음 7장 — 한 줄 결론 히어로 → 그 사람의 마음(흰) → 지금 마음(sky)·반복 패턴(amber)·다가갈 방법(sage)·연락(peach) → 자리별 카드 → 마무리(cream) */
+    /* 속마음 7장 — 한 줄 결론 히어로 → 그 사람의 마음(흰) → 자리별 카드 → 지금 마음(sky)·반복 패턴(amber)·다가갈 방법(sage)·연락(peach) → 마무리(cream) */
     const mindOld = cards.length === 10 || (rep.slots || []).length === 10;
     const mindNames = mindOld ? SPREAD_MIND10_OLD : SPREAD.mind10;
     const cat = txt(saju.category) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.category);
@@ -3845,11 +3951,11 @@ function renderItemReport(code, data){
     if(txt(rep.verdict)) m.push('<div class="pst-hero"><span class="pst-kick">한 줄 결론</span><p class="pst-verdict">' + esc(rep.verdict) + '</p>'
       + (meta ? '<p class="pst-note">' + esc(meta) + '</p>' : '') + '</div>');
     m.push(pstCard('그 사람의 마음', rep.overview, ''));
+    m.push(pstSlots(rep, mindNames, cards, 0));
     m.push(pstCard('지금 마음', rep.mind, 'pst-sky'));
     m.push(pstCard('반복하는 패턴', rep.pattern, 'pst-amber'));
     m.push(pstCard('다가갈 방법', rep.approach, 'pst-sage'));
     m.push(pstCard('지금 연락해도 될까', rep.contact, 'pst-peach'));
-    m.push(pstSlots(rep, mindNames, cards, 0));
     const close = [pstList('지금 할 수 있는 일', rep.do), pstList('지금 하면 안 되는 일', rep.dont)];
     if(close.filter(Boolean).length) m.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
     m.push('</div>');
@@ -6955,6 +7061,8 @@ $('#extraInfo').addEventListener('click', function(e){
     xPurposeSync();
     return;
   }
+  const ct = t.closest('[data-x-cat]');
+  if(ct){ xCatPress(ct.getAttribute('data-x-cat')); return; }
   const d = t.closest('[data-x-draw]');
   if(d){ xDrawTap(+d.getAttribute('data-x-draw')); return; }
 });
@@ -7641,6 +7749,7 @@ function toast(msg){
   /* 첫 프레임 — 서버 세션을 기다리기 전에 이 기기의 최근 기록으로 [불러오기]를 먼저 그린다 */
   try{ refreshSavedPicks(); }catch(_e){}
   await SGD.init();
+  if(SGD.on) SGD.bindLifecycle();
   if(!SGD.on){
     /* 세션 확인을 못 했으면 프리체크로 숨긴 헤더를 원래대로 돌린다 */
     try{
@@ -7706,7 +7815,7 @@ function toast(msg){
   if(SGD.user && pendingOrder) handlePaymentReturn();
   /* 나갔다 온 사이에 끝난 리포트가 있으면 홈에 알려 준다 */
   if(SGD.user && !pendingOrder) waitRestore();
-})();
+})().finally(()=>{ try{ SGD._booted = true; }catch(_e){} });
 </script>
 </body>
 </html>
