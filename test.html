@@ -1538,6 +1538,33 @@
     font-size:11.5px;line-height:1.45;color:#8A7462;letter-spacing:-.005em;word-break:keep-all;
   }
   #sDanji .djref b{font-weight:700;color:var(--ink2)}
+  /* ---------- 리포트 맨 아래 — 친구 초대 카드 (단색 파스텔 금 · 풀폭 · 1/1까지 +5알 이벤트) ---------- */
+  .refinv{margin-top:18px}
+  .refinv-btn{
+    display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;
+    border:1px solid #EBD9B0;border-radius:14px;background:#FBF2DD;text-align:left;
+  }
+  .refinv-btn:active{background:#F6E9C9}
+  .refinv-ico{
+    flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+    background:#fff;border:1px solid #EBD9B0;color:#8A6214;
+  }
+  .refinv-ico svg{width:15px;height:15px}
+  .refinv-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .refinv-t{font-family:var(--hand);font-size:15px;font-weight:700;line-height:1.35;color:#5F4308;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .refinv-s{font-size:11.5px;line-height:1.45;color:#8A6A2A;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .refinv-go{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;
+    border-radius:11px;background:#8A6214;color:#fff;font-family:var(--hand);font-size:13px;font-weight:700;
+    letter-spacing:.01em;white-space:nowrap;
+  }
+  .refinv-btn:active .refinv-go{opacity:.85}
+  @media (max-width:340px){
+    .refinv-btn{padding:12px 12px;gap:8px}
+    .refinv-ico{width:28px;height:28px}
+    .refinv-t{font-size:14px}
+    .refinv-go{padding:0 10px;font-size:12.5px}
+  }
   @media (max-width:340px){
     #sDanji .djhead{padding-left:12px;padding-right:12px;gap:5px}
     #sDanji .djtitle{font-size:17px}
@@ -1689,10 +1716,10 @@
     <section class="screen is-active" id="s0">
       <figure class="hero">
         <div class="frame">
-          <img src="assets/sogeumdang/hero-sogeumi.webp" width="1024" height="795" alt="사주와 타로를 보는 소금이 — 깡통모자를 눌러쓴 하얀 말티즈">
+          <img src="assets/sogeumdang/hero-sogeumi-newyear2027.webp" width="1024" height="795" alt="새해 한복을 입고 사주와 타로를 보는 소금이 — 2027 정미년, 복 복 福 장식이 있는 방의 하얀 말티즈">
           <span class="tag"><svg><use href="#i-sparkle"/></svg>2027 정미년 · 소금이</span>
         </div>
-        <figcaption class="bubble">안녕하세요, <b>소금당</b>이에요 <svg style="width:12px;height:12px;display:inline-block;vertical-align:-2px;color:var(--taupe)"><use href="#i-paw"/></svg><br>이름은 리포트에, 생년월일은 <b>사주</b>에만 쓸게요.</figcaption>
+        <figcaption class="bubble">새해 복 많이 받으세요, <b>소금당</b>이에요 <span aria-hidden="true" style="font-size:13px;line-height:1;display:inline-block;vertical-align:-1px">🌅</span><br>이름은 리포트에, 생년월일은 <b>사주</b>에만 쓸게요.</figcaption>
       </figure>
 
       <section class="pwabn" id="pwaBanner" aria-label="소금당을 앱처럼 쓰기" hidden>
@@ -1962,7 +1989,7 @@
         <div class="djpbar" id="djpbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="9칸 중 0칸 채움"><i id="djPfill"></i></div>
       </section>
       <div class="djboard" id="djBoard" role="group" aria-label="3×3 소금 빙고"></div>
-      <p class="djref" id="djRefNote">초대 가입 시 <b>둘 다 +1알</b> (최대 10명)</p>
+      <p class="djref" id="djRefNote">초대 가입 시 <b>둘 다 +5알</b> (최대 3명 · 1/1까지)</p>
       <section class="djbingo" id="djBingoBar" aria-label="빙고 보상">
         <span class="djb-ico" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
         <div class="djb-tx">
@@ -3925,6 +3952,7 @@ function renderItemReport(code, data){
   if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10'){
     pushDodont();
   }
+  parts.push(refInviteHTML());
   parts.push('<p class="foot" style="margin-top:16px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>');
   return partial + parts.join('');
 }
@@ -5332,6 +5360,7 @@ function renderReport(){
 
   /* 더 깊이 — 열어 둔 것 / 아직 안 연 것 */
   upsellHTML()+
+  refInviteHTML()+
   '<p class="foot" style="margin-top:12px">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>';
 
   $('#reportBody').innerHTML = html;
@@ -5415,11 +5444,77 @@ function bingoBalanceApply(j){
   else if(cr > 0){ WALLET.seq = (WALLET.seq || 0) + 1; WALLET.balance = (WALLET.balance || 0) + cr; WALLET.loaded = true; walletCacheSave(WALLET.balance); }
   syncWalletUI();
 }
-/* ---------- 친구 초대(?ref=) 보상 — 초대한 사람 +1알 · 신규 카카오 친구 +1알 (최대 10명) ---------- */
+/* ---------- 친구 초대(?ref=) 보상 ----------
+   · 연말 이벤트(~2027-01-01 23:59:59 KST): 초대 가입 시 둘 다 +5알 · 최대 3명
+   · 2027-01-02 00:00 KST 부터 자동 기본 복귀: 둘 다 +1알 · 최대 10명
+   · 정책은 서버(DB sgd_referral_policy)가 정하고 응답의 is_event · reward_amount · max_invites · event_ends_at 로 받는다.
+     서버 응답 전에는 이 기기 시계로 같은 기준을 계산해 둔다 */
 const REF_PENDING_KEY = 'sgd_pending_ref_v1';
 const REF_CODE_RE = /^[a-z0-9]{6,16}$/;
 const REF_URL = 'https://sogeumdang.com/?ref=';
-const REF_DONE_MSG = '친구 초대 완료! 둘 다 소금 +1알 받았어요 🎉';
+const REF_EVENT_END_MS = Date.parse('2027-01-02T00:00:00+09:00');
+const REF_EVENT_END_ISO = '2027-01-01T23:59:59+09:00';
+function refLocalPolicy(){
+  const on = Date.now() < REF_EVENT_END_MS;
+  return { is_event:on, reward_amount:on ? 5 : 1, max_invites:on ? 3 : 10, event_ends_at:REF_EVENT_END_ISO };
+}
+let REF_POLICY = refLocalPolicy();
+function refEndLabel(){
+  const iso = (REF_POLICY && REF_POLICY.event_ends_at) || REF_EVENT_END_ISO;
+  let d = new Date(iso);
+  if(isNaN(d.getTime())){
+    const m = String(iso).match(/^\d{4}-(\d{1,2})-(\d{1,2})/);
+    return m ? (Number(m[1]) + '/' + Number(m[2])) : '1/1';
+  }
+  d = new Date(d.getTime() + 9*3600*1000);   /* KST 기준 월/일 */
+  return (d.getUTCMonth() + 1) + '/' + d.getUTCDate();
+}
+function refReward(){ return Number(REF_POLICY && REF_POLICY.reward_amount) || 1; }
+function refMax(){ return Number(REF_POLICY && REF_POLICY.max_invites) || 10; }
+function refIsEvent(){ return !!(REF_POLICY && REF_POLICY.is_event); }
+function refInviteTitle(){
+  return '친구 초대하고 둘 다 +' + refReward() + '알 받기' + (refIsEvent() ? ' (' + refEndLabel() + '까지)' : '');
+}
+function refInviteSub(){
+  return '초대 링크로 가입하면 둘 다 +' + refReward() + '알 · 최대 ' + refMax() + '명';
+}
+function refInviteHTML(){
+  return '<div class="refinv" id="refInvite">'+
+    '<button type="button" class="refinv-btn" data-ref-invite="1">'+
+      '<span class="refinv-ico" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>'+
+      '<span class="refinv-tx">'+
+        '<b class="refinv-t">' + refInviteTitle() + '</b>'+
+        '<span class="refinv-s">' + refInviteSub() + '</span>'+
+      '</span>'+
+      '<span class="refinv-go" aria-hidden="true">초대</span>'+
+    '</button>'+
+  '</div>';
+}
+function refCopyUpdate(){
+  const note = $('#djRefNote');
+  if(note){
+    note.innerHTML = '초대 가입 시 <b>둘 다 +' + refReward() + '알</b> (최대 ' + refMax() + '명' + (refIsEvent() ? ' · ' + refEndLabel() + '까지' : '') + ')';
+  }
+  $$('[data-ref-invite]').forEach(function(btn){
+    const t = btn.querySelector('.refinv-t'); if(t) t.textContent = refInviteTitle();
+    const s = btn.querySelector('.refinv-s'); if(s) s.textContent = refInviteSub();
+  });
+}
+function refPolicySet(j){
+  if(!j || typeof j !== 'object') return;
+  const local = refLocalPolicy();
+  const on = (typeof j.is_event === 'boolean') ? j.is_event : local.is_event;
+  const amount = Number(j.reward_amount) > 0 ? Number(j.reward_amount) : (on ? 5 : 1);
+  const max = Number(j.max_invites) > 0 ? Number(j.max_invites) : (on ? 3 : 10);
+  REF_POLICY = {
+    is_event:on, reward_amount:amount, max_invites:max,
+    event_ends_at:(typeof j.event_ends_at === 'string' && j.event_ends_at) ? j.event_ends_at : REF_EVENT_END_ISO
+  };
+  try{ refCopyUpdate(); }catch(_e){}
+}
+function refDoneMsg(amount){
+  return '친구 초대 완료! 둘 다 소금 +' + (Number(amount) > 0 ? Number(amount) : refReward()) + '알 받았어요 🎉';
+}
 function refNormCode(v){
   const c = String(v || '').trim().toLowerCase();
   return REF_CODE_RE.test(c) ? c : '';
@@ -5451,7 +5546,11 @@ async function refMyCode(){
   try{
     const j = await bingoCall('ref_code');
     const code = refNormCode(j && j.code);
-    if(code){ BINGO.refCode = code; BINGO.refUsed = Number(j.used) || 0; BINGO.refCap = Number(j.cap) || 10; }
+    if(code){
+      BINGO.refCode = code; BINGO.refUsed = Number(j.used) || 0;
+      BINGO.refCap = Number(j.cap) || Number(j.max_invites) || 10;
+      refPolicySet(j);
+    }
     return code;
   }catch(_e){ return ''; }
 }
@@ -5462,13 +5561,14 @@ async function refClaimPending(){
   try{
     const j = await bingoCall('ref_claim', { code: code });
     if(!j) return null;
+    refPolicySet(j);
     refPendingClear();
     if(j.claimed === true){
       bingoBalanceApply({ balance: j.balance });
       syncWalletUI();
-      toast(REF_DONE_MSG);
+      toast(refDoneMsg(j.referred_reward));
     }else if(j.reason === 'cap_reached'){
-      toast('이 초대 링크는 초대 가능 인원(10명)이 다 찼어요');
+      toast('이 초대 링크는 초대 가능 인원(' + refMax() + '명)이 다 찼어요');
     }
     /* already_claimed · not_new · self · invalid → 조용히 넘어간다 (에러 스팸 금지) */
     return j;
@@ -5478,6 +5578,42 @@ async function refClaimPending(){
     return null;
   }
 }
+/* 리포트 맨 아래 '친구 초대' 버튼 — 개인 ?ref= 링크 복사(또는 공유 시트) */
+let REF_SHARE_BUSY = false;
+async function refInviteShare(){
+  if(REF_SHARE_BUSY) return;
+  if(!refRealUser()){
+    toast('카카오 로그인하면 내 초대 링크로 친구를 초대할 수 있어요');
+    openFlow(null, 'header');
+    return;
+  }
+  REF_SHARE_BUSY = true;
+  try{
+    const code = BINGO.refCode || await refMyCode();
+    if(!code){ toast('초대 링크를 만들지 못했어요 · 잠시 뒤에 다시 시도해 주세요'); return; }
+    const url = REF_URL + encodeURIComponent(code);
+    const amt = refReward();
+    const text = '내 사주와 2027 신년운세, 타로까지 소금당에서 봐 보세요! 초대 링크로 가입하면 둘 다 소금 +' + amt + '알!';
+    let shared = false;
+    if(navigator.share){
+      try{ await navigator.share({ title:'소금당', text:text, url:url }); shared = true; }
+      catch(err){
+        if(err && err.name === 'AbortError') return;   /* 사용자가 공유 시트를 닫았다 */
+        shared = false;
+      }
+    }
+    if(!shared){
+      await danjiCopyLink(url);
+      toast('링크가 복사됐어요! 친구가 가입하면 둘 다 +' + amt + '알');
+    }
+  } finally { REF_SHARE_BUSY = false; }
+}
+document.addEventListener('click', function(e){
+  const t = e.target;
+  if(!t || !t.closest) return;
+  const b = t.closest('[data-ref-invite]');
+  if(b){ e.preventDefault(); refInviteShare(); }
+});
 function renderBingo(){
   const bar = $('#djBingoBar'); if(!bar) return;
   const st = BINGO.status;
@@ -5589,7 +5725,7 @@ async function danjiShare(){
     if(myCode) shareUrl = REF_URL + encodeURIComponent(myCode);
   }
   const invite = shareUrl.indexOf('?ref=') >= 0;
-  const shareData = { title:'소금당', text:'내 사주와 2027 신년운세, 타로까지 소금당에서 봐 보세요!' + (invite ? ' 초대 링크로 가입하면 둘 다 소금 +1알!' : ''), url:shareUrl };
+  const shareData = { title:'소금당', text:'내 사주와 2027 신년운세, 타로까지 소금당에서 봐 보세요!' + (invite ? ' 초대 링크로 가입하면 둘 다 소금 +' + refReward() + '알!' : ''), url:shareUrl };
   let shared = false;
   if(navigator.share){
     try{ await navigator.share(shareData); shared = true; }
@@ -5951,6 +6087,7 @@ function danjiFinalize(map, selfKey, ctx){
   return list;
 }
 function openDanji(){
+  try{ refCopyUpdate(); }catch(_e){}   /* 초대 문구를 지금 정책(+5알 이벤트 / 기본 +1알)에 맞춘다 */
   const uid = (SGD.on && SGD.user) ? SGD.user.id : null;
   if(DANJI.userId !== uid){ DANJI.model = null; DANJI.active = null; }
   if(DANJI.model) renderDanji();
@@ -6280,6 +6417,7 @@ function dailySajuShellHTML(){
       '<div class="tp"><span>행운 아이템</span><em id="dailyLuckyItem"></em></div>' +
       '<div class="tp"><span>조심할 것</span><em id="dailyCaution"></em></div>' +
     '</div></div>' +
+    refInviteHTML() +
     '<p class="daily-foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</p>' +
   '</div>';
 }
@@ -7437,6 +7575,7 @@ function toast(msg){
 (async function boot(){
   /* 초대 링크(?ref=)로 들어왔으면 코드를 저장하고 주소창을 정리한다 */
   try{ refCaptureFromUrl(); }catch(_e){}
+  try{ refCopyUpdate(); }catch(_e){}   /* 초대 문구를 지금 정책에 맞춘다 */
   /* 첫 프레임 — 서버 세션을 기다리기 전에 이 기기의 최근 기록으로 [불러오기]를 먼저 그린다 */
   try{ refreshSavedPicks(); }catch(_e){}
   await SGD.init();
