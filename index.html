@@ -493,6 +493,9 @@
     line-height:1;letter-spacing:-.01em;white-space:nowrap;
   }
   .mcard-daily.locked .pr .md-badge{background:#F3EEE7;color:#7C6B58}
+  /* 메뉴판 상단 — 요약줄이 두 줄이 되어도 ← 버튼은 한 줄로 고정 */
+  #s2 .subhead .back{flex:none;white-space:nowrap}
+  #s2 .subhead .who{text-align:right;line-height:1.4}
   .menu-note{margin-top:15px;padding:12px 14px;border-radius:13px;background:var(--paper);border:1px dashed #E3DCD2}
   .menu-note p{font-size:13px;line-height:1.75;color:#5F5851}
   .menu-note p b{color:var(--ink)}
@@ -1670,6 +1673,208 @@
     .inqcats button{font-size:12.5px;height:42px}
     .inqmine-h h3{font-size:18px}
   }
+  /* =====================================================================
+     12종 고민 타로 (topic_tarot · 2알 · 2026-12-29) — 딥 네이비·골드 · 단색 파스텔 금/피치/세이지
+     단색 파스텔 금/피치/세이지 · 그라데이션 0 · 바텀시트 0 (풀페이지 ←) · 풀폭
+     ===================================================================== */
+  #sTopicMenu, #sTopicInput{
+    --gold:#7A5410;
+    --gold-l:#FFF6DC;
+    --gold-b:#EBD9B0;
+    --gold-d:#FBEBC3;
+    --peach-d:#9C4A3E;
+    --peach-b:#F1D8C9;
+    --peach-b2:#F3CFC7;
+    --sage:#3E6B52;
+    --sage-l:#F0F6F2;
+    --sage-b:#D3E5DA;
+    --tarot:#6B3F5E;
+    --tarot-l:#EAD7E4;
+    --tarot-b:#D8C3D1;
+    --tarot-bg:#F6EEF3;
+  }
+  #sTopicMenu .tcat .tc, #sTopicInput .tdraw, #sTopicInput .ti-panel{position:relative}
+
+  /* 스크롤해도 상단 브랜드 바(.top)가 붙어 있도록 — overflow-x:clip (hidden은 sticky를 끊는다) */
+  .app{overflow-x:clip}
+
+  /* ---------- 사주·타로 메뉴판 · 08 🎲 12종 고민 타로 카드 ---------- */
+  .mcard .ico.ico-gomin{font-size:25px;line-height:1}
+  .mcard-gomin .t1{color:var(--ink)}
+
+  /* ---------- 🎲 12종 고민 타로 메뉴 (풀페이지) ---------- */
+  #sTopicMenu, #sTopicInput{min-height:calc(100dvh - 57px);padding-bottom:0}
+  #sTopicMenu .menu-h{display:flex;align-items:center;gap:6px;margin-top:9px}
+  #sTopicMenu .menu-h .mh-em{font-size:21px;line-height:1}
+  #sTopicMenu .sub{margin-top:3px}
+
+  .tcat{margin-top:11px}
+  .tcat-h{display:flex;align-items:center;gap:5px;margin:0 2px 6px}
+  .tcat-h .ce{font-size:15px;line-height:1}
+  .tcat-h b{font-family:var(--hand);font-size:15.5px;font-weight:700;letter-spacing:.01em;line-height:1.3}
+  .tcat-h i{margin-left:auto;font-style:normal;font-size:11.5px;letter-spacing:.02em;color:#8A837B;white-space:nowrap}
+  .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+  .tc{
+    position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;
+    padding:8px 9px 9px;border:1.3px solid var(--line);border-radius:13px 12px 13px 12px;
+    background:#fff;text-align:left;
+    box-shadow:2px 2px 0 rgba(28,28,28,.04);
+    transition:transform .14s, box-shadow .14s;
+  }
+  .tc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.04)}
+  .tc-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .tc-num{font-family:var(--hand);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1;color:#A39A90}
+  .tc-t{flex:1;font-size:13.5px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
+  /* 카테고리별 단색 파스텔 테두리·번호 */
+  .tcat-money .tcat-h b{color:var(--gold)}
+  .tcat-money .tc{border-color:var(--gold-b)}
+  .tcat-money .tc-num{color:#B08A3C}
+  .tcat-career .tcat-h b{color:var(--peach-d)}
+  .tcat-career .tc{border-color:var(--peach-b2)}
+  .tcat-career .tc-num{color:#C07F73}
+  .tcat-choice .tcat-h b{color:var(--sage)}
+  .tcat-choice .tc{border-color:var(--sage-b)}
+  .tcat-choice .tc-num{color:#6F9B84}
+  @media (max-width:359px){
+    .tc{padding:7px 7px 8px;gap:3px}
+    .tc-t{font-size:12.5px;line-height:1.34}
+    .tcat{margin-top:9px}
+  }
+
+  /* 하단 면책 한 줄 (화면 아래 고정) */
+  .discwrap{
+    position:sticky;bottom:0;z-index:5;
+    margin:12px -20px 0;padding:8px 20px calc(9px + env(safe-area-inset-bottom));
+    background:var(--white);border-top:1px solid var(--line2);
+    text-align:center;font-size:11.5px;line-height:1.5;letter-spacing:-.005em;color:#6E6760;
+    word-break:keep-all;
+  }
+  #sTopicMenu .discwrap{margin-top:auto}
+
+  /* ---------- 주제 입력 + 카드 3장 뽑기 (풀페이지) ---------- */
+  .ti-head{margin-top:10px}
+  .ti-cat{
+    display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;
+    border:1px solid transparent;border-radius:99px;
+    font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap;
+  }
+  .ti-cat.money{background:var(--gold-l);border-color:var(--gold-b);color:var(--gold)}
+  .ti-cat.career{background:var(--peach-l);border-color:var(--peach-b2);color:var(--peach-d)}
+  .ti-cat.choice{background:var(--sage-l);border-color:var(--sage-b);color:var(--sage)}
+  .ti-title{
+    margin-top:7px;font-family:var(--hand);font-size:21px;font-weight:700;line-height:1.3;
+    letter-spacing:.005em;color:var(--ink);word-break:keep-all;
+  }
+
+  .ti-panel{
+    margin-top:10px;padding:11px 12px 12px;min-width:0;
+    border:1.3px solid var(--line);border-radius:16px 15px 16px 15px;background:#fff;
+    box-shadow:2px 2px 0 rgba(28,28,28,.04);
+  }
+  .ti-panel .flabel{display:block;margin-bottom:6px;font-size:13px}
+  .ti-panel .flabel em{font-style:normal;font-weight:400;font-size:11.5px;color:#7A726B;margin-left:2px}
+  .ti-panel .xflabel2{margin-top:12px}
+  .ti-panel .xchips .xchip{padding:8px 13px;font-size:13.5px}
+  .ti-panel .xinput{display:block;width:100%}
+  .abrow{display:flex;flex-direction:column;gap:6px}
+  .abline{display:flex;align-items:center;gap:6px;min-width:0}
+  .abtag{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:46px;border-radius:10px;
+    background:var(--taupe-l);border:1px solid #E4D5C7;color:var(--taupe-d);
+    font-family:var(--hand);font-size:15px;font-weight:700;line-height:1;
+  }
+
+  .tdraw{
+    margin-top:10px;padding:10px 12px 8px;min-width:0;
+    border:1.3px solid var(--line);border-radius:16px 15px 16px 15px;background:#fff;
+    box-shadow:2px 2px 0 rgba(28,28,28,.04);
+  }
+  .tdraw-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .tdraw-h .flabel{font-size:13px;letter-spacing:.03em;color:var(--taupe-d);font-weight:700}
+  .tdraw-h .flabel em{font-style:normal;font-weight:400;font-size:11.5px;color:#7A726B;margin-left:2px;letter-spacing:-.005em}
+  .tdraw-n{flex:none;font-family:var(--hand);font-size:13px;font-weight:700;letter-spacing:.02em;color:#1E2A3A}
+  .tdraw-n b{font-family:var(--hand);font-weight:700;color:#1E2A3A}
+
+  .tslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+  .tslot{
+    display:flex;flex-direction:column;gap:5px;min-width:0;padding:7px 7px 8px;
+    border:1.2px dashed #DFCFA8;border-radius:11px;background:#FAF6EE;
+    transition:border-color .14s, background-color .14s;
+  }
+  .tslot .ts-h{display:flex;align-items:flex-start;gap:4px;min-width:0}
+  .tslot .ts-r{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:18px;height:18px;border-radius:6px;background:#F1ECE5;color:#97897A;
+    font-family:var(--hand);font-size:11px;font-weight:700;line-height:1;
+  }
+  .tslot .ts-l{font-size:11.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#8A837B;word-break:keep-all}
+  .tslot .ts-body{
+    display:flex;align-items:center;justify-content:center;height:38px;
+    border:1px dashed #E7DFD4;border-radius:8px;background:#fff;
+    font-size:10.5px;line-height:1;letter-spacing:.02em;color:#B4A99B;
+  }
+  .tslot.on{border-style:solid;border-color:#D6B265;background:#FAF6EE}
+  .tslot.on .ts-r{background:#1E2A3A;color:#F0D38C}
+  .tslot.on .ts-l{color:#1E2A3A}
+  .tslot.on .ts-body{border:1.2px solid #DFCFA8;background:#fff}
+  .ts-mini{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:32px;border-radius:5px;border:1.2px solid var(--tarot-b);
+    background:var(--tarot-bg);color:#9A748E;font-size:9px;line-height:1;
+  }
+  .ts-mini b{
+    position:absolute;left:-4px;top:-6px;display:inline-flex;align-items:center;justify-content:center;
+    width:14px;height:14px;border-radius:50%;background:var(--tarot);color:#fff;
+    font-size:9px;font-weight:800;line-height:1;letter-spacing:-.02em;box-shadow:0 0 0 1.5px #fff;
+  }
+
+  /* 덱 — 실제 타로 10장 뽑기의 78장 팬(.xfan/.xcard)과 같은 카드 뒷면, 2줄 × 13장 */
+  .tfan{margin:4px -12px -4px;padding:12px 6px 0;--xw:30px;--xh:50px;gap:8px}
+  .tfan .trow{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr)) var(--xw,30px);
+    align-items:start;width:100%;min-width:0;padding-top:8px;
+  }
+
+  .tfoot{margin-top:auto;padding-top:12px}
+  .tfoot .btn.pay{margin-top:0}
+  .tfoot-note{margin-top:6px;text-align:center;font-size:12px;line-height:1.45;color:#6E6760;letter-spacing:-.005em}
+  #sTopicInput .discwrap{margin-top:10px}
+  @media (max-width:359px){
+    .ti-title{font-size:19px}
+    .tdraw-h .flabel em{display:none}
+    .tslot .ts-l{font-size:10.5px}
+    .tfan{--xw:28px;--xh:46px}
+  }
+
+  /* ---------- 타로 카드 뒷면 · 딥 네이비 × 골드 (2026-12-29 확정) ---------- */
+  /* 기본(뒤집힌) 카드 — 26장 팬(.xfan .xcard) */
+  .tfan .xcard{
+    justify-content:center;padding:0;
+    border:1.5px solid #2F4057;background:#1E2A3A;color:#F0D38C;
+    box-shadow:0 1px 0 rgba(30,42,58,.28);
+    transition:transform .14s ease,background-color .14s ease,border-color .14s ease,opacity .22s ease;
+  }
+  /* 안쪽 이중 테두리(골드) */
+  .tfan .xcard::after{
+    content:"";position:absolute;inset:3px;border:1px solid #D6B265;border-radius:3.5px;
+    pointer-events:none;
+  }
+  .tfan .xcard .xstar{width:auto;margin-left:0;font-size:9px;line-height:1;color:#F0D38C}
+  /* 뽑힌(선택된) 카드 — 골드 테두리 · 번호 배지(골드 바탕 · 진한 글자 · 흰 링) */
+  .tfan .xcard.on{border:2px solid #D6B265;background:#1E2A3A}
+  .tfan .xcard.on::after{inset:3.5px}
+  .tfan .xcard .xnum{background:#D4A53C;color:#1C1C1C;box-shadow:0 0 0 1.5px #fff}
+  .tfan .xcard:active{transform:translateY(-2px)}
+  .tfan .xcard.on:active{transform:translateY(-6px)}
+  /* 3장 뽑은 뒤 남은 카드 — 부드럽게 흐리게 */
+  .tfan .xcard:not(.on):disabled{opacity:.72}
+  .tfan .xcard:focus-visible{outline:2px solid rgba(214,178,101,.8);outline-offset:1px}
+
+  /* 미니 슬롯 3칸의 뽑힌 카드(.ts-mini) — 같은 딥 네이비 × 골드 */
+  .tslot .ts-mini{background:#1E2A3A;border:2px solid #D6B265;color:#F0D38C;box-sizing:border-box}
+  .tslot .ts-mini b{background:#D4A53C;color:#1C1C1C;box-shadow:0 0 0 1.5px #fff}
+
 </style>
 </head>
 <body>
@@ -1907,7 +2112,7 @@
     <section class="screen" id="s2">
       <div class="subhead">
         <button class="back" id="backReport"><svg><use href="#i-back"/></svg><span id="backReportLabel">내 사주</span></button>
-        <span class="who">그날 3알 · 타로·속마음 5알 · 나머지 10알</span>
+        <span class="who">고민 2알 · 그날 3알 · 타로 5알 · 나머지 10알</span>
       </div>
       <h2 class="menu-h">필요할 때만,<br>한 번씩 열어요.</h2>
       <p class="sub">기본 사주부터 타로·궁합까지, 필요한 것만 골라 열어요.</p>
@@ -1996,6 +2201,15 @@
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
+        <button class="mcard mcard-gomin" id="mcardGomin" type="button" data-gomin="1" data-item="12종 고민 타로">
+          <span class="ico ico-gomin" aria-hidden="true">🎲</span>
+          <span class="tx">
+            <span class="t1"><span class="nn">08</span>12종 고민 타로</span>
+            <span class="t2">주식·부동산·이직·연락 고민까지, 3장으로 가볍게</span>
+          </span>
+          <span class="pr"><b>소금 2알</b><i>1회</i></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
       </div>
 
       <div class="menu-note">
@@ -2003,6 +2217,71 @@
       </div>
 
       <div class="foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</div>
+    </section>
+
+    <!-- ============ 🎲 12종 고민 타로 메뉴 (풀페이지 · 상단 ←) ============ -->
+    <section class="screen flow" id="sTopicMenu" aria-label="12종 고민 타로 메뉴">
+      <div class="subhead">
+        <button type="button" class="back" id="tmBack"><svg><use href="#i-back"/></svg>메뉴</button>
+        <span class="who">전부 2알 · 200원</span>
+      </div>
+      <h2 class="menu-h"><span class="mh-em" aria-hidden="true">🎲</span>12종 고민 타로</h2>
+      <p class="sub">고민 하나만 골라 주세요 · 3장으로 가볍게!</p>
+
+      <div id="tCats"></div>
+
+      <div class="discwrap" role="note" aria-label="면책 안내">
+        투자·매매·이직 조언이 아니라 재미로 보는 타로 리포트예요! 최종 결정은 본인 몫이에요.
+      </div>
+    </section>
+
+    <!-- ============ 고민 주제 입력 + 카드 3장 뽑기 (풀페이지 · 상단 ←) ============ -->
+    <section class="screen flow" id="sTopicInput" aria-label="고민 타로 입력">
+      <div class="subhead">
+        <button type="button" class="back" id="tiBack"><svg><use href="#i-back"/></svg>12종 고민 타로</button>
+        <span class="who">2알 · 200원</span>
+      </div>
+
+      <div class="ti-head">
+        <span class="ti-cat money" id="tiCat"><span aria-hidden="true">💰</span>돈 · 투자</span>
+        <h2 class="ti-title" id="tiTitle">이 주식 팔까? 물 탈까? 더 들까?</h2>
+      </div>
+
+      <div class="ti-panel">
+        <span class="flabel" id="tiSitLabel">지금 상황 <em>· 하나만 골라요 (선택)</em></span>
+        <div class="xchips" id="tiChips" role="group" aria-labelledby="tiSitLabel"></div>
+
+        <div id="tiNoteWrap">
+          <label class="flabel xflabel2" for="tiNote">한 줄 고민 <em>· 비워도 돼요</em></label>
+          <input class="xinput" id="tiNote" type="text" maxlength="60" placeholder="예: 3천만 원 물렸는데 손절할까요?">
+        </div>
+
+        <div id="tiAbWrap" hidden>
+          <span class="flabel xflabel2">A vs B <em>· 두 후보를 적어 주세요</em></span>
+          <div class="abrow">
+            <label class="abline"><span class="abtag" aria-hidden="true">A</span><input class="xinput" id="tiA" type="text" maxlength="30" placeholder="예: 이직하기" aria-label="A 후보"></label>
+            <label class="abline"><span class="abtag" aria-hidden="true">B</span><input class="xinput" id="tiB" type="text" maxlength="30" placeholder="예: 1년 더 버티기" aria-label="B 후보"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tdraw">
+        <div class="tdraw-h">
+          <span class="flabel">카드 3장 뽑기 <em>· 마음이 가는 카드를 눌러요</em></span>
+          <span class="tdraw-n"><b id="tiCount">0</b> / 3</span>
+        </div>
+        <div class="tslots" id="tiSlots"></div>
+        <div class="xfan tfan" id="tiFan" aria-label="타로 카드 뽑기 덱"></div>
+      </div>
+
+      <div class="tfoot">
+        <button type="button" class="btn pay" id="tiGo" disabled><span>2알로 결과 보기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
+        <p class="tfoot-note" id="tiHint">카드 3장을 다 뽑으면 결과를 볼 수 있어요.</p>
+      </div>
+
+      <div class="discwrap" role="note" aria-label="면책 안내">
+        투자·매매·이직 조언이 아니라 재미로 보는 타로 리포트예요! 최종 결정은 본인 몫이에요.
+      </div>
     </section>
 
     <!-- ============ 소금단지 (3×3 소금 빙고) ============ -->
@@ -2885,14 +3164,15 @@ const ITEM_CODE = {
   '내 인생 황금기는 언제 올까?':'daewoon',
   '월별 세운':'sewoon_month',
   '2027 돈·연애 터지는 달은?':'sewoon_month',   /* 2026-12 이전 라벨 · 옛 저장 기록 호환 */
-  '우리 둘, 계속 만나도 될까?':'compat'
+  '우리 둘, 계속 만나도 될까?':'compat',
+  '12종 고민 타로':'topic_tarot'
 };
 /* =========================================================
    소금 지갑 — 10알 = 1,000원 · 충전 팩 3종(10·30·50알)
    · 그날의 운세(date_reading) 3알 · 타로 10장(tarot10)·속마음(mind10) 5알 · 나머지 5종 10알
    · PAY_BYPASS(무료 테스트)에서는 이 기기의 테스트 지갑(localStorage)으로 충전·차감을 그대로 해 본다
    ========================================================= */
-const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:5, mind10:5, daewoon:10, sewoon_month:10, compat:10 };
+const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:5, mind10:5, daewoon:10, sewoon_month:10, compat:10, topic_tarot:2 };
 const CHARGE_PACKS = [
   { code:'salt_10', salt:10, won:1000 },
   { code:'salt_30', salt:30, won:2700 },
@@ -2998,6 +3278,14 @@ function productInput(code){
   }
   if(code === 'tarot10' || code === 'mind10'){ x.category = $('#inCat').value || ''; x.question = ($('#inQ').value || '').trim(); }
   if(code === 'tarot10' || code === 'mind10') x.picks = XSEL.picks.slice(0, xDrawGoal(code));
+  if(code === 'topic_tarot'){
+    /* 12종 고민 타로 — 주제·상황 칩·한 줄 고민(또는 A/B 후보)·뽑은 카드 3장. 서버 canonicalInput 과 같은 모양 */
+    x.topic = TOPSEL.topic || '';
+    x.situation = String(TOPSEL.sit || '').trim();
+    if(TOPSEL.topic === 'ab'){ x.a = String(TOPSEL.a || '').trim(); x.b = String(TOPSEL.b || '').trim(); }
+    else { x.note = String(TOPSEL.note || '').trim(); }
+    x.picks = TOPSEL.picks.slice(0, 3);
+  }
   if(code === 'sewoon_month') x.target_year = XSEL.year || X_YEAR_DEFAULT;
   if(code === 'daewoon' || code === 'base_2027') x.gender = genderValue();
   if(code === 'daewoon' && XSEL.age) x.daewoon_age = XSEL.age;
@@ -3212,6 +3500,185 @@ function applyExtraInputs(code){
   if(code === 'tarot10' || code === 'mind10'){ xCatSync(code); xDrawSync(code); }
   if(code === 'date_reading') xPurposeSync();
 }
+/* =========================================================
+   12종 고민 타로 (topic_tarot · 2알) — 주제 12개 · 카드 3장
+   · 서버 sogeumdang-reading 의 TOPIC_TAROT 과 같은 id·제목·자리 이름
+   ========================================================= */
+const TOPIC_CATS = {
+  money:  { emoji:'💰', name:'돈 · 투자' },
+  career: { emoji:'💼', name:'직장 · 커리어' },
+  choice: { emoji:'🎲', name:'선택 · 결정' }
+};
+const TOPIC_LIST = [
+  { id:'stock',  cat:'money',  no:'01', title:'이 주식 팔까? 물 탈까? 더 들까?', chips:['물렸어요','수익 중','추매 고민'], ph:'예: 3천만 원 물렸는데 손절할까요?',
+    slots:['Ⅰ 지금 내 멘탈·포지션','Ⅱ 변동성·숨은 변수','Ⅲ 팔기·유지·관망 결론'] },
+  { id:'house',  cat:'money',  no:'02', title:'이 집, 계약해도 될까? 오를까?', chips:['매수 고민','갈아타기','계약 앞둠'], ph:'예: 전세인데 매매로 갈아탈까요?',
+    slots:['Ⅰ 이 집과 나의 합','Ⅱ 놓치기 쉬운 변수','Ⅲ 계약·보류 결론'] },
+  { id:'coin',   cat:'money',  no:'03', title:'코인·재테크, 지금 들어가도 돼?', chips:['소액 시작','추가 매수','손절 고민'], ph:'예: 적금 대신 코인 조금 넣어도 될까요?',
+    slots:['Ⅰ 지금 내 탐욕·타이밍','Ⅱ 변동성·숨은 변수','Ⅲ 진입·관망 결론'] },
+  { id:'lotto',  cat:'money',  no:'04', title:'오늘 로또·응모 기운은?', chips:['로또','청약·응모','이벤트'], ph:'예: 오늘 로또 사도 될까요?',
+    slots:['Ⅰ 오늘의 행운 기운','Ⅱ 기대와 현실 사이','Ⅲ 오늘의 한 줄 결론'] },
+  { id:'job',    cat:'career', no:'05', title:'지금 이직할까? 1년 더 버틸까?', chips:['오퍼 받음','번아웃','연봉 불만'], ph:'예: 오퍼가 왔는데 갈까요?',
+    slots:['Ⅰ 지금 나의 이직운','Ⅱ 남는 쪽 변수','Ⅲ 이직·잔류 결론'] },
+  { id:'promo',  cat:'career', no:'06', title:'올해 승진/연봉 협상, 유리한 타이밍은?', chips:['승진 앞둠','연봉 협상','이직 준비'], ph:'예: 협상은 언제 걸면 좋을까요?',
+    slots:['Ⅰ 성과·인정 흐름','Ⅱ 협상 타이밍','Ⅲ 밀까 기다릴까'] },
+  { id:'boss',   cat:'career', no:'07', title:'그 팀장/동료, 나한테 진짜 뭐라고 생각해?', chips:['팀장','동료','후배'], ph:'예: 그분이 나를 어떻게 보는지 궁금해요',
+    slots:['Ⅰ 겉으로 대하는 태도','Ⅱ 진짜 속마음·기준','Ⅲ 앞으로 대처 팁'] },
+  { id:'biz',    cat:'career', no:'08', title:'퇴사하고 사업·부업 해도 될까?', chips:['퇴사 고민','부업 시작','자금 걱정'], ph:'예: 퇴사하고 부업 키워도 될까요?',
+    slots:['Ⅰ 지금 나의 사업 기운','Ⅱ 돈·자금 숨은 변수','Ⅲ 시작·준비·보류 결론'] },
+  { id:'contact',cat:'choice', no:'09', title:'연락할까 말까? (전 애인·썸·친구)', chips:['전 애인','썸','친구'], ph:'예: 3개월 만에 연락해도 될까요?',
+    slots:['Ⅰ 상대의 지금 마음','Ⅱ 연락하면 흐르는 흐름','Ⅲ 연락할까 기다릴까'] },
+  { id:'spend',  cat:'choice', no:'10', title:'큰 지출(명품·차·여행), 지금 질러도 될까?', chips:['명품','차','여행'], ph:'예: 200만 원 가방 지를까요?',
+    slots:['Ⅰ 지금의 나와 이 지출','Ⅱ 지르고 난 뒤 변수','Ⅲ 지를까 말까 결론'] },
+  { id:'exam',   cat:'choice', no:'11', title:'시험·면접, 합격 기운은 어때?', chips:['시험','면접','자격증'], ph:'예: 이번 주 면접, 붙을까요?',
+    slots:['Ⅰ 나의 합격 기운','Ⅱ 당일 변수·컨디션','Ⅲ 합격·보완 포인트'] },
+  { id:'ab',     cat:'choice', no:'12', title:'A vs B, 딱 골라 줘!', chips:['일·직장','돈·소비','관계·기타'], ab:true, sitLabel:'어느 쪽 고민이에요?', phA:'예: 이직하기', phB:'예: 1년 더 버티기',
+    slots:['Ⅰ A를 택한 흐름','Ⅱ B를 택한 흐름','Ⅲ 더 나은 쪽·주의점'] }
+];
+const TOPIC_MAP = {}; TOPIC_LIST.forEach(t => { TOPIC_MAP[t.id] = t; });
+const TOPIC_ROMAN = ['Ⅰ','Ⅱ','Ⅲ'];
+const TOPIC_DECK_N = 26;   /* 26장 팬 = 2줄 × 13장 (서버 TOPIC_DECK 과 같은 0~25) */
+const TOPSEL = { topic:null, sit:'', note:'', a:'', b:'', picks:[] };
+function topicSlotLabel(v){ return String(v == null ? '' : v).replace(/^[ⅠⅡⅢ]\s*/, ''); }
+function topicClear(){ TOPSEL.topic = null; TOPSEL.sit = ''; TOPSEL.note = ''; TOPSEL.a = ''; TOPSEL.b = ''; TOPSEL.picks = []; }
+function topicRenderMenu(){
+  const box = $('#tCats'); if(!box) return;
+  box.innerHTML = ['money','career','choice'].map(cat => {
+    const items = TOPIC_LIST.filter(t => t.cat === cat);
+    return '<section class="tcat tcat-' + cat + '" aria-label="' + TOPIC_CATS[cat].name + '">' +
+      '<div class="tcat-h"><span class="ce" aria-hidden="true">' + TOPIC_CATS[cat].emoji + '</span><b>' + TOPIC_CATS[cat].name + '</b><i>' + items.length + '종</i></div>' +
+      '<div class="tgrid">' + items.map(t =>
+        '<button type="button" class="tc" data-topic="' + t.id + '">' +
+          '<span class="tc-top"><span class="tc-num">' + t.no + '</span></span>' +
+          '<span class="tc-t">' + esc(t.title) + '</span>' +
+        '</button>').join('') + '</div>' +
+    '</section>';
+  }).join('');
+}
+function topicRenderSlots(){
+  const t = TOPIC_MAP[TOPSEL.topic]; const box = $('#tiSlots'); if(!box) return;
+  const slots = (t && t.slots) || TOPIC_ROMAN;
+  box.innerHTML = TOPIC_ROMAN.map((rn, i) => {
+    const on = TOPSEL.picks.length > i;
+    return '<div class="tslot' + (on ? ' on' : '') + '">' +
+      '<div class="ts-h"><span class="ts-r">' + rn + '</span><span class="ts-l">' + esc(topicSlotLabel(slots[i])) + '</span></div>' +
+      '<div class="ts-body">' + (on ? '<span class="ts-mini" aria-label="' + (i + 1) + '번째로 뽑은 카드"><b>' + (i + 1) + '</b>✦</span>' : '<span>빈 자리</span>') + '</div>' +
+    '</div>';
+  }).join('');
+}
+function topicRenderDeck(){
+  const fan = $('#tiFan'); if(!fan) return;
+  let html = '';
+  for(let r = 0; r < 2; r++){
+    html += '<div class="trow">';
+    for(let k = 0; k < 13; k++){
+      const i = r * 13 + k;
+      const pos = TOPSEL.picks.indexOf(i), on = pos >= 0;
+      html += '<button type="button" class="xcard' + (on ? ' on' : '') + '" data-tcard="' + i + '" aria-pressed="' + String(on) + '"' +
+        ' aria-label="' + (on ? (pos + 1) + '번째로 뽑은 카드 · 다시 누르면 선택 해제' : (i + 1) + '번째 카드 뽑기') + '"' +
+        ((!on && TOPSEL.picks.length >= 3) ? ' disabled' : '') + '>' +
+        (on ? '<span class="xnum">' + (pos + 1) + '</span>' : '<span class="xstar" aria-hidden="true">✦</span>') +
+      '</button>';
+    }
+    html += '</div>';
+  }
+  fan.innerHTML = html;
+  const cnt = $('#tiCount'); if(cnt) cnt.textContent = String(TOPSEL.picks.length);
+  const go = $('#tiGo'); if(go) go.disabled = TOPSEL.picks.length !== 3;
+  const hint = $('#tiHint');
+  if(hint) hint.textContent = TOPSEL.picks.length === 3
+    ? '3장 모두 뽑았어요! 2알로 결과를 열어요.'
+    : '카드 ' + (3 - TOPSEL.picks.length) + '장 더 뽑으면 결과를 볼 수 있어요.';
+}
+function topicSyncInputs(){
+  const t = TOPIC_MAP[TOPSEL.topic]; if(!t) return;
+  const ab = !!t.ab;
+  const nw = $('#tiNoteWrap'), aw = $('#tiAbWrap');
+  if(nw) nw.hidden = ab;
+  if(aw) aw.hidden = !ab;
+  if(ab){
+    if($('#tiA')){ $('#tiA').value = TOPSEL.a; $('#tiA').placeholder = t.phA || '예: A'; }
+    if($('#tiB')){ $('#tiB').value = TOPSEL.b; $('#tiB').placeholder = t.phB || '예: B'; }
+  } else {
+    if($('#tiNote')){ $('#tiNote').value = TOPSEL.note; $('#tiNote').placeholder = t.ph || '예: 궁금한 고민을 한 줄로 적어 주세요'; }
+  }
+  const box = $('#tiChips');
+  if(box) box.innerHTML = t.chips.map(c => '<button type="button" class="xchip" data-sit="' + esc(c) + '" aria-pressed="' + String(TOPSEL.sit === c) + '">' + esc(c) + '</button>').join('');
+  const sl = $('#tiSitLabel');
+  if(sl) sl.innerHTML = esc(t.sitLabel || '지금 상황') + ' <em>· 하나만 골라요 (선택)</em>';
+}
+function topicHeadSet(t){
+  const catEl = $('#tiCat');
+  if(catEl){ catEl.className = 'ti-cat ' + t.cat; catEl.innerHTML = '<span aria-hidden="true">' + TOPIC_CATS[t.cat].emoji + '</span>' + TOPIC_CATS[t.cat].name; }
+  const tt = $('#tiTitle'); if(tt) tt.textContent = t.title;
+}
+function topicOpen(id){
+  const t = TOPIC_MAP[id]; if(!t) return;
+  topicClear();
+  TOPSEL.topic = id;
+  topicHeadSet(t);
+  topicSyncInputs(); topicRenderSlots(); topicRenderDeck();
+  show('sTopicInput');
+  window.scrollTo(0, 0);
+}
+/* 로그인 복귀·다시 고르기 — 저장된 입력값 그대로 채운다 */
+function topicPrefill(input){
+  input = input || {};
+  const id = TOPIC_MAP[input.topic] ? input.topic : null;
+  if(!id){ show('sTopicInput'); return; }
+  TOPSEL.topic = id;
+  TOPSEL.sit = String(input.situation || '');
+  TOPSEL.note = String(input.note || '');
+  TOPSEL.a = String(input.a || '');
+  TOPSEL.b = String(input.b || '');
+  const ps = [];
+  (Array.isArray(input.picks) ? input.picks : []).forEach(v => {
+    const k = +v;
+    if(Number.isInteger(k) && k >= 0 && k < TOPIC_DECK_N && ps.indexOf(k) < 0 && ps.length < 3) ps.push(k);
+  });
+  TOPSEL.picks = ps;
+  topicHeadSet(TOPIC_MAP[id]);
+  topicSyncInputs(); topicRenderSlots(); topicRenderDeck();
+}
+function topicTapCard(i){
+  const at = TOPSEL.picks.indexOf(i);
+  if(at >= 0) TOPSEL.picks.splice(at, 1);
+  else if(TOPSEL.picks.length < 3) TOPSEL.picks.push(i);
+  else return;
+  topicRenderSlots(); topicRenderDeck();
+}
+$('#tmBack').addEventListener('click', ()=> show('s2'));
+$('#tiBack').addEventListener('click', ()=> show('sTopicMenu'));
+$('#tCats').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-topic]') : null;
+  if(b) topicOpen(b.getAttribute('data-topic'));
+});
+$('#tiChips').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-sit]') : null;
+  if(!b) return;
+  const v = b.getAttribute('data-sit');
+  TOPSEL.sit = (TOPSEL.sit === v) ? '' : v;
+  $$('#tiChips .xchip').forEach(c => c.setAttribute('aria-pressed', String(c.getAttribute('data-sit') === TOPSEL.sit)));
+});
+$('#tiFan').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-tcard]') : null;
+  if(!b || b.disabled) return;
+  topicTapCard(+b.getAttribute('data-tcard'));
+});
+$('#tiNote').addEventListener('input', function(){ TOPSEL.note = $('#tiNote').value; });
+$('#tiA').addEventListener('input', function(){ TOPSEL.a = $('#tiA').value; });
+$('#tiB').addEventListener('input', function(){ TOPSEL.b = $('#tiB').value; });
+$('#tiGo').addEventListener('click', function(){
+  if(!TOPIC_MAP[TOPSEL.topic]){ toast('고민 주제를 먼저 골라 주세요'); return; }
+  if(TOPSEL.picks.length !== 3){ toast('카드를 3장 뽑아 주세요'); return; }
+  readForm();
+  if(state.cal === 'lunar'){ toast('음력은 양력으로 바꿔 골라 주세요.'); return; }
+  const miss = birthMissingNote();
+  if(miss){ toast(miss); show('s0'); return; }
+  openFlow('12종 고민 타로', 'pay', { input: productInput('topic_tarot'), toPay:true, from:'sTopicInput' });
+});
+topicRenderMenu();
+
 /* ---------- #sPrep 상단 — 저장된 04·05 리포트가 있으면 결제 없이 바로 다시 열기 ---------- */
 const PREP_OLD = { seq:0, code:null, row:null };
 function prepOldMsg(row){
@@ -3741,7 +4208,8 @@ const ITEM_TAG = {
   mind10: '속마음 타로 7장 · 3개월 흐름',
   daewoon: '평생 80년 대운',
   sewoon_month: '1~12월 월별 세운',
-  compat: '소금당 궁합'
+  compat: '소금당 궁합',
+  topic_tarot: '12종 고민 타로 · 카드 3장'
 };
 function dwTablePayload(dw){
   if(!dw || !dw.list) return '';
@@ -3890,7 +4358,7 @@ function renderItemReport(code, data){
     ].filter(Boolean);
     if(dd.length) parts.push('<div class="dodont">' + dd.join('') + '</div>');
   };
-  const genericCards = code !== 'tarot10' && code !== 'mind10' && code !== 'compat';
+  const genericCards = code !== 'tarot10' && code !== 'mind10' && code !== 'compat' && code !== 'topic_tarot';
   if(cards.length && genericCards){
     parts.push('<div class="irep"><h4>뽑은 카드</h4><div class="cards">' + cards.map(c =>
       '<span class="chip">' + (c.slot ? '<b>' + c.slot + '</b>' : '') + esc(c.name) +
@@ -3961,6 +4429,32 @@ function renderItemReport(code, data){
     if(close.filter(Boolean).length) m.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
     m.push('</div>');
     parts.push(m.join(''));
+  }else if(code === 'topic_tarot'){
+    /* 12종 고민 타로 — 한 줄 결론 히어로 → 총평 → 뽑은 카드 3장 → 주제별 자리 카드 3장 → 소금이 결론 → 마무리(할 일·피할 것) → 초대·면책 */
+    const tId = txt(saju.topic) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.topic);
+    const tInfo = TOPIC_MAP[tId] || null;
+    const serverSlots = (Array.isArray(saju.topic_slots) && saju.topic_slots.length === 3) ? saju.topic_slots : null;
+    const slotNames = serverSlots || ((tInfo && tInfo.slots) || TOPIC_ROMAN);
+    const sit = txt(saju.situation) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.situation);
+    const tNote = txt(saju.topic_note) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.note);
+    const tA = txt(saju.a) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.a);
+    const tB = txt(saju.b) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.b);
+    const isAb = tId === 'ab';
+    const meta = [tInfo ? tInfo.no + ' ' + tInfo.title : '', sit, isAb ? ((tA || 'A') + ' vs ' + (tB || 'B')) : (tNote ? '“' + tNote + '”' : '')].filter(Boolean).join(' · ');
+    const k = ['<div class="pst">'];
+    k.push('<div class="pst-hero"><span class="pst-kick">한 줄 결론</span><p class="pst-verdict">' + esc(txt(rep.verdict)) + '</p>'
+      + (meta ? '<p class="pst-note">' + esc(meta) + '</p>' : '') + '</div>');
+    k.push(pstCard('총평', rep.overview, 'pst-sage'));
+    if(cards.length){
+      k.push('<div class="pst-card pst-deck"><h4><i></i>뽑은 카드 ' + cards.length + '장</h4><div class="pst-chips">'
+        + cards.map((c, i) => pstChip(c, PST_TONES[i % PST_TONES.length])).join('') + '</div></div>');
+    }
+    k.push(pstSlots(rep, slotNames, cards, 0));
+    k.push(pstCard('소금이 결론', rep.conclusion, 'pst-amber'));
+    const close = [pstList('지금 할 일', rep.do), pstList('피할 것', rep.dont)];
+    if(close.filter(Boolean).length) k.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
+    k.push('</div>');
+    parts.push(k.join(''));
   }else if(code === 'daewoon'){
     const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || +saju.daewoon_age || 0;
     const dwList = (saju.daewoon && saju.daewoon.list) || [];
@@ -4065,8 +4559,8 @@ function renderItemReport(code, data){
   }else{
     sec('풀이', rep.topicAnswer || rep.overview || rep.summary || '');
   }
-  /* 심화·신년운세 공통 — 할 일 2개 / 피할 것 2개 (그날의 운세·타로 10장·속마음 7장은 위 마무리 크림 카드 안에 함께 그림) */
-  if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10'){
+  /* 심화·신년운세 공통 — 할 일 2개 / 피할 것 2개 (그날의 운세·타로 10장·속마음 7장·12종 고민 타로는 위 마무리 크림 카드 안에 함께 그림) */
+  if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10' && code !== 'topic_tarot'){
     pushDodont();
   }
   parts.push(refInviteHTML());
@@ -4532,13 +5026,14 @@ function sgdNormBirth(b){
 function sgdStr(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
 /* 타로 10장·속마음 7장 — 손님이 뽑은 자리(0~77 · 78장 덱). 목표 장수(10 또는 7)와 딱 맞을 때만 쓴다.
    서버 입력 표준화(canonicalInput)와 같은 규칙으로 맞춘다 — picks 없는 옛 주문·리포트는 해시에서 빼고 호환한다 */
-function sgdPicks(raw, n){
+function sgdPicks(raw, n, max){
   n = n || 10;
+  max = max || 78;
   if(!Array.isArray(raw)) return null;
   const out = [], seen = {};
   for(const v of raw){
     const k = Number(v);
-    if(!Number.isInteger(k) || k < 0 || k >= 78 || seen[k]) return null;
+    if(!Number.isInteger(k) || k < 0 || k >= max || seen[k]) return null;
     seen[k] = 1; out.push(k);
   }
   return out.length === n ? out : null;
@@ -4558,6 +5053,15 @@ function sgdCanonical(code, input){
   if(code === 'tarot10' || code === 'mind10'){
     const p = sgdPicks(input.picks, xDrawGoal(code));
     if(p) c.picks = p;   /* 뽑은 자리도 해시에 — 타로 10장은 10개, 속마음 7장은 7개일 때만 */
+  }
+  if(code === 'topic_tarot'){
+    /* 서버 canonicalInput 과 같은 순서·규칙 — topic · situation · (note 또는 a·b) · picks(0~25 중 3장) */
+    c.topic = sgdStr(input.topic, 20);
+    c.situation = sgdStr(input.situation, 20);
+    if(input.topic === 'ab'){ c.a = sgdStr(input.a, 30); c.b = sgdStr(input.b, 30); }
+    else c.note = sgdStr(input.note, 60);
+    const tp = sgdPicks(input.picks, 3, 26);
+    if(tp) c.picks = tp;
   }
   if(code === 'compat'){ c.partner = input.partner ? sgdNormBirth(input.partner) : null; c.mode = input.partner ? 'saju' : 'tarot'; }
   if(code === 'sewoon_month'){ const ty = +input.target_year; c.year = (ty >= 2000 && ty <= 2100) ? ty : 2027; }
@@ -4607,7 +5111,8 @@ const LD_STEPS = {
   daewoon: ['대운의 방향과 대운수를 세고 있어요', '열 해 구간의 간지와 오행을 읽고 있어요', '지금 10년과 다음 흐름을 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
   sewoon_month: ['그 해 열두 달 간지를 펼치고 있어요', '달마다 오는 기운과 내 사주를 읽고 있어요', '1~12월 흐름을 한 해 전체에 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
   compat_saju: ['두 사람의 사주를 나란히 놓고 있어요', '일간·오행·일지가 만나는 지점을 읽고 있어요', '궁합 온도와 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
-  compat_tarot: ['뽑은 카드 세 장을 펼치고 있어요', '카드와 내 사주가 만나는 지점을 읽고 있어요', '두 사람의 결과 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요']
+  compat_tarot: ['뽑은 카드 세 장을 펼치고 있어요', '카드와 내 사주가 만나는 지점을 읽고 있어요', '두 사람의 결과 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
+  topic_tarot: ['뽑은 카드 세 장을 세 자리에 놓고 있어요', '세 자리의 카드가 이어지는 흐름을 읽고 있어요', '고민에 맞춰 결론과 주의점을 정리하고 있어요', '마지막 문장을 다듬고 있어요']
 };
 function ldStepsFor(p){
   const code = (p && p.product_code) || 'base_2027';
@@ -6853,6 +7358,14 @@ function paySummaryText(code){
     const q = ($('#inQ').value || '').trim();
     return [($('#inCat').value || '큰 주제'), '카드 7장 뽑기', q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
   }
+  if(code === 'topic_tarot'){
+    const t = TOPIC_MAP[TOPSEL.topic];
+    if(!t) return '12종 고민 타로';
+    const sit = String(TOPSEL.sit || '').trim();
+    if(t.ab) return [t.no + ' ' + t.title, sit, String(TOPSEL.a || '').trim() + ' vs ' + String(TOPSEL.b || '').trim(), '카드 3장'].filter(Boolean).join(' · ');
+    const tn = String(TOPSEL.note || '').trim();
+    return [t.no + ' ' + t.title, sit, tn ? '“' + tn + '”' : '', '카드 3장'].filter(Boolean).join(' · ');
+  }
   if(code === 'newyear_2027') return '2027 정미년 · 총운·4영역·1~12월';
   if(code === 'sewoon_month') return (XSEL.year || X_YEAR_DEFAULT) + '년 · 1~12월';
   if(code === 'daewoon'){
@@ -7018,11 +7531,15 @@ function openFlow(item, entry, opts){
      로그인 복귀·잠금 해제 뒤처럼 흐름을 이어 가는 경우(toPay + input)만 고른 값을 그대로 살린다. */
   const tarotFresh = (state.itemCode === 'tarot10' || state.itemCode === 'mind10');
   const keepTarotPrep = !!(tarotFresh && o.toPay && o.input);
-  XREOPEN = !!o.reopen && !tarotFresh;   /* 이미 열어 둔 리포트 — 결제 없이 보고 싶은 값만 다시 고른다 */
-  if(o.input && o.input.birth && !o.keepForm && !(tarotFresh && !keepTarotPrep)) syncFormToBirth(o.input.birth);
+  /* 12종 고민 타로 — 입력·카드 뽑기는 #sTopicInput 에서 고른다. 로그인 복귀·다시 고르기(toPay + input)면 고른 값을 그대로 살린다 */
+  const topicFresh = state.itemCode === 'topic_tarot';
+  const keepTopicPrep = !!(topicFresh && o.toPay && o.input);
+  XREOPEN = !!o.reopen && !tarotFresh && !topicFresh;   /* 이미 열어 둔 리포트 — 결제 없이 보고 싶은 값만 다시 고른다 */
+  if(o.input && o.input.birth && !o.keepForm && !(tarotFresh && !keepTarotPrep) && !(topicFresh && !keepTopicPrep)) syncFormToBirth(o.input.birth);
   applyExtraInputs(state.itemCode);
   if(tarotFresh) xTarotReset(state.itemCode);
-  if(o.input && (!tarotFresh || keepTarotPrep)) xPrefill(state.itemCode, o.input);
+  if(topicFresh){ if(keepTopicPrep) topicPrefill(o.input); else topicClear(); }
+  if(o.input && (!tarotFresh || keepTarotPrep) && !(topicFresh && !keepTopicPrep)) xPrefill(state.itemCode, o.input);
   syncFlowCopy();
   if(flowEntry === 'header'){ loginFrom = 'header'; loginNext = null; step('login'); return; }
   if(!headerSignedIn()){
@@ -7046,6 +7563,8 @@ function step(name){
     return;
   }
   if(name === 'prep'){
+    /* 12종 고민 타로 — #sPrep 대신 전용 입력·카드 뽑기 화면(#sTopicInput)으로 */
+    if(state.itemCode === 'topic_tarot'){ show('sTopicInput'); window.scrollTo(0, 0); return; }
     const lb = $('#prepBackLabel'); if(lb) lb.textContent = flowBackLabel();
     /* 04·05 — 이 계정에 저장된 리포트가 있으면 상단에 '기존 내용 보기 →' 카드를 띄운다(없으면 숨김) */
     if(state.itemCode === 'tarot10' || state.itemCode === 'mind10') loadPrepOld(state.itemCode);
@@ -7084,6 +7603,8 @@ document.addEventListener('keydown', (e)=>{
   if(e.key !== 'Escape') return;
   const cur = document.querySelector('.screen.is-active');
   if(!cur || !cur.classList.contains('flow')) return;
+  if(cur.id === 'sTopicInput'){ show('sTopicMenu'); return; }
+  if(cur.id === 'sTopicMenu'){ show('s2'); return; }
   if(cur.id === 'sItem'){ show(itemBackTo); return; }
   if(cur.id === 'sPay' && payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
   if(cur.id === 'sPay' && flowEntry === 'pay' && state.itemCode !== 'newyear_2027'){ step('prep'); return; }
@@ -7422,6 +7943,7 @@ $$('#menuList .mcard').forEach(b=>{
   b.addEventListener('click', async ()=>{
     if(b.dataset.daily){ menuDailyClick(); return; }
     if(b.dataset.base){ openBaseFromMenu(); return; }
+    if(b.dataset.gomin){ topicClear(); show('sTopicMenu'); return; }   /* 08 12종 고민 타로 — 12종 메뉴 풀페이지로 */
     /* 메뉴판에서도 여덟 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 (04·05는 늘 새로) */
     if(SGD.on){
       const code = ITEM_CODE[b.dataset.item];
