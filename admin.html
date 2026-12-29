@@ -168,6 +168,11 @@
   .badge.mail{background:var(--taupe-l);color:var(--taupe-d)}
   .badge.kakao{background:#FBE7A2;color:#5A4500}
   .badge.prov{background:var(--taupe-l);color:var(--taupe-d)}
+  .badge.src{background:#EDF2F7;color:#3F5B74}
+  .badge.src.old{background:#EFEDE9;color:var(--muted)}
+  .srcsum{padding:0 16px 10px;font-size:12px;line-height:1.55;color:var(--muted)}
+  .srcsum b{font-weight:700;color:var(--ink2);margin-right:4px}
+  .srcsum .dot{margin:0 5px;color:#BDB5AB}
   .umeta{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ubal{flex:none;font-family:var(--hand);font-size:17px;font-weight:700;white-space:nowrap;color:var(--ink)}
   .ubal small{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);margin-left:1px}
@@ -382,6 +387,7 @@
           <span id="userSummary">회원 …</span>
           <span class="sumerr" id="usersErr" role="alert" hidden></span>
         </div>
+        <div class="srcsum" id="sourceSummary" hidden></div>
         <ul class="ulist" id="userList"></ul>
         <div class="empty" id="usersEmpty" hidden>아직 회원이 없어요.</div>
       </section>
@@ -554,6 +560,47 @@
   function authNameOf(u){ return String((u && u.auth_name) || '').trim(); }
   function providerOf(u){ return String((u && u.provider) || '').trim().toLowerCase(); }
   function isKakaoUser(u){ return providerOf(u) === 'kakao'; }
+  /* 유입 경로 배지 — signup_source 가 없으면 기존 회원(NULL) */
+  var SRC_LABELS = { threads:'스레드', blog:'블로그', blind:'블라인드', insta:'인스타', naver:'네이버', google:'구글', kakao:'카카오', direct:'직접' };
+  var SRC_ORDER = ['threads','blog','blind','insta','kakao','naver','google','direct'];
+  function sourceKeyOf(u){ return String((u && u.signup_source) || '').trim().toLowerCase(); }
+  function sourceLabel(k){
+    k = String(k || '').toLowerCase();
+    if(!k) return '기존';
+    if(SRC_LABELS[k]) return SRC_LABELS[k];
+    return k.slice(0, 14);
+  }
+  function sourceBadgeHtml(u){
+    var k = sourceKeyOf(u);
+    var ref = String((u && u.signup_referrer) || '').trim();
+    var label = sourceLabel(k);
+    var cls = 'badge src' + (k ? '' : ' old');
+    var title = k ? ('유입: ' + label + (ref ? ' · ' + ref : '')) : '기존 회원 (유입 기록 전)';
+    return '<em class="' + cls + '" title="' + esc(title) + '">' + esc(label) + '</em>';
+  }
+  function renderSourceSummary(){
+    var el = $('sourceSummary');
+    if(!el) return;
+    if(S.loadingUsers || S.usersErr || S.q || !S.users.length){ el.hidden = true; el.innerHTML = ''; return; }
+    var counts = {}, other = {}, old = 0;
+    S.users.forEach(function(u){
+      var k = sourceKeyOf(u);
+      if(!k){ old++; return; }
+      if(SRC_ORDER.indexOf(k) >= 0) counts[k] = (counts[k] || 0) + 1;
+      else other[k] = (other[k] || 0) + 1;
+    });
+    var parts = [];
+    /* 주요 4개 채널은 0이어도 보여 주고, 나머지는 기록이 있을 때만 붙인다(한 줄 유지) */
+    var always = ['threads','blog','blind','direct'];
+    SRC_ORDER.forEach(function(k){
+      if(always.indexOf(k) >= 0 || counts[k]) parts.push('<span>' + esc(SRC_LABELS[k]) + ' ' + (counts[k] || 0) + '</span>');
+    });
+    Object.keys(other).sort().forEach(function(k){ parts.push('<span>' + esc(sourceLabel(k)) + ' ' + other[k] + '</span>'); });
+    parts.push('<span>기존 ' + old + '</span>');
+    var suffix = (S.total > S.users.length) ? ('<span class="dot">·</span>최근 ' + S.users.length + '명 기준') : '';
+    el.innerHTML = '<b>유입</b>' + parts.join('<span class="dot">·</span>') + suffix;
+    el.hidden = false;
+  }
   function providerLabel(p){
     if(p === 'kakao') return '카카오';
     if(p === 'email') return '이메일';
@@ -868,6 +915,7 @@
     errEl.hidden = !S.usersErr;
     errEl.textContent = S.usersErr || '';
 
+    renderSourceSummary();
     $('userList').innerHTML = S.users.map(userCardHtml).join('');
     var empty = $('usersEmpty');
     empty.hidden = !(!S.loadingUsers && !S.usersErr && S.users.length === 0);
@@ -893,6 +941,7 @@
     var joined = fmtDate(u.created_at);
     if(joined) metaBits.push('가입 ' + joined);
 
+    var srcBadge = sourceBadgeHtml(u);
     var badge = '';
     if(isAnon) badge = '<em class="badge anon">익명</em>';
     else if(isKakao) badge = '<em class="badge kakao">카카오</em>';
@@ -904,7 +953,7 @@
         '<button type="button" class="uhead" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="adj-' + esc(id) + '">' +
           '<span class="uava' + (isAnon ? ' anon' : '') + '" aria-hidden="true">' + esc(nm.charAt(0) || '?') + '</span>' +
           '<span class="umain">' +
-            '<span class="uname"><b>' + esc(nm) + '</b>' + badge +
+            '<span class="uname"><b>' + esc(nm) + '</b>' + badge + srcBadge +
             '</span>' +
             '<span class="umeta">' + esc(metaBits.join(' · ')) + '</span>' +
           '</span>' +

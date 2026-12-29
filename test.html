@@ -3380,6 +3380,7 @@ const SGD = {
       if(chip) chip.innerHTML = '<svg><use href="#' + this.accountIcon() + '"/></svg>' + state.account;
       syncHeader();
       try{ refreshSavedPicks(); }catch(_e){}
+      try{ srcRecordIfNeeded(); }catch(_e){}
       this._profilePromise = this.loadProfile();
       loadPaidCodes();
       loadWallet(true);
@@ -5631,6 +5632,100 @@ function refPendingGet(){
 function refPendingClear(){
   try{ localStorage.removeItem(REF_PENDING_KEY); }catch(_e){}
 }
+/* ---------- 유입 경로(첫 방문) 기록 ----------
+   ?from= → ?utm_source= → document.referrer 순으로 채널을 정해 이 기기에 최초 1회만 저장한다.
+   초대 코드(?ref= · sgd_pending_ref_v1)와는 별도 키라 서로 덮지 않는다.
+   로그인 세션이 있으면 sgd_record_source RPC 로 조용히 남긴다(서버도 최초 1회만 · 실패해도 화면 흐름은 그대로). */
+const SRC_KEY = 'sgd_src_v1';
+const SRC_SENT_KEY = 'sgd_src_sent_v1';
+function srcMapAlias(k){
+  const map = { thread:'threads', threads:'threads', threads_net:'threads', thread_net:'threads',
+    blog:'blog', naver_blog:'blog', naverblog:'blog', blog_naver:'blog',
+    blind:'blind', teamblind:'blind', blind_com:'blind',
+    insta:'insta', instagram:'insta', ig:'insta',
+    kakao:'kakao', kakaotalk:'kakao',
+    naver:'naver', google:'google', direct:'direct', none:'direct', unknown:'direct' };
+  return map[k] || k;
+}
+function srcHostOf(v){
+  let s = String(v || '').trim().toLowerCase();
+  if(!s) return '';
+  try{
+    if(/^[a-z][a-z0-9+.-]*:\/\//.test(s)) s = new URL(s).hostname;
+    else s = s.replace(/^\/+/, '').split('/')[0].split('?')[0].split('#')[0].split(':')[0];
+  }catch(_e){}
+  return String(s || '').replace(/\.$/, '').slice(0, 120);
+}
+function srcKeyFromHost(host){
+  const h = String(host || '').toLowerCase();
+  if(!h) return '';
+  if(h === 'sogeumdang.com' || h === 'www.sogeumdang.com' || h === 'dpwl519-wq.github.io') return '';   /* 우리 사이트는 유입이 아니다 */
+  if(/(^|\.)threads\.(net|com)$/.test(h)) return 'threads';
+  if(/(^|\.)blog\.naver\.com$/.test(h)) return 'blog';
+  if(/(^|\.)teamblind\.com$/.test(h)) return 'blind';
+  if(/(^|\.)instagram\.com$/.test(h)) return 'insta';
+  if(h.indexOf('kakao') >= 0 || h.indexOf('kakaotalk') >= 0) return 'kakao';
+  if(/(^|\.)google\.[a-z.]+$/.test(h)) return 'google';
+  if(/(^|\.)naver\.com$/.test(h)) return 'naver';
+  /* 그 밖의 도메인 — hostname 을 짧은 키로 접어서 남긴다(원래 hostname 은 referrer 에) */
+  return h.replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32) || '';
+}
+function srcNormFromParam(v){
+  let s = String(v || '').trim().toLowerCase();
+  if(!s) return '';
+  if(s.indexOf('://') >= 0 || s.indexOf('.') >= 0 || s.indexOf('/') >= 0){
+    return srcKeyFromHost(srcHostOf(s));
+  }
+  s = s.replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+  return s ? srcMapAlias(s) : '';
+}
+function srcStored(){
+  try{
+    const v = JSON.parse(localStorage.getItem(SRC_KEY) || 'null');
+    if(!v || typeof v !== 'object') return null;
+    const source = String(v.source || '').toLowerCase();
+    if(!/^[a-z0-9_-]{1,32}$/.test(source)) return null;
+    const ref = v.referrer ? String(v.referrer).toLowerCase().slice(0, 120) : null;
+    return { source: source, referrer: (ref && /^[a-z0-9._-]{1,120}$/.test(ref)) ? ref : null, at: Number(v.at) || 0 };
+  }catch(_e){ return null; }
+}
+function srcCaptureFromUrl(){
+  try{
+    if(srcStored()) return;   /* 최초 1회만 — 이미 이 기기에 저장된 유입이 있으면 그대로 둔다 */
+    const u = new URL(location.href);
+    const rawFrom = u.searchParams.get('from');
+    const rawUtm = u.searchParams.get('utm_source');
+    const refHost = srcHostOf(document.referrer || '');
+    const externalRef = (refHost && srcKeyFromHost(refHost)) ? refHost : '';
+    let source = '';
+    if(rawFrom !== null && String(rawFrom).trim() !== '') source = srcNormFromParam(rawFrom);
+    if(!source && rawUtm !== null && String(rawUtm).trim() !== '') source = srcNormFromParam(rawUtm);
+    if(!source && externalRef) source = srcKeyFromHost(externalRef);
+    if(!source) source = 'direct';
+    localStorage.setItem(SRC_KEY, JSON.stringify({ source: source, referrer: externalRef || null, at: Date.now() }));
+  }catch(_e){}
+}
+function srcRecordIfNeeded(){
+  try{
+    if(!(SGD.on && SGD.sb && SGD.user)) return;
+    if(SGD.isGuest && SGD.isGuest()) return;
+    const cur = srcStored();
+    if(!cur) return;
+    const uid = String(SGD.user.id || '');
+    if(!uid) return;
+    try{ if(localStorage.getItem(SRC_SENT_KEY) === uid) return; }catch(_e){}
+    SGD.token().then(function(tok){
+      if(!tok) return;
+      return fetch(CFG.SUPABASE_URL + '/rest/v1/rpc/sgd_record_source', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'apikey':CFG.SUPABASE_KEY || '', 'Authorization':'Bearer ' + tok },
+        body: JSON.stringify({ p_source: cur.source, p_referrer: cur.referrer || null })
+      }).then(function(r){
+        if(r.ok){ try{ localStorage.setItem(SRC_SENT_KEY, uid); }catch(_e){} }
+      });
+    }).catch(function(_e){});
+  }catch(_e){}
+}
 function refCaptureFromUrl(){
   try{
     const u = new URL(location.href);
@@ -7681,6 +7776,8 @@ function toast(msg){
 
 /* 실제 모드 준비 — 시안(DEMO_MODE=true)이면 아무 것도 하지 않는다 */
 (async function boot(){
+  /* 유입 경로(?from= · ?utm_source= · referrer)는 이 기기에 최초 1회 저장 — ?ref=와 별도 키 */
+  try{ srcCaptureFromUrl(); }catch(_e){}
   /* 초대 링크(?ref=)로 들어왔으면 코드를 저장하고 주소창을 정리한다 */
   try{ refCaptureFromUrl(); }catch(_e){}
   try{ refCopyUpdate(); }catch(_e){}   /* 초대 문구를 지금 정책에 맞춘다 */
@@ -7724,6 +7821,8 @@ function toast(msg){
 
   /* 초대 링크로 새로 로그인했으면 보상 받기 (조용히 · 실패해도 화면 흐름은 그대로) */
   if(SGD.user) refClaimPending();
+  /* 유입 경로 서버 기록 — 로그인한 계정의 첫 1회만, await 없이 조용히 */
+  if(SGD.user) srcRecordIfNeeded();
 
   /* 카카오 로그인에서 돌아온 경우 — 하던 결제로 이어 준다 */
   const resumed = sessionStorage.getItem('sgd_auth_resume');
