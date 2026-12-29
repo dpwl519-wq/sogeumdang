@@ -1720,19 +1720,19 @@
   .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
   .tc{
     position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;
-    padding:9px 10px 10px;border:1.5px solid #2A211C;border-radius:16px;
-    background:#FDF2D6;text-align:left;
-    box-shadow:2px 2px 0 rgba(42,33,28,.08);
+    padding:9px 10px 10px;border:1px solid #E8DEC8;border-radius:16px;
+    background:#FAF5E8;text-align:left;
+    box-shadow:0 2px 10px rgba(42,33,28,.04);
     transition:transform .14s, box-shadow .14s;
   }
-  .tc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(42,33,28,.08)}
+  .tc:active{transform:translateY(1px);box-shadow:0 1px 4px rgba(42,33,28,.04)}
   .tc-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
   .tc-num{font-family:var(--hand);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1;color:rgba(42,33,28,.6)}
   .tc-t{flex:1;font-size:13.5px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:#2A211C;word-break:keep-all}
   /* 카테고리별 단색 파스텔 배경 — 그림책 톤(그라데이션 0) */
-  .tcat-money .tc{background:#FDF2D6}
-  .tcat-career .tc{background:#DCEBF2}
-  .tcat-choice .tc{background:#FBE3DF}
+  .tcat-money .tc{background:#FAF5E8;border-color:#E8DEC8}
+  .tcat-career .tc{background:#EEF4F7;border-color:#D3E0E6}
+  .tcat-choice .tc{background:#F8EEEC;border-color:#E9D8D3}
   @media (max-width:359px){
     #sTopicMenu .menu-h .mh-em, #sTopicMenu .menu-h .mh-em img{width:28px;height:28px}
     .tc{padding:7px 7px 8px;gap:3px}
@@ -1881,33 +1881,33 @@
      ===================================================================== */
   #sTopicMenu .tm-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
   #sTopicMenu .tm-tab{
-    height:42px;border:1.5px solid #2A211C;border-radius:14px;background:#fff;
+    height:42px;border:1px solid #E8E5DF;border-radius:14px;background:#fff;
     font-family:var(--hand);font-size:15px;font-weight:700;letter-spacing:.01em;color:#6E6760;
     display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;
     transition:background-color .14s, border-color .14s, color .14s;
   }
-  #sTopicMenu .tm-tab[aria-selected="true"]{background:#FDF2D6;color:#2A211C;box-shadow:2px 2px 0 rgba(42,33,28,.08)}
-  #sTopicMenu .tm-tab[data-tmtab="saju"][aria-selected="true"]{background:#DCEBF2;box-shadow:2px 2px 0 rgba(42,33,28,.08)}
+  #sTopicMenu .tm-tab[aria-selected="true"]{background:#FAF5E8;border-color:#E8DEC8;color:#2A211C;box-shadow:0 2px 8px rgba(42,33,28,.04)}
+  #sTopicMenu .tm-tab[data-tmtab="saju"][aria-selected="true"]{background:#EEF4F7;border-color:#D3E0E6;box-shadow:0 2px 8px rgba(42,33,28,.04)}
   #sTopicMenu .tm-tab .ta{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;line-height:1}
   #sTopicMenu .tm-tab .ta img{display:block;width:24px;height:24px;object-fit:contain}
 
   /* 사주 탭 — 안내 한 줄 + 6종 목록 (그림책 파스텔 카드) */
   .tm-saju{display:flex;flex-direction:column;min-width:0}
   .tsnote{
-    margin:10px 0 2px;padding:9px 11px;border:1.5px solid #2A211C;border-radius:14px;background:#FDF2D6;
-    font-size:12.5px;line-height:1.5;color:#2A211C;letter-spacing:-.005em;word-break:keep-all;
+    margin:10px 0 2px;padding:9px 11px;border:1px solid #E8DEC8;border-radius:14px;background:#FAF5E8;
+    font-size:12.5px;line-height:1.5;color:#3D352E;letter-spacing:-.005em;word-break:keep-all;
   }
   .tsnote b{font-weight:700;color:#2A211C}
   .tslist{display:flex;flex-direction:column;gap:8px;margin-top:9px;min-width:0}
   .tsc{
     display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;
-    padding:11px 12px;border:1.5px solid #2A211C;border-radius:16px;background:#FDF2D6;
-    box-shadow:2px 2px 0 rgba(42,33,28,.08);transition:transform .14s, box-shadow .14s;
+    padding:11px 12px;border:1px solid #E8DEC8;border-radius:16px;background:#FAF5E8;
+    box-shadow:0 2px 10px rgba(42,33,28,.04);transition:transform .14s, box-shadow .14s;
   }
-  .tsc.tsc-pink{background:#FBE3DF}
-  .tsc.tsc-yellow{background:#FDF2D6}
-  .tsc.tsc-blue{background:#DCEBF2}
-  .tsc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(42,33,28,.08)}
+  .tsc.tsc-pink{background:#F8EEEC;border-color:#E9D8D3}
+  .tsc.tsc-yellow{background:#FAF5E8;border-color:#E8DEC8}
+  .tsc.tsc-blue{background:#EEF4F7;border-color:#D3E0E6}
+  .tsc:active{transform:translateY(1px);box-shadow:0 1px 4px rgba(42,33,28,.04)}
   .tsc .tsc-no{flex:none;font-family:var(--hand);font-size:12px;font-weight:700;letter-spacing:.03em;color:rgba(42,33,28,.6);line-height:1}
   .tsc .tsc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .tsc .tsc-t{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.015em;color:#2A211C;word-break:keep-all}
@@ -1925,20 +1925,20 @@
   #sThemeGate .tg-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:12px 0 10px;min-width:0}
   .tg-card{
     display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;min-width:0;
-    padding:16px 14px 18px;border:1.5px solid #2A211C;border-radius:20px;
-    box-shadow:2px 2px 0 rgba(42,33,28,.08);transition:transform .14s, box-shadow .14s;
+    padding:16px 14px 18px;border:1px solid #E8DEC8;border-radius:20px;
+    box-shadow:0 2px 10px rgba(42,33,28,.04);transition:transform .14s, box-shadow .14s;
   }
-  .tg-card:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(42,33,28,.08)}
-  .tg-card.tg-tarot{background:#FDF2D6}
-  .tg-card.tg-saju{background:#DCEBF2}
+  .tg-card:active{transform:translateY(1px);box-shadow:0 1px 4px rgba(42,33,28,.04)}
+  .tg-card.tg-tarot{background:#FAF5E8;border-color:#E8DEC8}
+  .tg-card.tg-saju{background:#EEF4F7;border-color:#D3E0E6}
   .tg-card .tg-art{display:block;width:148px;height:148px;object-fit:contain;flex:none}
   .tg-card .tg-title{font-family:var(--hand);font-size:23px;font-weight:700;line-height:1.2;letter-spacing:.02em;color:#2A211C;margin-top:2px}
   .tg-card .tg-meta{
     display:inline-flex;align-items:center;height:22px;padding:0 10px;margin-top:6px;
-    border:1px solid rgba(42,33,28,.22);border-radius:99px;background:rgba(255,255,255,.6);
+    border:1px solid rgba(42,33,28,.15);border-radius:99px;background:rgba(255,255,255,.66);
     font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#2A211C;line-height:1;
   }
-  .tg-card .tg-sub{margin-top:7px;font-size:13px;line-height:1.5;letter-spacing:-.01em;color:rgba(42,33,28,.82);word-break:keep-all}
+  .tg-card .tg-sub{margin-top:7px;font-size:13px;line-height:1.5;letter-spacing:-.01em;color:#3D352E;word-break:keep-all}
   @media (max-width:359px){
     #sThemeGate .tg-wrap{gap:11px;padding:8px 0 6px}
     .tg-card{padding:12px 12px 14px}
