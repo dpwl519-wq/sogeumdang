@@ -1677,7 +1677,7 @@
      12종 고민 타로 (topic_tarot · 2알 · 2026-12-29) — 딥 네이비·골드 · 단색 파스텔 금/피치/세이지
      단색 파스텔 금/피치/세이지 · 그라데이션 0 · 바텀시트 0 (풀페이지 ←) · 풀폭
      ===================================================================== */
-  #sTopicMenu, #sTopicInput{
+  #sTopicMenu, #sTopicInput, #sSajuTheme{
     --gold:#7A5410;
     --gold-l:#FFF6DC;
     --gold-b:#EBD9B0;
@@ -1703,7 +1703,7 @@
   .mcard-gomin .t1{color:var(--ink)}
 
   /* ---------- 🎲 12종 고민 타로 메뉴 (풀페이지) ---------- */
-  #sTopicMenu, #sTopicInput{min-height:calc(100dvh - 57px);padding-bottom:0}
+  #sTopicMenu, #sTopicInput, #sSajuTheme{min-height:calc(100dvh - 57px);padding-bottom:0}
   #sTopicMenu .menu-h{display:flex;align-items:center;gap:6px;margin-top:9px}
   #sTopicMenu .menu-h .mh-em{font-size:21px;line-height:1}
   #sTopicMenu .sub{margin-top:3px}
@@ -1874,6 +1874,61 @@
   /* 미니 슬롯 3칸의 뽑힌 카드(.ts-mini) — 같은 딥 네이비 × 골드 */
   .tslot .ts-mini{background:#1E2A3A;border:2px solid #D6B265;color:#F0D38C;box-sizing:border-box}
   .tslot .ts-mini b{background:#D4A53C;color:#1C1C1C;box-shadow:0 0 0 1.5px #fff}
+
+  /* =====================================================================
+     테마 메뉴 08 — [타로] / [사주] 2탭 + 사주 테마 6종 (2026-12-29 v44)
+     단색 파스텔 · 그라데이션 0 · 바텀시트 0 (풀페이지 ←) · 풀폭
+     ===================================================================== */
+  #sTopicMenu .tm-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+  #sTopicMenu .tm-tab{
+    height:42px;border:1.3px solid var(--line);border-radius:12px;background:#fff;
+    font-family:var(--hand);font-size:15px;font-weight:700;letter-spacing:.01em;color:#8A837B;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;
+    transition:background-color .14s, border-color .14s, color .14s;
+  }
+  #sTopicMenu .tm-tab[aria-selected="true"]{background:var(--gold-l);border-color:#D6B265;color:var(--gold);box-shadow:2px 2px 0 rgba(214,178,101,.18)}
+  #sTopicMenu .tm-tab[data-tmtab="saju"][aria-selected="true"]{background:var(--sage-l);border-color:#9CC3AC;color:var(--sage);box-shadow:2px 2px 0 rgba(107,144,129,.16)}
+  #sTopicMenu .tm-tab .ta{font-size:14px;line-height:1}
+
+  /* 사주 탭 — 안내 한 줄 + 6종 목록 (단색 파스텔 세이지) */
+  .tm-saju{display:flex;flex-direction:column;min-width:0}
+  .tsnote{
+    margin:10px 0 2px;padding:9px 11px;border:1px dashed var(--sage-b);border-radius:11px;background:var(--sage-l);
+    font-size:12.5px;line-height:1.5;color:#3E6B52;letter-spacing:-.005em;word-break:keep-all;
+  }
+  .tsnote b{font-weight:700;color:var(--sage)}
+  .tslist{display:flex;flex-direction:column;gap:7px;margin-top:8px;min-width:0}
+  .tsc{
+    display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;
+    padding:11px 12px;border:1.3px solid var(--sage-b);border-radius:14px 13px 14px 13px;background:#fff;
+    box-shadow:2px 2px 0 rgba(28,28,28,.04);transition:transform .14s, box-shadow .14s;
+  }
+  .tsc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.04)}
+  .tsc .tsc-no{flex:none;font-family:var(--hand);font-size:12px;font-weight:700;letter-spacing:.03em;color:#6F9B84;line-height:1}
+  .tsc .tsc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .tsc .tsc-t{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
+  .tsc .tsc-d{font-size:12px;line-height:1.45;color:#6E6760;letter-spacing:-.005em;word-break:keep-all}
+  .tsc .tsc-cv{flex:none;width:6px;height:6px;margin-right:2px;border-right:1.3px solid #9DBEAD;border-top:1.3px solid #9DBEAD;transform:rotate(45deg)}
+  @media (max-width:359px){
+    #sTopicMenu .tm-tab{height:40px;font-size:14px}
+    .tsc{padding:10px 10px;gap:8px}
+    .tsc .tsc-t{font-size:13.5px}
+    .tsc .tsc-d{font-size:11.5px}
+  }
+
+  /* ---------- 사주 테마 확인 (풀페이지 · 상단 ←) ---------- */
+  #sSajuTheme .th-desc{margin-top:7px;font-size:13px;line-height:1.55;color:#5F5851;letter-spacing:-.005em;word-break:keep-all}
+  #sSajuTheme .th-panel{margin-top:12px;padding:12px 13px 13px;border:1.3px solid var(--line);border-radius:16px 15px 16px 15px;background:#fff;box-shadow:2px 2px 0 rgba(28,28,28,.04)}
+  #sSajuTheme .th-panel h3{margin:0;font-family:var(--hand);font-size:15px;font-weight:700;line-height:1.3;color:var(--ink)}
+  #sSajuTheme .th-list{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  #sSajuTheme .th-list li{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+  #sSajuTheme .th-list li b{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:7px;background:var(--sage-l);border:1px solid var(--sage-b);color:var(--sage);font-family:var(--hand);font-size:11px;font-weight:700;line-height:1}
+  #sSajuTheme .th-note{margin-top:10px;font-size:12.5px;line-height:1.55;color:#6E6760;letter-spacing:-.005em}
+  #sSajuTheme .ti-cat.saju{background:var(--sage-l);border-color:var(--sage-b);color:var(--sage)}
+  #sSajuTheme .discwrap{margin-top:10px}
+  @media (max-width:359px){
+    #sSajuTheme .th-list li{font-size:12.5px}
+  }
 
 </style>
 </head>
@@ -2112,7 +2167,7 @@
     <section class="screen" id="s2">
       <div class="subhead">
         <button class="back" id="backReport"><svg><use href="#i-back"/></svg><span id="backReportLabel">내 사주</span></button>
-        <span class="who">고민 2알 · 그날 3알 · 타로 5알 · 나머지 10알</span>
+        <span class="who">고민 2알 · 사주테마 5알 · 그날 3알 · 타로 5알 · 나머지 10알</span>
       </div>
       <h2 class="menu-h">필요할 때만,<br>한 번씩 열어요.</h2>
       <p class="sub">기본 사주부터 타로·궁합까지, 필요한 것만 골라 열어요.</p>
@@ -2201,13 +2256,13 @@
           <span class="pr"><b>소금 10알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
-        <button class="mcard mcard-gomin" id="mcardGomin" type="button" data-gomin="1" data-item="12종 고민 타로">
+        <button class="mcard mcard-gomin" id="mcardGomin" type="button" data-gomin="1" data-item="테마 메뉴">
           <span class="ico ico-gomin" aria-hidden="true">🎲</span>
           <span class="tx">
-            <span class="t1"><span class="nn">08</span>12종 고민 타로</span>
-            <span class="t2">주식·부동산·이직·연락 고민까지, 3장으로 가볍게</span>
+            <span class="t1"><span class="nn">08</span>테마 메뉴</span>
+            <span class="t2">고민 타로 12종 · 연애/재물 테마 사주</span>
           </span>
-          <span class="pr"><b>소금 2알</b><i>1회</i></span>
+          <span class="pr"><b>소금 2~5알</b><i>1회</i></span>
           <span class="cv" aria-hidden="true"></span>
         </button>
       </div>
@@ -2219,18 +2274,23 @@
       <div class="foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</div>
     </section>
 
-    <!-- ============ 🎲 12종 고민 타로 메뉴 (풀페이지 · 상단 ←) ============ -->
-    <section class="screen flow" id="sTopicMenu" aria-label="12종 고민 타로 메뉴">
+    <!-- ============ 🎲 테마 메뉴 (풀페이지 · 상단 ←) — [타로] 12종 / [사주] 6종 2탭 ============ -->
+    <section class="screen flow" id="sTopicMenu" aria-label="테마 메뉴">
       <div class="subhead">
         <button type="button" class="back" id="tmBack"><svg><use href="#i-back"/></svg>메뉴</button>
-        <span class="who">전부 2알 · 200원</span>
+        <span class="who" id="tmWho">전부 2알 · 200원</span>
       </div>
-      <h2 class="menu-h"><span class="mh-em" aria-hidden="true">🎲</span>12종 고민 타로</h2>
-      <p class="sub">고민 하나만 골라 주세요 · 3장으로 가볍게!</p>
+      <div class="tm-tabs" id="tmTabs" role="tablist" aria-label="테마 메뉴 종류">
+        <button type="button" class="tm-tab" id="tmTabTarot" role="tab" data-tmtab="tarot" aria-selected="true" aria-controls="tCats"><span class="ta" aria-hidden="true">🎲</span>타로</button>
+        <button type="button" class="tm-tab" id="tmTabSaju" role="tab" data-tmtab="saju" aria-selected="false" aria-controls="tSajuCats"><span class="ta" aria-hidden="true">🔮</span>사주</button>
+      </div>
+      <h2 class="menu-h" id="tmTitle"><span class="mh-em" aria-hidden="true">🎲</span>12종 고민 타로</h2>
+      <p class="sub" id="tmSub">고민 하나만 골라 주세요 · 3장으로 가볍게!</p>
 
       <div id="tCats"></div>
+      <div id="tSajuCats" hidden></div>
 
-      <div class="discwrap" role="note" aria-label="면책 안내">
+      <div class="discwrap" role="note" aria-label="면책 안내" id="tmDisc">
         투자·매매·이직 조언이 아니라 재미로 보는 타로 리포트예요! 최종 결정은 본인 몫이에요.
       </div>
     </section>
@@ -2281,6 +2341,36 @@
 
       <div class="discwrap" role="note" aria-label="면책 안내">
         투자·매매·이직 조언이 아니라 재미로 보는 타로 리포트예요! 최종 결정은 본인 몫이에요.
+      </div>
+    </section>
+
+    <!-- ============ ✨ 사주 테마 확인 (풀페이지 · 상단 ←) — 6종 · 5알 ============ -->
+    <section class="screen flow" id="sSajuTheme" aria-label="사주 테마">
+      <div class="subhead">
+        <button type="button" class="back" id="thBack"><svg><use href="#i-back"/></svg>사주 테마</button>
+        <span class="who">전부 5알 · 500원</span>
+      </div>
+
+      <div class="ti-head">
+        <span class="ti-cat saju" id="thCat"><span aria-hidden="true">💗</span>연애</span>
+        <h2 class="ti-title" id="thTitle">내 인연, 언제 어디서 만날까?</h2>
+        <p class="th-desc" id="thDesc">만날 시기 · 외모·분위기 · 성격·특징 · 만날 곳·경로 · 피해야 할 타입</p>
+      </div>
+
+      <div class="th-panel">
+        <h3>이 리포트에 담기는 것</h3>
+        <ol class="th-list" id="thSections"></ol>
+      </div>
+
+      <p class="th-note">태어난 생년월일시 그대로 사주만으로 봐요 · 적을 건 없어요.</p>
+
+      <div class="tfoot">
+        <button type="button" class="btn pay" id="thGo"><span>5알로 결과 보기</span><svg style="width:15px;height:15px"><use href="#i-arrow"/></svg></button>
+        <p class="tfoot-note">열면 소금 5알이 빠지고, 같은 테마를 다시 볼 때는 0알이에요.</p>
+      </div>
+
+      <div class="discwrap" role="note" aria-label="면책 안내">
+        재미로 보는 사주 리포트예요! 중요한 결정은 본인 몫이에요.
       </div>
     </section>
 
@@ -3165,14 +3255,21 @@ const ITEM_CODE = {
   '월별 세운':'sewoon_month',
   '2027 돈·연애 터지는 달은?':'sewoon_month',   /* 2026-12 이전 라벨 · 옛 저장 기록 호환 */
   '우리 둘, 계속 만나도 될까?':'compat',
-  '12종 고민 타로':'topic_tarot'
+  '12종 고민 타로':'topic_tarot',
+  /* 테마 사주(theme_saju) — 사주 탭 6종. 상품 라벨은 테마 제목 그대로 쓴다 */
+  '내 인연, 언제 어디서 만날까?':'theme_saju',
+  '내 연애 패턴 분석':'theme_saju',
+  '나한테 돈 붙는 방식':'theme_saju',
+  '내 결혼운 타이밍':'theme_saju',
+  '피해야 할 사람 유형':'theme_saju',
+  '직장·인간관계 생존법':'theme_saju'
 };
 /* =========================================================
    소금 지갑 — 10알 = 1,000원 · 충전 팩 3종(10·30·50알)
    · 그날의 운세(date_reading) 3알 · 타로 10장(tarot10)·속마음(mind10) 5알 · 나머지 5종 10알
    · PAY_BYPASS(무료 테스트)에서는 이 기기의 테스트 지갑(localStorage)으로 충전·차감을 그대로 해 본다
    ========================================================= */
-const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:5, mind10:5, daewoon:10, sewoon_month:10, compat:10, topic_tarot:2 };
+const SALT_COST = { base_2027:10, newyear_2027:10, date_reading:3, tarot10:5, mind10:5, daewoon:10, sewoon_month:10, compat:10, topic_tarot:2, theme_saju:5 };
 const CHARGE_PACKS = [
   { code:'salt_10', salt:10, won:1000 },
   { code:'salt_30', salt:30, won:2700 },
@@ -3285,6 +3382,10 @@ function productInput(code){
     if(TOPSEL.topic === 'ab'){ x.a = String(TOPSEL.a || '').trim(); x.b = String(TOPSEL.b || '').trim(); }
     else { x.note = String(TOPSEL.note || '').trim(); }
     x.picks = TOPSEL.picks.slice(0, 3);
+  }
+  if(code === 'theme_saju'){
+    /* 테마 사주 — 고른 테마 id 만. 서버 canonicalInput 과 같은 모양 {birth, theme} */
+    x.theme = TSEL.theme || '';
   }
   if(code === 'sewoon_month') x.target_year = XSEL.year || X_YEAR_DEFAULT;
   if(code === 'daewoon' || code === 'base_2027') x.gender = genderValue();
@@ -3458,6 +3559,7 @@ function xPrefill(code, input){
     xDaewoonSync();
   }
   if(code === 'base_2027' && input.gender) applyGender(input.gender);
+  if(code === 'theme_saju'){ if(input.theme && THEME_MAP[input.theme]) TSEL.theme = String(input.theme); }
   if(code === 'compat' && input.partner){
     const p = input.partner;
     const py = (p.year !== undefined && p.year !== null) ? p.year : p.y;
@@ -3678,6 +3780,93 @@ $('#tiGo').addEventListener('click', function(){
   openFlow('12종 고민 타로', 'pay', { input: productInput('topic_tarot'), toPay:true, from:'sTopicInput' });
 });
 topicRenderMenu();
+
+/* =========================================================
+   테마 사주 (theme_saju · 5알) — 사주만으로 보는 6가지 테마 · 2026-12-29 v44
+   · 서버 sogeumdang-reading 의 THEME_SAJU 와 같은 id·제목·칸 이름
+   · 08 테마 메뉴 [타로]/[사주] 2탭 중 [사주] 탭에 6종이 뜬다
+   ========================================================= */
+const THEME_CAT_EMOJI = { '연애':'💗', '재물':'💰', '결혼':'💍', '관계':'🤝', '직장':'💼' };
+const THEME_LIST = [
+  { id:'ideal', no:'01', cat:'연애', title:'내 인연, 언제 어디서 만날까?', desc:'만날 시기 · 외모·분위기 · 성격·특징 · 만날 곳·경로 · 피해야 할 타입',
+    sections:['만날 시기','외모·분위기','성격·특징','만날 곳·경로','피해야 할 타입'] },
+  { id:'love_pattern', no:'02', cat:'연애', title:'내 연애 패턴 분석', desc:'왜 매번 비슷한 사람한테 끌리고 상처받는지',
+    sections:['끌리는 사람의 공통점','반복되는 연애 패턴','상처받는 지점','깨는 법 · 건강한 관계 조건'] },
+  { id:'money_style', no:'03', cat:'재물', title:'나한테 돈 붙는 방식', desc:'월급형 · 사업형 · 투자형, 새는 구멍과 모이는 흐름',
+    sections:['돈이 붙는 방식','나의 돈 유형 — 월급형·사업형·투자형','새는 구멍','모이는 흐름과 현실 장치'] },
+  { id:'marriage', no:'04', cat:'결혼', title:'내 결혼운 타이밍', desc:'인연 깊어지는 해 · 배우자 기질 · 현실 조율',
+    sections:['인연 깊어지는 해','배우자 기질','결혼 타이밍','현실 조율'] },
+  { id:'avoid_type', no:'05', cat:'관계', title:'피해야 할 사람 유형', desc:'나랑 기운 부딪히는 유형 · 초반 신호',
+    sections:['나랑 기운이 부딪히는 유형','초반에 보이는 신호','가까워지면 생기는 일','지키는 선 · 멀리하는 법'] },
+  { id:'work_survival', no:'06', cat:'직장', title:'직장·인간관계 생존법', desc:'잘 맞는 업무 스타일 · 귀인 동료 타입',
+    sections:['잘 맞는 업무 스타일','귀인 동료 타입','지치게 하는 자리','직장 생존법'] }
+];
+const THEME_MAP = {}; THEME_LIST.forEach(t => { THEME_MAP[t.id] = t; });
+const TSEL = { theme:null };
+const TMTAB = { tab:'tarot' };
+function themeRenderList(){
+  const box = $('#tSajuCats'); if(!box) return;
+  box.innerHTML = '<div class="tm-saju">' +
+    '<p class="tsnote">태어난 사주만으로 보는 6가지 테마 · <b>전부 5알 · 500원</b></p>' +
+    '<div class="tslist">' + THEME_LIST.map(t =>
+      '<button type="button" class="tsc" data-theme="' + t.id + '">' +
+        '<span class="tsc-no">' + t.no + '</span>' +
+        '<span class="tsc-tx"><span class="tsc-t">' + esc(t.title) + '</span><span class="tsc-d">' + esc(t.desc) + '</span></span>' +
+        '<span class="tsc-cv" aria-hidden="true"></span>' +
+      '</button>').join('') + '</div>' +
+  '</div>';
+}
+function tmTabSet(tab){
+  TMTAB.tab = tab === 'saju' ? 'saju' : 'tarot';
+  const saju = TMTAB.tab === 'saju';
+  const bt = $('#tmTabTarot'), bs = $('#tmTabSaju');
+  if(bt) bt.setAttribute('aria-selected', String(!saju));
+  if(bs) bs.setAttribute('aria-selected', String(saju));
+  const tc = $('#tCats'), ts = $('#tSajuCats');
+  if(tc) tc.hidden = saju;
+  if(ts) ts.hidden = !saju;
+  const who = $('#tmWho'); if(who) who.textContent = saju ? '전부 5알 · 500원' : '전부 2알 · 200원';
+  const title = $('#tmTitle'), sub = $('#tmSub'), disc = $('#tmDisc');
+  if(title) title.innerHTML = saju ? '<span class="mh-em" aria-hidden="true">🔮</span>사주 테마' : '<span class="mh-em" aria-hidden="true">🎲</span>12종 고민 타로';
+  if(sub) sub.textContent = saju ? '태어난 사주로 보는 6가지 테마 · 입력 없이 바로 열려요' : '고민 하나만 골라 주세요 · 3장으로 가볍게!';
+  if(disc) disc.textContent = saju ? '재미로 보는 사주 리포트예요! 중요한 결정은 본인 몫이에요.' : '투자·매매·이직 조언이 아니라 재미로 보는 타로 리포트예요! 최종 결정은 본인 몫이에요.';
+}
+function themePageRender(){
+  const t = THEME_MAP[TSEL.theme]; if(!t) return;
+  const em = THEME_CAT_EMOJI[t.cat] || '✨';
+  const catEl = $('#thCat');
+  if(catEl) catEl.innerHTML = '<span aria-hidden="true">' + em + '</span>' + esc(t.cat);
+  const tt = $('#thTitle'); if(tt) tt.textContent = t.title;
+  const td = $('#thDesc'); if(td) td.textContent = t.desc;
+  const list = $('#thSections');
+  if(list) list.innerHTML = t.sections.map((s, i) => '<li><b>' + (i + 1) + '</b><span>' + esc(s) + '</span></li>').join('');
+}
+function themeOpen(id){
+  const t = THEME_MAP[id]; if(!t) return;
+  TSEL.theme = id;
+  themePageRender();
+  show('sSajuTheme');
+  window.scrollTo(0, 0);
+}
+$('#tmTabs').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-tmtab]') : null;
+  if(b) tmTabSet(b.getAttribute('data-tmtab'));
+});
+$('#tSajuCats').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-theme]') : null;
+  if(b) themeOpen(b.getAttribute('data-theme'));
+});
+$('#thBack').addEventListener('click', ()=>{ tmTabSet('saju'); show('sTopicMenu'); window.scrollTo(0, 0); });
+$('#thGo').addEventListener('click', function(){
+  const t = THEME_MAP[TSEL.theme];
+  if(!t){ toast('테마를 먼저 골라 주세요'); return; }
+  readForm();
+  if(state.cal === 'lunar'){ toast('음력은 양력으로 바꿔 골라 주세요.'); return; }
+  const miss = birthMissingNote();
+  if(miss){ toast(miss); show('s0'); return; }
+  openFlow(t.title, 'pay', { input: productInput('theme_saju'), toPay:true, from:'sSajuTheme' });
+});
+themeRenderList(); tmTabSet('tarot');
 
 /* ---------- #sPrep 상단 — 저장된 04·05 리포트가 있으면 결제 없이 바로 다시 열기 ---------- */
 const PREP_OLD = { seq:0, code:null, row:null };
@@ -4209,7 +4398,8 @@ const ITEM_TAG = {
   daewoon: '평생 80년 대운',
   sewoon_month: '1~12월 월별 세운',
   compat: '소금당 궁합',
-  topic_tarot: '12종 고민 타로 · 카드 3장'
+  topic_tarot: '12종 고민 타로 · 카드 3장',
+  theme_saju: '테마 사주 · 사주 6종'
 };
 function dwTablePayload(dw){
   if(!dw || !dw.list) return '';
@@ -4358,7 +4548,7 @@ function renderItemReport(code, data){
     ].filter(Boolean);
     if(dd.length) parts.push('<div class="dodont">' + dd.join('') + '</div>');
   };
-  const genericCards = code !== 'tarot10' && code !== 'mind10' && code !== 'compat' && code !== 'topic_tarot';
+  const genericCards = code !== 'tarot10' && code !== 'mind10' && code !== 'compat' && code !== 'topic_tarot' && code !== 'theme_saju';
   if(cards.length && genericCards){
     parts.push('<div class="irep"><h4>뽑은 카드</h4><div class="cards">' + cards.map(c =>
       '<span class="chip">' + (c.slot ? '<b>' + c.slot + '</b>' : '') + esc(c.name) +
@@ -4379,9 +4569,15 @@ function renderItemReport(code, data){
     }
     d.push(pstCard('그날의 흐름', rep.line, ''));
     /* 아침·낮·저녁은 뺐다 — 이미 저장된 캐시·새 응답의 morning·afternoon·evening 은 화면에 쓰지 않고 흘려보낸다 */
-    d.push(pstCard('일·직장', rep.work, 'pst-sky'));
-    d.push(pstCard('돈', rep.money, 'pst-amber'));
-    d.push(pstCard('연애·관계', rep.love, 'pst-peach'));
+    /* v44 — 테마(승진·취업·소개팅·계약·여행·시험)를 고른 날은 그 테마의 focus 3칸만 보여 준다. 옛 캐시는 일·돈·연애 그대로 */
+    const focusList = Array.isArray(rep.focus) ? rep.focus.filter(x => x && txt(x.text)) : [];
+    if(focusList.length){
+      focusList.forEach((f, i) => d.push(pstCard(txt(f.title) || ('테마 포인트 ' + (i + 1)), f.text, PST_TONES[i % PST_TONES.length])));
+    }else{
+      d.push(pstCard('일·직장', rep.work, 'pst-sky'));
+      d.push(pstCard('돈', rep.money, 'pst-amber'));
+      d.push(pstCard('연애·관계', rep.love, 'pst-peach'));
+    }
     d.push(pstCard('행운 포인트', rep.lucky, 'pst-sage'));
     d.push(pstCard('조심할 것', rep.caution, 'pst-cream'));
     /* 마무리 크림 카드 — 옛 캐시 한마디·그날 할 일 + 그날 하면 좋은 일 / 피할 것 */
@@ -4455,6 +4651,27 @@ function renderItemReport(code, data){
     if(close.filter(Boolean).length) k.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
     k.push('</div>');
     parts.push(k.join(''));
+  }else if(code === 'theme_saju'){
+    /* 테마 사주 — 한 줄 결론 히어로 → 총평 → 테마별 섹션 → 소금이 결론 → 마무리(할 일·피할 것) → 초대·면책 */
+    const thId = txt(saju.theme) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.theme);
+    const tInfo = THEME_MAP[thId] || null;
+    const srvSecs = (Array.isArray(saju.theme_sections) && saju.theme_sections.length) ? saju.theme_sections : null;
+    const secNames = srvSecs || ((tInfo && tInfo.sections) || []);
+    const repSecs = Array.isArray(rep.sections) ? rep.sections.filter(x => x && txt(x.text)) : [];
+    const meta = [tInfo ? tInfo.no + ' ' + tInfo.title : txt(saju.theme_title), txt(saju.theme_cat) || (tInfo && tInfo.cat) || ''].filter(Boolean).join(' · ');
+    const w = ['<div class="pst">'];
+    w.push('<div class="pst-hero"><span class="pst-kick">한 줄 결론</span><p class="pst-verdict">' + esc(txt(rep.verdict)) + '</p>'
+      + (meta ? '<p class="pst-note">' + esc(meta) + '</p>' : '') + '</div>');
+    w.push(pstCard('총평', rep.summary, 'pst-sage'));
+    repSecs.forEach((s, i) => {
+      const nm = txt(s.title) || (secNames && secNames[i]) || ('테마 포인트 ' + (i + 1));
+      w.push(pstCard(nm, s.text, PST_TONES[i % PST_TONES.length]));
+    });
+    w.push(pstCard('소금이 결론', rep.conclusion, 'pst-amber'));
+    const close = [pstList('지금 할 일', rep.do), pstList('피할 것', rep.dont)];
+    if(close.filter(Boolean).length) w.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
+    w.push('</div>');
+    parts.push(w.join(''));
   }else if(code === 'daewoon'){
     const dpick = (LAST_ITEM_INPUT && +LAST_ITEM_INPUT.daewoon_age) || +saju.daewoon_age || 0;
     const dwList = (saju.daewoon && saju.daewoon.list) || [];
@@ -4560,7 +4777,7 @@ function renderItemReport(code, data){
     sec('풀이', rep.topicAnswer || rep.overview || rep.summary || '');
   }
   /* 심화·신년운세 공통 — 할 일 2개 / 피할 것 2개 (그날의 운세·타로 10장·속마음 7장·12종 고민 타로는 위 마무리 크림 카드 안에 함께 그림) */
-  if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10' && code !== 'topic_tarot'){
+  if(code !== 'date_reading' && code !== 'tarot10' && code !== 'mind10' && code !== 'topic_tarot' && code !== 'theme_saju'){
     pushDodont();
   }
   parts.push(refInviteHTML());
@@ -4672,8 +4889,8 @@ async function handlePaymentReturn(){
       }
       finishPay();
       loadPaidCodes();
-      if(item) openItemReport(item);
-      else { goReport(); toast('결제가 끝났어요 · 리포트를 열었어요'); }
+      if(item){ openItemReport(item); toast(payOpenToast()); }
+      else { goReport(null, null, { notifyDone: true }); toast(payOpenToast()); }
       return;
     }
     if(o && (o.status === 'canceled' || o.status === 'refunded')){
@@ -4984,7 +5201,7 @@ function goReport(birth, gender, opts){
   if(o.instant) show('s1');
   sgdWaitReading({
     kind:'base', code:'base_2027', item:null, input:state.baseBirth,
-    instant:!!o.instant, saved:!!o.saved, fake:!SGD.on && !!CFG.DEMO_MODE,
+    instant:!!o.instant, saved:!!o.saved, fake:!SGD.on && !!CFG.DEMO_MODE, notifyDone:!!o.notifyDone,
     onDone:(j)=>{
       if(j && j.saju && j.saju.birth) syncFormToBirth(j.saju.birth);
       if(j && j.report) applyBaseAI(j.report);
@@ -5063,6 +5280,10 @@ function sgdCanonical(code, input){
     const tp = sgdPicks(input.picks, 3, 26);
     if(tp) c.picks = tp;
   }
+  if(code === 'theme_saju'){
+    /* 서버 canonicalInput 과 같은 순서·규칙 — {v, product, birth, theme} */
+    c.theme = sgdStr(input.theme, 20);
+  }
   if(code === 'compat'){ c.partner = input.partner ? sgdNormBirth(input.partner) : null; c.mode = input.partner ? 'saju' : 'tarot'; }
   if(code === 'sewoon_month'){ const ty = +input.target_year; c.year = (ty >= 2000 && ty <= 2100) ? ty : 2027; }
   if(code === 'daewoon' || code === 'base_2027'){
@@ -5112,7 +5333,8 @@ const LD_STEPS = {
   sewoon_month: ['그 해 열두 달 간지를 펼치고 있어요', '달마다 오는 기운과 내 사주를 읽고 있어요', '1~12월 흐름을 한 해 전체에 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
   compat_saju: ['두 사람의 사주를 나란히 놓고 있어요', '일간·오행·일지가 만나는 지점을 읽고 있어요', '궁합 온도와 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
   compat_tarot: ['뽑은 카드 세 장을 펼치고 있어요', '카드와 내 사주가 만나는 지점을 읽고 있어요', '두 사람의 결과 조율 포인트를 겹쳐 보고 있어요', '마지막 문장을 다듬고 있어요'],
-  topic_tarot: ['뽑은 카드 세 장을 세 자리에 놓고 있어요', '세 자리의 카드가 이어지는 흐름을 읽고 있어요', '고민에 맞춰 결론과 주의점을 정리하고 있어요', '마지막 문장을 다듬고 있어요']
+  topic_tarot: ['뽑은 카드 세 장을 세 자리에 놓고 있어요', '세 자리의 카드가 이어지는 흐름을 읽고 있어요', '고민에 맞춰 결론과 주의점을 정리하고 있어요', '마지막 문장을 다듬고 있어요'],
+  theme_saju: ['태어난 여덟 글자를 세우고 있어요', '테마에 맞는 기운의 흐름을 읽고 있어요', '섹션별 이야기를 정리하고 있어요', '마지막 문장을 다듬고 있어요']
 };
 function ldStepsFor(p){
   const code = (p && p.product_code) || 'base_2027';
@@ -5267,7 +5489,7 @@ async function sgdWaitReading(spec){
     if(!spec.fake) waitSave(p);
     WAIT.p = p; WAIT.state = 'done';
     waitRender();
-    if(!isActive('s0')) toast((!spec.fake && j && j.cached === false) ? '소금이가 따끈따끈한 풀이를 준비했어요! · 첫 화면에서 바로 볼 수 있어요' : '사주가 완성됐어요 · 첫 화면에서 바로 볼 수 있어요');
+    if(!isActive('s0')) toast((!spec.fake && j && j.cached === false) ? '리포트가 준비됐어요! · 첫 화면에서 바로 볼 수 있어요' : '사주가 완성됐어요 · 첫 화면에서 바로 볼 수 있어요');
     return;
   }
   ldFinish();
@@ -5276,8 +5498,15 @@ async function sgdWaitReading(spec){
   WAIT.p = null; WAIT.state = 'idle'; WAIT.away = false;
   waitRender();
   spec.onDone(j);
-  /* 새로 만든 풀이일 때만 완료 인사 — 저장된 리포트를 다시 열 때(cached)는 조용히 */
-  if(!spec.fake && j && j.cached === false) toast('소금이가 따끈따끈한 풀이를 준비했어요!');
+  /* v44 토스트 타이밍 — AI 생성이 끝나 실제 리포트가 그려진 뒤에 알린다.
+     · 새로 생성: '리포트가 준비됐어요!' · 캐시로 바로 열린 리포트(아이템·결제 후 열람): '저장된 리포트를 열었어요' */
+  if(!spec.fake && j){
+    if(spec.kind === 'item' || spec.notifyDone){
+      toast(j.cached === true ? '저장된 리포트를 열었어요' : '리포트가 준비됐어요!');
+    } else if(j.cached === false){
+      toast('리포트가 준비됐어요!');
+    }
+  }
 }
 
 /* 배너에서 '바로 보기' — 저장된 리포트를 0원으로 연다 */
@@ -7366,6 +7595,10 @@ function paySummaryText(code){
     const tn = String(TOPSEL.note || '').trim();
     return [t.no + ' ' + t.title, sit, tn ? '“' + tn + '”' : '', '카드 3장'].filter(Boolean).join(' · ');
   }
+  if(code === 'theme_saju'){
+    const t = THEME_MAP[TSEL.theme];
+    return t ? [t.no + ' ' + t.title, t.cat + ' 테마'].filter(Boolean).join(' · ') : '테마 사주';
+  }
   if(code === 'newyear_2027') return '2027 정미년 · 총운·4영역·1~12월';
   if(code === 'sewoon_month') return (XSEL.year || X_YEAR_DEFAULT) + '년 · 1~12월';
   if(code === 'daewoon'){
@@ -7534,11 +7767,14 @@ function openFlow(item, entry, opts){
   /* 12종 고민 타로 — 입력·카드 뽑기는 #sTopicInput 에서 고른다. 로그인 복귀·다시 고르기(toPay + input)면 고른 값을 그대로 살린다 */
   const topicFresh = state.itemCode === 'topic_tarot';
   const keepTopicPrep = !!(topicFresh && o.toPay && o.input);
-  XREOPEN = !!o.reopen && !tarotFresh && !topicFresh;   /* 이미 열어 둔 리포트 — 결제 없이 보고 싶은 값만 다시 고른다 */
+  /* 테마 사주 — #sSajuTheme 에서 테마를 고른다. 입력은 {birth, theme} 뿐 */
+  const themeFresh = state.itemCode === 'theme_saju';
+  XREOPEN = !!o.reopen && !tarotFresh && !topicFresh && !themeFresh;   /* 이미 열어 둔 리포트 — 결제 없이 보고 싶은 값만 다시 고른다 */
   if(o.input && o.input.birth && !o.keepForm && !(tarotFresh && !keepTarotPrep) && !(topicFresh && !keepTopicPrep)) syncFormToBirth(o.input.birth);
   applyExtraInputs(state.itemCode);
   if(tarotFresh) xTarotReset(state.itemCode);
   if(topicFresh){ if(keepTopicPrep) topicPrefill(o.input); else topicClear(); }
+  if(themeFresh){ TSEL.theme = (o.input && THEME_MAP[o.input.theme]) ? String(o.input.theme) : (TSEL.theme && THEME_MAP[TSEL.theme] ? TSEL.theme : null); }
   if(o.input && (!tarotFresh || keepTarotPrep) && !(topicFresh && !keepTopicPrep)) xPrefill(state.itemCode, o.input);
   syncFlowCopy();
   if(flowEntry === 'header'){ loginFrom = 'header'; loginNext = null; step('login'); return; }
@@ -7565,6 +7801,8 @@ function step(name){
   if(name === 'prep'){
     /* 12종 고민 타로 — #sPrep 대신 전용 입력·카드 뽑기 화면(#sTopicInput)으로 */
     if(state.itemCode === 'topic_tarot'){ show('sTopicInput'); window.scrollTo(0, 0); return; }
+    /* 테마 사주 — #sPrep 대신 사주 테마 확인 화면(#sSajuTheme)으로 */
+    if(state.itemCode === 'theme_saju'){ themePageRender(); show('sSajuTheme'); window.scrollTo(0, 0); return; }
     const lb = $('#prepBackLabel'); if(lb) lb.textContent = flowBackLabel();
     /* 04·05 — 이 계정에 저장된 리포트가 있으면 상단에 '기존 내용 보기 →' 카드를 띄운다(없으면 숨김) */
     if(state.itemCode === 'tarot10' || state.itemCode === 'mind10') loadPrepOld(state.itemCode);
@@ -7605,6 +7843,7 @@ document.addEventListener('keydown', (e)=>{
   if(!cur || !cur.classList.contains('flow')) return;
   if(cur.id === 'sTopicInput'){ show('sTopicMenu'); return; }
   if(cur.id === 'sTopicMenu'){ show('s2'); return; }
+  if(cur.id === 'sSajuTheme'){ tmTabSet('saju'); show('sTopicMenu'); return; }
   if(cur.id === 'sItem'){ show(itemBackTo); return; }
   if(cur.id === 'sPay' && payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
   if(cur.id === 'sPay' && flowEntry === 'pay' && state.itemCode !== 'newyear_2027'){ step('prep'); return; }
@@ -7881,6 +8120,8 @@ document.addEventListener('keydown', (e)=>{
 $('#qaDone').addEventListener('click', finishPay);
 const _rb = $('#resetReport'); if(_rb) _rb.addEventListener('click', resetReportTest);
 
+/* 결제 직후 — 리포트를 막 열기 시작했을 때(소금이가 작성 중)의 안내. 무료 테스트는 결제 문구 없이 */
+function payOpenToast(){ return (payBypassOn() || CFG.DEMO_MODE) ? '리포트를 작성 중이에요!' : '결제 완료 · 소금이가 리포트를 작성 중이에요!'; }
 /* 무료 테스트 모드 문구 — 결제가 없는데 '결제 완료'로 보이지 않게 */
 function applyBypassCopy(){
   if(!payBypassOn()) return;
@@ -7924,8 +8165,9 @@ $('#btnOpenReport').addEventListener('click', ()=>{
     if(state.item){
       const cc = currentProductCode();
       openItemReport(state.item, Object.assign({ input: productInput(cc) }, flowFrom === 'sDanji' ? { backTo:'sDanji' } : {}));
+      toast(payOpenToast());
     }
-    else { goReport(); toast(payBypassOn() ? '리포트를 열었어요' : '결제 완료 · 리포트를 열었어요'); }
+    else { goReport(null, null, { notifyDone: true }); toast(payOpenToast()); }
     return;
   }
   if(state.item){
@@ -7933,7 +8175,7 @@ $('#btnOpenReport').addEventListener('click', ()=>{
     showMenu('s1');
   } else {
     goReport();
-    toast('결제 완료 · 리포트를 열었어요');
+    toast(payOpenToast());
   }
 });
 $('#itemBack').addEventListener('click', ()=> show(itemBackTo));
@@ -7943,7 +8185,7 @@ $$('#menuList .mcard').forEach(b=>{
   b.addEventListener('click', async ()=>{
     if(b.dataset.daily){ menuDailyClick(); return; }
     if(b.dataset.base){ openBaseFromMenu(); return; }
-    if(b.dataset.gomin){ topicClear(); show('sTopicMenu'); return; }   /* 08 12종 고민 타로 — 12종 메뉴 풀페이지로 */
+    if(b.dataset.gomin){ topicClear(); tmTabSet('tarot'); show('sTopicMenu'); return; }   /* 08 테마 메뉴 — [타로]/[사주] 풀페이지로 */
     /* 메뉴판에서도 여덟 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 (04·05는 늘 새로) */
     if(SGD.on){
       const code = ITEM_CODE[b.dataset.item];
