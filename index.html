@@ -4445,6 +4445,9 @@ const SPREAD = {
   tarot10: ['지금의 나','지나온 길','지금 마주한 것','걸림돌','숨은 힘','주변의 시선','내가 할 수 있는 일','지켜야 할 것','흘러가는 방향','다음 행동'],
   mind10: ['내 마음','상대 지금 마음','상대가 숨기는 것','걸림돌','1개월 후','2개월 후','3개월 후']
 };
+/* 2026-12-29 v45 — 고른 상황이 '솔로'(레거시 '연애운')일 때만 쓰는 7자리 이름.
+   서버(mind10 솔로 프롬프트 SPREAD_MIND10_SOLO)가 읽는 자리 이름과 같은 순서·이름이다. */
+const SPREAD_MIND10_SOLO = ['내 마음','지금 내 연애 에너지','마음을 막는 패턴','다가올 인연의 걸림돌','1개월 후','2개월 후','3개월 후'];
 /* 2026-12-21 이전 저장된 속마음 10장 리포트 호환 — 옛 slots·cards(10장)는 옛 자리 이름으로 그대로 보여 준다 */
 const SPREAD_MIND10_OLD = ['그 사람이 나를 처음 볼 때','지금 마음','말하지 않는 것','주변의 시선','나와 있을 때','반복하는 습관','원하는 것','두 사람 사이의 오해','앞으로 3개월','내가 다가갈 방법'];
 const ITEM_TAG = {
@@ -4665,19 +4668,21 @@ function renderItemReport(code, data){
   }else if(code === 'mind10'){
     /* 속마음 7장 — 한 줄 결론 히어로 → 그 사람의 마음(흰) → 자리별 카드 → 지금 마음(sky)·반복 패턴(amber)·다가갈 방법(sage)·연락(peach) → 마무리(cream) */
     const mindOld = cards.length === 10 || (rep.slots || []).length === 10;
-    const mindNames = mindOld ? SPREAD_MIND10_OLD : SPREAD.mind10;
     const cat = txt(saju.category) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.category);
+    /* 2026-12-29 v45 — '솔로'(레거시 '연애운')일 때만 특정 상대 전제 제목·자리 이름을 솔로 전용으로 바꾼다. 다른 5개 상황은 그대로 */
+    const mindSolo = cat === '솔로' || cat === '연애운';
+    const mindNames = mindOld ? SPREAD_MIND10_OLD : (mindSolo ? SPREAD_MIND10_SOLO : SPREAD.mind10);
     const q = txt(saju.question) || txt(LAST_ITEM_INPUT && LAST_ITEM_INPUT.question);
     const meta = [cat, q ? '“' + q + '”' : ''].filter(Boolean).join(' · ');
     const m = ['<div class="pst">'];
     if(txt(rep.verdict)) m.push('<div class="pst-hero"><span class="pst-kick">한 줄 결론</span><p class="pst-verdict">' + esc(rep.verdict) + '</p>'
       + (meta ? '<p class="pst-note">' + esc(meta) + '</p>' : '') + '</div>');
-    m.push(pstCard('그 사람의 마음', rep.overview, ''));
+    m.push(pstCard(mindSolo ? '다가올 인연의 흐름' : '그 사람의 마음', rep.overview, ''));
     m.push(pstSlots(rep, mindNames, cards, 0));
-    m.push(pstCard('지금 마음', rep.mind, 'pst-sky'));
+    m.push(pstCard(mindSolo ? '지금 내 연애 상태' : '지금 마음', rep.mind, 'pst-sky'));
     m.push(pstCard('반복하는 패턴', rep.pattern, 'pst-amber'));
-    m.push(pstCard('다가갈 방법', rep.approach, 'pst-sage'));
-    m.push(pstCard('지금 연락해도 될까', rep.contact, 'pst-peach'));
+    m.push(pstCard(mindSolo ? '인연 만날 준비' : '다가갈 방법', rep.approach, 'pst-sage'));
+    m.push(pstCard(mindSolo ? '연락·만남 타이밍' : '지금 연락해도 될까', rep.contact, 'pst-peach'));
     const close = [pstList('지금 할 수 있는 일', rep.do), pstList('지금 하면 안 되는 일', rep.dont)];
     if(close.filter(Boolean).length) m.push('<div class="pst-card pst-cream"><h4><i></i>마무리</h4>' + close.join('') + '</div>');
     m.push('</div>');
