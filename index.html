@@ -1705,37 +1705,36 @@
   /* ---------- 🎲 12종 고민 타로 메뉴 (풀페이지) ---------- */
   #sTopicMenu, #sTopicInput, #sSajuTheme{min-height:calc(100dvh - 57px);padding-bottom:0}
   #sTopicMenu .menu-h{display:flex;align-items:center;gap:6px;margin-top:9px}
-  #sTopicMenu .menu-h .mh-em{font-size:21px;line-height:1}
+  #sTopicMenu .menu-h .mh-em{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;line-height:1}
+  #sTopicMenu .menu-h .mh-em img{display:block;width:30px;height:30px;object-fit:contain}
   #sTopicMenu .sub{margin-top:3px}
 
   .tcat{margin-top:11px}
   .tcat-h{display:flex;align-items:center;gap:5px;margin:0 2px 6px}
-  .tcat-h .ce{font-size:15px;line-height:1}
-  .tcat-h b{font-family:var(--hand);font-size:15.5px;font-weight:700;letter-spacing:.01em;line-height:1.3}
-  .tcat-h i{margin-left:auto;font-style:normal;font-size:11.5px;letter-spacing:.02em;color:#8A837B;white-space:nowrap}
-  .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+  .tcat-h .ce{flex:none;width:6px;height:6px;border-radius:99px;background:currentColor;opacity:.9}
+  .tcat-money .tcat-h .ce{background:#D9A72E}
+  .tcat-career .tcat-h .ce{background:#4E86A6}
+  .tcat-choice .tcat-h .ce{background:#D98C82}
+  .tcat-h b{font-family:var(--hand);font-size:15.5px;font-weight:700;letter-spacing:.01em;line-height:1.3;color:#2A211C}
+  .tcat-h i{margin-left:auto;font-style:normal;font-size:11.5px;letter-spacing:.02em;color:#6E6760;white-space:nowrap}
+  .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
   .tc{
     position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;
-    padding:8px 9px 9px;border:1.3px solid var(--line);border-radius:13px 12px 13px 12px;
-    background:#fff;text-align:left;
-    box-shadow:2px 2px 0 rgba(28,28,28,.04);
+    padding:9px 10px 10px;border:1.5px solid #2A211C;border-radius:16px;
+    background:#FDF2D6;text-align:left;
+    box-shadow:2px 2px 0 rgba(42,33,28,.08);
     transition:transform .14s, box-shadow .14s;
   }
-  .tc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.04)}
+  .tc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(42,33,28,.08)}
   .tc-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
-  .tc-num{font-family:var(--hand);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1;color:#A39A90}
-  .tc-t{flex:1;font-size:13.5px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
-  /* 카테고리별 단색 파스텔 테두리·번호 */
-  .tcat-money .tcat-h b{color:var(--gold)}
-  .tcat-money .tc{border-color:var(--gold-b)}
-  .tcat-money .tc-num{color:#B08A3C}
-  .tcat-career .tcat-h b{color:var(--peach-d)}
-  .tcat-career .tc{border-color:var(--peach-b2)}
-  .tcat-career .tc-num{color:#C07F73}
-  .tcat-choice .tcat-h b{color:var(--sage)}
-  .tcat-choice .tc{border-color:var(--sage-b)}
-  .tcat-choice .tc-num{color:#6F9B84}
+  .tc-num{font-family:var(--hand);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1;color:rgba(42,33,28,.6)}
+  .tc-t{flex:1;font-size:13.5px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:#2A211C;word-break:keep-all}
+  /* 카테고리별 단색 파스텔 배경 — 그림책 톤(그라데이션 0) */
+  .tcat-money .tc{background:#FDF2D6}
+  .tcat-career .tc{background:#DCEBF2}
+  .tcat-choice .tc{background:#FBE3DF}
   @media (max-width:359px){
+    #sTopicMenu .menu-h .mh-em, #sTopicMenu .menu-h .mh-em img{width:28px;height:28px}
     .tc{padding:7px 7px 8px;gap:3px}
     .tc-t{font-size:12.5px;line-height:1.34}
     .tcat{margin-top:9px}
@@ -1754,10 +1753,11 @@
   /* ---------- 주제 입력 + 카드 3장 뽑기 (풀페이지) ---------- */
   .ti-head{margin-top:10px}
   .ti-cat{
-    display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;
+    display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;
     border:1px solid transparent;border-radius:99px;
     font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap;
   }
+  .ti-cat::before{content:"";flex:none;width:5px;height:5px;border-radius:99px;background:currentColor;opacity:.9}
   .ti-cat.money{background:var(--gold-l);border-color:var(--gold-b);color:var(--gold)}
   .ti-cat.career{background:var(--peach-l);border-color:var(--peach-b2);color:var(--peach-d)}
   .ti-cat.choice{background:var(--sage-l);border-color:var(--sage-b);color:var(--sage)}
@@ -1881,39 +1881,70 @@
      ===================================================================== */
   #sTopicMenu .tm-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
   #sTopicMenu .tm-tab{
-    height:42px;border:1.3px solid var(--line);border-radius:12px;background:#fff;
-    font-family:var(--hand);font-size:15px;font-weight:700;letter-spacing:.01em;color:#8A837B;
+    height:42px;border:1.5px solid #2A211C;border-radius:14px;background:#fff;
+    font-family:var(--hand);font-size:15px;font-weight:700;letter-spacing:.01em;color:#6E6760;
     display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;
     transition:background-color .14s, border-color .14s, color .14s;
   }
-  #sTopicMenu .tm-tab[aria-selected="true"]{background:var(--gold-l);border-color:#D6B265;color:var(--gold);box-shadow:2px 2px 0 rgba(214,178,101,.18)}
-  #sTopicMenu .tm-tab[data-tmtab="saju"][aria-selected="true"]{background:var(--sage-l);border-color:#9CC3AC;color:var(--sage);box-shadow:2px 2px 0 rgba(107,144,129,.16)}
-  #sTopicMenu .tm-tab .ta{font-size:14px;line-height:1}
+  #sTopicMenu .tm-tab[aria-selected="true"]{background:#FDF2D6;color:#2A211C;box-shadow:2px 2px 0 rgba(42,33,28,.08)}
+  #sTopicMenu .tm-tab[data-tmtab="saju"][aria-selected="true"]{background:#DCEBF2;box-shadow:2px 2px 0 rgba(42,33,28,.08)}
+  #sTopicMenu .tm-tab .ta{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;line-height:1}
+  #sTopicMenu .tm-tab .ta img{display:block;width:24px;height:24px;object-fit:contain}
 
-  /* 사주 탭 — 안내 한 줄 + 6종 목록 (단색 파스텔 세이지) */
+  /* 사주 탭 — 안내 한 줄 + 6종 목록 (그림책 파스텔 카드) */
   .tm-saju{display:flex;flex-direction:column;min-width:0}
   .tsnote{
-    margin:10px 0 2px;padding:9px 11px;border:1px dashed var(--sage-b);border-radius:11px;background:var(--sage-l);
-    font-size:12.5px;line-height:1.5;color:#3E6B52;letter-spacing:-.005em;word-break:keep-all;
+    margin:10px 0 2px;padding:9px 11px;border:1.5px solid #2A211C;border-radius:14px;background:#FDF2D6;
+    font-size:12.5px;line-height:1.5;color:#2A211C;letter-spacing:-.005em;word-break:keep-all;
   }
-  .tsnote b{font-weight:700;color:var(--sage)}
-  .tslist{display:flex;flex-direction:column;gap:7px;margin-top:8px;min-width:0}
+  .tsnote b{font-weight:700;color:#2A211C}
+  .tslist{display:flex;flex-direction:column;gap:8px;margin-top:9px;min-width:0}
   .tsc{
     display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;
-    padding:11px 12px;border:1.3px solid var(--sage-b);border-radius:14px 13px 14px 13px;background:#fff;
-    box-shadow:2px 2px 0 rgba(28,28,28,.04);transition:transform .14s, box-shadow .14s;
+    padding:11px 12px;border:1.5px solid #2A211C;border-radius:16px;background:#FDF2D6;
+    box-shadow:2px 2px 0 rgba(42,33,28,.08);transition:transform .14s, box-shadow .14s;
   }
-  .tsc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(28,28,28,.04)}
-  .tsc .tsc-no{flex:none;font-family:var(--hand);font-size:12px;font-weight:700;letter-spacing:.03em;color:#6F9B84;line-height:1}
+  .tsc.tsc-pink{background:#FBE3DF}
+  .tsc.tsc-yellow{background:#FDF2D6}
+  .tsc.tsc-blue{background:#DCEBF2}
+  .tsc:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(42,33,28,.08)}
+  .tsc .tsc-no{flex:none;font-family:var(--hand);font-size:12px;font-weight:700;letter-spacing:.03em;color:rgba(42,33,28,.6);line-height:1}
   .tsc .tsc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-  .tsc .tsc-t{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
-  .tsc .tsc-d{font-size:12px;line-height:1.45;color:#6E6760;letter-spacing:-.005em;word-break:keep-all}
-  .tsc .tsc-cv{flex:none;width:6px;height:6px;margin-right:2px;border-right:1.3px solid #9DBEAD;border-top:1.3px solid #9DBEAD;transform:rotate(45deg)}
+  .tsc .tsc-t{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.015em;color:#2A211C;word-break:keep-all}
+  .tsc .tsc-d{font-size:12px;line-height:1.45;color:rgba(42,33,28,.78);letter-spacing:-.005em;word-break:keep-all}
+  .tsc .tsc-cv{flex:none;width:6px;height:6px;margin-right:2px;border-right:1.5px solid #2A211C;border-top:1.5px solid #2A211C;opacity:.55;transform:rotate(45deg)}
   @media (max-width:359px){
     #sTopicMenu .tm-tab{height:40px;font-size:14px}
+    #sTopicMenu .tm-tab .ta, #sTopicMenu .tm-tab .ta img{width:22px;height:22px}
     .tsc{padding:10px 10px;gap:8px}
     .tsc .tsc-t{font-size:13.5px}
     .tsc .tsc-d{font-size:11.5px}
+  }
+
+  /* ---------- 08 테마 메뉴 입구 — 그림책 단색 파스텔 큰 카드 2장 (#sThemeGate) ---------- */
+  #sThemeGate .tg-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:12px 0 10px;min-width:0}
+  .tg-card{
+    display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;min-width:0;
+    padding:16px 14px 18px;border:1.5px solid #2A211C;border-radius:20px;
+    box-shadow:2px 2px 0 rgba(42,33,28,.08);transition:transform .14s, box-shadow .14s;
+  }
+  .tg-card:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(42,33,28,.08)}
+  .tg-card.tg-tarot{background:#FDF2D6}
+  .tg-card.tg-saju{background:#DCEBF2}
+  .tg-card .tg-art{display:block;width:148px;height:148px;object-fit:contain;flex:none}
+  .tg-card .tg-title{font-family:var(--hand);font-size:23px;font-weight:700;line-height:1.2;letter-spacing:.02em;color:#2A211C;margin-top:2px}
+  .tg-card .tg-meta{
+    display:inline-flex;align-items:center;height:22px;padding:0 10px;margin-top:6px;
+    border:1px solid rgba(42,33,28,.22);border-radius:99px;background:rgba(255,255,255,.6);
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#2A211C;line-height:1;
+  }
+  .tg-card .tg-sub{margin-top:7px;font-size:13px;line-height:1.5;letter-spacing:-.01em;color:rgba(42,33,28,.82);word-break:keep-all}
+  @media (max-width:359px){
+    #sThemeGate .tg-wrap{gap:11px;padding:8px 0 6px}
+    .tg-card{padding:12px 12px 14px}
+    .tg-card .tg-art{width:124px;height:124px}
+    .tg-card .tg-title{font-size:21px}
+    .tg-card .tg-sub{font-size:12px}
   }
 
   /* ---------- 사주 테마 확인 (풀페이지 · 상단 ←) ---------- */
@@ -2201,7 +2232,7 @@
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="그날, 나한테 무슨 일이?">
-          <span class="ico"><img src="assets/sogeumdang/bell-sogeum.webp" alt=""></span>
+          <span class="ico"><img src="assets/sogeumdang/theday.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">03</span>그날, 나한테 무슨 일이?</span>
             <span class="t2">승진·취업·소개팅·계약<br>여행·시험까지 · 6가지 상황</span>
@@ -2228,7 +2259,7 @@
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard" data-item="내 인생 황금기는 언제 올까?">
-          <span class="ico"><img src="assets/sogeumdang/saju.webp" alt=""></span>
+          <span class="ico"><img src="assets/sogeumdang/golden.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">06</span>내 인생 황금기는 언제 올까?</span>
             <span class="t2">10년 단위로, 언제가 내 때인지</span>
@@ -2257,7 +2288,7 @@
           <span class="cv" aria-hidden="true"></span>
         </button>
         <button class="mcard mcard-gomin" id="mcardGomin" type="button" data-gomin="1" data-item="테마 메뉴">
-          <span class="ico ico-gomin" aria-hidden="true">🎲</span>
+          <span class="ico"><img src="assets/sogeumdang/theme.webp" alt=""></span>
           <span class="tx">
             <span class="t1"><span class="nn">08</span>테마 메뉴</span>
             <span class="t2">고민 타로 12종 · 연애/재물 테마 사주</span>
@@ -2274,17 +2305,39 @@
       <div class="foot">사주·타로는 오락·참고용으로만 즐겨 주세요.</div>
     </section>
 
+    <!-- ============ 08 테마 메뉴 입구 — 그림책 큰 카드 2장 (타로 / 사주) ============ -->
+    <section class="screen flow" id="sThemeGate" aria-label="테마 메뉴 고르기">
+      <div class="subhead">
+        <button type="button" class="back" id="tgBack"><svg><use href="#i-back"/></svg>메뉴</button>
+        <span class="who">타로 12종 · 사주 테마 6종</span>
+      </div>
+      <div class="tg-wrap">
+        <button type="button" class="tg-card tg-tarot" id="tgTarot">
+          <img class="tg-art" src="assets/sogeumdang/tab-tarot.webp" alt="">
+          <span class="tg-title">타로</span>
+          <span class="tg-meta">12종 고민 · 전부 2알</span>
+          <span class="tg-sub">신비로운 카드로 알아보는 나의 운세와 고민</span>
+        </button>
+        <button type="button" class="tg-card tg-saju" id="tgSaju">
+          <img class="tg-art" src="assets/sogeumdang/tab-saju.webp" alt="">
+          <span class="tg-title">사주</span>
+          <span class="tg-meta">테마 6종 · 전부 5알</span>
+          <span class="tg-sub">타고난 운명과 기운으로 풀어보는 나의 인생</span>
+        </button>
+      </div>
+    </section>
+
     <!-- ============ 🎲 테마 메뉴 (풀페이지 · 상단 ←) — [타로] 12종 / [사주] 6종 2탭 ============ -->
     <section class="screen flow" id="sTopicMenu" aria-label="테마 메뉴">
       <div class="subhead">
-        <button type="button" class="back" id="tmBack"><svg><use href="#i-back"/></svg>메뉴</button>
+        <button type="button" class="back" id="tmBack"><svg><use href="#i-back"/></svg>테마 메뉴</button>
         <span class="who" id="tmWho">전부 2알 · 200원</span>
       </div>
       <div class="tm-tabs" id="tmTabs" role="tablist" aria-label="테마 메뉴 종류">
-        <button type="button" class="tm-tab" id="tmTabTarot" role="tab" data-tmtab="tarot" aria-selected="true" aria-controls="tCats"><span class="ta" aria-hidden="true">🎲</span>타로</button>
-        <button type="button" class="tm-tab" id="tmTabSaju" role="tab" data-tmtab="saju" aria-selected="false" aria-controls="tSajuCats"><span class="ta" aria-hidden="true">🔮</span>사주</button>
+        <button type="button" class="tm-tab" id="tmTabTarot" role="tab" data-tmtab="tarot" aria-selected="true" aria-controls="tCats"><span class="ta" aria-hidden="true"><img src="assets/sogeumdang/tab-tarot.webp" alt=""></span>타로</button>
+        <button type="button" class="tm-tab" id="tmTabSaju" role="tab" data-tmtab="saju" aria-selected="false" aria-controls="tSajuCats"><span class="ta" aria-hidden="true"><img src="assets/sogeumdang/tab-saju.webp" alt=""></span>사주</button>
       </div>
-      <h2 class="menu-h" id="tmTitle"><span class="mh-em" aria-hidden="true">🎲</span>12종 고민 타로</h2>
+      <h2 class="menu-h" id="tmTitle"><span class="mh-em" aria-hidden="true"><img src="assets/sogeumdang/tab-tarot.webp" alt=""></span>12종 고민 타로</h2>
       <p class="sub" id="tmSub">고민 하나만 골라 주세요 · 3장으로 가볍게!</p>
 
       <div id="tCats"></div>
@@ -2303,7 +2356,7 @@
       </div>
 
       <div class="ti-head">
-        <span class="ti-cat money" id="tiCat"><span aria-hidden="true">💰</span>돈 · 투자</span>
+        <span class="ti-cat money" id="tiCat">돈 · 투자</span>
         <h2 class="ti-title" id="tiTitle">이 주식 팔까? 물 탈까? 더 들까?</h2>
       </div>
 
@@ -2352,7 +2405,7 @@
       </div>
 
       <div class="ti-head">
-        <span class="ti-cat saju" id="thCat"><span aria-hidden="true">💗</span>연애</span>
+        <span class="ti-cat saju" id="thCat">연애</span>
         <h2 class="ti-title" id="thTitle">내 인연, 언제 어디서 만날까?</h2>
         <p class="th-desc" id="thDesc">만날 시기 · 외모·분위기 · 성격·특징 · 만날 곳·경로 · 피해야 할 타입</p>
       </div>
@@ -3648,7 +3701,7 @@ function topicRenderMenu(){
   box.innerHTML = ['money','career','choice'].map(cat => {
     const items = TOPIC_LIST.filter(t => t.cat === cat);
     return '<section class="tcat tcat-' + cat + '" aria-label="' + TOPIC_CATS[cat].name + '">' +
-      '<div class="tcat-h"><span class="ce" aria-hidden="true">' + TOPIC_CATS[cat].emoji + '</span><b>' + TOPIC_CATS[cat].name + '</b><i>' + items.length + '종</i></div>' +
+      '<div class="tcat-h"><span class="ce" aria-hidden="true"></span><b>' + TOPIC_CATS[cat].name + '</b><i>' + items.length + '종</i></div>' +
       '<div class="tgrid">' + items.map(t =>
         '<button type="button" class="tc" data-topic="' + t.id + '">' +
           '<span class="tc-top"><span class="tc-num">' + t.no + '</span></span>' +
@@ -3711,7 +3764,7 @@ function topicSyncInputs(){
 }
 function topicHeadSet(t){
   const catEl = $('#tiCat');
-  if(catEl){ catEl.className = 'ti-cat ' + t.cat; catEl.innerHTML = '<span aria-hidden="true">' + TOPIC_CATS[t.cat].emoji + '</span>' + TOPIC_CATS[t.cat].name; }
+  if(catEl){ catEl.className = 'ti-cat ' + t.cat; catEl.innerHTML = TOPIC_CATS[t.cat].name; }
   const tt = $('#tiTitle'); if(tt) tt.textContent = t.title;
 }
 function topicOpen(id){
@@ -3749,7 +3802,10 @@ function topicTapCard(i){
   else return;
   topicRenderSlots(); topicRenderDeck();
 }
-$('#tmBack').addEventListener('click', ()=> show('s2'));
+$('#tmBack').addEventListener('click', ()=> show('sThemeGate'));
+$('#tgBack').addEventListener('click', ()=> show('s2'));
+$('#tgTarot').addEventListener('click', ()=>{ topicClear(); tmTabSet('tarot'); show('sTopicMenu'); });
+$('#tgSaju').addEventListener('click', ()=>{ tmTabSet('saju'); show('sTopicMenu'); });
 $('#tiBack').addEventListener('click', ()=> show('sTopicMenu'));
 $('#tCats').addEventListener('click', function(e){
   const b = e.target && e.target.closest ? e.target.closest('[data-topic]') : null;
@@ -3787,6 +3843,8 @@ topicRenderMenu();
    · 08 테마 메뉴 [타로]/[사주] 2탭 중 [사주] 탭에 6종이 뜬다
    ========================================================= */
 const THEME_CAT_EMOJI = { '연애':'💗', '재물':'💰', '결혼':'💍', '관계':'🤝', '직장':'💼' };
+/* 카드 파스텔 톤 — 연애·결혼=연핑크 / 재물=연노랑 / 관계·직장=연하늘 */
+const THEME_TONE = { '연애':'pink', '결혼':'pink', '재물':'yellow', '관계':'blue', '직장':'blue' };
 const THEME_LIST = [
   { id:'ideal', no:'01', cat:'연애', title:'내 인연, 언제 어디서 만날까?', desc:'만날 시기 · 외모·분위기 · 성격·특징 · 만날 곳·경로 · 피해야 할 타입',
     sections:['만날 시기','외모·분위기','성격·특징','만날 곳·경로','피해야 할 타입'] },
@@ -3809,7 +3867,7 @@ function themeRenderList(){
   box.innerHTML = '<div class="tm-saju">' +
     '<p class="tsnote">태어난 사주만으로 보는 6가지 테마 · <b>전부 5알 · 500원</b></p>' +
     '<div class="tslist">' + THEME_LIST.map(t =>
-      '<button type="button" class="tsc" data-theme="' + t.id + '">' +
+      '<button type="button" class="tsc tsc-' + (THEME_TONE[t.cat] || 'yellow') + '" data-theme="' + t.id + '">' +
         '<span class="tsc-no">' + t.no + '</span>' +
         '<span class="tsc-tx"><span class="tsc-t">' + esc(t.title) + '</span><span class="tsc-d">' + esc(t.desc) + '</span></span>' +
         '<span class="tsc-cv" aria-hidden="true"></span>' +
@@ -3827,15 +3885,14 @@ function tmTabSet(tab){
   if(ts) ts.hidden = !saju;
   const who = $('#tmWho'); if(who) who.textContent = saju ? '전부 5알 · 500원' : '전부 2알 · 200원';
   const title = $('#tmTitle'), sub = $('#tmSub'), disc = $('#tmDisc');
-  if(title) title.innerHTML = saju ? '<span class="mh-em" aria-hidden="true">🔮</span>사주 테마' : '<span class="mh-em" aria-hidden="true">🎲</span>12종 고민 타로';
+  if(title) title.innerHTML = saju ? '<span class="mh-em" aria-hidden="true"><img src="assets/sogeumdang/tab-saju.webp" alt=""></span>사주 테마' : '<span class="mh-em" aria-hidden="true"><img src="assets/sogeumdang/tab-tarot.webp" alt=""></span>12종 고민 타로';
   if(sub) sub.textContent = saju ? '태어난 사주로 보는 6가지 테마 · 입력 없이 바로 열려요' : '고민 하나만 골라 주세요 · 3장으로 가볍게!';
   if(disc) disc.textContent = saju ? '재미로 보는 사주 리포트예요! 중요한 결정은 본인 몫이에요.' : '투자·매매·이직 조언이 아니라 재미로 보는 타로 리포트예요! 최종 결정은 본인 몫이에요.';
 }
 function themePageRender(){
   const t = THEME_MAP[TSEL.theme]; if(!t) return;
-  const em = THEME_CAT_EMOJI[t.cat] || '✨';
   const catEl = $('#thCat');
-  if(catEl) catEl.innerHTML = '<span aria-hidden="true">' + em + '</span>' + esc(t.cat);
+  if(catEl) catEl.innerHTML = esc(t.cat);
   const tt = $('#thTitle'); if(tt) tt.textContent = t.title;
   const td = $('#thDesc'); if(td) td.textContent = t.desc;
   const list = $('#thSections');
@@ -7842,7 +7899,8 @@ document.addEventListener('keydown', (e)=>{
   const cur = document.querySelector('.screen.is-active');
   if(!cur || !cur.classList.contains('flow')) return;
   if(cur.id === 'sTopicInput'){ show('sTopicMenu'); return; }
-  if(cur.id === 'sTopicMenu'){ show('s2'); return; }
+  if(cur.id === 'sTopicMenu'){ show('sThemeGate'); return; }
+  if(cur.id === 'sThemeGate'){ show('s2'); return; }
   if(cur.id === 'sSajuTheme'){ tmTabSet('saju'); show('sTopicMenu'); return; }
   if(cur.id === 'sItem'){ show(itemBackTo); return; }
   if(cur.id === 'sPay' && payMode === 'charge'){ show(chargeBackTo || 's0'); return; }
@@ -8185,7 +8243,7 @@ $$('#menuList .mcard').forEach(b=>{
   b.addEventListener('click', async ()=>{
     if(b.dataset.daily){ menuDailyClick(); return; }
     if(b.dataset.base){ openBaseFromMenu(); return; }
-    if(b.dataset.gomin){ topicClear(); tmTabSet('tarot'); show('sTopicMenu'); return; }   /* 08 테마 메뉴 — [타로]/[사주] 풀페이지로 */
+    if(b.dataset.gomin){ show('sThemeGate'); return; }   /* 08 테마 메뉴 — 큰 카드 2장(타로/사주) 입구부터 */
     /* 메뉴판에서도 여덟 메뉴 모두 결제·선택 화면(#sPay)을 거친다 — 이미 열어 둔 건 값만 다시 고르고 바로 열린다 (04·05는 늘 새로) */
     if(SGD.on){
       const code = ITEM_CODE[b.dataset.item];
