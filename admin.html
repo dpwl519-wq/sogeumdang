@@ -590,15 +590,14 @@
       else other[k] = (other[k] || 0) + 1;
     });
     var parts = [];
-    /* 주요 4개 채널은 0이어도 보여 주고, 나머지는 기록이 있을 때만 붙인다(한 줄 유지) */
-    var always = ['threads','blog','blind','direct'];
+    /* 실제 유입이 1명 이상인 채널만 보여 준다(0명 채널은 숨김, 한 줄 유지) */
     SRC_ORDER.forEach(function(k){
-      if(always.indexOf(k) >= 0 || counts[k]) parts.push('<span>' + esc(SRC_LABELS[k]) + ' ' + (counts[k] || 0) + '</span>');
+      if(counts[k]) parts.push('<span>' + esc(SRC_LABELS[k]) + ' ' + counts[k] + '</span>');
     });
     Object.keys(other).sort().forEach(function(k){ parts.push('<span>' + esc(sourceLabel(k)) + ' ' + other[k] + '</span>'); });
     parts.push('<span>기존 ' + old + '</span>');
     var suffix = (S.total > S.users.length) ? ('<span class="dot">·</span>최근 ' + S.users.length + '명 기준') : '';
-    el.innerHTML = '<b>유입</b>' + parts.join('<span class="dot">·</span>') + suffix;
+    el.innerHTML = '<b>유입</b>' + parts.join('<span class="dot">·</span>') + (parts.length ? suffix : '');
     el.hidden = false;
   }
   function providerLabel(p){
